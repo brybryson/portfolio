@@ -213,6 +213,7 @@ export const PROJECTS: Project[] = [
       "/automation/Sales Lead Branch (Lead Routing).gif",
     ],
     githubUrl: "https://github.com/brybryson",
+    liveUrl: "https://solacepoint.vercel.app/SolacePoint/Home",
   },
   {
     slug: "cafe-ops-telegram-automation-suite",
