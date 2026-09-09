@@ -7,6 +7,7 @@ import {
   ChevronRight,
   FileText,
   Github,
+  Globe,
   Layers,
   Lightbulb,
   Link2,
@@ -184,6 +185,16 @@ export function CaseStudy({ project }: { project: Project }) {
                     project.demoUrl.includes("youtube.com")
                       ? "watch video walkthrough"
                       : "view live project"}
+                  </a>
+                )}
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-sm border border-signal/50 bg-signal/10 px-5 py-3 text-mono text-xs uppercase tracking-wider text-signal shadow-md transition hover:bg-signal hover:text-white font-medium"
+                  >
+                    <Globe className="h-4 w-4" /> visit website
                   </a>
                 )}
                 {project.githubUrl && (

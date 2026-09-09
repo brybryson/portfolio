@@ -18,6 +18,7 @@ import {
   Sparkles,
   Terminal,
   X,
+  Globe,
 } from "lucide-react";
 import { Category, CATEGORY_META, Project, PROJECTS } from "@/data/projects";
 
@@ -346,6 +347,16 @@ export function ProjectShowcase({
                     activeProject.demoUrl.includes("youtube.com")
                       ? "watch video walkthrough"
                       : "view live project"}
+                  </a>
+                )}
+                {activeProject.liveUrl && (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-sm border border-signal/50 bg-signal/10 px-5 py-3.5 text-mono text-xs uppercase tracking-wider text-signal shadow-md transition hover:bg-signal hover:text-white font-bold"
+                  >
+                    <Globe className="h-4 w-4" /> visit website
                   </a>
                 )}
                 {activeProject.githubUrl && (

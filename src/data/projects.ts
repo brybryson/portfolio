@@ -25,6 +25,7 @@ export type Project = {
   stack: string[];
   image: string | string[];
   demoUrl?: string;
+  liveUrl?: string;
   githubUrl?: string;
   series?: { name: string; part: number; total: number };
 };
@@ -150,6 +151,7 @@ export const PROJECTS: Project[] = [
       "/automation/LUMINA WORKFLOW (PORTFOLIO)/53.png",
     ],
     demoUrl: "https://drive.google.com/file/d/1sEEmW5fjaorBb_zEMg2sUu4PP0W1_Jro/view?usp=sharing",
+    liveUrl: "https://luminadentalcarestudio.vercel.app/",
   },
   {
     slug: "solace-point",
