@@ -10,6 +10,13 @@ export const CATEGORY_META: Record<Category, { label: string; color: string; ico
   iot: { label: "Hardware & IoT", color: "#22C55E", icon: Cpu },
 };
 
+export type WorkflowSection = {
+  label: string;
+  part: string;
+  description: string;
+  images: string[];
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -24,6 +31,7 @@ export type Project = {
   metrics?: { label: string; value: string }[];
   stack: string[];
   image: string | string[];
+  workflows?: WorkflowSection[];
   demoUrl?: string;
   liveUrl?: string;
   githubUrl?: string;
@@ -177,43 +185,81 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://solacepoint.vercel.app/SolacePoint/Home",
   },
   {
-    slug: "inbound-email-triage-router",
-    series: { name: "Enterprise AI Email Pipeline", part: 2, total: 3 },
-    name: "Inbound Email Triage & Support/Sales Router",
+    slug: "enterprise-ai-email-pipeline",
+    name: "Enterprise AI Email Pipeline",
     date: "2026.07",
     category: "ai",
     tier: "pinned",
+    role: "AI Automation Engineer",
     summary:
-      "Autonomous multi-branch email processing system that classifies intent, executes hybrid vector search, generates grounded support drafts, logs CRM tickets, and alerts cross-functional teams.",
+      "End-to-end autonomous AI email infrastructure — from RAG vector knowledge ingestion, to multi-branch inbound email triage & CRM routing, to a centralized fault-tolerance reliability engine across all production pipelines.",
     problem:
-      "Support and sales teams waste hundreds of hours manually categorizing inbound emails, sifting through spam, searching internal PDF documentation for accurate answers, and creating tickets in CRMs—causing delayed lead response times, duplicate effort, and human error.",
+      "Enterprise teams face compounding automation challenges: AI support models hallucinate from stale knowledge bases, support and sales teams waste hours manually triaging inbound emails and creating CRM tickets, and silent background failures in automations go undetected — missing customer emails, untracked sales leads, or stalled data pipelines without any developer awareness.",
     solution:
-      "Engineered an automated email orchestration engine polling Gmail every minute. Uses Google Gemini 3.1 Flash Lite with strict system prompts and minified JSON schema enforcement to deterministically classify inbound emails into SUPPORT, LEAD, or SPAM_OR_OFF_TOPIC. SUPPORT Path: Runs a semantic vector search query against Supabase pgvector using Gemini embeddings to retrieve top matching knowledge base chunks, generates a context-grounded AI reply draft, creates a thread-bound Gmail Draft, logs a structured ClickUp support ticket, and dispatches a Slack alert to #alerts-support. LEAD Path: Extracts customer intent and urgency ratings, automatically creates a sales opportunity task in ClickUp, and posts an alert card to Slack #leads-sales. SPAM_OR_OFF_TOPIC Path: Applies the SPAM label in Gmail, stripping INBOX and UNREAD labels to automatically archive marketing pitches and troll messages into the Gmail Spam folder.",
+      "Architected a 3-workflow autonomous email infrastructure in n8n:\n\n(1) RAG Knowledge Base Sync — Event-driven Google Drive pipeline that streams PDFs, purges stale vector records, splits content into 500-char chunks with 50-char overlap, generates Gemini embeddings, and upserts into Supabase pgvector for real-time knowledge synchronization.\n\n(2) Inbound Email Triage & Router — Gmail polling engine using Gemini Flash Lite with JSON schema enforcement to classify emails as SUPPORT, LEAD, or SPAM. SUPPORT: vector searches knowledge base, drafts grounded AI reply, logs ClickUp ticket, alerts Slack. LEAD: extracts intent/urgency, creates ClickUp sales task, posts Slack alert. SPAM: auto-archives into Gmail Spam.\n\n(3) Global Error Handler — Centralized n8n Error Trigger sub-workflow with exponential backoff retries across all API nodes. Constructs diagnostic payloads (workflow name, failing node, error message, execution URL) and broadcasts urgent Slack alerts to #alerts-prod-errors.",
     outcome:
-      "Reduced support triage and reply drafting time from hours to under 30 seconds. Achieved 100% human-in-the-loop review safety (no unreviewed AI auto-sends), completely eliminated spam noise, and enabled instant CRM routing for high-value sales inquiries.",
+      "Real-time single-source-of-truth knowledge base with zero duplicate vector memory. Support triage and reply drafting reduced from hours to under 30 seconds with 100% human-in-the-loop safety. Zero silent failures across production automations with enterprise-grade uptime monitoring and self-healing resilience.",
     metrics: [
       { label: "Reply Drafting Time", value: "<30s (from hours)" },
       { label: "Review Safety", value: "100% Human-in-the-loop" },
-      { label: "Spam Defense", value: "Automatic Isolation" },
+      { label: "Silent Failures", value: "0% (Global Handler)" },
+      { label: "Vector Search", value: "Gemini pgvector RAG" },
     ],
     stack: [
       "n8n Workflow Engine",
       "Google Gemini 3.1 Flash Lite",
+      "Google Gemini Vector Embeddings",
+      "Supabase (PostgreSQL / pgvector)",
       "RAG (Retrieval-Augmented Generation)",
-      "Supabase pgvector (Semantic Search)",
-      "Gemini Embeddings",
       "Gmail API (OAuth 2.0)",
       "ClickUp REST API",
-      "Slack API",
+      "Slack API / Webhooks",
+      "Google Drive API",
+      "Recursive Character Text Splitter",
       "JSON Schema Enforcement",
+      "Exponential Backoff Retries",
     ],
     image: [
+      "/automation/Knowledge Base Sync (RAG Ingestion) - client.gif",
+      "/automation/Knowledge Base Sync (RAG Ingestion) - n8n workflow.gif",
       "/automation/Email Triage Support Draft & Lead Routing.gif",
       "/automation/Engine & Router (n8n Canvas + Spam Defense).gif",
       "/automation/Sales Lead Branch (Lead Routing).gif",
+      "/automation/Error Handler & Reliability Engine.gif",
+    ],
+    workflows: [
+      {
+        label: "Part 1 of 3",
+        part: "Knowledge Base Sync — RAG Vector Ingestion",
+        description:
+          "Autonomous RAG memory engine triggered by Google Drive file creations/updates. Streams PDFs, extracts text, purges stale Supabase vector records matching the file_id, splits content into 500-char segments with 50-char overlap using Recursive Character Text Splitter, generates high-dimensional Gemini embeddings, and upserts chunks into Supabase pgvector — guaranteeing real-time, single-source-of-truth knowledge synchronization.",
+        images: [
+          "/automation/Knowledge Base Sync (RAG Ingestion) - client.gif",
+          "/automation/Knowledge Base Sync (RAG Ingestion) - n8n workflow.gif",
+        ],
+      },
+      {
+        label: "Part 2 of 3",
+        part: "Inbound Email Triage & Support/Sales Router",
+        description:
+          "Gmail polling engine (every minute) using Gemini Flash Lite with strict JSON schema enforcement to deterministically classify inbound emails. SUPPORT path: semantic vector search → grounded AI reply draft → Gmail thread draft + ClickUp ticket + Slack #alerts-support. LEAD path: intent/urgency extraction → ClickUp sales task + Slack #leads-sales. SPAM path: auto-applies Gmail SPAM label, strips INBOX/UNREAD, archives silently.",
+        images: [
+          "/automation/Email Triage Support Draft & Lead Routing.gif",
+          "/automation/Engine & Router (n8n Canvas + Spam Defense).gif",
+          "/automation/Sales Lead Branch (Lead Routing).gif",
+        ],
+      },
+      {
+        label: "Part 3 of 3",
+        part: "Global System Error Handler & Reliability Engine",
+        description:
+          "Centralized n8n Error Trigger sub-workflow connected globally across all production pipelines. Implements exponential backoff (retryOnFail) on all primary API nodes for self-healing transient failures. On unhandled runtime errors, dynamically constructs a diagnostic payload — workflow name, failing node ID, error message, execution timestamp, direct execution URL — and broadcasts an urgent alert card to Slack #alerts-prod-errors.",
+        images: [
+          "/automation/Error Handler & Reliability Engine.gif",
+        ],
+      },
     ],
     githubUrl: "https://github.com/brybryson",
-    liveUrl: "https://solacepoint.vercel.app/SolacePoint/Home",
   },
   {
     slug: "cafe-ops-telegram-automation-suite",
@@ -308,111 +354,55 @@ export const PROJECTS: Project[] = [
   // CORE PRODUCTION SYSTEMS & FULL-STACK APPS
   // ==========================================
   {
-    slug: "knowledge-base-sync-rag",
-    series: { name: "Enterprise AI Email Pipeline", part: 1, total: 3 },
-    name: "Knowledge Base Sync (RAG Vector Ingestion)",
+    slug: "clickup-ai-bug-triage-pipeline",
+    name: "ClickUp AI Bug Triage Pipeline",
     date: "2026.07",
     category: "ai",
     tier: "core",
+    role: "AI Automation Engineer",
     summary:
-      "Autonomous RAG memory engine built on n8n, Google Gemini Embeddings, and Supabase pgvector that ingests, cleans, chunks, and synchronizes company documentation.",
+      "Full 2-workflow autonomous bug triage system — an event-driven AI agent that instantly triages incoming ClickUp bug tickets, paired with a self-healing scheduled backfill engine that sweeps and resolves any orphaned untriaged tickets.",
     problem:
-      "AI customer support and triage models suffer from hallucinations, inaccurate answers, or outdated information when enterprise product catalogs, compliance guides, and internal policy documents are frequently updated or replaced in cloud storage.",
+      "Engineering teams waste significant time manually triaging ClickUp bug reports and determining priority. Real-time webhook automations can also miss events during network outages or rate-limiting spikes, leaving orphaned, untriaged bug tickets silently stacking in the queue without any fallback.",
     solution:
-      "Engineered an event-driven RAG ingestion pipeline in n8n triggered by Google Drive file creations and updates. The workflow automatically streams PDF documents, extracts raw text content, and attaches structural JSON metadata (file_id, file_name, modified_time). To prevent database bloat and memory contamination, it executes an automated SQL purge in Supabase (Delete Old Chunks) to eliminate stale vector records matching the file_id. It then splits the document into 500-character segments with a 50-character overlap using a Recursive Character Text Splitter to preserve semantic boundary context, generates high-dimensional vector embeddings via Google Gemini, and upserts the processed chunks into Supabase pgvector.",
+      "Architected a 2-workflow autonomous bug triage system in n8n with Ollama LLaMA 3.1:\n\n(1) AI Bug Triage Assistant — Event-driven webhook pipeline with a JS idempotency guard against duplicate runs, structured JSON schema enforcement (severity, owning team, summary, action items), automatic ClickUp priority mapping, and direct markdown QA comment reporting onto task tickets.\n\n(2) Scheduled Backfill Engine — Self-healing hourly reconciliation cron that fetches all active ClickUp tickets, filters for untriaged issues lacking priority ratings, feeds them through LLaMA 3.1 via REST API, and applies automated triage reports in bulk — guaranteeing 100% coverage even after webhook misses.",
     outcome:
-      "Guaranteed real-time, single-source-of-truth knowledge synchronization for downstream AI support models, completely eliminating duplicate or conflicting vector memory while maintaining optimal vector database search performance.",
-    stack: [
-      "n8n Workflow Engine",
-      "Google Gemini Vector Embeddings",
-      "Supabase (PostgreSQL / pgvector)",
-      "Google Drive API",
-      "JavaScript (Code Nodes)",
-      "Recursive Character Text Splitter",
-      "LangChain Document Loaders",
-      "SQL Vector Purging",
+      "Automated end-to-end bug triage pipeline with zero duplicate processing. Automatically sets ClickUp priority levels and posts comprehensive AI QA reports directly onto task tickets in seconds. 100% triage coverage guaranteed across all engineering tickets with enterprise-grade fault tolerance.",
+    metrics: [
+      { label: "Triage Coverage", value: "100% Guaranteed" },
+      { label: "Duplicate Guard", value: "JS Idempotency Lock" },
+      { label: "Backfill Engine", value: "Hourly Self-Healing" },
+      { label: "LLM", value: "Ollama LLaMA 3.1" },
     ],
-    image: [
-      "/automation/Knowledge Base Sync (RAG Ingestion) - client.gif",
-      "/automation/Knowledge Base Sync (RAG Ingestion) - n8n workflow.gif",
-    ],
-    githubUrl: "https://github.com/brybryson",
-  },
-  {
-    slug: "error-handler-reliability-engine",
-    series: { name: "Enterprise AI Email Pipeline", part: 3, total: 3 },
-    name: "Global System Error Handler & Reliability Engine",
-    date: "2026.07",
-    category: "ai",
-    tier: "core",
-    summary:
-      "Centralized fault-tolerance sub-workflow providing instant error logging, failure payload generation, self-healing retries, and real-time team notifications.",
-    problem:
-      "API rate limits, transient network drops, expired OAuth tokens, or third-party service downtime can cause background automations to fail silently, resulting in missed customer emails, untracked sales leads, or stalled vector ingestion without developer awareness.",
-    solution:
-      "Architected a centralized system error handler sub-workflow connected globally across all production pipelines via n8n Error Triggers, paired with native retryOnFail exponential backoff policies across all primary API nodes for self-healing transient glitches. Upon an unhandled runtime failure, the engine dynamically constructs a diagnostic error payload—extracting the workflow name, failing node ID, error message, execution timestamp, and direct execution URL—and broadcasts an urgent alert card to Slack #alerts-prod-errors.",
-    outcome:
-      "Achieved zero silent failures across production automations, establishing enterprise-grade uptime monitoring, rapid incident response, and self-healing resilience against transient API rate limits and network drops.",
-    stack: [
-      "n8n Workflow Engine (Global Error Triggers)",
-      "Slack API / Webhooks",
-      "Exponential Backoff Retries (retryOnFail)",
-      "JSON Error Payloads",
-      "Incident Management",
-    ],
-    image: "/automation/Error Handler & Reliability Engine.gif",
-    githubUrl: "https://github.com/brybryson",
-  },
-  {
-    slug: "bug-triage-assistant",
-    series: { name: "ClickUp AI Bug Triage Pipeline", part: 1, total: 2 },
-    name: "ClickUp AI Bug Triage Assistant",
-    date: "2026.07",
-    category: "ai",
-    tier: "core",
-    summary:
-      "Autonomous event-driven AI agent pipeline built on n8n and LLaMA 3.1 that ingests, triages, prioritizes, and reports ClickUp bug tickets.",
-    problem:
-      "Engineering teams waste significant time manually triaging ClickUp bug reports, determining priority, and routing tasks to owning teams—causing delayed response times, duplicate runs, and inconsistent task categorization.",
-    solution:
-      "Engineered an event-driven 5-phase n8n workflow pipeline with Ollama LLaMA 3.1 LLM, featuring webhook payload ingestion, a JS idempotency guard against duplicate runs, structured JSON schema enforcement (severity, owning team, summary, action items), automatic ClickUp priority mapping, and direct markdown QA comment reporting.",
-    outcome:
-      "Automated end-to-end bug triage pipeline. Prevents duplicate processing, automatically sets ClickUp priority levels, and posts comprehensive AI QA reports directly onto task tickets in seconds.",
     stack: [
       "n8n Workflow Engine",
       "Ollama (LLaMA 3.1)",
       "ClickUp Webhooks & REST API",
-      "JavaScript (Code Nodes)",
+      "JavaScript (Code Nodes / ES6+)",
       "ngrok Tunneling",
       "JSON Schema Enforcement",
-    ],
-    image: "/automation/bug triage assistant.gif",
-    githubUrl: "https://github.com/brybryson/clickup-ai-bug-triage",
-  },
-  {
-    slug: "bug-triage-backfill-sweep",
-    series: { name: "ClickUp AI Bug Triage Pipeline", part: 2, total: 2 },
-    name: "ClickUp AI Bug Triage — Scheduled Backfill Engine",
-    date: "2026.07",
-    category: "ai",
-    tier: "core",
-    summary:
-      "Scheduled self-healing reconciliation cron workflow in n8n that periodically sweeps, triages, and resolves untriaged ClickUp bug tickets.",
-    problem:
-      "Real-time webhook automations can occasionally miss events during network outages, server maintenance, or rate-limiting spikes, leaving orphaned, untriaged bug tickets in the queue.",
-    solution:
-      "Engineered a self-healing hourly reconciliation engine in n8n that automatically fetches all active ClickUp tickets, filters for untriaged issues lacking priority ratings, feeds them through a local LLaMA 3.1 LLM via REST API, and applies automated triage reports in bulk.",
-    outcome:
-      "Guaranteed 100% triage coverage across all engineering tickets, eliminated human oversight risks, and established enterprise-grade fault tolerance for the AI triage pipeline.",
-    stack: [
-      "n8n Workflow Engine",
-      "Ollama (LLaMA 3.1)",
-      "ClickUp API",
-      "ngrok Tunneling",
       "Cron / Schedule Triggers",
-      "JavaScript (ES6+)",
     ],
-    image: "/automation/bug triage assistant hourly.gif",
+    image: [
+      "/automation/bug triage assistant.gif",
+      "/automation/bug triage assistant hourly.gif",
+    ],
+    workflows: [
+      {
+        label: "Part 1 of 2",
+        part: "ClickUp AI Bug Triage Assistant",
+        description:
+          "Autonomous event-driven AI agent pipeline triggered by ClickUp webhooks. Features a JavaScript idempotency guard preventing duplicate processing, Ollama LLaMA 3.1 with strict JSON schema enforcement (severity, owning team, summary, action items), automatic ClickUp priority level mapping, and direct markdown QA report comments posted onto task tickets — all within seconds of ticket creation.",
+        images: ["/automation/bug triage assistant.gif"],
+      },
+      {
+        label: "Part 2 of 2",
+        part: "Scheduled Backfill Engine",
+        description:
+          "Self-healing hourly reconciliation cron workflow that acts as a fault-tolerance fallback for the real-time webhook pipeline. Automatically fetches all active ClickUp tickets, filters for any without priority ratings (untriaged), runs them through LLaMA 3.1 via REST API, and bulk-applies triage reports — guaranteeing 100% coverage even when webhooks miss events during network outages, server maintenance, or rate-limiting spikes.",
+        images: ["/automation/bug triage assistant hourly.gif"],
+      },
+    ],
     githubUrl: "https://github.com/brybryson/clickup-ai-bug-triage",
   },
   {

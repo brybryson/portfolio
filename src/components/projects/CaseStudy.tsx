@@ -14,8 +14,89 @@ import {
   Maximize2,
   Target,
   X,
+  Workflow,
+  Hash,
 } from "lucide-react";
-import { CATEGORY_META, Project } from "@/data/projects";
+import { CATEGORY_META, Project, WorkflowSection } from "@/data/projects";
+
+function WorkflowCard({ workflow, metaColor, index }: { workflow: WorkflowSection; metaColor: string; index: number }) {
+  const [activeImg, setActiveImg] = useState(0);
+
+  return (
+    <div
+      className="flex flex-col rounded-sm border border-border overflow-hidden shadow-sm"
+      style={{ borderLeftColor: metaColor, borderLeftWidth: 3 }}
+    >
+      {/* Workflow Header */}
+      <div className="flex items-center gap-3 bg-surface-2/60 px-5 py-3 border-b border-border">
+        <span
+          className="flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-mono text-[10px] uppercase tracking-widest font-bold shrink-0"
+          style={{
+            borderColor: `${metaColor}40`,
+            background: `${metaColor}15`,
+            color: metaColor,
+          }}
+        >
+          <Hash className="h-2.5 w-2.5" />
+          {workflow.label}
+        </span>
+        <div className="flex items-center gap-2 min-w-0">
+          <Workflow className="h-3.5 w-3.5 shrink-0" style={{ color: metaColor }} />
+          <span className="text-sm font-semibold text-foreground truncate">{workflow.part}</span>
+        </div>
+      </div>
+
+      {/* GIF Display */}
+      {workflow.images.length > 0 && (
+        <div className="relative w-full bg-background/60 flex items-center justify-center" style={{ minHeight: 260 }}>
+          <img
+            src={workflow.images[activeImg]}
+            alt={`${workflow.part} demo ${activeImg + 1}`}
+            loading="lazy"
+            className="h-auto max-h-[340px] w-full max-w-full object-contain"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+          />
+          {workflow.images.length > 1 && (
+            <>
+              <button
+                onClick={() => setActiveImg((p) => (p === 0 ? workflow.images.length - 1 : p - 1))}
+                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-sm border border-border bg-surface/90 p-2 opacity-80 hover:opacity-100 hover:border-signal transition shadow-md"
+                aria-label="Previous"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => setActiveImg((p) => (p === workflow.images.length - 1 ? 0 : p + 1))}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm border border-border bg-surface/90 p-2 opacity-80 hover:opacity-100 hover:border-signal transition shadow-md"
+                aria-label="Next"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-2.5 py-1 backdrop-blur shadow">
+                {workflow.images.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveImg(i)}
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === activeImg ? "w-5 bg-signal" : "w-1.5 bg-border-strong hover:bg-muted-foreground"
+                    }`}
+                    aria-label={`Image ${i + 1}`}
+                  />
+                ))}
+                <span className="ml-1 text-mono text-[9px] text-muted-foreground">{activeImg + 1}/{workflow.images.length}</span>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Workflow Description */}
+      <div className="px-5 py-4">
+        <p className="text-sm leading-relaxed text-muted-foreground">{workflow.description}</p>
+      </div>
+    </div>
+  );
+}
 
 export function CaseStudy({ project }: { project: Project }) {
   const meta = CATEGORY_META[project.category];
@@ -152,6 +233,19 @@ export function CaseStudy({ project }: { project: Project }) {
                   >
                     <Link2 className="h-3 w-3" />
                     {project.series.name} — Part {project.series.part} of {project.series.total}
+                  </span>
+                )}
+                {project.workflows && (
+                  <span
+                    className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-mono text-[10.5px] uppercase tracking-wider"
+                    style={{
+                      borderColor: `${meta.color}40`,
+                      background: `${meta.color}10`,
+                      color: meta.color,
+                    }}
+                  >
+                    <Workflow className="h-3 w-3" />
+                    {project.workflows.length}-Workflow Pipeline
                   </span>
                 )}
                 <h3 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl lg:text-4xl leading-tight">
@@ -337,6 +431,29 @@ export function CaseStudy({ project }: { project: Project }) {
                 )}
               </div>
             </div>
+
+            {/* Workflow Breakdown — rendered when project has labeled workflow sections */}
+            {project.workflows && project.workflows.length > 0 && (
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2 border-b border-border/80 pb-2">
+                  <Workflow className="h-4 w-4" style={{ color: meta.color }} />
+                  <span className="text-mono text-xs uppercase tracking-widest text-foreground font-bold">
+                    WORKFLOW BREAKDOWN
+                  </span>
+                  <span
+                    className="ml-auto rounded-full border px-2 py-0.5 text-mono text-[10px] font-semibold"
+                    style={{ borderColor: `${meta.color}40`, color: meta.color, background: `${meta.color}10` }}
+                  >
+                    {project.workflows.length} Workflows
+                  </span>
+                </div>
+                <div className="flex flex-col gap-5">
+                  {project.workflows.map((wf, i) => (
+                    <WorkflowCard key={i} workflow={wf} metaColor={meta.color} index={i} />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </article>
