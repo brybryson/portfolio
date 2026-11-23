@@ -462,9 +462,9 @@
 .tile-wrapper:hover { animation-play-state: paused; }
 
 .squircle-tile {
-  width: 54px;
-  height: 54px;
-  border-radius: 17px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -477,23 +477,23 @@
 
 @media (min-width: 640px) {
   .squircle-tile {
-    width: 60px;
-    height: 60px;
-    border-radius: 19px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
   }
 }
 
 @media (min-width: 1024px) {
   .squircle-tile {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
   }
 }
 
 .squircle-tile:hover {
-  transform: translateY(-4px) scale(1.06);
-  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 10px 20px -6px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
   z-index: 40;
 }
 

@@ -171,7 +171,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#3178c6]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-sm" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg shadow-sm" viewBox="0 0 128 128">
                         <rect fill="#3178C6" height="128" rx="16" width="128" />
                         <path
                           d="M81.7 54.3V44.4H46.3v9.9h12.7v50.2h10.9V54.3h11.8zm23.8 28.3c-2.3-1.4-5.3-2.6-8.9-3.5-3.6-.9-5.9-1.9-6.9-2.9-1-.9-1.5-2.1-1.5-3.6 0-1.7.7-3 2-4 1.4-1 3.3-1.4 5.9-1.4 2.1 0 4.1.3 6 .9 1.9.6 3.6 1.5 5.1 2.7l4.5-8.2c-2-1.4-4.5-2.5-7.3-3.3-2.9-.8-6-.12-9.4-.12-4.1 0-7.7.8-10.7 2.4-3 1.6-5.4 3.8-7.1 6.6-1.7 2.8-2.6 6-2.6 9.6 0 3.7.9 6.8 2.7 9.4 1.8 2.5 4.3 4.6 7.6 6.1 3.2 1.5 7.1 2.8 11.6 3.9 3.5.9 5.8 1.9 6.9 3 1.1 1.1 1.7 2.5 1.7 4.2 0 1.9-.8 3.5-2.4 4.7-1.6 1.2-3.9 1.8-7 1.8-3.1 0-5.9-.6-8.5-1.7-2.6-1.2-4.8-2.9-6.7-5.1l-5.6 7.8c2.8 2.7 6.2 4.8 10.3 6.2 4.1 1.4 8.6 2.1 13.5 2.1 4.5 0 8.5-.8 12.1-2.4 3.6-1.6 6.4-3.9 8.4-6.8 2-2.9 3-6.4 3-10.4 0-4.1-1-7.5-3-10.1-1.8-2.5-4.7-4.7-8.6-6.4z"
@@ -193,7 +193,7 @@ export function TechReviews() {
                     bgClass: "bg-[#fef9c3]",
                     dotColor: "bg-[#eab308]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-sm" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg shadow-sm" viewBox="0 0 128 128">
                         <rect fill="#F7DF1E" height="128" rx="16" width="128" />
                         <path
                           d="M75.5 100.8c3.8 2.3 8.3 3.7 13.2 3.7 7.7 0 12.2-3.8 12.2-9.4 0-6.1-4.4-8.3-12.2-11.6-10-4.3-16.7-8.8-16.7-18.9 0-10.6 8.3-18.4 21.1-18.4 6.7 0 12.2 1.7 16.1 4.4l-4.4 10.6c-3.3-2.2-7.2-3.9-11.7-3.9-6.1 0-9.4 3.3-9.4 7.2 0 5 3.9 7.2 11.7 10.6 11.1 4.4 17.2 9.4 17.2 20 0 12.2-9.4 19.4-23.9 19.4-7.2 0-13.9-1.7-18.9-5l5.5-8.7zM36.6 48h12.8v40.6c0 7.8-3.9 12.2-11.7 12.2-3.3 0-6.7-.6-8.9-1.7l2.2-10c1.7.6 3.3 1.1 5 1.1 3.3 0 5-1.7 5-5V48z"
@@ -215,7 +215,7 @@ export function TechReviews() {
                     bgClass: "bg-[#fef3c7]",
                     dotColor: "bg-[#387eb8]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 110 110">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 110 110">
                         <defs>
                           <linearGradient id="py_grad1" x1="0" x2="1" y1="0" y2="1">
                             <stop offset="0%" stopColor="#387EB8" />
@@ -251,7 +251,7 @@ export function TechReviews() {
                     bgClass: "bg-[#ede9fe]",
                     dotColor: "bg-[#777bb4]",
                     icon: (
-                      <svg className="w-8 h-8" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 128 128">
                         <ellipse cx="64" cy="64" fill="#777BB4" rx="60" ry="36" />
                         <path
                           d="M48.2 53.6c-1.8-1.5-4.4-2.3-7.8-2.3H26.3l-8.4 29.8h9.8l2.9-10.3h4.6c4.5 0 8-.9 10.4-2.8 2.4-1.8 3.9-4.7 4.5-8.5.5-2.6.2-4.6-1.9-5.9zm-9.3 6.9c-.3 1.7-1 2.8-2.2 3.5-1.1.7-2.8 1-5 1h-3.4l2.4-8.5h4.1c1.9 0 3.1.4 3.7 1.1.5.7.6 1.7.4 2.9zm37.2-6.9c-1.8-1.5-4.4-2.3-7.8-2.3H54.2l-8.4 29.8h9.8l2.9-10.3h4.6c4.5 0 8-.9 10.4-2.8 2.4-1.8 3.9-4.7 4.5-8.5.5-2.6.2-4.6-1.9-5.9zm-9.3 6.9c-.3 1.7-1 2.8-2.2 3.5-1.1.7-2.8 1-5 1h-3.4l2.4-8.5h4.1c1.9 0 3.1.4 3.7 1.1.5.7.6 1.7.4 2.9zm39.1-9.2h-9.8l-8.4 29.8h9.8l3-10.7h11.2l-3 10.7h9.8l8.4-29.8h-9.8l-3 10.5H97.7l3.3-10.5h-5.1z"
@@ -273,7 +273,7 @@ export function TechReviews() {
                     bgClass: "bg-[#ffedd5]",
                     dotColor: "bg-[#ea580c]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24">
                         <path d="M4.5 17.5L8.5 3l4 7-3.5 6.5-4.5 1z" fill="#FFA000" />
                         <path d="M19.5 17.5L16 6.5l-3.5 3.5 7 7.5z" fill="#F57C00" />
                         <path d="M12.5 10l-4-7-4 14.5L12 21l7.5-3.5-7-7.5z" fill="#FFCA28" />
@@ -297,7 +297,7 @@ export function TechReviews() {
                     bgClass: "bg-[#ffedd5]",
                     dotColor: "bg-[#e44d26]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 512 512">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 512 512">
                         <path d="M108.4 463.3L64 0h384l-44.4 463.3L256 512l-147.6-48.7z" fill="#E44D26" />
                         <path d="M256 472.4l120.7-39.7 36.6-384H256v423.7z" fill="#F16529" />
                         <path
@@ -324,7 +324,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#1572b6]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 512 512">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 512 512">
                         <path d="M108.4 463.3L64 0h384l-44.4 463.3L256 512l-147.6-48.7z" fill="#1572B6" />
                         <path d="M256 472.4l120.7-39.7 36.6-384H256v423.7z" fill="#33A9DC" />
                         <path
@@ -348,12 +348,14 @@ export function TechReviews() {
                     cat: "languages",
                     desc: "Declarative relational queries, optimized indexing, window analytical functions.",
                     companions: "PostgreSQL, MySQL, Supabase",
-                    bgClass: "bg-[#f1f5f9]",
-                    dotColor: "bg-[#0284c7]",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#003b57]",
                     tooltipLabel: "SQL Database",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 3c-4.97 0-9 1.34-9 3v12c0 1.66 4.03 3 9 3s9-1.34 9-3V6c0-1.66-4.03-3-9-3zm0 2c4.12 0 7 1.03 7 1.5S16.12 8 12 8 5 6.97 5 6.5 7.88 5 12 5zm-7 4.14c1.61.94 4.19 1.36 7 1.36s5.39-.42 7-1.36V11c0 .5-.88 1.5-7 1.5S5 11.5 5 11V9.14zM5 14.14c1.61.94 4.19 1.36 7 1.36s5.39-.42 7-1.36V16c0 .5-.88 1.5-7 1.5S5 16.5 5 16v-1.86z" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                        <path d="M20.25 4.5l-8.5-3-8.5 3v15l8.5 3 8.5-3v-15z" fill="#003B57" />
+                        <path d="M11.75 3.2v17.6l6.5-2.3V5.5l-6.5-2.3z" fill="#007ACC" />
+                        <text x="11.8" y="14" fill="#FFFFFF" fontSize="6.5" fontWeight="900" textAnchor="middle">SQL</text>
                       </svg>
                     ),
                   },
@@ -371,7 +373,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#0284c7]",
                     icon: (
-                      <svg className="w-8 h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.186.185.186m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.186.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.954 0h2.119a.186.186 0 00.186-.186V6.29a.186.186 0 00-.186-.185H5.145a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m5.884 2.714h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186H8.1a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H5.145a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185M23.76 9.89c-.365-.255-1.127-.375-1.896-.282-.14-.49-.408-.948-.775-1.32-.464-.473-1.077-.733-1.728-.733-.064 0-.129.003-.193.008a4.9 4.9 0 00-1.078-1.574A5.12 5.12 0 0014.28 4.78v-.004c-.03-.004-.06-.008-.09-.011a.187.187 0 00-.112.036l-.008.006a.186.186 0 00-.07.142v6.126H.78a.776.776 0 00-.776.777c0 4.148 2.378 7.373 6.059 8.214a13.344 13.344 0 005.155.086c4.654-.863 8.35-4.484 9.176-8.995.698-.052 2.215-.227 2.894-1.92.123-.306.126-.644.008-.952a1.05 1.05 0 00-.536-.395" />
                       </svg>
                     ),
@@ -389,7 +391,7 @@ export function TechReviews() {
                     bgClass: "bg-[#ffedd5]",
                     dotColor: "bg-[#f05032]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 128 128">
                         <path
                           d="M124.7 57.3L70.7 3.3c-4.4-4.4-11.5-4.4-15.9 0L37.1 21.1l20.4 20.4c4.7-1.6 10.1-.5 13.8 3.2 3.7 3.7 4.8 9.1 3.2 13.8l19.7 19.7c4.7-1.6 10.1-.5 13.8 3.2 5.3 5.3 5.3 13.9 0 19.2-5.3 5.3-13.9 5.3-19.2 0-4.1-4.1-5-10.2-2.7-15.2L70.4 67.7v38.9c1.6 1.1 3 2.7 3.9 4.6 3.1 6.8-.1 14.8-6.9 17.8-6.8 3.1-14.8-.1-17.8-6.9-3.1-6.8.1-14.8 6.9-17.8 2.6-1.2 5.5-1.5 8.2-1V63.9c-2.7.5-5.6.2-8.2-1-3.7-1.7-6.5-4.9-7.8-8.9L28.8 73.9c4.4 4.4 4.4 11.5 0 15.9L3.3 64.3c-4.4-4.4-4.4-11.5 0-15.9L57.3 3.3c4.4-4.4 11.5-4.4 15.9 0l51.5 51.5c4.4 4.4 4.4 11.5 0 15.9l-26.6 26.6-14-14 40.6-26z"
                           fill="#F05032"
@@ -410,7 +412,7 @@ export function TechReviews() {
                     bgClass: "bg-[#f1f5f9]",
                     dotColor: "bg-[#0f172a]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
                         <path
                           clipRule="evenodd"
                           d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
@@ -434,7 +436,7 @@ export function TechReviews() {
                     dotColor: "bg-[#e11d48]",
                     tooltipLabel: "Redis Cache",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2L2 7l10 5 10-5-10-5zm0 8.5L4.5 7 12 3.5 19.5 7 12 10.5zM2 17l10 5 10-5v-3.5l-10 5-10-5V17zm0-5l10 5 10-5V8.5l-10 5-10-5V12z" />
                       </svg>
                     ),
@@ -457,7 +459,7 @@ export function TechReviews() {
                     dotColor: "bg-[#9333ea]",
                     tooltipLabel: "Google Gemini",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24">
                         <defs>
                           <linearGradient id="gemini_sparkle" x1="0" x2="1" y1="0" y2="1">
                             <stop offset="0%" stopColor="#9333EA" />
@@ -485,7 +487,7 @@ export function TechReviews() {
                     bgClass: "bg-[#ffedd5]",
                     dotColor: "bg-[#d97706]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="#D97706" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="#D97706" viewBox="0 0 24 24">
                         <path d="M12 2a1.5 1.5 0 0 1 1.5 1.5v6.09l4.3-4.3a1.5 1.5 0 1 1 2.12 2.12l-4.3 4.3h6.09a1.5 1.5 0 1 1 0 3h-6.09l4.3 4.3a1.5 1.5 0 1 1-2.12 2.12l-4.3-4.3v6.09a1.5 1.5 0 1 1-3 0v-6.09l-4.3 4.3a1.5 1.5 0 1 1-2.12-2.12l4.3-4.3H3.5a1.5 1.5 0 1 1 0-3h6.09l-4.3-4.3a1.5 1.5 0 1 1 2.12-2.12l4.3 4.3V3.5A1.5 1.5 0 0 1 12 2z" />
                       </svg>
                     ),
@@ -498,13 +500,17 @@ export function TechReviews() {
                     id: "groq",
                     name: "Groq LPU",
                     cat: "ai",
-                    desc: "Ultra-low latency LPU token inference engine powering real-time conversational loops.",
-                    companions: "Llama, Python, LangChain",
-                    bgClass: "bg-[#ffe4e6]",
-                    dotColor: "bg-[#e11d48]",
+                    desc: "Ultra-low-latency deterministic LPUs accelerating high-concurrency LLM inference.",
+                    companions: "Python, Meta Llama, LangChain",
+                    bgClass: "bg-[#fff1f2]",
+                    dotColor: "bg-[#f54f35]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 rounded-sm overflow-hidden" viewBox="0 0 201 201">
+                        <path fill="#F54F35" d="M0 0h201v201H0V0Z" />
+                        <path
+                          fill="#FEFBFB"
+                          d="m128 49 1.895 1.52C136.336 56.288 140.602 64.49 142 73c.097 1.823.148 3.648.161 5.474l.03 3.247.012 3.482.017 3.613c.01 2.522.016 5.044.02 7.565.01 3.84.041 7.68.072 11.521.007 2.455.012 4.91.016 7.364l.038 3.457c-.033 11.717-3.373 21.83-11.475 30.547-4.552 4.23-9.148 7.372-14.891 9.73l-2.387 1.055c-9.275 3.355-20.3 2.397-29.379-1.13-5.016-2.38-9.156-5.17-13.234-8.925 3.678-4.526 7.41-8.394 12-12l3.063 2.375c5.572 3.958 11.135 5.211 17.937 4.625 6.96-1.384 12.455-4.502 17-10 4.174-6.784 4.59-12.222 4.531-20.094l.012-3.473c.003-2.414-.005-4.827-.022-7.241-.02-3.68 0-7.36.026-11.04-.003-2.353-.008-4.705-.016-7.058l.025-3.312c-.098-7.996-1.732-13.21-6.681-19.47-6.786-5.458-13.105-8.211-21.914-7.792-7.327 1.188-13.278 4.7-17.777 10.601C75.472 72.012 73.86 78.07 75 85c2.191 7.547 5.019 13.948 12 18 5.848 3.061 10.892 3.523 17.438 3.688l2.794.103c2.256.082 4.512.147 6.768.209v16c-16.682.673-29.615.654-42.852-10.848-8.28-8.296-13.338-19.55-13.71-31.277.394-9.87 3.93-17.894 9.562-25.875l1.688-2.563C84.698 35.563 110.05 34.436 128 49Z"
+                        />
                       </svg>
                     ),
                   },
@@ -522,7 +528,7 @@ export function TechReviews() {
                     bgClass: "bg-[#f1f5f9]",
                     dotColor: "bg-[#0f172a]",
                     icon: (
-                      <svg className="w-7 h-7 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2L2 19.5h20L12 2z" />
                       </svg>
                     ),
@@ -541,7 +547,7 @@ export function TechReviews() {
                     dotColor: "bg-[#eab308]",
                     tooltipLabel: "Linux Server",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 128 128">
                         <path
                           d="M64 4c-16 0-25 15-25 32 0 6 2 12 5 17-5 6-9 14-9 24 0 14 8 26 21 30-3 3-5 7-5 11 0 4 6 6 13 6s13-2 13-6c0-4-2-8-5-11 13-4 21-16 21-30 0-10-4-18-9-24 3-5 5-11 5-17 0-17-9-32-25-32z"
                           fill="#000000"
@@ -575,7 +581,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#0284c7]",
                     icon: (
-                      <svg className="w-7 h-7 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M2.5 3.5h19l-2.6 15.3c-.2 1-1 1.7-2 1.7H7.1c-1 0-1.8-.7-2-1.7L2.5 3.5zm11.2 10.3h-3.4L9 8.2h6l-1.3 5.6z" />
                       </svg>
                     ),
@@ -595,7 +601,7 @@ export function TechReviews() {
                     dotColor: "bg-[#334155]",
                     tooltipLabel: "Bash CLI",
                     icon: (
-                      <svg className="w-7 h-7 text-[#334155]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#334155]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm3 4l4 4-4 4 1.4 1.4 5.4-5.4-5.4-5.4L7 8zm7 9h6v-2h-6v2z" />
                       </svg>
                     ),
@@ -618,7 +624,7 @@ export function TechReviews() {
                     bgClass: "bg-[#fae8ff]",
                     dotColor: "bg-[#a259ff]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 38 57">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 38 57">
                         <path
                           d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z"
                           fill="#1ABCFE"
@@ -656,7 +662,7 @@ export function TechReviews() {
                     dotColor: "bg-[#0f172a]",
                     tooltipLabel: "Next.js 15",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 180 180">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 180 180">
                         <circle cx="90" cy="90" fill="#0F172A" r="90" />
                         <path
                           d="M149.5 157.5L69.1 54H54v72h12.1V69.4l73.9 95.4c3.3-2.2 6.5-4.6 9.5-7.3z"
@@ -700,7 +706,7 @@ export function TechReviews() {
                   <div className="absolute -inset-3 rounded-full bg-gradient-to-r from-[#fed7aa]/50 via-[#fbcfe8]/40 to-[#e9d5ff]/50 blur-xl opacity-80 hover:opacity-100 transition-opacity pointer-events-none" />
                   <div className="squircle-tile bg-white border border-[#f1f3f7] shadow-[0_8px_24px_rgba(225,29,72,0.12)] relative z-10 hover:scale-105 transition-transform duration-300">
                     <div className="relative flex items-center justify-center">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-tr from-[#9f1239] via-[#e11d48] to-[#fb7185] flex items-center justify-center text-white shadow-sm">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-gradient-to-tr from-[#9f1239] via-[#e11d48] to-[#fb7185] flex items-center justify-center text-white shadow-sm">
                         <svg
                           className="w-4 h-4 sm:w-5 sm:h-5 text-white"
                           fill="none"
@@ -734,7 +740,7 @@ export function TechReviews() {
                     bgClass: "bg-[#dcfce7]",
                     dotColor: "bg-[#339933]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 256 289">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 256 289">
                         <path d="M128 0L249.5 70.1v140.2L128 280.5 6.5 210.3V70.1L128 0z" fill="#339933" />
                         <path d="M128 21.7l102.3 59.1v118.2L128 258.1 25.7 199V80.8L128 21.7z" fill="#66CC33" />
                         <path
@@ -757,7 +763,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0e7ff]",
                     dotColor: "bg-[#336791]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 128 128">
                         <path
                           d="M64 8c-28.5 0-51.5 19.3-51.5 43.1 0 14.5 8.6 27.4 22 35.5-.8 3.3-2.6 10.4-8 15.3-1.3 1.2-.4 3.4 1.3 3.4 8.7 0 18.7-4.4 24.3-8.8 3.8.9 7.8 1.4 11.9 1.4 28.5 0 51.5-19.3 51.5-43.1S92.5 8 64 8z"
                           fill="#336791"
@@ -785,7 +791,7 @@ export function TechReviews() {
                     bgClass: "bg-[#dcfce7]",
                     dotColor: "bg-[#3ecf8e]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 109 113">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 109 113">
                         <path
                           d="M63.7 110.3c-2.3 3.1-7.4 1.5-7.4-2.4V68.2H10.1c-4.4 0-6.9-5-4.3-8.6L55.4 2.7c2.3-3.1 7.4-1.5 7.4 2.4v39.7h46.2c4.4 0 6.9 5 4.3 8.6L63.7 110.3z"
                           fill="#3ECF8E"
@@ -806,7 +812,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#06b6d4]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#06B6D4]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#06B6D4]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C13.7 10.6 15 12 18 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C16.3 6.2 15 4.8 12 4.8zM6 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C7.7 17.8 9 19.2 12 19.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C10.3 13.4 9 12 6 12z" />
                       </svg>
                     ),
@@ -829,7 +835,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#0284c7]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" />
                       </svg>
                     ),
@@ -847,7 +853,7 @@ export function TechReviews() {
                     bgClass: "bg-[#f1f5f9]",
                     dotColor: "bg-[#0f172a]",
                     icon: (
-                      <svg className="w-7 h-7 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M2.5 17.5L12 3l9.5 14.5H16L12 8.5l-4 9H2.5z" />
                       </svg>
                     ),
@@ -865,7 +871,7 @@ export function TechReviews() {
                     bgClass: "bg-[#ede9fe]",
                     dotColor: "bg-[#bd34fe]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 128 128">
                         <path
                           d="M120.7 18.6L67.1 118.8c-1.3 2.4-4.8 2.4-6.1 0L7.3 18.6c-1.5-2.8.9-6.1 4-5.6l52.7 8.8 52.7-8.8c3.1-.5 5.5 2.8 4 5.6z"
                           fill="url(#vite_grad1)"
@@ -900,7 +906,11 @@ export function TechReviews() {
                     companions: "Node.js, PostgreSQL, TypeScript",
                     bgClass: "bg-[#f1f5f9]",
                     dotColor: "bg-[#0f172a]",
-                    icon: <span className="font-bold text-lg text-[#0f172a] tracking-tight">ex</span>,
+                    icon: (
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M24 18.579h-4.432l-3.364-4.887-3.371 4.887H1.185L8.76 7.421H4.409l1.603-2.39h8.406l-7.575 11.157h3.364l3.371-4.887 3.364 4.887H24l-7.575-11.157h4.351l-1.603-2.39H10.767l7.575 11.157L24 18.579z" />
+                      </svg>
+                    ),
                   },
                   isMatched,
                   setSelectedTech
@@ -916,7 +926,7 @@ export function TechReviews() {
                     dotColor: "bg-[#ff2d20]",
                     tooltipLabel: "Laravel 11",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#FF2D20]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#FF2D20]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2L2 7.5v9L12 22l10-5.5v-9L12 2zm0 3.3l7 3.8-3 1.7-7-3.8 3-1.7zm-8 4.7l7 3.8v7.2L4 17.3v-7.3zm9 11v-7.2l7-3.8v7.3L13 21z" />
                       </svg>
                     ),
@@ -935,7 +945,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#00758f]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 128 128">
                         <path
                           d="M64 12c-28.7 0-52 23.3-52 52s23.3 52 52 52 52-23.3 52-52-23.3-52-52-52zm-5.7 80.3c-2.3 0-4.6-.3-6.8-1-1.7-.5-3.3-1.3-4.8-2.2l-2.4 4.7c2.3 1.4 4.8 2.4 7.4 3.1 2.8.7 5.7 1 8.6 1 4.5 0 8.5-.9 12-2.7 3.4-1.8 6.1-4.4 8-7.7 1.9-3.3 2.8-7.2 2.8-11.6 0-3.3-.6-6.3-1.9-9-1.3-2.7-3.1-4.9-5.4-6.8-2.3-1.8-5-3.2-8.2-4.2l-4.5-1.4c-2.8-.9-4.8-1.9-6-3-1.2-1.1-1.8-2.5-1.8-4.3 0-1.8.7-3.3 2.1-4.4 1.4-1.1 3.4-1.7 5.9-1.7 2 0 4 .3 6 .8 2 .6 3.8 1.4 5.3 2.5l2.4-4.8c-2-1.3-4.2-2.3-6.6-3-2.4-.7-4.9-1-7.4-1-4.3 0-8.1.9-11.3 2.6-3.2 1.7-5.7 4.2-7.5 7.4-1.8 3.1-2.7 6.8-2.7 11 0 3.2.6 6.1 1.9 8.7 1.3 2.6 3.1 4.8 5.4 6.6 2.3 1.8 5.1 3.2 8.4 4.2l4.7 1.5c2.9.9 5 1.9 6.2 3.1 1.2 1.2 1.8 2.7 1.8 4.6 0 2-.8 3.6-2.3 4.9-1.4 1.3-3.6 1.9-6.3 1.9z"
                           fill="#00758F"
@@ -951,14 +961,13 @@ export function TechReviews() {
                     id: "prisma",
                     name: "Prisma",
                     cat: "databases",
-                    desc: "Next-generation type-safe ORM for PostgreSQL and MySQL with declarative migrations.",
-                    companions: "PostgreSQL, Next.js, TypeScript",
-                    bgClass: "bg-[#ede9fe]",
+                    desc: "Next-generation TypeScript ORM with declarative schema modeling and auto migrations.",
+                    companions: "TypeScript, PostgreSQL, Next.js",
+                    bgClass: "bg-[#f1f5f9]",
                     dotColor: "bg-[#2d3748]",
-                    tooltipLabel: "Prisma ORM",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#2D3748]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M18.8 19.3L12.7 2.6c-.3-.7-1.3-.7-1.5 0L4.3 19.3c-.3.7.2 1.5 1 1.5h12.5c.8 0 1.3-.8 1-1.5zM12 6.3l4.3 11.7H7.7L12 6.3z" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#2d3748]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M22.062 18.256L13.847.697A1.851 1.851 0 0 0 12.18 0a1.85 1.85 0 0 0-1.667.697L.207 18.256a1.849 1.849 0 0 0 .227 2.378l2.946 2.946a1.85 1.85 0 0 0 2.617 0l14.802-14.8a1.85 1.85 0 0 0 0-2.618l-1.396-1.395 2.659 13.489zM12.18 3.513l5.597 11.96-7.857-7.857 2.26-4.103z" />
                       </svg>
                     ),
                   },
@@ -970,16 +979,18 @@ export function TechReviews() {
                     id: "pgvector",
                     name: "pgvector",
                     cat: "databases",
-                    desc: "Vector similarity embeddings index inside PostgreSQL for enterprise semantic RAG.",
-                    companions: "PostgreSQL, LangChain, Supabase",
-                    bgClass: "bg-[#dcfce7]",
-                    dotColor: "bg-[#10b981]",
+                    desc: "Open-source vector similarity search extension for PostgreSQL powering semantic RAG embeddings.",
+                    companions: "PostgreSQL, LangChain, OpenAI",
+                    bgClass: "bg-[#ecfdf5]",
+                    dotColor: "bg-[#336791]",
                     icon: (
-                      <svg className="w-7 h-7 text-[#10b981]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                        <circle cx="6" cy="18" fill="#10b981" r="3" />
-                        <circle cx="18" cy="6" fill="#10b981" r="3" />
-                        <line x1="8.5" x2="15.5" y1="15.5" y2="8.5" />
-                        <path d="M11 7h5v5" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#336791" />
+                        <path d="M7 14l3-6 4 4 3-6" stroke="#3ECF8E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        <circle cx="17" cy="6" r="1.8" fill="#FFFFFF" />
+                        <circle cx="14" cy="12" r="1.8" fill="#FFFFFF" />
+                        <circle cx="10" cy="8" r="1.8" fill="#FFFFFF" />
+                        <circle cx="7" cy="14" r="1.8" fill="#FFFFFF" />
                       </svg>
                     ),
                   },
@@ -1001,7 +1012,7 @@ export function TechReviews() {
                     dotColor: "bg-[#ea580c]",
                     tooltipLabel: "n8n Automation",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 128 128">
                         <path d="M26 44a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm76-26a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 54a18 18 0 1 0 0 36 18 18 0 0 0 0-36z" fill="#EA580C" />
                         <path d="M39 56l48-20m-48 30l48 20" stroke="#EA580C" strokeLinecap="round" strokeWidth="8" />
                       </svg>
@@ -1020,7 +1031,7 @@ export function TechReviews() {
                     bgClass: "bg-[#ffedd5]",
                     dotColor: "bg-[#ff4f00]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#FF4F00]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#FF4F00]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M13.5 3h-3v7.5H3v3h7.5V21h3v-7.5H21v-3h-7.5V3z" />
                       </svg>
                     ),
@@ -1033,14 +1044,13 @@ export function TechReviews() {
                     id: "make",
                     name: "Make",
                     cat: "automation",
-                    desc: "Visual scenario builder with granular data routing, error handlers, and iterative loops.",
-                    companions: "Airtable, REST API, Webhooks",
+                    desc: "Visual modular automation platform orchestrating multi-step API webhooks and data routers.",
+                    companions: "Zapier, Slack, OpenAI",
                     bgClass: "bg-[#f3e8ff]",
-                    dotColor: "bg-[#9333ea]",
+                    dotColor: "bg-[#6d28d9]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#9333EA]" fill="currentColor" viewBox="0 0 24 24">
-                        <circle cx="7" cy="12" fill="none" r="4" stroke="#9333EA" strokeWidth="2.5" />
-                        <circle cx="17" cy="12" fill="none" r="4" stroke="#9333EA" strokeWidth="2.5" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#6d28d9]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M13.25 10.354V1.875L20.59 6.11v8.478l-7.34 4.236v-8.47zM10.75 13.646v8.479L3.41 17.89V9.412l7.34-4.236v8.47zM2.08 7.375L9.42 3.14l7.34 4.235-7.34 4.236L2.08 7.375zm19.84 9.25l-7.34 4.235-7.34-4.235 7.34-4.236 7.34 4.236z" />
                       </svg>
                     ),
                   },
@@ -1058,7 +1068,7 @@ export function TechReviews() {
                     dotColor: "bg-[#2eb67d]",
                     tooltipLabel: "Slack",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 128 128">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 128 128">
                         <path d="M29.5 78.5a13 13 0 1 1-13-13h13v13zm6.5 0a13 13 0 0 1 26 0v32.5a13 13 0 1 1-26 0V78.5z" fill="#E01E5A" />
                         <path d="M49.5 29.5a13 13 0 1 1 13-13v13h-13zm0 6.5a13 13 0 0 1 0 26H17a13 13 0 1 1 0-26h32.5z" fill="#36C5F0" />
                         <path d="M98.5 49.5a13 13 0 1 1 13 13h-13v-13zm-6.5 0a13 13 0 0 1-26 0V17a13 13 0 1 1 26 0v32.5z" fill="#2EB67D" />
@@ -1080,7 +1090,7 @@ export function TechReviews() {
                     bgClass: "bg-[#ffe4e6]",
                     dotColor: "bg-[#ea4335]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24">
                         <path d="M2 6l10 7 10-7v12H2V6z" fill="#EA4335" />
                         <path d="M22 6L12 13 2 6h20z" fill="#C5221F" />
                         <path d="M2 6v12h4V9l6 4 6-4v9h4V6L12 13 2 6z" fill="#FFFFFF" opacity="0.35" />
@@ -1100,7 +1110,7 @@ export function TechReviews() {
                     bgClass: "bg-[#dcfce7]",
                     dotColor: "bg-[#00ac47]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24">
                         <path d="M8 20.5l-6-10.5 4.5-8h7l-5.5 10.5H8z" fill="#0066DA" />
                         <path d="M13.5 2h7l-4.5 8h-7l4.5-8z" fill="#FFBA00" />
                         <path d="M22 18H8l2.5-4.5h11.5L22 18z" fill="#00AC47" />
@@ -1115,16 +1125,16 @@ export function TechReviews() {
                     id: "gcalendar",
                     name: "Google Calendar",
                     cat: "automation",
-                    desc: "Automated booking synchronization, time slot conflict management, and calendar webhooks.",
-                    companions: "Google Workspace, n8n",
-                    bgClass: "bg-[#e0f2fe]",
+                    desc: "Programmatic event scheduling, free/busy querying, and calendar synchronization.",
+                    companions: "Gmail, Make, Node.js",
+                    bgClass: "bg-[#eff6ff]",
                     dotColor: "bg-[#1a73e8]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#1a73e8]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z" />
-                        <text fill="#1a73e8" fontSize="6.5" fontWeight="bold" x="8.5" y="16.5">
-                          31
-                        </text>
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z" fill="#4285F4" />
+                        <path d="M5 8h14v12H5z" fill="#FFFFFF" />
+                        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v2h18V6c0-1.1-.9-2-2-2z" fill="#1A73E8" />
+                        <text x="12" y="17" fill="#1A73E8" fontSize="8" fontWeight="bold" textAnchor="middle">31</text>
                       </svg>
                     ),
                   },
@@ -1142,7 +1152,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#0284c7]",
                     icon: (
-                      <svg className="w-7 h-7 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z" />
                       </svg>
                     ),
@@ -1159,14 +1169,18 @@ export function TechReviews() {
                     id: "playwright",
                     name: "Playwright",
                     cat: "testing",
-                    desc: "Multi-browser end-to-end test automation, tracing, and video session recording.",
-                    companions: "TypeScript, CI/CD, React",
-                    bgClass: "bg-[#dcfce7]",
-                    dotColor: "bg-[#16a34a]",
+                    desc: "End-to-end automated cross-browser testing with auto-wait, codegen, and tracing.",
+                    companions: "TypeScript, Chromium, CI/CD",
+                    bgClass: "bg-[#f0fdf4]",
+                    dotColor: "bg-[#2ead33]",
                     icon: (
-                      <svg className="w-7 h-7 text-[#16a34a]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                        <circle cx="8" cy="12" r="5" stroke="#16a34a" />
-                        <circle cx="16" cy="12" r="5" stroke="#e11d48" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M19.5 7.5c-1.38 0-2.5 1.12-2.5 2.5v5.5a4.5 4.5 0 0 1-9 0V11a2.5 2.5 0 1 0-5 0v4.5A7.5 7.5 0 0 0 10.5 23a7.5 7.5 0 0 0 7.5-7.5V10c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v4h2v-4c0-1.93-1.57-3.5-3.5-3.5z"
+                          fill="#2EAD33"
+                        />
+                        <circle cx="16" cy="11" r="1.5" fill="#C0392B" />
+                        <circle cx="8" cy="11" r="1.5" fill="#2EAD33" />
                       </svg>
                     ),
                   },
@@ -1178,13 +1192,13 @@ export function TechReviews() {
                     id: "selenium",
                     name: "Selenium",
                     cat: "testing",
-                    desc: "Distributed browser grid automated regression suites and cross-device testing.",
-                    companions: "Python, Java, Docker",
-                    bgClass: "bg-[#dcfce7]",
-                    dotColor: "bg-[#059669]",
+                    desc: "WebDriver-driven browser automation for complex multi-session integration tests.",
+                    companions: "Python, Playwright, Node.js",
+                    bgClass: "bg-[#ecfdf5]",
+                    dotColor: "bg-[#43b02a]",
                     icon: (
-                      <svg className="w-7 h-7 text-[#059669]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M3 4h18v16H3V4zm3 3v10h12V7H6zm2 2h8v2H8V9zm0 4h5v2H8v-2z" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#43b02a]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M0 1.5v21h24v-21H0zm2.25 2.25h19.5v16.5H2.25V3.75zm3.84 5.37v1.89c0 1.84 1.34 3.03 3.32 3.03 1.12 0 1.94-.37 2.45-.88l-1.01-1.39c-.39.37-.87.58-1.42.58-.93 0-1.45-.52-1.45-1.39h4.94v-.48c0-1.92-1.28-3.36-3.41-3.36-2.07 0-3.42 1.4-3.42 3.36zm1.9 1.44c.05-.78.53-1.36 1.48-1.36.87 0 1.39.54 1.44 1.36h-2.92z" />
                       </svg>
                     ),
                   },
@@ -1196,16 +1210,13 @@ export function TechReviews() {
                     id: "postman",
                     name: "Postman",
                     cat: "testing",
-                    desc: "API contract mock servers, automated testing suites, and team workspaces.",
-                    companions: "REST, GraphQL, Docker",
-                    bgClass: "bg-[#ffedd5]",
+                    desc: "API lifecycle development, collection runners, automated mock servers, and contract testing.",
+                    companions: "Express.js, TypeScript, REST",
+                    bgClass: "bg-[#fff7ed]",
                     dotColor: "bg-[#ff6c37]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
-                        <circle cx="64" cy="64" fill="#FF6C37" r="54" />
-                        <circle cx="64" cy="44" fill="#FFFFFF" r="16" />
-                        <path d="M44 88c0-11 9-20 20-20s20 9 20 20v6H44v-6z" fill="#FFFFFF" />
-                        <circle cx="64" cy="44" fill="#0F172A" r="10" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#ff6c37]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M13.568 0C6.074 0 0 6.075 0 13.568c0 7.495 6.074 13.57 13.568 13.57 7.494 0 13.57-6.075 13.57-13.57C27.138 6.075 21.062 0 13.568 0zm7.15 8.918l-3.322 3.322a3.784 3.784 0 0 0-.256-.47l3.578-2.852zm-5.184 5.185l-1.055 1.054a3.837 3.837 0 0 1-.72-.334l1.44-1.44c.12.247.234.488.335.72zm-2.032-1.22a1.884 1.884 0 1 1 2.664-2.664 1.884 1.884 0 0 1-2.664 2.664z" />
                       </svg>
                     ),
                   },
@@ -1257,13 +1268,16 @@ export function TechReviews() {
                     id: "cursor",
                     name: "Cursor",
                     cat: "design",
-                    desc: "AI-first code editor paired with Claude 3.5 Sonnet for rapid architectural delivery.",
-                    companions: "TypeScript, Claude, Git",
+                    desc: "AI-first code editor with deep semantic codebase indexing and agent workflows.",
+                    companions: "TypeScript, Python, Claude Code",
                     bgClass: "bg-[#f1f5f9]",
                     dotColor: "bg-[#0f172a]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M13.6 21.9l-3.3-6.6-4.6 4.6V2.5l14 14h-6.1z" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 467 533" fill="none">
+                        <path
+                          d="M233.37 0L0 134.74v262.61l233.37 134.74 233.36-134.74V134.74L233.37 0zm0 54.49l184.88 106.74-184.88 106.74L48.49 161.23 233.37 54.49zM38.79 193.37l174.92 101v202L38.79 395.37V193.37zm214.24 303V294.37l174.92-101v202l-174.92 101z"
+                          fill="#0f172a"
+                        />
                       </svg>
                     ),
                   },
@@ -1281,7 +1295,7 @@ export function TechReviews() {
                     dotColor: "bg-[#0284c7]",
                     tooltipLabel: "Photoshop",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 rounded-md shadow-sm" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 rounded-md shadow-sm" viewBox="0 0 24 24">
                         <rect fill="#001e36" height="24" rx="4" width="24" />
                         <text fill="#31a8ff" fontFamily="sans-serif" fontSize="11" fontWeight="bold" x="5" y="16.5">
                           Ps
@@ -1301,15 +1315,17 @@ export function TechReviews() {
                     id: "langchain",
                     name: "LangChain",
                     cat: "ai",
-                    desc: "Autonomous agent chains, memory stores, tool usage schemas, and enterprise RAG.",
-                    companions: "Python, Claude, pgvector",
-                    bgClass: "bg-[#dcfce7]",
+                    desc: "Production LLM orchestrations, retrieval-augmented chains, and autonomous agent loops.",
+                    companions: "Python, OpenAI, pgvector",
+                    bgClass: "bg-[#f0fdf4]",
                     dotColor: "bg-[#16a34a]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#16a34a]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                        <circle cx="8" cy="12" r="4" stroke="#16a34a" />
-                        <circle cx="16" cy="12" r="4" stroke="#16a34a" />
-                        <line stroke="#16a34a" x1="8" x2="16" y1="12" y2="12" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M7.531 15.976a7.534 7.534 0 0 0 0-10.651L2.206 0A7.54 7.54 0 0 0 0 5.326c0 1.996.794 3.913 2.206 5.325zm11.143.493a7.535 7.535 0 0 0-10.65 0l5.325 5.325a7.54 7.54 0 0 0 5.325-5.325zm3.12-11.144a7.534 7.534 0 0 0 0 10.651l5.325 5.325a7.54 7.54 0 0 0 2.206-5.325 7.54 7.54 0 0 0-2.206-5.325zm-11.143-.493a7.535 7.535 0 0 0 10.65 0L15.976 0a7.54 7.54 0 0 0-5.325 5.325z"
+                          fill="#1C3C3C"
+                        />
+                        <circle cx="12" cy="12" r="3" fill="#2E7D32" />
                       </svg>
                     ),
                   },
@@ -1321,14 +1337,13 @@ export function TechReviews() {
                     id: "llama",
                     name: "Meta Llama",
                     cat: "ai",
-                    desc: "Open-weights foundational LLM fine-tuned for on-premise zero-leakage inference.",
-                    companions: "Groq, Python, LangChain",
+                    desc: "Open-weights foundation models (8B to 70B parameters) fine-tuned for on-prem edge inference.",
+                    companions: "Python, Groq, Ollama",
                     bgClass: "bg-[#e0f2fe]",
-                    dotColor: "bg-[#0284c7]",
-                    tooltipLabel: "Meta Llama 3",
+                    dotColor: "bg-[#0081fb]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5l-4-2.5 4-2.5v5zm3-6l-7 4.5V9l7-4.5v6z" />
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0081fb]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8.618 16.924c-2.31 0-4.08-1.748-4.08-4.27 0-2.52 1.77-4.269 4.08-4.269 2.08 0 3.518 1.458 4.675 3.123 1.157 1.666 2.595 3.123 4.675 3.123 2.31 0 4.08-1.748 4.08-4.27 0-2.52-1.77-4.269-4.08-4.269-2.08 0-3.518 1.458-4.675 3.123-1.157 1.666-2.595 3.123-4.675 3.123zm0-10.652c3.486 0 5.568 2.222 6.944 4.204 1.376 1.983 3.458 4.204 6.944 4.204 3.738 0 6.544-2.822 6.544-6.428 0-3.606-2.806-6.428-6.544-6.428-3.486 0-5.568 2.222-6.944 4.204-1.376-1.982-3.458-4.204-6.944-4.204C5.132 1.776 2.326 4.598 2.326 8.204c0 3.606 2.806 6.428 6.292 6.428z" />
                       </svg>
                     ),
                   },
@@ -1344,7 +1359,11 @@ export function TechReviews() {
                     companions: "React, Next.js, Node.js",
                     bgClass: "bg-[#f1f5f9]",
                     dotColor: "bg-[#0f172a]",
-                    icon: <span className="font-extrabold text-lg text-[#0f172a] tracking-tight">R</span>,
+                    icon: (
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0f172a]" fill="currentColor" viewBox="0 0 1800 1800">
+                        <path d="M1000.46 450C1174.77 450 1278.43 553.669 1278.43 691.282C1278.43 828.896 1174.77 932.563 1000.46 932.563H912.382L1350 1350H1040.82L707.794 1033.48C683.944 1011.47 672.936 985.781 672.935 956.425C672.935 901.464 713.303 857.431 772.018 857.431H1000.46C1077.52 857.431 1125.23 806.055 1125.23 728.899C1125.23 651.743 1077.52 600.367 1000.46 600.367H450V450H1000.46ZM450 750H600V1350H450V750Z" />
+                      </svg>
+                    ),
                   },
                   isMatched,
                   setSelectedTech
@@ -1354,11 +1373,15 @@ export function TechReviews() {
                     id: "django",
                     name: "Django REST",
                     cat: "backend",
-                    desc: "Robust Python web API framework with powerful serializers and built-in auth.",
+                    desc: "Batteries-included web framework with powerful ORM and enterprise REST framework.",
                     companions: "Python, PostgreSQL, Redis",
-                    bgClass: "bg-[#dcfce7]",
-                    dotColor: "bg-[#065f46]",
-                    icon: <span className="font-bold text-sm text-[#065f46] tracking-tighter">dj</span>,
+                    bgClass: "bg-[#ecfdf5]",
+                    dotColor: "bg-[#092e20]",
+                    icon: (
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#092e20]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9.998 0h3.999v16.71c-1.391.246-2.528.368-3.41.368-3.68 0-5.59-1.574-5.59-4.605 0-3.082 2.052-5.074 5.001-5.074.654 0 1.25.072 1.79.215V0zm0 10.155c-.417-.102-.857-.153-1.32-.153-1.625 0-2.617 1.074-2.617 2.802 0 1.637.95 2.589 2.547 2.589.418 0 .88-.041 1.39-.123v-5.115zm7.41-10.155h3.99v14.478c-1.782.358-3.082.542-3.99.542V0zm0 17.518c.908 0 2.208-.184 3.99-.542V24c-1.782.358-3.082.542-3.99.542v-7.024z" />
+                      </svg>
+                    ),
                   },
                   isMatched,
                   setSelectedTech
@@ -1373,7 +1396,7 @@ export function TechReviews() {
                     bgClass: "bg-[#fae8ff]",
                     dotColor: "bg-[#7b68ee]",
                     icon: (
-                      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24">
                         <path d="M4 17.5L6.5 15c3.2 3 7.8 3 11 0l2.5 2.5c-4.5 4.5-11.5 4.5-16 0z" fill="#7B68EE" />
                         <path d="M12 4.5l-6 5.5 2 2 4-3.5 4 3.5 2-2-6-5.5z" fill="#FF007F" />
                       </svg>
@@ -1398,7 +1421,7 @@ export function TechReviews() {
                     bgClass: "bg-[#dcfce7]",
                     dotColor: "bg-[#10b981]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#10b981]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#10b981]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M22.28 9.37a5.99 5.99 0 0 0-.52-4.94 6.07 6.07 0 0 0-6.57-2.8 6.02 6.02 0 0 0-4.63-2.13A6.06 6.06 0 0 0 4.67 3.6 6.06 6.06 0 0 0 .9 7.6a6.02 6.02 0 0 0 1.25 6.64 6 6 0 0 0 .52 4.93 6.08 6.08 0 0 0 6.57 2.81 6.04 6.04 0 0 0 4.64 2.13c2.72 0 5.09-1.8 5.89-4.39a6.06 6.06 0 0 0 3.77-4.01 6.02 6.02 0 0 0-1.26-6.64zM12 21.6a4.54 4.54 0 0 1-2.9-1.04l.15-.09 4.8-2.77a.78.78 0 0 0 .39-.68v-6.76l2.03 1.17v5.63a4.57 4.57 0 0 1-4.47 4.54zm-8.23-4.2a4.53 4.53 0 0 1-.55-3.03l.15.09 4.8 2.77c.24.14.54.14.78 0l5.86-3.38v2.34l-4.88 2.82a4.56 4.56 0 0 1-6.16-1.61zm-1.1-9.98a4.54 4.54 0 0 1 2.35-2l-.01.17v5.54a.78.78 0 0 0 .39.68l5.86 3.38-2.03 1.18-4.88-2.82a4.56 4.56 0 0 1-1.68-6.13zm15.65 3.3l-5.86-3.38 2.03-1.17 4.88 2.82a4.56 4.56 0 0 1 1.68 6.13 4.54 4.54 0 0 1-2.34 2.01v-5.73a.78.78 0 0 0-.39-.68zm2.08 7.3a4.53 4.53 0 0 1 .55 3.03l-.15-.09-4.8-2.77a.78.78 0 0 0-.78 0l-5.86 3.38v-2.34l4.88-2.82a4.56 4.56 0 0 1 6.16 1.61zM8.33 13.9L6.3 12.72v-5.63a4.57 4.57 0 0 1 7.37-3.5l-.15.09-4.8 2.77a.78.78 0 0 0-.39.68v6.77zm1.17-2.4l2.5-1.44 2.5 1.44v2.89l-2.5 1.44-2.5-1.44v-2.89z" />
                       </svg>
                     ),
@@ -1416,7 +1439,7 @@ export function TechReviews() {
                     bgClass: "bg-[#fae8ff]",
                     dotColor: "bg-[#bd34fe]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2a2 2 0 0 0-2 2c0 .26.05.5.14.72L5.8 7.74a2 2 0 0 0-1.8-.74 2 2 0 0 0-2 2c0 .88.58 1.63 1.38 1.89l-.36 6.22a2 2 0 0 0-.02.39 2 2 0 0 0 2 2c.88 0 1.63-.58 1.89-1.38l6.22.36c.12.78.79 1.38 1.61 1.38s1.49-.6 1.61-1.38l6.22-.36a2 2 0 0 0 1.89 1.38 2 2 0 0 0 2-2c0-.13-.01-.26-.03-.39l-.36-6.22a2 2 0 0 0 1.38-1.89 2 2 0 0 0-2-2 2 2 0 0 0-1.8.74l-4.34-3.02c.09-.22.14-.46.14-.72a2 2 0 0 0-2-2zm0 2.5a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm-7 5a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm14 0a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm-12.8 8a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm11.6 0a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1z" />
                       </svg>
                     ),
@@ -1434,7 +1457,7 @@ export function TechReviews() {
                     bgClass: "bg-[#e0f2fe]",
                     dotColor: "bg-[#0284c7]",
                     icon: (
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2L3.5 7v10L12 22l8.5-5V7L12 2zm0 2.2l6.8 4v8L12 20.2 5.2 16.2v-8L12 4.2zm-.9 2.8v2.3h1.8V7h-1.8zm-3.6 2.5l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zm7.2 0l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-4.5 4.5l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zm9 0l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zM11.1 15v2h1.8v-2h-1.8z" />
                       </svg>
                     ),
