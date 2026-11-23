@@ -218,7 +218,7 @@ const STEPS: ProcessStep[] = [
   },
 ];
 
-export function HowIWork() {
+export function HowIWork({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [modalStep, setModalStep] = useState<number | null>(null);
   const [cardStyles, setCardStyles] = useState<
@@ -311,60 +311,62 @@ export function HowIWork() {
   return (
     <div className="min-h-screen bg-white text-[#0f172a] font-sans antialiased flex flex-col relative selection:bg-black selection:text-white">
       {/* ================= USER SPECIFIED HEADER NAVBAR ================= */}
-      <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
-        <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
-          <Link to="/home" className="flex items-center gap-2.5 shrink-0">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#881337] via-[#e11d48] to-[#fb7185] grid place-items-center shadow-sm">
-              <svg
-                className="w-4 h-4 text-white"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-              </svg>
-            </span>
-            <span className="text-sm font-bold tracking-tight uppercase">Bryant Melliza</span>
-            <span className="hidden lg:inline text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200">
-              Engineering Process
-            </span>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-6 text-sm">
-            <Link className="nl" to="/home">
-              Work
-            </Link>
-            <Link className="nl" to="/services">
-              Solutions
-            </Link>
-            <Link className="nl" to="/tech-reviews">
-              Technologies
-            </Link>
-            <a className="nl font-semibold text-slate-900" href="#process-section">
-              Methodology
-            </a>
-            <Link className="nl" to="/experience">
-              About
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              onClick={() => jumpTo(1)}
-              className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm"
-              type="button"
-            >
-              Explore Deck{" "}
-              <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>
-                arrow_downward
+      {!hideHeader && (
+        <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
+          <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
+            <Link to="/home" className="flex items-center gap-2.5 shrink-0">
+              <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#881337] via-[#e11d48] to-[#fb7185] grid place-items-center shadow-sm">
+                <svg
+                  className="w-4 h-4 text-white"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
               </span>
-            </button>
+              <span className="text-sm font-bold tracking-tight uppercase">Bryant Melliza</span>
+              <span className="hidden lg:inline text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200">
+                Engineering Process
+              </span>
+            </Link>
+
+            <nav className="hidden md:flex items-center gap-6 text-sm">
+              <Link className="nl" to="/home">
+                Work
+              </Link>
+              <Link className="nl" to="/services">
+                Solutions
+              </Link>
+              <Link className="nl" to="/tech-reviews">
+                Technologies
+              </Link>
+              <a className="nl font-semibold text-slate-900" href="#process-section">
+                Methodology
+              </a>
+              <Link className="nl" to="/experience">
+                About
+              </Link>
+            </nav>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                onClick={() => jumpTo(1)}
+                className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm"
+                type="button"
+              >
+                Explore Deck{" "}
+                <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>
+                  arrow_downward
+                </span>
+              </button>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      )}
 
       {/* ================= INTRO HERO SECTION ================= */}
       <section className="relative bg-white pt-28 sm:pt-32 pb-14 overflow-hidden">

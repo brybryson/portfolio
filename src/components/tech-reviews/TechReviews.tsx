@@ -1,5 +1,7 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { ServicesBox } from "@/components/services/ServicesBox";
+import { HowIWork } from "@/components/how-i-work/HowIWork";
 
 interface TechItem {
   id: string;
@@ -101,17 +103,17 @@ export function TechReviews() {
             <Link className="nl" to="/home">
               Work
             </Link>
-            <Link className="nl" to="/services">
+            <a className="nl" href="#services-section">
               Solutions
-            </Link>
+            </a>
             <a className="nl" data-nav="stack" href="#stack">
               Technologies
             </a>
-            <Link className="nl" to="/how-i-work">
-              Process
-            </Link>
             <a className="nl" data-nav="reviews" href="#reviews">
               Reviews
+            </a>
+            <a className="nl" href="#how-i-work-section">
+              Methodology
             </a>
             <Link className="nl" to="/experience">
               About
@@ -133,11 +135,11 @@ export function TechReviews() {
       </header>
 
       {/* ================= MAIN CONTENT ================= */}
-      <main className="w-full pt-20 bg-white flex-1 flex flex-col">
+      <main className="w-full bg-white flex-1 flex flex-col">
         {/* Technologies Cloud Section */}
         <section
           id="stack"
-          className="relative w-full min-h-[calc(100vh-5rem)] bg-white flex flex-col overflow-hidden"
+          className="relative w-full pt-20 sm:pt-24 pb-8 bg-white flex flex-col overflow-hidden"
         >
           {/* Ambient Pastel Glows */}
           <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#bfdbfe]/30 blur-[100px] pointer-events-none" />
@@ -145,9 +147,9 @@ export function TechReviews() {
           <div className="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] rounded-full bg-[#fbcfe8]/25 blur-[120px] pointer-events-none" />
 
           {/* Center Dynamic Cloud Stage */}
-          <div className="flex-1 flex flex-col items-center justify-start px-3 sm:px-6 lg:px-10 py-8 relative overflow-y-auto">
+          <div className="flex-1 flex flex-col items-center justify-start px-3 sm:px-6 lg:px-10 py-4 relative">
             {/* Title & Subtitle */}
-            <div className="text-center max-w-2xl mx-auto z-10 mb-8 pt-4 sm:pt-6">
+            <div className="text-center max-w-2xl mx-auto z-10 mb-8">
               <h1 className="text-3xl sm:text-4xl text-[#0f172a] font-bold tracking-tight">
                 Tools &amp; Technologies
               </h1>
@@ -1626,6 +1628,18 @@ export function TechReviews() {
               </button>
             </div>
           </div>
+        </section>
+
+        {/* ================= WHAT I BUILD / SERVICES IN MOTION ================= */}
+        <section id="services-section" className="relative w-full border-t border-[#f1f3f7]">
+          <div className="services-in-motion relative bg-[oklch(0.985_0.002_250)] text-[oklch(0.25_0.018_255)]">
+            <ServicesBox />
+          </div>
+        </section>
+
+        {/* ================= ENGINEERING METHODOLOGY / PROCESS DECK ================= */}
+        <section id="how-i-work-section" className="relative w-full border-t border-[#f1f3f7]">
+          <HowIWork hideHeader={true} />
         </section>
       </main>
 
