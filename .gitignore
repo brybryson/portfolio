@@ -34,3 +34,9 @@ dist-ssr
 
 # RAG Knowledge Base for Owley AI / Vector Ingestion
 public/portfolio-info/
+
+# Scripts
+scripts/
+
+# Extracted source archive
+services-in-motion-main/

@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Award, Boxes, Briefcase, Command as CmdIcon, Home } from "lucide-react";
+import { Award, Boxes, Briefcase, Command as CmdIcon, Home, Sparkles } from "lucide-react";
 
 export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const routerState = useRouterState();
@@ -7,6 +7,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
 
   const navLinks = [
     { label: "Home", to: "/home", icon: Home },
+    { label: "Services", to: "/services", icon: Sparkles },
     { label: "Projects & Pipelines", to: "/projects", icon: Boxes },
     { label: "Experience", to: "/experience", icon: Briefcase },
     { label: "Certificates", to: "/certificates", icon: Award },

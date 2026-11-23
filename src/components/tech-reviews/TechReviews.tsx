@@ -1,0 +1,1723 @@
+import { useState, useEffect, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+
+interface TechItem {
+  id: string;
+  name: string;
+  cat: string;
+  desc: string;
+  companions: string;
+  bgClass: string;
+  dotColor: string;
+  tooltipLabel?: string;
+  icon: ReactNode;
+}
+
+export function TechReviews() {
+  const [currentCategory, setCurrentCategory] = useState("all");
+  const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
+  // Keyboard shortcut Escape to close modal
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedTech(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const categories = [
+    { id: "all", label: "All Technologies", icon: "apps" },
+    { id: "languages", label: "Languages", icon: "code" },
+    { id: "frontend", label: "Frontend", icon: "view_quilt" },
+    { id: "backend", label: "Backend & Runtime", icon: "terminal" },
+    { id: "databases", label: "Databases & ORM", icon: "database" },
+    { id: "ai", label: "AI & Machine Learning", icon: "psychology" },
+    { id: "automation", label: "Automation & Integrations", icon: "bolt" },
+    { id: "testing", label: "Testing Tools", icon: "verified" },
+    { id: "devops", label: "DevOps & Deployment", icon: "cloud_sync" },
+    { id: "design", label: "Design & Dev Tools", icon: "design_services" },
+  ];
+
+  const testimonials = [
+    {
+      quote:
+        "Thank you po we were able to defend our capstone project, kuya Bryant. The Kiosk works as intended and all the external components that is connected through bluetooth is working as well.",
+      author: "Gelo Bernardo",
+      role: "HSO-TAP · IoT Integration & Kiosk Development",
+      initials: "GB",
+      gradient: "from-[#3178c6] to-[#0284c7]",
+    },
+    {
+      quote: "Defended! Thank You!",
+      author: "Riggie Dolor Serva",
+      role: "GrainRise",
+      initials: "RS",
+      gradient: "from-[#881337] to-[#e11d48]",
+    },
+    {
+      quote: "Thank you, Bryant Iverson, this looks good and exciting!",
+      author: "WTA Group of Companies",
+      role: "AgoraMart (Mobile App)",
+      initials: "WG",
+      gradient: "from-[#059669] to-[#10b981]",
+    },
+  ];
+
+  const resetAll = () => {
+    setCurrentCategory("all");
+  };
+
+  const isMatched = (item: TechItem) => {
+    return currentCategory === "all" || item.cat === currentCategory;
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-[#1b1c1c] font-sans antialiased flex flex-col relative selection:bg-black selection:text-white">
+      {/* ================= USER SPECIFIED HEADER NAVBAR ================= */}
+      <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
+        <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
+          <a href="#stack" className="flex items-center gap-2.5 shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#881337] via-[#e11d48] to-[#fb7185] grid place-items-center shadow-sm">
+              <svg
+                className="w-4 h-4 text-white"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </span>
+            <span className="text-sm font-bold tracking-tight uppercase">Bryant Melliza</span>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <Link className="nl" to="/home">
+              Work
+            </Link>
+            <Link className="nl" to="/services">
+              Solutions
+            </Link>
+            <a className="nl" data-nav="stack" href="#stack">
+              Technologies
+            </a>
+            <a className="nl" data-nav="reviews" href="#reviews">
+              Reviews
+            </a>
+            <Link className="nl" to="/experience">
+              About
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href="mailto:bryantiversonmelliza03@gmail.com"
+              className="inline-flex items-center gap-1.5 bg-black text-white text-sm px-5 py-2 rounded-full hover:bg-neutral-800 transition"
+            >
+              Let’s Talk{" "}
+              <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>
+                north_east
+              </span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* ================= MAIN CONTENT ================= */}
+      <main className="w-full pt-20 bg-white flex-1 flex flex-col">
+        {/* Technologies Cloud Section */}
+        <section
+          id="stack"
+          className="relative w-full min-h-[calc(100vh-5rem)] bg-white flex flex-col overflow-hidden"
+        >
+          {/* Ambient Pastel Glows */}
+          <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#bfdbfe]/30 blur-[100px] pointer-events-none" />
+          <div className="absolute top-1/4 -right-32 w-[28rem] h-[28rem] rounded-full bg-[#fed7aa]/25 blur-[120px] pointer-events-none" />
+          <div className="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] rounded-full bg-[#fbcfe8]/25 blur-[120px] pointer-events-none" />
+
+          {/* Center Dynamic Cloud Stage */}
+          <div className="flex-1 flex flex-col items-center justify-start px-3 sm:px-6 lg:px-10 py-8 relative overflow-y-auto">
+            {/* Title & Subtitle */}
+            <div className="text-center max-w-2xl mx-auto z-10 mb-8 pt-4 sm:pt-6">
+              <h1 className="text-3xl sm:text-4xl text-[#0f172a] font-bold tracking-tight">
+                Tools &amp; Technologies
+              </h1>
+              <p className="text-[#64748b] text-xs sm:text-sm leading-relaxed mt-2.5 max-w-xl mx-auto">
+                The modern languages, frameworks, cloud databases, and AI systems powering every digital product, workflow automation, and custom service I engineer.
+              </p>
+            </div>
+
+            {/* Staggered Multi-Row Cloud of Squircle Tech Tiles */}
+            <div
+              className="relative w-full max-w-5xl mx-auto flex flex-col items-center justify-center gap-2.5 sm:gap-3 z-10 py-2"
+              id="tiles-container"
+            >
+              {/* ROW 1 */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "typescript",
+                    name: "TypeScript",
+                    cat: "languages",
+                    desc: "Static type checking, scalable architecture, and compile-time contract safety.",
+                    companions: "React, Next.js, Node.js",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#3178c6]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-sm" viewBox="0 0 128 128">
+                        <rect fill="#3178C6" height="128" rx="16" width="128" />
+                        <path
+                          d="M81.7 54.3V44.4H46.3v9.9h12.7v50.2h10.9V54.3h11.8zm23.8 28.3c-2.3-1.4-5.3-2.6-8.9-3.5-3.6-.9-5.9-1.9-6.9-2.9-1-.9-1.5-2.1-1.5-3.6 0-1.7.7-3 2-4 1.4-1 3.3-1.4 5.9-1.4 2.1 0 4.1.3 6 .9 1.9.6 3.6 1.5 5.1 2.7l4.5-8.2c-2-1.4-4.5-2.5-7.3-3.3-2.9-.8-6-.12-9.4-.12-4.1 0-7.7.8-10.7 2.4-3 1.6-5.4 3.8-7.1 6.6-1.7 2.8-2.6 6-2.6 9.6 0 3.7.9 6.8 2.7 9.4 1.8 2.5 4.3 4.6 7.6 6.1 3.2 1.5 7.1 2.8 11.6 3.9 3.5.9 5.8 1.9 6.9 3 1.1 1.1 1.7 2.5 1.7 4.2 0 1.9-.8 3.5-2.4 4.7-1.6 1.2-3.9 1.8-7 1.8-3.1 0-5.9-.6-8.5-1.7-2.6-1.2-4.8-2.9-6.7-5.1l-5.6 7.8c2.8 2.7 6.2 4.8 10.3 6.2 4.1 1.4 8.6 2.1 13.5 2.1 4.5 0 8.5-.8 12.1-2.4 3.6-1.6 6.4-3.9 8.4-6.8 2-2.9 3-6.4 3-10.4 0-4.1-1-7.5-3-10.1-1.8-2.5-4.7-4.7-8.6-6.4z"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "javascript",
+                    name: "JavaScript",
+                    cat: "languages",
+                    desc: "Universal ESNext dynamic runtime powering full-stack interactive digital products.",
+                    companions: "Vite, React, Node.js",
+                    bgClass: "bg-[#fef9c3]",
+                    dotColor: "bg-[#eab308]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-sm" viewBox="0 0 128 128">
+                        <rect fill="#F7DF1E" height="128" rx="16" width="128" />
+                        <path
+                          d="M75.5 100.8c3.8 2.3 8.3 3.7 13.2 3.7 7.7 0 12.2-3.8 12.2-9.4 0-6.1-4.4-8.3-12.2-11.6-10-4.3-16.7-8.8-16.7-18.9 0-10.6 8.3-18.4 21.1-18.4 6.7 0 12.2 1.7 16.1 4.4l-4.4 10.6c-3.3-2.2-7.2-3.9-11.7-3.9-6.1 0-9.4 3.3-9.4 7.2 0 5 3.9 7.2 11.7 10.6 11.1 4.4 17.2 9.4 17.2 20 0 12.2-9.4 19.4-23.9 19.4-7.2 0-13.9-1.7-18.9-5l5.5-8.7zM36.6 48h12.8v40.6c0 7.8-3.9 12.2-11.7 12.2-3.3 0-6.7-.6-8.9-1.7l2.2-10c1.7.6 3.3 1.1 5 1.1 3.3 0 5-1.7 5-5V48z"
+                          fill="#000000"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "python",
+                    name: "Python",
+                    cat: "languages",
+                    desc: "Data science pipelines, autonomous AI agents, and high-performance microservices.",
+                    companions: "LangChain, PyTorch, FastAPI",
+                    bgClass: "bg-[#fef3c7]",
+                    dotColor: "bg-[#387eb8]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 110 110">
+                        <defs>
+                          <linearGradient id="py_grad1" x1="0" x2="1" y1="0" y2="1">
+                            <stop offset="0%" stopColor="#387EB8" />
+                            <stop offset="100%" stopColor="#366994" />
+                          </linearGradient>
+                          <linearGradient id="py_grad2" x1="0" x2="1" y1="0" y2="1">
+                            <stop offset="0%" stopColor="#FFE873" />
+                            <stop offset="100%" stopColor="#FFD43B" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M54.5 5.5c-24.1 0-22.6 10.5-22.6 10.5l.1 10.9h23.1v3.3H22.6S9.4 28.7 9.4 53.1c0 24.5 13.2 23.6 13.2 23.6h7.9v-11s-.4-13.2 12.9-13.2h22.3s12.5.2 12.5-12.2V22.4S80.3 5.5 54.5 5.5zm-12.3 6.9a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2z"
+                          fill="url(#py_grad1)"
+                        />
+                        <path
+                          d="M55.5 104.5c24.1 0 22.6-10.5 22.6-10.5l-.1-10.9H54.9v-3.3h32.5s13.2 1.5 13.2-22.9c0-24.5-13.2-23.6-13.2-23.6h-7.9v11s.4 13.2-12.9 13.2H44.3s-12.5-.2-12.5 12.2v17.9s-2.1 16.9 23.7 16.9zm12.3-6.9a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2z"
+                          fill="url(#py_grad2)"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "php",
+                    name: "PHP",
+                    cat: "languages",
+                    desc: "Modern typed PHP 8.3 with JIT compilation, fibers, and expressive web ecosystems.",
+                    companions: "Laravel, MySQL, Composer",
+                    bgClass: "bg-[#ede9fe]",
+                    dotColor: "bg-[#777bb4]",
+                    icon: (
+                      <svg className="w-8 h-8" viewBox="0 0 128 128">
+                        <ellipse cx="64" cy="64" fill="#777BB4" rx="60" ry="36" />
+                        <path
+                          d="M48.2 53.6c-1.8-1.5-4.4-2.3-7.8-2.3H26.3l-8.4 29.8h9.8l2.9-10.3h4.6c4.5 0 8-.9 10.4-2.8 2.4-1.8 3.9-4.7 4.5-8.5.5-2.6.2-4.6-1.9-5.9zm-9.3 6.9c-.3 1.7-1 2.8-2.2 3.5-1.1.7-2.8 1-5 1h-3.4l2.4-8.5h4.1c1.9 0 3.1.4 3.7 1.1.5.7.6 1.7.4 2.9zm37.2-6.9c-1.8-1.5-4.4-2.3-7.8-2.3H54.2l-8.4 29.8h9.8l2.9-10.3h4.6c4.5 0 8-.9 10.4-2.8 2.4-1.8 3.9-4.7 4.5-8.5.5-2.6.2-4.6-1.9-5.9zm-9.3 6.9c-.3 1.7-1 2.8-2.2 3.5-1.1.7-2.8 1-5 1h-3.4l2.4-8.5h4.1c1.9 0 3.1.4 3.7 1.1.5.7.6 1.7.4 2.9zm39.1-9.2h-9.8l-8.4 29.8h9.8l3-10.7h11.2l-3 10.7h9.8l8.4-29.8h-9.8l-3 10.5H97.7l3.3-10.5h-5.1z"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "firebase",
+                    name: "Firebase",
+                    cat: "databases",
+                    desc: "Realtime document database, serverless backend, and instant client synchronization.",
+                    companions: "React, Node.js, Google Cloud",
+                    bgClass: "bg-[#ffedd5]",
+                    dotColor: "bg-[#ea580c]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24">
+                        <path d="M4.5 17.5L8.5 3l4 7-3.5 6.5-4.5 1z" fill="#FFA000" />
+                        <path d="M19.5 17.5L16 6.5l-3.5 3.5 7 7.5z" fill="#F57C00" />
+                        <path d="M12.5 10l-4-7-4 14.5L12 21l7.5-3.5-7-7.5z" fill="#FFCA28" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+              </div>
+
+              {/* ROW 2 */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                {renderTile(
+                  {
+                    id: "html5",
+                    name: "HTML5",
+                    cat: "languages",
+                    desc: "Semantic DOM architecture, progressive enhancement, and WCAG accessibility standards.",
+                    companions: "CSS3, JavaScript, React",
+                    bgClass: "bg-[#ffedd5]",
+                    dotColor: "bg-[#e44d26]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 512 512">
+                        <path d="M108.4 463.3L64 0h384l-44.4 463.3L256 512l-147.6-48.7z" fill="#E44D26" />
+                        <path d="M256 472.4l120.7-39.7 36.6-384H256v423.7z" fill="#F16529" />
+                        <path
+                          d="M256 208.5H162.2l-8.2-92.4H256V44.4H74.3l24.4 273.4H256v-109.3zm0 178.6l-.6.2-70.2-18.9-4.5-50.4H108l8.9 99.8 138.5 38.4.6-.2v-68.9z"
+                          fill="#EBEBEB"
+                        />
+                        <path
+                          d="M256 208.5h93.8l-8.9 99.7-84.9 22.9v69.2l138.5-38.4 1.3-14.7 15.6-174.9 3.6-40.3H256v76.5zm0-164.1v71.7h174.5l3.6-40.3 3.1-31.4H256z"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "css3",
+                    name: "CSS3",
+                    cat: "languages",
+                    desc: "Modern CSS Grid, cascade layers, container queries, and GPU-accelerated styling.",
+                    companions: "Tailwind CSS, PostCSS",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#1572b6]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 512 512">
+                        <path d="M108.4 463.3L64 0h384l-44.4 463.3L256 512l-147.6-48.7z" fill="#1572B6" />
+                        <path d="M256 472.4l120.7-39.7 36.6-384H256v423.7z" fill="#33A9DC" />
+                        <path
+                          d="M256 208.5H162.2l-8.2-92.4H256V44.4H74.3l24.4 273.4H256v-109.3zm0 178.6l-.6.2-70.2-18.9-4.5-50.4H108l8.9 99.8 138.5 38.4.6-.2v-68.9z"
+                          fill="#EBEBEB"
+                        />
+                        <path
+                          d="M256 208.5h93.8l-8.9 99.7-84.9 22.9v69.2l138.5-38.4 1.3-14.7 15.6-174.9 3.6-40.3H256v76.5zm0-164.1v71.7h174.5l3.6-40.3 3.1-31.4H256z"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "sql",
+                    name: "SQL",
+                    cat: "languages",
+                    desc: "Declarative relational queries, optimized indexing, window analytical functions.",
+                    companions: "PostgreSQL, MySQL, Supabase",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0284c7]",
+                    tooltipLabel: "SQL Database",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3c-4.97 0-9 1.34-9 3v12c0 1.66 4.03 3 9 3s9-1.34 9-3V6c0-1.66-4.03-3-9-3zm0 2c4.12 0 7 1.03 7 1.5S16.12 8 12 8 5 6.97 5 6.5 7.88 5 12 5zm-7 4.14c1.61.94 4.19 1.36 7 1.36s5.39-.42 7-1.36V11c0 .5-.88 1.5-7 1.5S5 11.5 5 11V9.14zM5 14.14c1.61.94 4.19 1.36 7 1.36s5.39-.42 7-1.36V16c0 .5-.88 1.5-7 1.5S5 16.5 5 16v-1.86z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "docker",
+                    name: "Docker",
+                    cat: "devops",
+                    desc: "Multi-stage hardened container builds, rootless execution, reproducible environments.",
+                    companions: "Kubernetes, Linux, CI/CD",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#0284c7]",
+                    icon: (
+                      <svg className="w-8 h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.186.185.186m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.186.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.954 0h2.119a.186.186 0 00.186-.186V6.29a.186.186 0 00-.186-.185H5.145a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m5.884 2.714h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186H8.1a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H5.145a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185M23.76 9.89c-.365-.255-1.127-.375-1.896-.282-.14-.49-.408-.948-.775-1.32-.464-.473-1.077-.733-1.728-.733-.064 0-.129.003-.193.008a4.9 4.9 0 00-1.078-1.574A5.12 5.12 0 0014.28 4.78v-.004c-.03-.004-.06-.008-.09-.011a.187.187 0 00-.112.036l-.008.006a.186.186 0 00-.07.142v6.126H.78a.776.776 0 00-.776.777c0 4.148 2.378 7.373 6.059 8.214a13.344 13.344 0 005.155.086c4.654-.863 8.35-4.484 9.176-8.995.698-.052 2.215-.227 2.894-1.92.123-.306.126-.644.008-.952a1.05 1.05 0 00-.536-.395" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "git",
+                    name: "Git",
+                    cat: "devops",
+                    desc: "Distributed version control, atomic commits, trunk-based deployment branching.",
+                    companions: "GitHub, Bitbucket, Linux",
+                    bgClass: "bg-[#ffedd5]",
+                    dotColor: "bg-[#f05032]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                        <path
+                          d="M124.7 57.3L70.7 3.3c-4.4-4.4-11.5-4.4-15.9 0L37.1 21.1l20.4 20.4c4.7-1.6 10.1-.5 13.8 3.2 3.7 3.7 4.8 9.1 3.2 13.8l19.7 19.7c4.7-1.6 10.1-.5 13.8 3.2 5.3 5.3 5.3 13.9 0 19.2-5.3 5.3-13.9 5.3-19.2 0-4.1-4.1-5-10.2-2.7-15.2L70.4 67.7v38.9c1.6 1.1 3 2.7 3.9 4.6 3.1 6.8-.1 14.8-6.9 17.8-6.8 3.1-14.8-.1-17.8-6.9-3.1-6.8.1-14.8 6.9-17.8 2.6-1.2 5.5-1.5 8.2-1V63.9c-2.7.5-5.6.2-8.2-1-3.7-1.7-6.5-4.9-7.8-8.9L28.8 73.9c4.4 4.4 4.4 11.5 0 15.9L3.3 64.3c-4.4-4.4-4.4-11.5 0-15.9L57.3 3.3c4.4-4.4 11.5-4.4 15.9 0l51.5 51.5c4.4 4.4 4.4 11.5 0 15.9l-26.6 26.6-14-14 40.6-26z"
+                          fill="#F05032"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "github",
+                    name: "GitHub",
+                    cat: "devops",
+                    desc: "Continuous integration, security vulnerability auditing, package registry.",
+                    companions: "Git, Docker, Vercel",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0f172a]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                          clipRule="evenodd"
+                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                          fillRule="evenodd"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "redis",
+                    name: "Redis",
+                    cat: "databases",
+                    desc: "In-memory high-throughput data store, pub/sub messaging, and distributed caching.",
+                    companions: "Node.js, Python, PostgreSQL",
+                    bgClass: "bg-[#ffe4e6]",
+                    dotColor: "bg-[#e11d48]",
+                    tooltipLabel: "Redis Cache",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zm0 8.5L4.5 7 12 3.5 19.5 7 12 10.5zM2 17l10 5 10-5v-3.5l-10 5-10-5V17zm0-5l10 5 10-5V8.5l-10 5-10-5V12z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+              </div>
+
+              {/* ROW 3 */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                {renderTile(
+                  {
+                    id: "gemini",
+                    name: "Google Gemini",
+                    cat: "ai",
+                    desc: "Multimodal reasoning, 1M+ token context windows, schema function calls.",
+                    companions: "Python, LangChain, Google AI Studio",
+                    bgClass: "bg-[#f3e8ff]",
+                    dotColor: "bg-[#9333ea]",
+                    tooltipLabel: "Google Gemini",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24">
+                        <defs>
+                          <linearGradient id="gemini_sparkle" x1="0" x2="1" y1="0" y2="1">
+                            <stop offset="0%" stopColor="#9333EA" />
+                            <stop offset="50%" stopColor="#3B82F6" />
+                            <stop offset="100%" stopColor="#EC4899" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M12 0c-.3 6.3-5.7 11.7-12 12 6.3.3 11.7 5.7 12 12 .3-6.3 5.7-11.7 12-12-6.3-.3-11.7-5.7-12-12z"
+                          fill="url(#gemini_sparkle)"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "claude",
+                    name: "Anthropic Claude",
+                    cat: "ai",
+                    desc: "High-precision coding, nuanced synthesis, deep algorithmic agent architectures.",
+                    companions: "Python, Claude Code, Next.js",
+                    bgClass: "bg-[#ffedd5]",
+                    dotColor: "bg-[#d97706]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="#D97706" viewBox="0 0 24 24">
+                        <path d="M12 2a1.5 1.5 0 0 1 1.5 1.5v6.09l4.3-4.3a1.5 1.5 0 1 1 2.12 2.12l-4.3 4.3h6.09a1.5 1.5 0 1 1 0 3h-6.09l4.3 4.3a1.5 1.5 0 1 1-2.12 2.12l-4.3-4.3v6.09a1.5 1.5 0 1 1-3 0v-6.09l-4.3 4.3a1.5 1.5 0 1 1-2.12-2.12l4.3-4.3H3.5a1.5 1.5 0 1 1 0-3h6.09l-4.3-4.3a1.5 1.5 0 1 1 2.12-2.12l4.3 4.3V3.5A1.5 1.5 0 0 1 12 2z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "groq",
+                    name: "Groq LPU",
+                    cat: "ai",
+                    desc: "Ultra-low latency LPU token inference engine powering real-time conversational loops.",
+                    companions: "Llama, Python, LangChain",
+                    bgClass: "bg-[#ffe4e6]",
+                    dotColor: "bg-[#e11d48]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "vercel",
+                    name: "Vercel",
+                    cat: "devops",
+                    desc: "Serverless edge functions, instant rollback environments, zero-config CI/CD.",
+                    companions: "Next.js, React, Tailwind CSS",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0f172a]",
+                    icon: (
+                      <svg className="w-7 h-7 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L2 19.5h20L12 2z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "linux",
+                    name: "Linux",
+                    cat: "devops",
+                    desc: "Kernel optimization, systemd process supervision, high-security server hosting.",
+                    companions: "Bash, Docker, Git",
+                    bgClass: "bg-[#fef9c3]",
+                    dotColor: "bg-[#eab308]",
+                    tooltipLabel: "Linux Server",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                        <path
+                          d="M64 4c-16 0-25 15-25 32 0 6 2 12 5 17-5 6-9 14-9 24 0 14 8 26 21 30-3 3-5 7-5 11 0 4 6 6 13 6s13-2 13-6c0-4-2-8-5-11 13-4 21-16 21-30 0-10-4-18-9-24 3-5 5-11 5-17 0-17-9-32-25-32z"
+                          fill="#000000"
+                        />
+                        <path
+                          d="M64 46c-13 0-20 12-20 28 0 17 9 26 20 26s20-9 20-26c0-16-7-28-20-28z"
+                          fill="#FFFFFF"
+                        />
+                        <ellipse cx="56" cy="32" fill="#FFFFFF" rx="3" ry="4" />
+                        <ellipse cx="72" cy="32" fill="#FFFFFF" rx="3" ry="4" />
+                        <circle cx="56" cy="33" fill="#000000" r="1.5" />
+                        <circle cx="72" cy="33" fill="#000000" r="1.5" />
+                        <path d="M59 39c-2 0-7 2-7 4 0 3 6 5 12 5s12-2 12-5c0-2-5-4-7-4h-10z" fill="#FFA000" />
+                        <path
+                          d="M39 108c-8 0-15 4-15 8 0 5 12 8 24 8 8 0 11-3 11-6 0-6-10-10-20-10zm50 0c-10 0-20 4-20 10 0 3 3 6 11 6 12 0 24-3 24-8 0-4-7-8-15-8z"
+                          fill="#FFC107"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "bitbucket",
+                    name: "Bitbucket",
+                    cat: "devops",
+                    desc: "Enterprise source repositories, Jira sync, Bitbucket CI/CD pipelines.",
+                    companions: "Git, Jira, Docker",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#0284c7]",
+                    icon: (
+                      <svg className="w-7 h-7 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2.5 3.5h19l-2.6 15.3c-.2 1-1 1.7-2 1.7H7.1c-1 0-1.8-.7-2-1.7L2.5 3.5zm11.2 10.3h-3.4L9 8.2h6l-1.3 5.6z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "bash",
+                    name: "Bash",
+                    cat: "languages",
+                    desc: "Shell automation, cron jobs, environment setup scripts, infrastructure orchestration.",
+                    companions: "Linux, Docker, Git",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#334155]",
+                    tooltipLabel: "Bash CLI",
+                    icon: (
+                      <svg className="w-7 h-7 text-[#334155]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm3 4l4 4-4 4 1.4 1.4 5.4-5.4-5.4-5.4L7 8zm7 9h6v-2h-6v2z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+              </div>
+
+              {/* ROW 4 (Figma + Next.js + React + Ghost + Architecture Core + Ghost + Node.js + PostgreSQL + Supabase + Tailwind CSS) */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap relative">
+                {renderTile(
+                  {
+                    id: "figma",
+                    name: "Figma",
+                    cat: "design",
+                    desc: "Production design systems, component token architectures, and interactive prototypes.",
+                    companions: "Tailwind CSS, React, Tokens",
+                    bgClass: "bg-[#fae8ff]",
+                    dotColor: "bg-[#a259ff]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 38 57">
+                        <path
+                          d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z"
+                          fill="#1ABCFE"
+                        />
+                        <path
+                          d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z"
+                          fill="#0ACF83"
+                        />
+                        <path
+                          d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z"
+                          fill="#FF7262"
+                        />
+                        <path
+                          d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z"
+                          fill="#F24E1E"
+                        />
+                        <path
+                          d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z"
+                          fill="#A259FF"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "nextjs",
+                    name: "Next.js",
+                    cat: "frontend",
+                    desc: "React Server Components, edge SSR rendering, route handlers, streaming suspense.",
+                    companions: "React, TypeScript, Vercel",
+                    bgClass: "bg-[#fce7f3]",
+                    dotColor: "bg-[#0f172a]",
+                    tooltipLabel: "Next.js 15",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 180 180">
+                        <circle cx="90" cy="90" fill="#0F172A" r="90" />
+                        <path
+                          d="M149.5 157.5L69.1 54H54v72h12.1V69.4l73.9 95.4c3.3-2.2 6.5-4.6 9.5-7.3z"
+                          fill="#FFFFFF"
+                        />
+                        <path d="M115 54h12.1v72H115V54z" fill="#FFFFFF" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "react",
+                    name: "React",
+                    cat: "frontend",
+                    desc: "Declarative component architecture, Concurrent Mode hooks, virtual DOM efficiency.",
+                    companions: "Next.js, TypeScript, Tailwind CSS",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#00d8ff]",
+                    tooltipLabel: "React 19",
+                    icon: (
+                      <svg className="w-8 h-8 text-[#00D8FF]" fill="none" viewBox="-11.5 -10.23 23 20.46">
+                        <circle cx="0" cy="0" fill="#00D8FF" r="2" />
+                        <g stroke="#00D8FF" strokeWidth="1">
+                          <ellipse rx="11" ry="4.2" />
+                          <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+                          <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+                        </g>
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+
+                {/* CENTRAL BRAND CORE */}
+                <div className="tile-wrapper relative cursor-pointer" onClick={resetAll}>
+                  <div className="absolute -inset-3 rounded-full bg-gradient-to-r from-[#fed7aa]/50 via-[#fbcfe8]/40 to-[#e9d5ff]/50 blur-xl opacity-80 hover:opacity-100 transition-opacity pointer-events-none" />
+                  <div className="squircle-tile bg-white border border-[#f1f3f7] shadow-[0_8px_24px_rgba(225,29,72,0.12)] relative z-10 hover:scale-105 transition-transform duration-300">
+                    <div className="relative flex items-center justify-center">
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-tr from-[#9f1239] via-[#e11d48] to-[#fb7185] flex items-center justify-center text-white shadow-sm">
+                        <svg
+                          className="w-4 h-4 sm:w-5 sm:h-5 text-white"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                          <line x1="12" x2="12" y1="22.08" y2="12" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="tile-tooltip">
+                    <span className="w-2 h-2 rounded-full bg-[#e11d48]"></span>
+                    <span>Architecture Core</span>
+                  </div>
+                </div>
+
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "nodejs",
+                    name: "Node.js",
+                    cat: "backend",
+                    desc: "V8 event-driven asynchronous microservices, thread pools, and worker clusters.",
+                    companions: "Express.js, TypeScript, PostgreSQL",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#339933]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 256 289">
+                        <path d="M128 0L249.5 70.1v140.2L128 280.5 6.5 210.3V70.1L128 0z" fill="#339933" />
+                        <path d="M128 21.7l102.3 59.1v118.2L128 258.1 25.7 199V80.8L128 21.7z" fill="#66CC33" />
+                        <path
+                          d="M140.7 75.3c0-3.8-3.1-6.9-6.9-6.9h-11.6c-3.8 0-6.9 3.1-6.9 6.9v35.8c0 3.8 3.1 6.9 6.9 6.9h11.6c3.8 0 6.9-3.1 6.9-6.9V75.3zm-6.9 119.8c-18.4 0-33.3-14.9-33.3-33.3V131h20.5v30.8c0 7.1 5.7 12.8 12.8 12.8 7.1 0 12.8-5.7 12.8-12.8V131h20.5v30.8c0 18.4-14.9 33.3-33.3 33.3z"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "postgresql",
+                    name: "PostgreSQL",
+                    cat: "databases",
+                    desc: "ACID relational schemas, pgvector high-dimensional embeddings, and JSONB documents.",
+                    companions: "Supabase, Prisma, Node.js",
+                    bgClass: "bg-[#e0e7ff]",
+                    dotColor: "bg-[#336791]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                        <path
+                          d="M64 8c-28.5 0-51.5 19.3-51.5 43.1 0 14.5 8.6 27.4 22 35.5-.8 3.3-2.6 10.4-8 15.3-1.3 1.2-.4 3.4 1.3 3.4 8.7 0 18.7-4.4 24.3-8.8 3.8.9 7.8 1.4 11.9 1.4 28.5 0 51.5-19.3 51.5-43.1S92.5 8 64 8z"
+                          fill="#336791"
+                        />
+                        <path
+                          d="M63.7 20.3c-21.8 0-39.5 14.8-39.5 33 0 11.1 6.6 21 16.9 27.2-.6 2.5-2 8-6.1 11.7-1 .9-.3 2.6 1 2.6 6.7 0 14.3-3.4 18.6-6.7 2.9.7 6 1.1 9.1 1.1 21.8 0 39.5-14.8 39.5-33s-17.7-32.9-39.5-32.9zm17.6 30.6c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6 6 2.7 6 6zm-35.2 0c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6 6 2.7 6 6z"
+                          fill="#FFFFFF"
+                          opacity="0.9"
+                        />
+                        <circle cx="54.1" cy="50.9" fill="#336791" r="2.5" />
+                        <circle cx="75.3" cy="50.9" fill="#336791" r="2.5" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "supabase",
+                    name: "Supabase",
+                    cat: "databases",
+                    desc: "Serverless Postgres backend, Row-Level Security, real-time channels & instant vector search.",
+                    companions: "PostgreSQL, Next.js, pgvector",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#3ecf8e]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 109 113">
+                        <path
+                          d="M63.7 110.3c-2.3 3.1-7.4 1.5-7.4-2.4V68.2H10.1c-4.4 0-6.9-5-4.3-8.6L55.4 2.7c2.3-3.1 7.4-1.5 7.4 2.4v39.7h46.2c4.4 0 6.9 5 4.3 8.6L63.7 110.3z"
+                          fill="#3ECF8E"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "tailwind",
+                    name: "Tailwind CSS",
+                    cat: "frontend",
+                    desc: "Utility-first design tokens, arbitrary values, and lightning zero-runtime CSS bundle.",
+                    companions: "React, Next.js, Shadcn UI",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#06b6d4]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#06B6D4]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C13.7 10.6 15 12 18 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C16.3 6.2 15 4.8 12 4.8zM6 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C7.7 17.8 9 19.2 12 19.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C10.3 13.4 9 12 6 12z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+              </div>
+
+              {/* ROW 5 */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                {renderTile(
+                  {
+                    id: "reactnative",
+                    name: "React Native",
+                    cat: "frontend",
+                    desc: "Cross-platform native mobile iOS and Android apps powered by shared declarative logic.",
+                    companions: "Expo, TypeScript, React",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#0284c7]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "expo",
+                    name: "Expo",
+                    cat: "frontend",
+                    desc: "Universal native development platform and streamlined EAS mobile build pipelines.",
+                    companions: "React Native, TypeScript",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0f172a]",
+                    icon: (
+                      <svg className="w-7 h-7 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2.5 17.5L12 3l9.5 14.5H16L12 8.5l-4 9H2.5z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "vite",
+                    name: "Vite",
+                    cat: "frontend",
+                    desc: "Instant ES module HMR bundler, Rollup tree-shaking, and near-instant local dev server.",
+                    companions: "React, TypeScript, Tailwind",
+                    bgClass: "bg-[#ede9fe]",
+                    dotColor: "bg-[#bd34fe]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 128 128">
+                        <path
+                          d="M120.7 18.6L67.1 118.8c-1.3 2.4-4.8 2.4-6.1 0L7.3 18.6c-1.5-2.8.9-6.1 4-5.6l52.7 8.8 52.7-8.8c3.1-.5 5.5 2.8 4 5.6z"
+                          fill="url(#vite_grad1)"
+                        />
+                        <path
+                          d="M74.8 14.9L36.2 59.4h22.6l-10.2 45.3 43.2-57.1H70.7l4.1-32.6z"
+                          fill="url(#vite_grad2)"
+                        />
+                        <defs>
+                          <linearGradient gradientUnits="userSpaceOnUse" id="vite_grad1" x1="7.3" x2="120.7" y1="13" y2="120">
+                            <stop stopColor="#41D1FF" />
+                            <stop offset="1" stopColor="#BD34FE" />
+                          </linearGradient>
+                          <linearGradient gradientUnits="userSpaceOnUse" id="vite_grad2" x1="36" x2="92" y1="14" y2="104">
+                            <stop stopColor="#FFEA83" />
+                            <stop offset="1" stopColor="#FFDD35" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "express",
+                    name: "Express.js",
+                    cat: "backend",
+                    desc: "Minimalist, flexible routing middleware for high-concurrency microservices and APIs.",
+                    companions: "Node.js, PostgreSQL, TypeScript",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0f172a]",
+                    icon: <span className="font-bold text-lg text-[#0f172a] tracking-tight">ex</span>,
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "laravel",
+                    name: "Laravel",
+                    cat: "backend",
+                    desc: "Eloquent ORM, robust queues, events, and expressive full-stack PHP architecture.",
+                    companions: "PHP, MySQL, Redis",
+                    bgClass: "bg-[#ffe4e6]",
+                    dotColor: "bg-[#ff2d20]",
+                    tooltipLabel: "Laravel 11",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#FF2D20]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7.5v9L12 22l10-5.5v-9L12 2zm0 3.3l7 3.8-3 1.7-7-3.8 3-1.7zm-8 4.7l7 3.8v7.2L4 17.3v-7.3zm9 11v-7.2l7-3.8v7.3L13 21z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "mysql",
+                    name: "MySQL",
+                    cat: "databases",
+                    desc: "Battle-tested InnoDB transactional relational storage engine with robust clustering.",
+                    companions: "PHP, Laravel, Node.js",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#00758f]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                        <path
+                          d="M64 12c-28.7 0-52 23.3-52 52s23.3 52 52 52 52-23.3 52-52-23.3-52-52-52zm-5.7 80.3c-2.3 0-4.6-.3-6.8-1-1.7-.5-3.3-1.3-4.8-2.2l-2.4 4.7c2.3 1.4 4.8 2.4 7.4 3.1 2.8.7 5.7 1 8.6 1 4.5 0 8.5-.9 12-2.7 3.4-1.8 6.1-4.4 8-7.7 1.9-3.3 2.8-7.2 2.8-11.6 0-3.3-.6-6.3-1.9-9-1.3-2.7-3.1-4.9-5.4-6.8-2.3-1.8-5-3.2-8.2-4.2l-4.5-1.4c-2.8-.9-4.8-1.9-6-3-1.2-1.1-1.8-2.5-1.8-4.3 0-1.8.7-3.3 2.1-4.4 1.4-1.1 3.4-1.7 5.9-1.7 2 0 4 .3 6 .8 2 .6 3.8 1.4 5.3 2.5l2.4-4.8c-2-1.3-4.2-2.3-6.6-3-2.4-.7-4.9-1-7.4-1-4.3 0-8.1.9-11.3 2.6-3.2 1.7-5.7 4.2-7.5 7.4-1.8 3.1-2.7 6.8-2.7 11 0 3.2.6 6.1 1.9 8.7 1.3 2.6 3.1 4.8 5.4 6.6 2.3 1.8 5.1 3.2 8.4 4.2l4.7 1.5c2.9.9 5 1.9 6.2 3.1 1.2 1.2 1.8 2.7 1.8 4.6 0 2-.8 3.6-2.3 4.9-1.4 1.3-3.6 1.9-6.3 1.9z"
+                          fill="#00758F"
+                        />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "prisma",
+                    name: "Prisma",
+                    cat: "databases",
+                    desc: "Next-generation type-safe ORM for PostgreSQL and MySQL with declarative migrations.",
+                    companions: "PostgreSQL, Next.js, TypeScript",
+                    bgClass: "bg-[#ede9fe]",
+                    dotColor: "bg-[#2d3748]",
+                    tooltipLabel: "Prisma ORM",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#2D3748]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18.8 19.3L12.7 2.6c-.3-.7-1.3-.7-1.5 0L4.3 19.3c-.3.7.2 1.5 1 1.5h12.5c.8 0 1.3-.8 1-1.5zM12 6.3l4.3 11.7H7.7L12 6.3z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "pgvector",
+                    name: "pgvector",
+                    cat: "databases",
+                    desc: "Vector similarity embeddings index inside PostgreSQL for enterprise semantic RAG.",
+                    companions: "PostgreSQL, LangChain, Supabase",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#10b981]",
+                    icon: (
+                      <svg className="w-7 h-7 text-[#10b981]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                        <circle cx="6" cy="18" fill="#10b981" r="3" />
+                        <circle cx="18" cy="6" fill="#10b981" r="3" />
+                        <line x1="8.5" x2="15.5" y1="15.5" y2="8.5" />
+                        <path d="M11 7h5v5" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+              </div>
+
+              {/* ROW 6 */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                {renderTile(
+                  {
+                    id: "n8n",
+                    name: "n8n",
+                    cat: "automation",
+                    desc: "Fair-code workflow automation orchestrating custom AI agents, webhooks, and SaaS tools.",
+                    companions: "Webhooks, OpenAI, PostgreSQL",
+                    bgClass: "bg-[#ffedd5]",
+                    dotColor: "bg-[#ea580c]",
+                    tooltipLabel: "n8n Automation",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                        <path d="M26 44a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm76-26a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 54a18 18 0 1 0 0 36 18 18 0 0 0 0-36z" fill="#EA580C" />
+                        <path d="M39 56l48-20m-48 30l48 20" stroke="#EA580C" strokeLinecap="round" strokeWidth="8" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "zapier",
+                    name: "Zapier",
+                    cat: "automation",
+                    desc: "No-code enterprise event bus connecting 6,000+ app ecosystems seamlessly.",
+                    companions: "Slack, Gmail, Webhooks",
+                    bgClass: "bg-[#ffedd5]",
+                    dotColor: "bg-[#ff4f00]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#FF4F00]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M13.5 3h-3v7.5H3v3h7.5V21h3v-7.5H21v-3h-7.5V3z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "make",
+                    name: "Make",
+                    cat: "automation",
+                    desc: "Visual scenario builder with granular data routing, error handlers, and iterative loops.",
+                    companions: "Airtable, REST API, Webhooks",
+                    bgClass: "bg-[#f3e8ff]",
+                    dotColor: "bg-[#9333ea]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#9333EA]" fill="currentColor" viewBox="0 0 24 24">
+                        <circle cx="7" cy="12" fill="none" r="4" stroke="#9333EA" strokeWidth="2.5" />
+                        <circle cx="17" cy="12" fill="none" r="4" stroke="#9333EA" strokeWidth="2.5" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "slack",
+                    name: "Slack API",
+                    cat: "automation",
+                    desc: "Interactive slash commands, conversational bots, Block Kit, and incident management.",
+                    companions: "n8n, Node.js, Webhooks",
+                    bgClass: "bg-[#fef9c3]",
+                    dotColor: "bg-[#2eb67d]",
+                    tooltipLabel: "Slack",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 128 128">
+                        <path d="M29.5 78.5a13 13 0 1 1-13-13h13v13zm6.5 0a13 13 0 0 1 26 0v32.5a13 13 0 1 1-26 0V78.5z" fill="#E01E5A" />
+                        <path d="M49.5 29.5a13 13 0 1 1 13-13v13h-13zm0 6.5a13 13 0 0 1 0 26H17a13 13 0 1 1 0-26h32.5z" fill="#36C5F0" />
+                        <path d="M98.5 49.5a13 13 0 1 1 13 13h-13v-13zm-6.5 0a13 13 0 0 1-26 0V17a13 13 0 1 1 26 0v32.5z" fill="#2EB67D" />
+                        <path d="M78.5 98.5a13 13 0 1 1-13 13v-13h13zm0-6.5a13 13 0 0 1 0-26H111a13 13 0 1 1 0 26H78.5z" fill="#ECB22E" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "gmail",
+                    name: "Gmail API",
+                    cat: "automation",
+                    desc: "Automated mail dispatch, transactional inbox parsing, OAuth authentication workflows.",
+                    companions: "Google Workspace, n8n",
+                    bgClass: "bg-[#ffe4e6]",
+                    dotColor: "bg-[#ea4335]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24">
+                        <path d="M2 6l10 7 10-7v12H2V6z" fill="#EA4335" />
+                        <path d="M22 6L12 13 2 6h20z" fill="#C5221F" />
+                        <path d="M2 6v12h4V9l6 4 6-4v9h4V6L12 13 2 6z" fill="#FFFFFF" opacity="0.35" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "gdrive",
+                    name: "Google Drive",
+                    cat: "automation",
+                    desc: "Cloud asset synchronization, folder permissions, and document ingestion pipelines.",
+                    companions: "Google Workspace, Python",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#00ac47]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24">
+                        <path d="M8 20.5l-6-10.5 4.5-8h7l-5.5 10.5H8z" fill="#0066DA" />
+                        <path d="M13.5 2h7l-4.5 8h-7l4.5-8z" fill="#FFBA00" />
+                        <path d="M22 18H8l2.5-4.5h11.5L22 18z" fill="#00AC47" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "gcalendar",
+                    name: "Google Calendar",
+                    cat: "automation",
+                    desc: "Automated booking synchronization, time slot conflict management, and calendar webhooks.",
+                    companions: "Google Workspace, n8n",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#1a73e8]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#1a73e8]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z" />
+                        <text fill="#1a73e8" fontSize="6.5" fontWeight="bold" x="8.5" y="16.5">
+                          31
+                        </text>
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "telegram",
+                    name: "Telegram",
+                    cat: "automation",
+                    desc: "High-speed bot APIs, real-time alert broadcasts, channels, and instant webhooks.",
+                    companions: "n8n, Python, Node.js",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#0284c7]",
+                    icon: (
+                      <svg className="w-7 h-7 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+              </div>
+
+              {/* ROW 7 */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                {renderTile(
+                  {
+                    id: "playwright",
+                    name: "Playwright",
+                    cat: "testing",
+                    desc: "Multi-browser end-to-end test automation, tracing, and video session recording.",
+                    companions: "TypeScript, CI/CD, React",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#16a34a]",
+                    icon: (
+                      <svg className="w-7 h-7 text-[#16a34a]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                        <circle cx="8" cy="12" r="5" stroke="#16a34a" />
+                        <circle cx="16" cy="12" r="5" stroke="#e11d48" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "selenium",
+                    name: "Selenium",
+                    cat: "testing",
+                    desc: "Distributed browser grid automated regression suites and cross-device testing.",
+                    companions: "Python, Java, Docker",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#059669]",
+                    icon: (
+                      <svg className="w-7 h-7 text-[#059669]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 4h18v16H3V4zm3 3v10h12V7H6zm2 2h8v2H8V9zm0 4h5v2H8v-2z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "postman",
+                    name: "Postman",
+                    cat: "testing",
+                    desc: "API contract mock servers, automated testing suites, and team workspaces.",
+                    companions: "REST, GraphQL, Docker",
+                    bgClass: "bg-[#ffedd5]",
+                    dotColor: "bg-[#ff6c37]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+                        <circle cx="64" cy="64" fill="#FF6C37" r="54" />
+                        <circle cx="64" cy="44" fill="#FFFFFF" r="16" />
+                        <path d="M44 88c0-11 9-20 20-20s20 9 20 20v6H44v-6z" fill="#FFFFFF" />
+                        <circle cx="64" cy="44" fill="#0F172A" r="10" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "shadcn",
+                    name: "Shadcn UI",
+                    cat: "frontend",
+                    desc: "Accessible, beautifully styled headless copy-paste UI component primitives.",
+                    companions: "Radix UI, Tailwind CSS, React",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0f172a]",
+                    icon: (
+                      <svg className="w-6 h-6 text-[#0f172a]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                        <line x1="4" x2="20" y1="20" y2="4" />
+                        <line x1="4" x2="12" y1="12" y2="4" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "radix",
+                    name: "Radix UI",
+                    cat: "frontend",
+                    desc: "Unstyled, accessible UI primitives conforming strictly to WAI-ARIA guidelines.",
+                    companions: "Shadcn UI, React, Tailwind",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0f172a]",
+                    icon: (
+                      <svg className="w-6 h-6 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                        <circle cx="6" cy="12" r="3" />
+                        <path d="M11 6h7a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-7V6z" />
+                        <path d="M11 12h7a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-7v-6z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "cursor",
+                    name: "Cursor",
+                    cat: "design",
+                    desc: "AI-first code editor paired with Claude 3.5 Sonnet for rapid architectural delivery.",
+                    companions: "TypeScript, Claude, Git",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0f172a]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M13.6 21.9l-3.3-6.6-4.6 4.6V2.5l14 14h-6.1z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "photoshop",
+                    name: "Adobe Photoshop",
+                    cat: "design",
+                    desc: "High-fidelity raster asset manipulation, color grading, and texture pipelines.",
+                    companions: "Figma, UI Design",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#0284c7]",
+                    tooltipLabel: "Photoshop",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 rounded-md shadow-sm" viewBox="0 0 24 24">
+                        <rect fill="#001e36" height="24" rx="4" width="24" />
+                        <text fill="#31a8ff" fontFamily="sans-serif" fontSize="11" fontWeight="bold" x="5" y="16.5">
+                          Ps
+                        </text>
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+              </div>
+
+              {/* ROW 8 */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                {renderTile(
+                  {
+                    id: "langchain",
+                    name: "LangChain",
+                    cat: "ai",
+                    desc: "Autonomous agent chains, memory stores, tool usage schemas, and enterprise RAG.",
+                    companions: "Python, Claude, pgvector",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#16a34a]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#16a34a]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                        <circle cx="8" cy="12" r="4" stroke="#16a34a" />
+                        <circle cx="16" cy="12" r="4" stroke="#16a34a" />
+                        <line stroke="#16a34a" x1="8" x2="16" y1="12" y2="12" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "llama",
+                    name: "Meta Llama",
+                    cat: "ai",
+                    desc: "Open-weights foundational LLM fine-tuned for on-premise zero-leakage inference.",
+                    companions: "Groq, Python, LangChain",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#0284c7]",
+                    tooltipLabel: "Meta Llama 3",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5l-4-2.5 4-2.5v5zm3-6l-7 4.5V9l7-4.5v6z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "resend",
+                    name: "Resend",
+                    cat: "automation",
+                    desc: "Developer-first email delivery infrastructure built on React Email templates.",
+                    companions: "React, Next.js, Node.js",
+                    bgClass: "bg-[#f1f5f9]",
+                    dotColor: "bg-[#0f172a]",
+                    icon: <span className="font-extrabold text-lg text-[#0f172a] tracking-tight">R</span>,
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "django",
+                    name: "Django REST",
+                    cat: "backend",
+                    desc: "Robust Python web API framework with powerful serializers and built-in auth.",
+                    companions: "Python, PostgreSQL, Redis",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#065f46]",
+                    icon: <span className="font-bold text-sm text-[#065f46] tracking-tighter">dj</span>,
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "clickup",
+                    name: "ClickUp",
+                    cat: "automation",
+                    desc: "Bi-directional project synchronization, task webhooks, and sprint automation.",
+                    companions: "Slack, GitHub, n8n",
+                    bgClass: "bg-[#fae8ff]",
+                    dotColor: "bg-[#7b68ee]",
+                    icon: (
+                      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24">
+                        <path d="M4 17.5L6.5 15c3.2 3 7.8 3 11 0l2.5 2.5c-4.5 4.5-11.5 4.5-16 0z" fill="#7B68EE" />
+                        <path d="M12 4.5l-6 5.5 2 2 4-3.5 4 3.5 2-2-6-5.5z" fill="#FF007F" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+              </div>
+
+              {/* ROW 9 */}
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                <div className="squircle-tile ghost-tile" />
+                {renderTile(
+                  {
+                    id: "openai",
+                    name: "OpenAI",
+                    cat: "ai",
+                    desc: "GPT-4o reasoning models, function calling schemas, and scalable developer APIs.",
+                    companions: "Python, Next.js, LangChain",
+                    bgClass: "bg-[#dcfce7]",
+                    dotColor: "bg-[#10b981]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#10b981]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M22.28 9.37a5.99 5.99 0 0 0-.52-4.94 6.07 6.07 0 0 0-6.57-2.8 6.02 6.02 0 0 0-4.63-2.13A6.06 6.06 0 0 0 4.67 3.6 6.06 6.06 0 0 0 .9 7.6a6.02 6.02 0 0 0 1.25 6.64 6 6 0 0 0 .52 4.93 6.08 6.08 0 0 0 6.57 2.81 6.04 6.04 0 0 0 4.64 2.13c2.72 0 5.09-1.8 5.89-4.39a6.06 6.06 0 0 0 3.77-4.01 6.02 6.02 0 0 0-1.26-6.64zM12 21.6a4.54 4.54 0 0 1-2.9-1.04l.15-.09 4.8-2.77a.78.78 0 0 0 .39-.68v-6.76l2.03 1.17v5.63a4.57 4.57 0 0 1-4.47 4.54zm-8.23-4.2a4.53 4.53 0 0 1-.55-3.03l.15.09 4.8 2.77c.24.14.54.14.78 0l5.86-3.38v2.34l-4.88 2.82a4.56 4.56 0 0 1-6.16-1.61zm-1.1-9.98a4.54 4.54 0 0 1 2.35-2l-.01.17v5.54a.78.78 0 0 0 .39.68l5.86 3.38-2.03 1.18-4.88-2.82a4.56 4.56 0 0 1-1.68-6.13zm15.65 3.3l-5.86-3.38 2.03-1.17 4.88 2.82a4.56 4.56 0 0 1 1.68 6.13 4.54 4.54 0 0 1-2.34 2.01v-5.73a.78.78 0 0 0-.39-.68zm2.08 7.3a4.53 4.53 0 0 1 .55 3.03l-.15-.09-4.8-2.77a.78.78 0 0 0-.78 0l-5.86 3.38v-2.34l4.88-2.82a4.56 4.56 0 0 1 6.16 1.61zM8.33 13.9L6.3 12.72v-5.63a4.57 4.57 0 0 1 7.37-3.5l-.15.09-4.8 2.77a.78.78 0 0 0-.39.68v6.77zm1.17-2.4l2.5-1.44 2.5 1.44v2.89l-2.5 1.44-2.5-1.44v-2.89z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "graphql",
+                    name: "GraphQL",
+                    cat: "backend",
+                    desc: "Declarative typed data query language and federated microservice API graphs.",
+                    companions: "React, TypeScript, Apollo",
+                    bgClass: "bg-[#fae8ff]",
+                    dotColor: "bg-[#bd34fe]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2a2 2 0 0 0-2 2c0 .26.05.5.14.72L5.8 7.74a2 2 0 0 0-1.8-.74 2 2 0 0 0-2 2c0 .88.58 1.63 1.38 1.89l-.36 6.22a2 2 0 0 0-.02.39 2 2 0 0 0 2 2c.88 0 1.63-.58 1.89-1.38l6.22.36c.12.78.79 1.38 1.61 1.38s1.49-.6 1.61-1.38l6.22-.36a2 2 0 0 0 1.89 1.38 2 2 0 0 0 2-2c0-.13-.01-.26-.03-.39l-.36-6.22a2 2 0 0 0 1.38-1.89 2 2 0 0 0-2-2 2 2 0 0 0-1.8.74l-4.34-3.02c.09-.22.14-.46.14-.72a2 2 0 0 0-2-2zm0 2.5a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm-7 5a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm14 0a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm-12.8 8a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm11.6 0a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                {renderTile(
+                  {
+                    id: "kubernetes",
+                    name: "Kubernetes",
+                    cat: "devops",
+                    desc: "Automated container deployment, resilient auto-scaling, and pod orchestration.",
+                    companions: "Docker, Helm, Linux",
+                    bgClass: "bg-[#e0f2fe]",
+                    dotColor: "bg-[#0284c7]",
+                    icon: (
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L3.5 7v10L12 22l8.5-5V7L12 2zm0 2.2l6.8 4v8L12 20.2 5.2 16.2v-8L12 4.2zm-.9 2.8v2.3h1.8V7h-1.8zm-3.6 2.5l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zm7.2 0l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-4.5 4.5l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zm9 0l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zM11.1 15v2h1.8v-2h-1.8z" />
+                      </svg>
+                    ),
+                  },
+                  isMatched,
+                  setSelectedTech
+                )}
+                <div className="squircle-tile ghost-tile" />
+              </div>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="mt-8 mb-6 z-20 w-full max-w-5xl mx-auto flex items-center justify-center flex-wrap gap-2 sm:gap-2.5 px-2">
+              {categories.map((c) => {
+                const isActive = currentCategory === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    onClick={() => setCurrentCategory(c.id)}
+                    className={`category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border cursor-pointer shadow-sm ${
+                      isActive
+                        ? "active bg-[#0f172a] text-white border-[#0f172a] shadow-md"
+                        : "border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc]"
+                    }`}
+                    type="button"
+                  >
+                    <span className="material-symbols-outlined text-[15px]">{c.icon}</span>
+                    <span>{c.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Reviews / Testimonials Section */}
+        <section
+          id="reviews"
+          className="relative w-full py-12 sm:py-16 bg-white overflow-hidden border-t border-[#f1f3f7] select-none"
+        >
+          <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#e0f2fe]/40 blur-[120px] pointer-events-none" />
+          <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-[#f3e8ff]/35 blur-[130px] pointer-events-none" />
+
+          <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col items-center">
+            <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f8fafc] border border-[#e2e8f0] text-[#444748] text-[11px] uppercase tracking-wider mb-3 shadow-sm font-semibold">
+                <svg className="w-3.5 h-3.5 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+                </svg>
+                <span>FEATURED REVIEWS &amp; KIND WORDS</span>
+                <svg className="w-3.5 h-3.5 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+                </svg>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#0f172a] font-bold tracking-tight">
+                Kind Words From People I've Worked With
+              </h2>
+              <p className="text-[#64748b] text-xs sm:text-sm md:text-base leading-relaxed mt-2 w-full text-center">
+                Real feedback from the people and teams I've collaborated with to bring digital
+                solutions to life.
+              </p>
+            </div>
+
+            {/* 3D Stack Carousel Stage */}
+            <div className="relative w-full max-w-4xl mx-auto h-[440px] flex items-center justify-center">
+              {testimonials.map((t, idx) => {
+                const total = testimonials.length;
+                let diff = (idx - currentTestimonial) % total;
+                if (diff < 0) diff += total;
+
+                let cardClasses = "";
+                let styleObj: React.CSSProperties = {};
+
+                if (diff === 0) {
+                  cardClasses =
+                    "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[390px] h-[370px] bg-white rounded-3xl p-8 border border-slate-200/80 shadow-[0_22px_45px_-12px_rgba(0,0,0,0.14)] z-30 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                  styleObj = { zIndex: 30 };
+                } else if (diff === 1) {
+                  cardClasses =
+                    "absolute top-1/2 left-[calc(50%+130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white rounded-3xl p-8 border border-slate-200/70 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.08)] z-10 rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                  styleObj = { zIndex: 10 };
+                } else {
+                  cardClasses =
+                    "absolute top-1/2 left-[calc(50%-130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white rounded-3xl p-8 border border-slate-200/70 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.08)] z-10 -rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                  styleObj = { zIndex: 10 };
+                }
+
+                return (
+                  <div
+                    key={t.author}
+                    className={cardClasses}
+                    style={styleObj}
+                    onClick={() => {
+                      if (currentTestimonial !== idx) setCurrentTestimonial(idx);
+                    }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-6xl leading-none font-serif text-[#0f172a] font-black select-none opacity-90 block -mb-2">
+                        “
+                      </span>
+                    </div>
+                    <p className="text-[#334155] text-sm sm:text-[15px] leading-relaxed italic my-auto">
+                      {t.quote}
+                    </p>
+                    <div className="pt-4 border-t border-[#f1f3f7] flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0`}
+                        >
+                          {t.initials}
+                        </div>
+                        <div className="flex flex-col text-left">
+                          <span className="text-sm font-bold text-[#1b1c1c] leading-tight">
+                            {t.author}
+                          </span>
+                          <span className="text-xs text-[#64748b] font-medium leading-tight mt-0.5">
+                            {t.role}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Testimonials Controls */}
+            <div className="mt-4 flex items-center justify-center gap-5 z-20 relative">
+              <button
+                aria-label="Previous testimonial"
+                onClick={() =>
+                  setCurrentTestimonial(
+                    (prev) => (prev - 1 + testimonials.length) % testimonials.length
+                  )
+                }
+                className="w-10 h-10 rounded-full bg-white border border-[#cbd5e1] text-[#1b1c1c] hover:bg-[#f8fafc] flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+              </button>
+              <div className="flex items-center gap-2">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    aria-label={`Go to slide ${i + 1}`}
+                    onClick={() => setCurrentTestimonial(i)}
+                    className={`test-dot rounded-full transition-all duration-300 cursor-pointer ${
+                      i === currentTestimonial
+                        ? "w-7 h-2 bg-[#0f172a]"
+                        : "w-2 h-2 bg-neutral-300 hover:bg-neutral-400"
+                    }`}
+                    type="button"
+                  />
+                ))}
+              </div>
+              <button
+                aria-label="Next testimonial"
+                onClick={() => setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)}
+                className="w-10 h-10 rounded-full bg-[#0f172a] text-white hover:bg-neutral-800 flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Global Footer */}
+      <footer className="w-full bg-white border-t border-[#f1f3f7] mt-auto">
+        <div className="w-full px-6 sm:px-10 lg:px-16 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#94a3b8]">
+          <div className="flex items-center gap-3">
+            <span className="font-semibold tracking-tight text-[#1b1c1c] uppercase text-sm">
+              BRYANT MELLIZA
+            </span>
+            <span className="text-xs uppercase tracking-wider">
+              © 2025 Creative Technology Studio
+            </span>
+          </div>
+          <div className="flex items-center gap-6 text-xs">
+            <span>Architecture</span>
+            <span>Computational Design</span>
+            <span>Creative Code</span>
+          </div>
+        </div>
+      </footer>
+
+      {/* Interactive Detail Modal / Flyout Drawer */}
+      <div
+        className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-sm transition-opacity duration-300 ${
+          selectedTech ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setSelectedTech(null);
+        }}
+      >
+        <div
+          className={`relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#edf2f7] transform transition-transform duration-300 ${
+            selectedTech ? "scale-100" : "scale-95"
+          }`}
+        >
+          {/* Close button */}
+          <button
+            onClick={() => setSelectedTech(null)}
+            className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#f8fafc] hover:bg-[#edf2f7] flex items-center justify-center text-[#64748b] hover:text-[#1b1c1c] transition-colors cursor-pointer"
+            type="button"
+          >
+            <span className="material-symbols-outlined text-[18px]">close</span>
+          </button>
+
+          {/* Modal Header Content */}
+          <div className="flex items-center gap-4 mb-5">
+            <div
+              className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm ${
+                selectedTech?.bgClass || "bg-slate-100"
+              }`}
+            >
+              {selectedTech?.icon}
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#1b1c1c]">{selectedTech?.name}</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#f1f5f9] text-[#475569] text-[10px] uppercase tracking-wider font-semibold">
+                  {selectedTech?.cat}
+                </span>
+              </div>
+              <span className="text-xs text-[#0284c7] font-medium">Production Architecture Ready</span>
+            </div>
+          </div>
+
+          {/* Description Block */}
+          <div className="mb-6">
+            <span className="text-[11px] text-[#94a3b8] uppercase tracking-wider font-semibold block mb-1.5">
+              Production Capabilities
+            </span>
+            <p className="text-sm text-[#475569] leading-relaxed">{selectedTech?.desc}</p>
+          </div>
+
+          {/* Companion Technologies */}
+          <div className="pt-4 border-t border-[#edf2f7] flex items-center justify-between gap-4">
+            <div>
+              <span className="text-[11px] text-[#94a3b8] uppercase tracking-wider font-semibold block mb-1">
+                Commonly Paired With
+              </span>
+              <span className="text-xs text-[#1b1c1c] font-semibold">{selectedTech?.companions}</span>
+            </div>
+            <a
+              href="mailto:bryantiversonmelliza03@gmail.com"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black text-white text-xs font-medium hover:bg-neutral-800 transition-colors shrink-0 cursor-pointer"
+            >
+              <span>Connect</span>
+              <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function renderTile(
+  item: TechItem,
+  isMatched: (item: TechItem) => boolean,
+  setSelectedTech: (item: TechItem) => void
+) {
+  const matched = isMatched(item);
+  return (
+    <div key={item.id} className="tile-wrapper relative">
+      <div
+        onClick={() => setSelectedTech(item)}
+        className={`squircle-tile tech-tile ${item.bgClass} cursor-pointer transition-all duration-300`}
+        style={{
+          opacity: matched ? 1 : 0.15,
+          transform: matched ? undefined : "scale(0.92)",
+          pointerEvents: matched ? "auto" : "none",
+        }}
+      >
+        {item.icon}
+      </div>
+      <div className="tile-tooltip">
+        <span className={`w-2 h-2 rounded-full ${item.dotColor}`} />
+        <span>{item.tooltipLabel || item.name}</span>
+      </div>
+    </div>
+  );
+}

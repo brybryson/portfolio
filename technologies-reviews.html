@@ -1,0 +1,1221 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head></head><body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col selection:bg-primary selection:text-on-primary"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#e9e8e7",
+            "surface-dim": "#dbdad9",
+            "on-surface": "#1b1c1c",
+            "surface-variant": "#e3e2e2",
+            "primary-container": "#1c1b1b",
+            "tertiary-container": "#1d1b1a",
+            "on-surface-variant": "#444748",
+            "tertiary": "#000000",
+            "surface-container": "#efeded",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#868381",
+            "surface-container-low": "#f5f3f3",
+            "inverse-surface": "#303031",
+            "primary-fixed-dim": "#c8c6c5",
+            "on-secondary-fixed-variant": "#003ea8",
+            "secondary": "#0051d5",
+            "on-primary-container": "#858383",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#cac6c3",
+            "surface-container-highest": "#e3e2e2",
+            "primary": "#000000",
+            "background": "#ffffff",
+            "surface-tint": "#5f5e5e",
+            "on-primary-fixed": "#1c1b1b",
+            "inverse-primary": "#c8c6c5",
+            "outline-variant": "#c4c7c7",
+            "secondary-fixed-dim": "#b4c5ff",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#f2f0f0",
+            "surface-bright": "#fbf9f9",
+            "on-tertiary-fixed": "#1d1b1a",
+            "primary-fixed": "#e5e2e1",
+            "on-primary-fixed-variant": "#474646",
+            "on-secondary-container": "#fefcff",
+            "error": "#ba1a1a",
+            "on-background": "#1b1c1c",
+            "outline": "#747878",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#e6e1df",
+            "secondary-container": "#316bf3",
+            "on-secondary-fixed": "#00174b",
+            "on-tertiary-fixed-variant": "#484645",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#dbe1ff",
+            "surface": "#ffffff"
+          },
+          fontFamily: {
+            "body-md": ["Geist", "sans-serif"],
+            "headline-lg": ["Geist", "sans-serif"],
+            "headline-md": ["Geist", "sans-serif"],
+            "headline-sm": ["Geist", "sans-serif"],
+            "label-ui": ["Geist", "sans-serif"],
+            "label-caps": ["Geist", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+
+<!-- Top Global Header -->
+<header class="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
+  <div class="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
+
+    <a href="#stack" class="flex items-center gap-2.5 shrink-0">
+      <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#881337] via-[#e11d48] to-[#fb7185] grid place-items-center shadow-sm">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </span>
+      <span class="text-sm font-bold tracking-tight uppercase">Bryant Melliza</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-6 text-sm">
+      <a class="nl" href="#">Work</a>
+      <a class="nl" href="#">Solutions</a>
+      <a class="nl" data-nav="stack" href="#stack">Technologies</a>
+      <a class="nl" data-nav="reviews" href="#reviews">Reviews</a>
+      <a class="nl" href="#">About</a>
+    </nav>
+
+    <div class="flex items-center gap-3 shrink-0">
+      <a href="#contact" class="inline-flex items-center gap-1.5 bg-black text-white text-sm px-5 py-2 rounded-full hover:bg-neutral-800 transition">
+        Let’s Talk <span class="material-symbols-outlined" style="font-size:14px">north_east</span>
+      </a>
+    </div>
+
+  </div>
+</header>
+<!-- Main Canvas -->
+<main class="w-full pt-20 bg-white flex-1 flex flex-col"><style id="floating-tile-animations">@keyframes gentle-float-1 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } } @keyframes gentle-float-2 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } } @keyframes gentle-float-3 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } } .tile-wrapper:nth-child(4n+1) { animation: gentle-float-1 6.5s ease-in-out infinite; } .tile-wrapper:nth-child(4n+2) { animation: gentle-float-2 7.8s ease-in-out infinite 1.2s; } .tile-wrapper:nth-child(4n+3) { animation: gentle-float-3 5.9s ease-in-out infinite 2.4s; } .tile-wrapper:nth-child(4n+4) { animation: gentle-float-1 8.2s ease-in-out infinite 3.5s; } .ghost-tile:nth-child(even) { animation: gentle-float-3 7.2s ease-in-out infinite 0.8s; } .ghost-tile:nth-child(odd) { animation: gentle-float-2 8.5s ease-in-out infinite 2s; } .tile-wrapper:hover { animation-play-state: paused; }</style>
+<style>
+      .squircle-tile {
+        width: 54px;
+        height: 54px;
+        border-radius: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease, box-shadow 0.28s ease;
+        user-select: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+        position: relative;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        .squircle-tile {
+          width: 60px;
+          height: 60px;
+          border-radius: 19px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .squircle-tile {
+          width: 64px;
+          height: 64px;
+          border-radius: 20px;
+        }
+      }
+      .squircle-tile:hover {
+        transform: translateY(-4px) scale(1.06);
+        box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        z-index: 40;
+      }
+      .ghost-tile {
+        background-color: #f7f9fc;
+        border: 1px solid #edf1f7;
+        opacity: 0.65;
+      }
+      /* Hover capsule tooltip */
+      .tile-tooltip {
+        position: absolute;
+        top: -36px;
+        left: 50%;
+        transform: translateX(-50%) translateY(4px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 50;
+        white-space: nowrap;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .tile-wrapper:hover .tile-tooltip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .category-pill {
+        transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .category-pill.active {
+        background-color: #0f172a;
+        color: #ffffff;
+        border-color: #0f172a;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      }
+      .category-pill.active svg,
+      .category-pill.active span.material-symbols-outlined {
+        color: #ffffff;
+      }
+    </style>
+<section class="relative w-full min-h-[calc(100vh-5rem)] bg-white flex flex-col overflow-hidden">
+<!-- Ambient Pastel Glows matching reference -->
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#bfdbfe]/30 blur-[100px] pointer-events-none"></div>
+<div class="absolute top-1/4 -right-32 w-[28rem] h-[28rem] rounded-full bg-[#fed7aa]/25 blur-[120px] pointer-events-none"></div>
+<div class="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] rounded-full bg-[#fbcfe8]/25 blur-[120px] pointer-events-none"></div>
+
+<!-- Main Layout Body: Dynamic Center Stage -->
+<div class="flex-1 flex w-full relative">
+<!-- Center Dynamic Cloud Stage -->
+<div class="flex-1 flex flex-col items-center justify-start px-3 sm:px-6 lg:px-10 py-8 relative overflow-y-auto">
+<!-- Title & Subtitle -->
+<div class="text-center max-w-2xl mx-auto z-10 mb-8 pt-4 sm:pt-6">
+<h1 class="font-headline-md text-3xl sm:text-4xl text-[#0f172a] font-bold tracking-tight">
+Tools &amp; Technologies
+</h1>
+<p class="font-body-md text-[#64748b] text-xs sm:text-sm leading-relaxed mt-2.5 max-w-xl mx-auto">
+The modern languages, frameworks, cloud databases, and AI systems powering every digital product, workflow automation, and custom service I engineer.
+</p>
+</div>
+<!-- Staggered Multi-Row Cloud of Authentic Squircle Tech Tiles -->
+<div class="relative w-full max-w-5xl mx-auto flex flex-col items-center justify-center gap-2.5 sm:gap-3 z-10 py-2" id="tiles-container"><!-- ROW 1 (Ghost + TypeScript + JavaScript + Python + Ghost + PHP) -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+<div class="squircle-tile ghost-tile"></div>
+<!-- TypeScript -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="languages" data-companions="React, Next.js, Node.js" data-desc="Static type checking, scalable architecture, and compile-time contract safety." data-name="TypeScript" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-sm" viewBox="0 0 128 128">
+<rect fill="#3178C6" height="128" rx="16" width="128"></rect>
+<path d="M81.7 54.3V44.4H46.3v9.9h12.7v50.2h10.9V54.3h11.8zm23.8 28.3c-2.3-1.4-5.3-2.6-8.9-3.5-3.6-.9-5.9-1.9-6.9-2.9-1-.9-1.5-2.1-1.5-3.6 0-1.7.7-3 2-4 1.4-1 3.3-1.4 5.9-1.4 2.1 0 4.1.3 6 .9 1.9.6 3.6 1.5 5.1 2.7l4.5-8.2c-2-1.4-4.5-2.5-7.3-3.3-2.9-.8-6-.12-9.4-.12-4.1 0-7.7.8-10.7 2.4-3 1.6-5.4 3.8-7.1 6.6-1.7 2.8-2.6 6-2.6 9.6 0 3.7.9 6.8 2.7 9.4 1.8 2.5 4.3 4.6 7.6 6.1 3.2 1.5 7.1 2.8 11.6 3.9 3.5.9 5.8 1.9 6.9 3 1.1 1.1 1.7 2.5 1.7 4.2 0 1.9-.8 3.5-2.4 4.7-1.6 1.2-3.9 1.8-7 1.8-3.1 0-5.9-.6-8.5-1.7-2.6-1.2-4.8-2.9-6.7-5.1l-5.6 7.8c2.8 2.7 6.2 4.8 10.3 6.2 4.1 1.4 8.6 2.1 13.5 2.1 4.5 0 8.5-.8 12.1-2.4 3.6-1.6 6.4-3.9 8.4-6.8 2-2.9 3-6.4 3-10.4 0-4.1-1-7.5-3-10.1-1.8-2.5-4.7-4.7-8.6-6.4z" fill="#FFFFFF"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#3178c6]"></span>
+<span>TypeScript</span>
+</div>
+</div>
+<!-- JavaScript -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#fef9c3] cursor-pointer" data-cat="languages" data-companions="Vite, React, Node.js" data-desc="Universal ESNext dynamic runtime powering full-stack interactive digital products." data-name="JavaScript" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-sm" viewBox="0 0 128 128">
+<rect fill="#F7DF1E" height="128" rx="16" width="128"></rect>
+<path d="M75.5 100.8c3.8 2.3 8.3 3.7 13.2 3.7 7.7 0 12.2-3.8 12.2-9.4 0-6.1-4.4-8.3-12.2-11.6-10-4.3-16.7-8.8-16.7-18.9 0-10.6 8.3-18.4 21.1-18.4 6.7 0 12.2 1.7 16.1 4.4l-4.4 10.6c-3.3-2.2-7.2-3.9-11.7-3.9-6.1 0-9.4 3.3-9.4 7.2 0 5 3.9 7.2 11.7 10.6 11.1 4.4 17.2 9.4 17.2 20 0 12.2-9.4 19.4-23.9 19.4-7.2 0-13.9-1.7-18.9-5l5.5-8.7zM36.6 48h12.8v40.6c0 7.8-3.9 12.2-11.7 12.2-3.3 0-6.7-.6-8.9-1.7l2.2-10c1.7.6 3.3 1.1 5 1.1 3.3 0 5-1.7 5-5V48z" fill="#000000"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#eab308]"></span>
+<span>JavaScript</span>
+</div>
+</div>
+<!-- Python -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#fef3c7] cursor-pointer" data-cat="languages" data-companions="LangChain, PyTorch, FastAPI" data-desc="Data science pipelines, autonomous AI agents, and high-performance microservices." data-name="Python" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 110 110">
+<linearGradient id="py_grad1" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#387EB8"></stop>
+<stop offset="100%" stop-color="#366994"></stop>
+</linearGradient>
+<linearGradient id="py_grad2" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#FFE873"></stop>
+<stop offset="100%" stop-color="#FFD43B"></stop>
+</linearGradient>
+<path d="M54.5 5.5c-24.1 0-22.6 10.5-22.6 10.5l.1 10.9h23.1v3.3H22.6S9.4 28.7 9.4 53.1c0 24.5 13.2 23.6 13.2 23.6h7.9v-11s-.4-13.2 12.9-13.2h22.3s12.5.2 12.5-12.2V22.4S80.3 5.5 54.5 5.5zm-12.3 6.9a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2z" fill="url(#py_grad1)"></path>
+<path d="M55.5 104.5c24.1 0 22.6-10.5 22.6-10.5l-.1-10.9H54.9v-3.3h32.5s13.2 1.5 13.2-22.9c0-24.5-13.2-23.6-13.2-23.6h-7.9v11s.4 13.2-12.9 13.2H44.3s-12.5-.2-12.5 12.2v17.9s-2.1 16.9 23.7 16.9zm12.3-6.9a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2z" fill="url(#py_grad2)"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#387eb8]"></span>
+<span>Python</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- PHP -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ede9fe] cursor-pointer" data-cat="languages" data-companions="Laravel, MySQL, Composer" data-desc="Modern typed PHP 8.3 with JIT compilation, fibers, and expressive web ecosystems." data-name="PHP" style="opacity: 1; pointer-events: auto;">
+<svg class="w-8 h-8" viewBox="0 0 128 128">
+<ellipse cx="64" cy="64" fill="#777BB4" rx="60" ry="36"></ellipse>
+<path d="M48.2 53.6c-1.8-1.5-4.4-2.3-7.8-2.3H26.3l-8.4 29.8h9.8l2.9-10.3h4.6c4.5 0 8-.9 10.4-2.8 2.4-1.8 3.9-4.7 4.5-8.5.5-2.6.2-4.6-1.9-5.9zm-9.3 6.9c-.3 1.7-1 2.8-2.2 3.5-1.1.7-2.8 1-5 1h-3.4l2.4-8.5h4.1c1.9 0 3.1.4 3.7 1.1.5.7.6 1.7.4 2.9zm37.2-6.9c-1.8-1.5-4.4-2.3-7.8-2.3H54.2l-8.4 29.8h9.8l2.9-10.3h4.6c4.5 0 8-.9 10.4-2.8 2.4-1.8 3.9-4.7 4.5-8.5.5-2.6.2-4.6-1.9-5.9zm-9.3 6.9c-.3 1.7-1 2.8-2.2 3.5-1.1.7-2.8 1-5 1h-3.4l2.4-8.5h4.1c1.9 0 3.1.4 3.7 1.1.5.7.6 1.7.4 2.9zm39.1-9.2h-9.8l-8.4 29.8h9.8l3-10.7h11.2l-3 10.7h9.8l8.4-29.8h-9.8l-3 10.5H97.7l3.3-10.5h-5.1z" fill="#FFFFFF"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#777bb4]"></span>
+<span>PHP</span>
+</div>
+</div>
+<div class="tile-wrapper relative"><div class="squircle-tile tech-tile bg-[#ffedd5] cursor-pointer" data-cat="databases" data-companions="React, Node.js, Google Cloud" data-desc="Realtime document database, serverless backend, and instant client synchronization." data-name="Firebase" style="opacity: 1; pointer-events: auto;"><svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24"><path d="M4.5 17.5L8.5 3l4 7-3.5 6.5-4.5 1z" fill="#FFA000"></path><path d="M19.5 17.5L16 6.5l-3.5 3.5 7 7.5z" fill="#F57C00"></path><path d="M12.5 10l-4-7-4 14.5L12 21l7.5-3.5-7-7.5z" fill="#FFCA28"></path></svg></div><div class="tile-tooltip"><span class="w-2 h-2 rounded-full bg-[#ea580c]"></span><span>Firebase</span></div></div></div>
+<!-- ROW 2 (HTML5 + CSS3 + SQL + Ghost + Docker + Git + GitHub + Ghost) -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+<!-- HTML5 -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffedd5] cursor-pointer" data-cat="languages" data-companions="CSS3, JavaScript, React" data-desc="Semantic DOM architecture, progressive enhancement, and WCAG accessibility standards." data-name="HTML5" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 512 512">
+<path d="M108.4 463.3L64 0h384l-44.4 463.3L256 512l-147.6-48.7z" fill="#E44D26"></path>
+<path d="M256 472.4l120.7-39.7 36.6-384H256v423.7z" fill="#F16529"></path>
+<path d="M256 208.5H162.2l-8.2-92.4H256V44.4H74.3l24.4 273.4H256v-109.3zm0 178.6l-.6.2-70.2-18.9-4.5-50.4H108l8.9 99.8 138.5 38.4.6-.2v-68.9z" fill="#EBEBEB"></path>
+<path d="M256 208.5h93.8l-8.9 99.7-84.9 22.9v69.2l138.5-38.4 1.3-14.7 15.6-174.9 3.6-40.3H256v76.5zm0-164.1v71.7h174.5l3.6-40.3 3.1-31.4H256z" fill="#FFFFFF"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#e44d26]"></span>
+<span>HTML5</span>
+</div>
+</div>
+<!-- CSS3 -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="languages" data-companions="Tailwind CSS, PostCSS" data-desc="Modern CSS Grid, cascade layers, container queries, and GPU-accelerated styling." data-name="CSS3" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 512 512">
+<path d="M108.4 463.3L64 0h384l-44.4 463.3L256 512l-147.6-48.7z" fill="#1572B6"></path>
+<path d="M256 472.4l120.7-39.7 36.6-384H256v423.7z" fill="#33A9DC"></path>
+<path d="M256 208.5H162.2l-8.2-92.4H256V44.4H74.3l24.4 273.4H256v-109.3zm0 178.6l-.6.2-70.2-18.9-4.5-50.4H108l8.9 99.8 138.5 38.4.6-.2v-68.9z" fill="#EBEBEB"></path>
+<path d="M256 208.5h93.8l-8.9 99.7-84.9 22.9v69.2l138.5-38.4 1.3-14.7 15.6-174.9 3.6-40.3H256v76.5zm0-164.1v71.7h174.5l3.6-40.3 3.1-31.4H256z" fill="#FFFFFF"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#1572b6]"></span>
+<span>CSS3</span>
+</div>
+</div>
+<!-- SQL -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="languages" data-companions="PostgreSQL, MySQL, Supabase" data-desc="Declarative relational queries, optimized indexing, window analytical functions." data-name="SQL" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 1.34-9 3v12c0 1.66 4.03 3 9 3s9-1.34 9-3V6c0-1.66-4.03-3-9-3zm0 2c4.12 0 7 1.03 7 1.5S16.12 8 12 8 5 6.97 5 6.5 7.88 5 12 5zm-7 4.14c1.61.94 4.19 1.36 7 1.36s5.39-.42 7-1.36V11c0 .5-.88 1.5-7 1.5S5 11.5 5 11V9.14zM5 14.14c1.61.94 4.19 1.36 7 1.36s5.39-.42 7-1.36V16c0 .5-.88 1.5-7 1.5S5 16.5 5 16v-1.86z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+<span>SQL Database</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- Docker -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="devops" data-companions="Kubernetes, Linux, CI/CD" data-desc="Multi-stage hardened container builds, rootless execution, reproducible environments." data-name="Docker" style="opacity: 1; pointer-events: auto;">
+<svg class="w-8 h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.186.185.186m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.186.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.954 0h2.119a.186.186 0 00.186-.186V6.29a.186.186 0 00-.186-.185H5.145a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m5.884 2.714h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186H8.1a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H5.145a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185M23.76 9.89c-.365-.255-1.127-.375-1.896-.282-.14-.49-.408-.948-.775-1.32-.464-.473-1.077-.733-1.728-.733-.064 0-.129.003-.193.008a4.9 4.9 0 00-1.078-1.574A5.12 5.12 0 0014.28 4.78v-.004c-.03-.004-.06-.008-.09-.011a.187.187 0 00-.112.036l-.008.006a.186.186 0 00-.07.142v6.126H.78a.776.776 0 00-.776.777c0 4.148 2.378 7.373 6.059 8.214a13.344 13.344 0 005.155.086c4.654-.863 8.35-4.484 9.176-8.995.698-.052 2.215-.227 2.894-1.92.123-.306.126-.644.008-.952a1.05 1.05 0 00-.536-.395"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+<span>Docker</span>
+</div>
+</div>
+<!-- Git -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffedd5] cursor-pointer" data-cat="devops" data-companions="GitHub, Bitbucket, Linux" data-desc="Distributed version control, atomic commits, trunk-based deployment branching." data-name="Git" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+<path d="M124.7 57.3L70.7 3.3c-4.4-4.4-11.5-4.4-15.9 0L37.1 21.1l20.4 20.4c4.7-1.6 10.1-.5 13.8 3.2 3.7 3.7 4.8 9.1 3.2 13.8l19.7 19.7c4.7-1.6 10.1-.5 13.8 3.2 5.3 5.3 5.3 13.9 0 19.2-5.3 5.3-13.9 5.3-19.2 0-4.1-4.1-5-10.2-2.7-15.2L70.4 67.7v38.9c1.6 1.1 3 2.7 3.9 4.6 3.1 6.8-.1 14.8-6.9 17.8-6.8 3.1-14.8-.1-17.8-6.9-3.1-6.8.1-14.8 6.9-17.8 2.6-1.2 5.5-1.5 8.2-1V63.9c-2.7.5-5.6.2-8.2-1-3.7-1.7-6.5-4.9-7.8-8.9L28.8 73.9c4.4 4.4 4.4 11.5 0 15.9L3.3 64.3c-4.4-4.4-4.4-11.5 0-15.9L57.3 3.3c4.4-4.4 11.5-4.4 15.9 0l51.5 51.5c4.4 4.4 4.4 11.5 0 15.9l-26.6 26.6-14-14 40.6-26z" fill="#F05032"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#f05032]"></span>
+<span>Git</span>
+</div>
+</div>
+<!-- GitHub -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="devops" data-companions="Git, Docker, Vercel" data-desc="Continuous integration, security vulnerability auditing, package registry." data-name="GitHub" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>GitHub</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<div class="tile-wrapper relative"><div class="squircle-tile tech-tile bg-[#ffe4e6] cursor-pointer" data-cat="databases" data-companions="Node.js, Python, PostgreSQL" data-desc="In-memory high-throughput data store, pub/sub messaging, and distributed caching." data-name="Redis" style="opacity: 1; pointer-events: auto;"><svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 8.5L4.5 7 12 3.5 19.5 7 12 10.5zM2 17l10 5 10-5v-3.5l-10 5-10-5V17zm0-5l10 5 10-5V8.5l-10 5-10-5V12z"></path></svg></div><div class="tile-tooltip"><span class="w-2 h-2 rounded-full bg-[#e11d48]"></span><span>Redis Cache</span></div></div></div>
+<!-- ROW 3 (Gemini + Claude + Groq + Ghost + Vercel + Linux + Bitbucket + Ghost + Bash + Ghost) -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+<!-- Google Gemini -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f3e8ff] cursor-pointer" data-cat="ai" data-companions="Python, LangChain, Google AI Studio" data-desc="Multimodal reasoning, 1M+ token context windows, schema function calls." data-name="Google Gemini" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24">
+<defs>
+<linearGradient id="gemini_sparkle" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#9333EA"></stop>
+<stop offset="50%" stop-color="#3B82F6"></stop>
+<stop offset="100%" stop-color="#EC4899"></stop>
+</linearGradient>
+</defs>
+<path d="M12 0c-.3 6.3-5.7 11.7-12 12 6.3.3 11.7 5.7 12 12 .3-6.3 5.7-11.7 12-12-6.3-.3-11.7-5.7-12-12z" fill="url(#gemini_sparkle)"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span>Google Gemini</span>
+</div>
+</div>
+<!-- Anthropic Claude -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffedd5] cursor-pointer" data-cat="ai" data-companions="Python, Claude Code, Next.js" data-desc="High-precision coding, nuanced synthesis, deep algorithmic agent architectures." data-name="Anthropic Claude" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="#D97706" viewBox="0 0 24 24">
+<path d="M12 2a1.5 1.5 0 0 1 1.5 1.5v6.09l4.3-4.3a1.5 1.5 0 1 1 2.12 2.12l-4.3 4.3h6.09a1.5 1.5 0 1 1 0 3h-6.09l4.3 4.3a1.5 1.5 0 1 1-2.12 2.12l-4.3-4.3v6.09a1.5 1.5 0 1 1-3 0v-6.09l-4.3 4.3a1.5 1.5 0 1 1-2.12-2.12l4.3-4.3H3.5a1.5 1.5 0 1 1 0-3h6.09l-4.3-4.3a1.5 1.5 0 1 1 2.12-2.12l4.3 4.3V3.5A1.5 1.5 0 0 1 12 2z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#d97706]"></span>
+<span>Anthropic Claude</span>
+</div>
+</div>
+<!-- Groq LPU -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffe4e6] cursor-pointer" data-cat="ai" data-companions="Llama, Python, LangChain" data-desc="Ultra-low latency LPU token inference engine powering real-time conversational loops." data-name="Groq LPU" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#e11d48]"></span>
+<span>Groq LPU</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- Vercel -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="devops" data-companions="Next.js, React, Tailwind CSS" data-desc="Serverless edge functions, instant rollback environments, zero-config CI/CD." data-name="Vercel" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2L2 19.5h20L12 2z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>Vercel</span>
+</div>
+</div>
+<!-- Linux Tux -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#fef9c3] cursor-pointer" data-cat="devops" data-companions="Bash, Docker, Git" data-desc="Kernel optimization, systemd process supervision, high-security server hosting." data-name="Linux" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+<path d="M64 4c-16 0-25 15-25 32 0 6 2 12 5 17-5 6-9 14-9 24 0 14 8 26 21 30-3 3-5 7-5 11 0 4 6 6 13 6s13-2 13-6c0-4-2-8-5-11 13-4 21-16 21-30 0-10-4-18-9-24 3-5 5-11 5-17 0-17-9-32-25-32z" fill="#000000"></path>
+<path d="M64 46c-13 0-20 12-20 28 0 17 9 26 20 26s20-9 20-26c0-16-7-28-20-28z" fill="#FFFFFF"></path>
+<ellipse cx="56" cy="32" fill="#FFFFFF" rx="3" ry="4"></ellipse>
+<ellipse cx="72" cy="32" fill="#FFFFFF" rx="3" ry="4"></ellipse>
+<circle cx="56" cy="33" fill="#000000" r="1.5"></circle>
+<circle cx="72" cy="33" fill="#000000" r="1.5"></circle>
+<path d="M59 39c-2 0-7 2-7 4 0 3 6 5 12 5s12-2 12-5c0-2-5-4-7-4h-10z" fill="#FFA000"></path>
+<path d="M39 108c-8 0-15 4-15 8 0 5 12 8 24 8 8 0 11-3 11-6 0-6-10-10-20-10zm50 0c-10 0-20 4-20 10 0 3 3 6 11 6 12 0 24-3 24-8 0-4-7-8-15-8z" fill="#FFC107"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#eab308]"></span>
+<span>Linux Server</span>
+</div>
+</div>
+<!-- Bitbucket -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="devops" data-companions="Git, Jira, Docker" data-desc="Enterprise source repositories, Jira sync, Bitbucket CI/CD pipelines." data-name="Bitbucket" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M2.5 3.5h19l-2.6 15.3c-.2 1-1 1.7-2 1.7H7.1c-1 0-1.8-.7-2-1.7L2.5 3.5zm11.2 10.3h-3.4L9 8.2h6l-1.3 5.6z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+<span>Bitbucket</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- Bash -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="languages" data-companions="Linux, Docker, Git" data-desc="Shell automation, cron jobs, environment setup scripts, infrastructure orchestration." data-name="Bash" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 text-[#334155]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm3 4l4 4-4 4 1.4 1.4 5.4-5.4-5.4-5.4L7 8zm7 9h6v-2h-6v2z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#334155]"></span>
+<span>Bash CLI</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+</div>
+<!-- ROW 4 (Figma + Next.js + React + Ghost + Architecture Core + Ghost + Node.js + PostgreSQL + Supabase + Tailwind CSS + Ghost) -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap relative">
+<!-- Figma -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#fae8ff] cursor-pointer" data-cat="design" data-companions="Tailwind CSS, React, Tokens" data-desc="Production design systems, component token architectures, and interactive prototypes." data-name="Figma" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 38 57">
+<path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"></path>
+<path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"></path>
+<path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"></path>
+<path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"></path>
+<path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#a259ff]"></span>
+<span>Figma</span>
+</div>
+</div>
+<!-- Next.js -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#fce7f3] cursor-pointer" data-cat="frontend" data-companions="React, TypeScript, Vercel" data-desc="React Server Components, edge SSR rendering, route handlers, streaming suspense." data-name="Next.js" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 180 180">
+<circle cx="90" cy="90" fill="#0F172A" r="90"></circle>
+<path d="M149.5 157.5L69.1 54H54v72h12.1V69.4l73.9 95.4c3.3-2.2 6.5-4.6 9.5-7.3z" fill="#FFFFFF"></path>
+<path d="M115 54h12.1v72H115V54z" fill="#FFFFFF"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>Next.js 15</span>
+</div>
+</div>
+<!-- React -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="frontend" data-companions="Next.js, TypeScript, Tailwind CSS" data-desc="Declarative component architecture, Concurrent Mode hooks, virtual DOM efficiency." data-name="React" style="opacity: 1; pointer-events: auto;">
+<svg class="w-8 h-8 text-[#00D8FF]" fill="none" viewBox="-11.5 -10.23 23 20.46">
+<circle cx="0" cy="0" fill="#00D8FF" r="2"></circle>
+<g stroke="#00D8FF" stroke-width="1">
+<ellipse rx="11" ry="4.2"></ellipse>
+<ellipse rx="11" ry="4.2" transform="rotate(60)"></ellipse>
+<ellipse rx="11" ry="4.2" transform="rotate(120)"></ellipse>
+</g>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#00d8ff]"></span>
+<span>React 19</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- ================= CENTRAL HERO CORE TILE ================= -->
+<div class="tile-wrapper relative cursor-pointer" id="central-brand-core">
+<div class="absolute -inset-3 rounded-full bg-gradient-to-r from-[#fed7aa]/50 via-[#fbcfe8]/40 to-[#e9d5ff]/50 blur-xl opacity-80 hover:opacity-100 transition-opacity pointer-events-none"></div>
+<div class="squircle-tile bg-white border border-[#f1f3f7] shadow-[0_8px_24px_rgba(225,29,72,0.12)] relative z-10 hover:scale-105 transition-transform duration-300">
+<div class="relative flex items-center justify-center">
+<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-tr from-[#9f1239] via-[#e11d48] to-[#fb7185] flex items-center justify-center text-white shadow-sm">
+<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+<polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+<line x1="12" x2="12" y1="22.08" y2="12"></line>
+</svg>
+</div>
+</div>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#e11d48]"></span>
+<span>Architecture Core</span>
+</div>
+</div>
+<!-- ================= END CENTRAL HERO CORE TILE ================= -->
+<div class="squircle-tile ghost-tile"></div>
+<!-- Node.js (Authentic Green Hexagon) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="backend" data-companions="Express.js, TypeScript, PostgreSQL" data-desc="V8 event-driven asynchronous microservices, thread pools, and worker clusters." data-name="Node.js" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 256 289">
+<path d="M128 0L249.5 70.1v140.2L128 280.5 6.5 210.3V70.1L128 0z" fill="#339933"></path>
+<path d="M128 21.7l102.3 59.1v118.2L128 258.1 25.7 199V80.8L128 21.7z" fill="#66CC33"></path>
+<path d="M140.7 75.3c0-3.8-3.1-6.9-6.9-6.9h-11.6c-3.8 0-6.9 3.1-6.9 6.9v35.8c0 3.8 3.1 6.9 6.9 6.9h11.6c3.8 0 6.9-3.1 6.9-6.9V75.3zm-6.9 119.8c-18.4 0-33.3-14.9-33.3-33.3V131h20.5v30.8c0 7.1 5.7 12.8 12.8 12.8 7.1 0 12.8-5.7 12.8-12.8V131h20.5v30.8c0 18.4-14.9 33.3-33.3 33.3z" fill="#FFFFFF"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#339933]"></span>
+<span>Node.js</span>
+</div>
+</div>
+<!-- PostgreSQL (Official Slonik Elephant Head) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0e7ff] cursor-pointer" data-cat="databases" data-companions="Supabase, Prisma, Node.js" data-desc="ACID relational schemas, pgvector high-dimensional embeddings, and JSONB documents." data-name="PostgreSQL" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+<path d="M64 8c-28.5 0-51.5 19.3-51.5 43.1 0 14.5 8.6 27.4 22 35.5-.8 3.3-2.6 10.4-8 15.3-1.3 1.2-.4 3.4 1.3 3.4 8.7 0 18.7-4.4 24.3-8.8 3.8.9 7.8 1.4 11.9 1.4 28.5 0 51.5-19.3 51.5-43.1S92.5 8 64 8z" fill="#336791"></path>
+<path d="M63.7 20.3c-21.8 0-39.5 14.8-39.5 33 0 11.1 6.6 21 16.9 27.2-.6 2.5-2 8-6.1 11.7-1 .9-.3 2.6 1 2.6 6.7 0 14.3-3.4 18.6-6.7 2.9.7 6 1.1 9.1 1.1 21.8 0 39.5-14.8 39.5-33s-17.7-32.9-39.5-32.9zm17.6 30.6c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6 6 2.7 6 6zm-35.2 0c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6 6 2.7 6 6z" fill="#FFFFFF" opacity="0.9"></path>
+<circle cx="54.1" cy="50.9" fill="#336791" r="2.5"></circle>
+<circle cx="75.3" cy="50.9" fill="#336791" r="2.5"></circle>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#336791]"></span>
+<span>PostgreSQL</span>
+</div>
+</div>
+<!-- Supabase (Emerald Angular Bolt) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="databases" data-companions="PostgreSQL, Next.js, pgvector" data-desc="Serverless Postgres backend, Row-Level Security, real-time channels &amp; instant vector search." data-name="Supabase" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 109 113">
+<path d="M63.7 110.3c-2.3 3.1-7.4 1.5-7.4-2.4V68.2H10.1c-4.4 0-6.9-5-4.3-8.6L55.4 2.7c2.3-3.1 7.4-1.5 7.4 2.4v39.7h46.2c4.4 0 6.9 5 4.3 8.6L63.7 110.3z" fill="#3ECF8E"></path>
+<path d="M63.7 110.3c-2.3 3.1-7.4 1.5-7.4-2.4V68.2H10.1c-4.4 0-6.9-5-4.3-8.6L55.4 2.7c2.3-3.1 7.4-1.5 7.4 2.4v39.7h46.2c4.4 0 6.9 5 4.3 8.6L63.7 110.3z" fill="url(#supa_grad)" opacity="0.2"></path>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="supa_grad" x1="54.5" x2="54.5" y1="2.7" y2="110.3">
+<stop stop-color="#249361"></stop>
+<stop offset="1" stop-color="#3ECF8E"></stop>
+</linearGradient>
+</defs>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#3ecf8e]"></span>
+<span>Supabase</span>
+</div>
+</div>
+<!-- Tailwind CSS (Flowing Waves) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="frontend" data-companions="React, Next.js, Shadcn UI" data-desc="Utility-first design tokens, arbitrary values, and lightning zero-runtime CSS bundle." data-name="Tailwind CSS" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#06B6D4]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C13.7 10.6 15 12 18 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C16.3 6.2 15 4.8 12 4.8zM6 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C7.7 17.8 9 19.2 12 19.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C10.3 13.4 9 12 6 12z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#06b6d4]"></span>
+<span>Tailwind CSS</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+</div>
+<!-- ROW 5 (React Native + Expo + Vite + Ghost + Express.js + Laravel + Ghost + MySQL + Prisma + pgvector) -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+<!-- React Native -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="frontend" data-companions="Expo, TypeScript, React" data-desc="Cross-platform native mobile iOS and Android apps powered by shared declarative logic." data-name="React Native" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+<span>React Native</span>
+</div>
+</div>
+<!-- Expo -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="frontend" data-companions="React Native, TypeScript" data-desc="Universal native development platform and streamlined EAS mobile build pipelines." data-name="Expo" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M2.5 17.5L12 3l9.5 14.5H16L12 8.5l-4 9H2.5z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>Expo</span>
+</div>
+</div>
+<!-- Vite -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ede9fe] cursor-pointer" data-cat="frontend" data-companions="React, TypeScript, Tailwind" data-desc="Instant ES module HMR bundler, Rollup tree-shaking, and near-instant local dev server." data-name="Vite" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 128 128">
+<path d="M120.7 18.6L67.1 118.8c-1.3 2.4-4.8 2.4-6.1 0L7.3 18.6c-1.5-2.8.9-6.1 4-5.6l52.7 8.8 52.7-8.8c3.1-.5 5.5 2.8 4 5.6z" fill="url(#vite_grad1)"></path>
+<path d="M74.8 14.9L36.2 59.4h22.6l-10.2 45.3 43.2-57.1H70.7l4.1-32.6z" fill="url(#vite_grad2)"></path>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="vite_grad1" x1="7.3" x2="120.7" y1="13" y2="120">
+<stop stop-color="#41D1FF"></stop>
+<stop offset="1" stop-color="#BD34FE"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="vite_grad2" x1="36" x2="92" y1="14" y2="104">
+<stop stop-color="#FFEA83"></stop>
+<stop offset="1" stop-color="#FFDD35"></stop>
+</linearGradient>
+</defs>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#bd34fe]"></span>
+<span>Vite</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- Express.js -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="backend" data-companions="Node.js, PostgreSQL, TypeScript" data-desc="Minimalist, flexible routing middleware for high-concurrency microservices and APIs." data-name="Express.js" style="opacity: 1; pointer-events: auto;">
+<span class="font-bold text-lg text-[#0f172a] tracking-tight">ex</span>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>Express.js</span>
+</div>
+</div>
+<!-- Laravel -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffe4e6] cursor-pointer" data-cat="backend" data-companions="PHP, MySQL, Redis" data-desc="Eloquent ORM, robust queues, events, and expressive full-stack PHP architecture." data-name="Laravel" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#FF2D20]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2L2 7.5v9L12 22l10-5.5v-9L12 2zm0 3.3l7 3.8-3 1.7-7-3.8 3-1.7zm-8 4.7l7 3.8v7.2L4 17.3v-7.3zm9 11v-7.2l7-3.8v7.3L13 21z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#ff2d20]"></span>
+<span>Laravel 11</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- MySQL (Official Dolphin / Blue Oval) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="databases" data-companions="PHP, Laravel, Node.js" data-desc="Battle-tested InnoDB transactional relational storage engine with robust clustering." data-name="MySQL" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+<path d="M64 12c-28.7 0-52 23.3-52 52s23.3 52 52 52 52-23.3 52-52-23.3-52-52-52zm-5.7 80.3c-2.3 0-4.6-.3-6.8-1-1.7-.5-3.3-1.3-4.8-2.2l-2.4 4.7c2.3 1.4 4.8 2.4 7.4 3.1 2.8.7 5.7 1 8.6 1 4.5 0 8.5-.9 12-2.7 3.4-1.8 6.1-4.4 8-7.7 1.9-3.3 2.8-7.2 2.8-11.6 0-3.3-.6-6.3-1.9-9-1.3-2.7-3.1-4.9-5.4-6.8-2.3-1.8-5-3.2-8.2-4.2l-4.5-1.4c-2.8-.9-4.8-1.9-6-3-1.2-1.1-1.8-2.5-1.8-4.3 0-1.8.7-3.3 2.1-4.4 1.4-1.1 3.4-1.7 5.9-1.7 2 0 4 .3 6 .8 2 .6 3.8 1.4 5.3 2.5l2.4-4.8c-2-1.3-4.2-2.3-6.6-3-2.4-.7-4.9-1-7.4-1-4.3 0-8.1.9-11.3 2.6-3.2 1.7-5.7 4.2-7.5 7.4-1.8 3.1-2.7 6.8-2.7 11 0 3.2.6 6.1 1.9 8.7 1.3 2.6 3.1 4.8 5.4 6.6 2.3 1.8 5.1 3.2 8.4 4.2l4.7 1.5c2.9.9 5 1.9 6.2 3.1 1.2 1.2 1.8 2.7 1.8 4.6 0 2-.8 3.6-2.3 4.9-1.4 1.3-3.6 1.9-6.3 1.9z" fill="#00758F"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#00758f]"></span>
+<span>MySQL</span>
+</div>
+</div>
+<!-- Prisma (Prism Triangle) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ede9fe] cursor-pointer" data-cat="databases" data-companions="PostgreSQL, Next.js, TypeScript" data-desc="Next-generation type-safe ORM for PostgreSQL and MySQL with declarative migrations." data-name="Prisma" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#2D3748]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M18.8 19.3L12.7 2.6c-.3-.7-1.3-.7-1.5 0L4.3 19.3c-.3.7.2 1.5 1 1.5h12.5c.8 0 1.3-.8 1-1.5zM12 6.3l4.3 11.7H7.7L12 6.3z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#2d3748]"></span>
+<span>Prisma ORM</span>
+</div>
+</div>
+<!-- pgvector -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="databases" data-companions="PostgreSQL, LangChain, Supabase" data-desc="Vector similarity embeddings index inside PostgreSQL for enterprise semantic RAG." data-name="pgvector" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 text-[#10b981]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<circle cx="6" cy="18" fill="#10b981" r="3"></circle>
+<circle cx="18" cy="6" fill="#10b981" r="3"></circle>
+<line x1="8.5" x2="15.5" y1="15.5" y2="8.5"></line>
+<path d="M11 7h5v5"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+<span>pgvector</span>
+</div>
+</div>
+</div>
+<!-- ROW 6 (n8n + Zapier + Make + Slack + Ghost + Gmail + Google Drive + Google Calendar + Ghost + Telegram) -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+<!-- n8n (Official Nodes Logo) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffedd5] cursor-pointer" data-cat="automation" data-companions="Webhooks, OpenAI, PostgreSQL" data-desc="Fair-code workflow automation orchestrating custom AI agents, webhooks, and SaaS tools." data-name="n8n" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+<path d="M26 44a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm76-26a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 54a18 18 0 1 0 0 36 18 18 0 0 0 0-36z" fill="#EA580C"></path>
+<path d="M39 56l48-20m-48 30l48 20" stroke="#EA580C" stroke-linecap="round" stroke-width="8"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#ea580c]"></span>
+<span>n8n Automation</span>
+</div>
+</div>
+<!-- Zapier -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffedd5] cursor-pointer" data-cat="automation" data-companions="Slack, Gmail, Webhooks" data-desc="No-code enterprise event bus connecting 6,000+ app ecosystems seamlessly." data-name="Zapier" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#FF4F00]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M13.5 3h-3v7.5H3v3h7.5V21h3v-7.5H21v-3h-7.5V3z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#ff4f00]"></span>
+<span>Zapier</span>
+</div>
+</div>
+<!-- Make (Integromat) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f3e8ff] cursor-pointer" data-cat="automation" data-companions="Airtable, REST API, Webhooks" data-desc="Visual scenario builder with granular data routing, error handlers, and iterative loops." data-name="Make" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#9333EA]" fill="currentColor" viewBox="0 0 24 24">
+<circle cx="7" cy="12" fill="none" r="4" stroke="#9333EA" stroke-width="2.5"></circle>
+<circle cx="17" cy="12" fill="none" r="4" stroke="#9333EA" stroke-width="2.5"></circle>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#9333ea]"></span>
+<span>Make</span>
+</div>
+</div>
+<!-- Slack (Official 4-color Hashtag) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#fef9c3] cursor-pointer" data-cat="automation" data-companions="n8n, Node.js, Webhooks" data-desc="Interactive slash commands, conversational bots, Block Kit, and incident management." data-name="Slack API" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 128 128">
+<path d="M29.5 78.5a13 13 0 1 1-13-13h13v13zm6.5 0a13 13 0 0 1 26 0v32.5a13 13 0 1 1-26 0V78.5z" fill="#E01E5A"></path>
+<path d="M49.5 29.5a13 13 0 1 1 13-13v13h-13zm0 6.5a13 13 0 0 1 0 26H17a13 13 0 1 1 0-26h32.5z" fill="#36C5F0"></path>
+<path d="M98.5 49.5a13 13 0 1 1 13 13h-13v-13zm-6.5 0a13 13 0 0 1-26 0V17a13 13 0 1 1 26 0v32.5z" fill="#2EB67D"></path>
+<path d="M78.5 98.5a13 13 0 1 1-13 13v-13h13zm0-6.5a13 13 0 0 1 0-26H111a13 13 0 1 1 0 26H78.5z" fill="#ECB22E"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#2eb67d]"></span>
+<span>Slack</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- Gmail -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffe4e6] cursor-pointer" data-cat="automation" data-companions="Google Workspace, n8n" data-desc="Automated mail dispatch, transactional inbox parsing, OAuth authentication workflows." data-name="Gmail API" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24">
+<path d="M2 6l10 7 10-7v12H2V6z" fill="#EA4335"></path>
+<path d="M22 6L12 13 2 6h20z" fill="#C5221F"></path>
+<path d="M2 6v12h4V9l6 4 6-4v9h4V6L12 13 2 6z" fill="#FFFFFF" opacity="0.35"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#ea4335]"></span>
+<span>Gmail API</span>
+</div>
+</div>
+<!-- Google Drive -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="automation" data-companions="Google Workspace, Python" data-desc="Cloud asset synchronization, folder permissions, and document ingestion pipelines." data-name="Google Drive" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24">
+<path d="M8 20.5l-6-10.5 4.5-8h7l-5.5 10.5H8z" fill="#0066DA"></path>
+<path d="M13.5 2h7l-4.5 8h-7l4.5-8z" fill="#FFBA00"></path>
+<path d="M22 18H8l2.5-4.5h11.5L22 18z" fill="#00AC47"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#00ac47]"></span>
+<span>Google Drive</span>
+</div>
+</div>
+<!-- Google Calendar -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="automation" data-companions="Google Workspace, n8n" data-desc="Automated booking synchronization, time slot conflict management, and calendar webhooks." data-name="Google Calendar" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#1a73e8]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"></path>
+<text fill="#1a73e8" font-size="6.5" font-weight="bold" x="8.5" y="16.5">31</text>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#1a73e8]"></span>
+<span>Google Calendar</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- Telegram -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="automation" data-companions="n8n, Python, Node.js" data-desc="High-speed bot APIs, real-time alert broadcasts, channels, and instant webhooks." data-name="Telegram" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+<span>Telegram</span>
+</div>
+</div>
+</div>
+<!-- ROW 7 (Playwright + Selenium + Postman + Ghost + Shadcn UI + Radix UI + Cursor + Photoshop) -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+<!-- Playwright -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="testing" data-companions="TypeScript, CI/CD, React" data-desc="Multi-browser end-to-end test automation, tracing, and video session recording." data-name="Playwright" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 text-[#16a34a]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<circle cx="8" cy="12" r="5" stroke="#16a34a"></circle>
+<circle cx="16" cy="12" r="5" stroke="#e11d48"></circle>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#16a34a]"></span>
+<span>Playwright</span>
+</div>
+</div>
+<!-- Selenium -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="testing" data-companions="Python, Java, Docker" data-desc="Distributed browser grid automated regression suites and cross-device testing." data-name="Selenium" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 text-[#059669]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M3 4h18v16H3V4zm3 3v10h12V7H6zm2 2h8v2H8V9zm0 4h5v2H8v-2z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#059669]"></span>
+<span>Selenium</span>
+</div>
+</div>
+<!-- Postman (Astronaut Spaceman) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#ffedd5] cursor-pointer" data-cat="testing" data-companions="REST, GraphQL, Docker" data-desc="API contract mock servers, automated testing suites, and team workspaces." data-name="Postman" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 128 128">
+<circle cx="64" cy="64" fill="#FF6C37" r="54"></circle>
+<circle cx="64" cy="44" fill="#FFFFFF" r="16"></circle>
+<path d="M44 88c0-11 9-20 20-20s20 9 20 20v6H44v-6z" fill="#FFFFFF"></path>
+<circle cx="64" cy="44" fill="#0F172A" r="10"></circle>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#ff6c37]"></span>
+<span>Postman</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+<!-- Shadcn UI -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="frontend" data-companions="Radix UI, Tailwind CSS, React" data-desc="Accessible, beautifully styled headless copy-paste UI component primitives." data-name="Shadcn UI" style="opacity: 1; pointer-events: auto;">
+<svg class="w-6 h-6 text-[#0f172a]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<line x1="4" x2="20" y1="20" y2="4"></line>
+<line x1="4" x2="12" y1="12" y2="4"></line>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>Shadcn UI</span>
+</div>
+</div>
+<!-- Radix UI -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="frontend" data-companions="Shadcn UI, React, Tailwind" data-desc="Unstyled, accessible UI primitives conforming strictly to WAI-ARIA guidelines." data-name="Radix UI" style="opacity: 1; pointer-events: auto;">
+<svg class="w-6 h-6 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+<circle cx="6" cy="12" r="3"></circle>
+<path d="M11 6h7a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-7V6z"></path>
+<path d="M11 12h7a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-7v-6z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>Radix UI</span>
+</div>
+</div>
+<!-- Cursor (Official 3D Isometric Cube/Arrow) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="design" data-companions="TypeScript, Claude, Git" data-desc="AI-first code editor paired with Claude 3.5 Sonnet for rapid architectural delivery." data-name="Cursor" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#0f172a]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M13.6 21.9l-3.3-6.6-4.6 4.6V2.5l14 14h-6.1z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>Cursor</span>
+</div>
+</div>
+<!-- Adobe Photoshop (Official Ps Squircle) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="design" data-companions="Figma, UI Design" data-desc="High-fidelity raster asset manipulation, color grading, and texture pipelines." data-name="Adobe Photoshop" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 rounded-md shadow-sm" viewBox="0 0 24 24">
+<rect fill="#001e36" height="24" rx="4" width="24"></rect>
+<text fill="#31a8ff" font-family="sans-serif" font-size="11" font-weight="bold" x="5" y="16.5">Ps</text>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+<span>Photoshop</span>
+</div>
+</div>
+</div>
+<!-- ROW 8 (LangChain + Llama + Resend + Django REST + ClickUp + Ghost) -->
+<div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+<!-- LangChain -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="ai" data-companions="Python, Claude, pgvector" data-desc="Autonomous agent chains, memory stores, tool usage schemas, and enterprise RAG." data-name="LangChain" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#16a34a]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<circle cx="8" cy="12" r="4" stroke="#16a34a"></circle>
+<circle cx="16" cy="12" r="4" stroke="#16a34a"></circle>
+<line stroke="#16a34a" x1="8" x2="16" y1="12" y2="12"></line>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#16a34a]"></span>
+<span>LangChain</span>
+</div>
+</div>
+<!-- Meta Llama -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="ai" data-companions="Groq, Python, LangChain" data-desc="Open-weights foundational LLM fine-tuned for on-premise zero-leakage inference." data-name="Meta Llama" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5l-4-2.5 4-2.5v5zm3-6l-7 4.5V9l7-4.5v6z"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+<span>Meta Llama 3</span>
+</div>
+</div>
+<!-- Resend (Developer Email) -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#f1f5f9] cursor-pointer" data-cat="automation" data-companions="React, Next.js, Node.js" data-desc="Developer-first email delivery infrastructure built on React Email templates." data-name="Resend" style="opacity: 1; pointer-events: auto;">
+<span class="font-extrabold text-lg text-[#0f172a] tracking-tight">R</span>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#0f172a]"></span>
+<span>Resend</span>
+</div>
+</div>
+<!-- Django REST -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="backend" data-companions="Python, PostgreSQL, Redis" data-desc="Robust Python web API framework with powerful serializers and built-in auth." data-name="Django REST" style="opacity: 1; pointer-events: auto;">
+<span class="font-bold text-sm text-[#065f46] tracking-tighter">dj</span>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#065f46]"></span>
+<span>Django REST</span>
+</div>
+</div>
+<!-- ClickUp -->
+<div class="tile-wrapper relative">
+<div class="squircle-tile tech-tile bg-[#fae8ff] cursor-pointer" data-cat="automation" data-companions="Slack, GitHub, n8n" data-desc="Bi-directional project synchronization, task webhooks, and sprint automation." data-name="ClickUp" style="opacity: 1; pointer-events: auto;">
+<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24">
+<path d="M4 17.5L6.5 15c3.2 3 7.8 3 11 0l2.5 2.5c-4.5 4.5-11.5 4.5-16 0z" fill="#7B68EE"></path>
+<path d="M12 4.5l-6 5.5 2 2 4-3.5 4 3.5 2-2-6-5.5z" fill="#FF007F"></path>
+</svg>
+</div>
+<div class="tile-tooltip">
+<span class="w-2 h-2 rounded-full bg-[#7b68ee]"></span>
+<span>ClickUp</span>
+</div>
+</div>
+<div class="squircle-tile ghost-tile"></div>
+</div><div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap"><div class="squircle-tile ghost-tile"></div><div class="tile-wrapper relative"><div class="squircle-tile tech-tile bg-[#dcfce7] cursor-pointer" data-cat="ai" data-companions="Python, Next.js, LangChain" data-desc="GPT-4o reasoning models, function calling schemas, and scalable developer APIs." data-name="OpenAI" style="opacity: 1; pointer-events: auto;"><svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#10b981]" fill="currentColor" viewBox="0 0 24 24"><path d="M22.28 9.37a5.99 5.99 0 0 0-.52-4.94 6.07 6.07 0 0 0-6.57-2.8 6.02 6.02 0 0 0-4.63-2.13A6.06 6.06 0 0 0 4.67 3.6 6.06 6.06 0 0 0 .9 7.6a6.02 6.02 0 0 0 1.25 6.64 6 6 0 0 0 .52 4.93 6.08 6.08 0 0 0 6.57 2.81 6.04 6.04 0 0 0 4.64 2.13c2.72 0 5.09-1.8 5.89-4.39a6.06 6.06 0 0 0 3.77-4.01 6.02 6.02 0 0 0-1.26-6.64zM12 21.6a4.54 4.54 0 0 1-2.9-1.04l.15-.09 4.8-2.77a.78.78 0 0 0 .39-.68v-6.76l2.03 1.17v5.63a4.57 4.57 0 0 1-4.47 4.54zm-8.23-4.2a4.53 4.53 0 0 1-.55-3.03l.15.09 4.8 2.77c.24.14.54.14.78 0l5.86-3.38v2.34l-4.88 2.82a4.56 4.56 0 0 1-6.16-1.61zm-1.1-9.98a4.54 4.54 0 0 1 2.35-2l-.01.17v5.54a.78.78 0 0 0 .39.68l5.86 3.38-2.03 1.18-4.88-2.82a4.56 4.56 0 0 1-1.68-6.13zm15.65 3.3l-5.86-3.38 2.03-1.17 4.88 2.82a4.56 4.56 0 0 1 1.68 6.13 4.54 4.54 0 0 1-2.34 2.01v-5.73a.78.78 0 0 0-.39-.68zm2.08 7.3a4.53 4.53 0 0 1 .55 3.03l-.15-.09-4.8-2.77a.78.78 0 0 0-.78 0l-5.86 3.38v-2.34l4.88-2.82a4.56 4.56 0 0 1 6.16 1.61zM8.33 13.9L6.3 12.72v-5.63a4.57 4.57 0 0 1 7.37-3.5l-.15.09-4.8 2.77a.78.78 0 0 0-.39.68v6.77zm1.17-2.4l2.5-1.44 2.5 1.44v2.89l-2.5 1.44-2.5-1.44v-2.89z"></path></svg></div><div class="tile-tooltip"><span class="w-2 h-2 rounded-full bg-[#10b981]"></span><span>OpenAI</span></div></div><div class="tile-wrapper relative"><div class="squircle-tile tech-tile bg-[#fae8ff] cursor-pointer" data-cat="backend" data-companions="React, TypeScript, Apollo" data-desc="Declarative typed data query language and federated microservice API graphs." data-name="GraphQL" style="opacity: 1; pointer-events: auto;"><svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 0-2 2c0 .26.05.5.14.72L5.8 7.74a2 2 0 0 0-1.8-.74 2 2 0 0 0-2 2c0 .88.58 1.63 1.38 1.89l-.36 6.22a2 2 0 0 0-.02.39 2 2 0 0 0 2 2c.88 0 1.63-.58 1.89-1.38l6.22.36c.12.78.79 1.38 1.61 1.38s1.49-.6 1.61-1.38l6.22-.36a2 2 0 0 0 1.89 1.38 2 2 0 0 0 2-2c0-.13-.01-.26-.03-.39l-.36-6.22a2 2 0 0 0 1.38-1.89 2 2 0 0 0-2-2 2 2 0 0 0-1.8.74l-4.34-3.02c.09-.22.14-.46.14-.72a2 2 0 0 0-2-2zm0 2.5a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm-7 5a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm14 0a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm-12.8 8a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zm11.6 0a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1z"></path></svg></div><div class="tile-tooltip"><span class="w-2 h-2 rounded-full bg-[#bd34fe]"></span><span>GraphQL</span></div></div><div class="tile-wrapper relative"><div class="squircle-tile tech-tile bg-[#e0f2fe] cursor-pointer" data-cat="devops" data-companions="Docker, Helm, Linux" data-desc="Automated container deployment, resilient auto-scaling, and pod orchestration." data-name="Kubernetes" style="opacity: 1; pointer-events: auto;"><svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L3.5 7v10L12 22l8.5-5V7L12 2zm0 2.2l6.8 4v8L12 20.2 5.2 16.2v-8L12 4.2zm-.9 2.8v2.3h1.8V7h-1.8zm-3.6 2.5l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zm7.2 0l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-4.5 4.5l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zm9 0l1.3 1.3 1.3-1.3-1.3-1.3-1.3 1.3zM11.1 15v2h1.8v-2h-1.8z"></path></svg></div><div class="tile-tooltip"><span class="w-2 h-2 rounded-full bg-[#0284c7]"></span><span>Kubernetes</span></div></div><div class="squircle-tile ghost-tile"></div></div></div>
+<!-- ================= CATEGORY FILTER PILLS ================= -->
+<!-- Placed directly ABOVE the Integrate Technologies button, centered horizontally -->
+<div class="mt-8 mb-6 z-20 w-full max-w-5xl mx-auto flex items-center justify-center flex-wrap gap-2 sm:gap-2.5 px-2">
+<!-- 1. All Technologies -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm active" data-category="all" type="button">
+<span class="material-symbols-outlined text-[15px]">apps</span>
+<span>All Technologies</span>
+</button>
+<!-- 2. Programming Languages -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="languages" type="button">
+<span class="material-symbols-outlined text-[15px]">code</span>
+<span>Languages</span>
+</button>
+<!-- 3. Frontend Frameworks & Libraries -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="frontend" type="button">
+<span class="material-symbols-outlined text-[15px]">view_quilt</span>
+<span>Frontend</span>
+</button>
+<!-- 4. Backend Frameworks & Runtime -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="backend" type="button">
+<span class="material-symbols-outlined text-[15px]">terminal</span>
+<span>Backend &amp; Runtime</span>
+</button>
+<!-- 5. Databases & ORM -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="databases" type="button">
+<span class="material-symbols-outlined text-[15px]">database</span>
+<span>Databases &amp; ORM</span>
+</button>
+<!-- 6. AI & Machine Learning -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="ai" type="button">
+<span class="material-symbols-outlined text-[15px]">psychology</span>
+<span>AI &amp; Machine Learning</span>
+</button>
+<!-- 7. Automation & Integrations -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="automation" type="button">
+<span class="material-symbols-outlined text-[15px]">bolt</span>
+<span>Automation &amp; Integrations</span>
+</button>
+<!-- 8. Testing Tools -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="testing" type="button">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>Testing Tools</span>
+</button>
+<!-- 9. DevOps & Deployment -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="devops" type="button">
+<span class="material-symbols-outlined text-[15px]">cloud_sync</span>
+<span>DevOps &amp; Deployment</span>
+</button>
+<!-- 10. Design & Development Tools -->
+<button class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] cursor-pointer shadow-sm" data-category="design" type="button">
+<span class="material-symbols-outlined text-[15px]">design_services</span>
+<span>Design &amp; Dev Tools</span>
+</button>
+</div>
+<!-- Bottom Dark Forest Green Rounded Pill Button -->
+
+</div>
+</div>
+</section>
+<!-- Interactive Detail Modal / Flyout Drawer for Inspected Tech -->
+<section class="relative w-full py-12 sm:py-16 bg-white overflow-hidden border-t border-[#f1f3f7] select-none" id="testimonials-section"><div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#e0f2fe]/40 blur-[120px] pointer-events-none"></div><div class="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-[#f3e8ff]/35 blur-[130px] pointer-events-none"></div><div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col items-center"><div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10"><div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f8fafc] border border-[#e2e8f0] text-on-surface-variant font-label-caps text-[11px] uppercase tracking-wider mb-3 shadow-sm"><svg class="w-3.5 h-3.5 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"></path></svg><span>FEATURED REVIEWS &amp; KIND WORDS</span><svg class="w-3.5 h-3.5 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"></path></svg></div><h2 class="font-headline-md text-2xl sm:text-3xl lg:text-4xl text-[#0f172a] font-bold tracking-tight">Kind Words From People I've Worked With</h2><p class="font-body-md text-[#64748b] text-xs sm:text-sm md:text-base leading-relaxed mt-2 w-full text-center whitespace-nowrap">Real feedback from the people and teams I've collaborated with to bring digital solutions to life.</p></div><div class="relative w-full max-w-4xl mx-auto h-[440px] flex items-center justify-center" id="testimonial-stage"><div class="testimonial-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[390px] h-[370px] bg-white rounded-3xl p-8 border border-slate-200/80 shadow-[0_22px_45px_-12px_rgba(0,0,0,0.14)] z-30 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer" data-index="0" style="z-index: 30;"><div class="flex items-center justify-between"><span class="text-6xl sm:text-6xl leading-none font-serif text-[#0f172a] font-black select-none opacity-90 block -mb-2">“</span></div><p class="font-body-md text-[#334155] text-sm sm:text-[15px] leading-relaxed italic my-auto">Thank you po we were able to defend our capstone project, kuya Bryant. The Kiosk works as intended and all the external components that is connected through bluetooth is working as well.</p><div class="pt-4 border-t border-[#f1f3f7] flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#3178c6] to-[#0284c7] text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">GB</div><div class="flex flex-col text-left"><span class="font-headline-sm text-sm font-bold text-on-surface leading-tight">Gelo Bernardo</span><span class="text-xs text-[#64748b] font-medium leading-tight mt-0.5">HSO-TAP · IoT Integration &amp; Kiosk Development</span></div></div></div></div><div class="testimonial-card absolute top-1/2 left-[calc(50%+130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white rounded-3xl p-8 border border-slate-200/70 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.08)] z-10 rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer" data-index="1" style="z-index: 10;"><div class="flex items-center justify-between"><span class="text-6xl sm:text-6xl leading-none font-serif text-[#0f172a] font-black select-none opacity-90 block -mb-2">“</span></div><p class="font-body-md text-[#334155] text-sm sm:text-[15px] leading-relaxed italic my-auto">Defended! Thank You!</p><div class="pt-4 border-t border-[#f1f3f7] flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#881337] to-[#e11d48] text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">RS</div><div class="flex flex-col text-left"><span class="font-headline-sm text-sm font-bold text-on-surface leading-tight">Riggie Dolor Serva</span><span class="text-xs text-[#64748b] font-medium leading-tight mt-0.5">GrainRise</span></div></div></div></div><div class="testimonial-card absolute top-1/2 left-[calc(50%-130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white rounded-3xl p-8 border border-slate-200/70 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.08)] z-10 -rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer" data-index="2" style="z-index: 10;"><div class="flex items-center justify-between"><span class="text-6xl sm:text-6xl leading-none font-serif text-[#0f172a] font-black select-none opacity-90 block -mb-2">“</span></div><p class="font-body-md text-[#334155] text-sm sm:text-[15px] leading-relaxed italic my-auto">Thank you, Bryant Iverson, this looks good and exciting!</p><div class="pt-4 border-t border-[#f1f3f7] flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#059669] to-[#10b981] text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">WG</div><div class="flex flex-col text-left"><span class="font-headline-sm text-sm font-bold text-on-surface leading-tight">WTA Group of Companies</span><span class="text-xs text-[#64748b] font-medium leading-tight mt-0.5">AgoraMart (Mobile App)</span></div></div></div></div></div><div class="mt-4 flex items-center justify-center gap-5 z-20 relative"><button aria-label="Previous testimonial" class="w-10 h-10 rounded-full bg-white border border-[#cbd5e1] text-on-surface hover:bg-[#f8fafc] flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer" id="testimonial-prev-btn" type="button"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button><div class="flex items-center gap-2" id="testimonial-dots"><button aria-label="Go to slide 1" class="test-dot w-7 h-2 rounded-full bg-[#0f172a] transition-all duration-300 cursor-pointer" data-index="0" type="button"></button><button aria-label="Go to slide 2" class="test-dot w-2 h-2 rounded-full bg-neutral-300 hover:bg-neutral-400 transition-all duration-300 cursor-pointer" data-index="1" type="button"></button><button aria-label="Go to slide 3" class="test-dot w-2 h-2 rounded-full bg-neutral-300 hover:bg-neutral-400 transition-all duration-300 cursor-pointer" data-index="2" type="button"></button></div><button aria-label="Next testimonial" class="w-10 h-10 rounded-full bg-[#0f172a] text-white hover:bg-neutral-800 flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer" id="testimonial-next-btn" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div><script>(function(){const cards=Array.from(document.querySelectorAll('.testimonial-card'));const dots=Array.from(document.querySelectorAll('#testimonial-dots .test-dot'));const prevBtn=document.getElementById('testimonial-prev-btn');const nextBtn=document.getElementById('testimonial-next-btn');let current=0;const total=3;function updateCards(){cards.forEach((card,idx)=>{let diff=(idx-current)%total;if(diff<0)diff+=total;if(diff===0){card.className='testimonial-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[390px] h-[370px] bg-white rounded-3xl p-8 border border-slate-200/80 shadow-[0_22px_45px_-12px_rgba(0,0,0,0.14)] z-30 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer';card.style.zIndex='30';}else if(diff===1){card.className='testimonial-card absolute top-1/2 left-[calc(50%+130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white rounded-3xl p-8 border border-slate-200/70 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.08)] z-10 rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer';card.style.zIndex='10';}else{card.className='testimonial-card absolute top-1/2 left-[calc(50%-130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white rounded-3xl p-8 border border-slate-200/70 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.08)] z-10 -rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer';card.style.zIndex='10';}});dots.forEach((dot,idx)=>{if(idx===current){dot.className='test-dot w-7 h-2 rounded-full bg-[#0f172a] transition-all duration-300 cursor-pointer';}else{dot.className='test-dot w-2 h-2 rounded-full bg-neutral-300 hover:bg-neutral-400 transition-all duration-300 cursor-pointer';}});}if(prevBtn)prevBtn.addEventListener('click',()=>{current=(current-1+total)%total;updateCards();});if(nextBtn)nextBtn.addEventListener('click',()=>{current=(current+1)%total;updateCards();});dots.forEach((dot,i)=>{dot.addEventListener('click',()=>{current=i;updateCards();});});cards.forEach((card,i)=>{card.addEventListener('click',()=>{if(current!==i){current=i;updateCards();}});});updateCards();})();</script></section><div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/30 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="tech-detail-modal">
+<div class="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#edf2f7] transform scale-95 transition-transform duration-300" id="tech-modal-card">
+<!-- Close button -->
+<button class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#f8fafc] hover:bg-[#edf2f7] flex items-center justify-center text-[#64748b] hover:text-on-surface transition-colors" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<!-- Modal Header Content -->
+<div class="flex items-center gap-4 mb-5">
+<div class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm" id="modal-icon-container"></div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-xl font-bold text-on-surface" id="modal-tech-title">Tech Name</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-[#f1f5f9] text-[#475569] font-label-caps text-[10px] uppercase tracking-wider" id="modal-tech-category">Category</span>
+</div>
+<span class="text-xs text-[#0284c7] font-medium">Production Architecture Ready</span>
+</div>
+</div>
+<!-- Description Block -->
+<div class="mb-6">
+<span class="font-label-caps text-[11px] text-[#94a3b8] uppercase tracking-wider block mb-1.5">Production Capabilities</span>
+<p class="font-body-md text-sm text-[#475569] leading-relaxed" id="modal-tech-desc">
+            Detailed production context goes here.
+          </p>
+</div>
+<!-- Companion Technologies -->
+<div class="pt-4 border-t border-[#edf2f7] flex items-center justify-between gap-4">
+<div>
+<span class="font-label-caps text-[11px] text-[#94a3b8] uppercase tracking-wider block mb-1">Commonly Paired With</span>
+<span class="text-xs text-on-surface font-semibold" id="modal-tech-companions">PostgreSQL, Docker</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-medium hover:bg-neutral-800 transition-colors shrink-0" id="modal-view-projects-btn" type="button">
+<span>Connect</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Filter & Interaction Controller Script -->
+<script>
+      (function() {
+        const searchInput = document.getElementById('tech-search-input');
+        const tiles = Array.from(document.querySelectorAll('.tech-tile'));
+        const categoryPills = Array.from(document.querySelectorAll('.category-pill'));
+
+        // Modal elements
+        const modal = document.getElementById('tech-detail-modal');
+        const modalCard = document.getElementById('tech-modal-card');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalIconContainer = document.getElementById('modal-icon-container');
+        const modalTitle = document.getElementById('modal-tech-title');
+        const modalCat = document.getElementById('modal-tech-category');
+        const modalDesc = document.getElementById('modal-tech-desc');
+        const modalCompanions = document.getElementById('modal-tech-companions');
+        const centralBrandCore = document.getElementById('central-brand-core');
+        const ctaExplore = document.getElementById('cta-explore-full-stack');
+        const headerExplore = document.getElementById('header-explore-btn');
+        const resetBtn = document.getElementById('reset-workspace-btn');
+
+        let currentCategory = 'all';
+
+        function applyFilter() {
+          const query = (searchInput.value || '').trim().toLowerCase();
+
+          tiles.forEach(tile => {
+            const name = (tile.getAttribute('data-name') || '').toLowerCase();
+            const cat = tile.getAttribute('data-cat') || '';
+            const desc = (tile.getAttribute('data-desc') || '').toLowerCase();
+            const companions = (tile.getAttribute('data-companions') || '').toLowerCase();
+
+            const matchesCat = (currentCategory === 'all') || (cat === currentCategory);
+            const matchesQuery = !query || name.includes(query) || desc.includes(query) || cat.includes(query) || companions.includes(query);
+
+            if (matchesCat && matchesQuery) {
+              tile.style.opacity = '1';
+              tile.style.transform = '';
+              tile.style.pointerEvents = 'auto';
+            } else {
+              tile.style.opacity = '0.15';
+              tile.style.transform = 'scale(0.92)';
+              tile.style.pointerEvents = 'none';
+            }
+          });
+        }
+
+        // Category pills click handler
+        categoryPills.forEach(pill => {
+          pill.addEventListener('click', () => {
+            const cat = pill.getAttribute('data-category');
+            currentCategory = cat;
+
+            categoryPills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+
+            applyFilter();
+          });
+        });
+
+        // Search input handler
+        searchInput.addEventListener('input', applyFilter);
+
+        // Modal open / close logic
+        function openModalForTile(tile) {
+          const name = tile.getAttribute('data-name');
+          const cat = tile.getAttribute('data-cat');
+          const desc = tile.getAttribute('data-desc');
+          const companions = tile.getAttribute('data-companions');
+
+          modalTitle.textContent = name;
+          modalCat.textContent = cat;
+          modalDesc.textContent = desc;
+          modalCompanions.textContent = companions;
+
+          modalIconContainer.className = 'w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm ' + tile.className.split(' ').filter(c => c.startsWith('bg-') || c.startsWith('text-')).join(' ');
+          modalIconContainer.innerHTML = tile.innerHTML;
+
+          modal.classList.remove('opacity-0', 'pointer-events-none');
+          modalCard.classList.remove('scale-95');
+          modalCard.classList.add('scale-100');
+        }
+
+        function closeModal() {
+          modal.classList.add('opacity-0', 'pointer-events-none');
+          modalCard.classList.remove('scale-100');
+          modalCard.classList.add('scale-95');
+        }
+
+        tiles.forEach(tile => {
+          tile.addEventListener('click', () => openModalForTile(tile));
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+
+        // Reset actions
+        function resetAll() {
+          currentCategory = 'all';
+          searchInput.value = '';
+          categoryPills.forEach((p, idx) => {
+            p.classList.toggle('active', idx === 0);
+          });
+          applyFilter();
+        }
+
+        if (centralBrandCore) centralBrandCore.addEventListener('click', resetAll);
+        if (resetBtn) resetBtn.addEventListener('click', resetAll);
+        if (ctaExplore) {
+          ctaExplore.addEventListener('click', () => {
+            resetAll();
+            window.scrollTo({
+              top: document.getElementById('tiles-container').offsetTop - 120,
+              behavior: 'smooth'
+            });
+          });
+        }
+        if (headerExplore) headerExplore.addEventListener('click', resetAll);
+
+      })();
+    </script>
+</main>
+<!-- Global Footer -->
+<footer class="w-full bg-white border-t border-[#f1f3f7] mt-auto">
+<div class="w-full px-6 sm:px-10 lg:px-16 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#94a3b8]">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm font-semibold tracking-tight text-on-surface uppercase text-sm">BRYANT MELLIZA</span>
+<span class="font-label-caps text-xs">© 2025 Creative Technology Studio</span>
+</div>
+<div class="flex items-center gap-6 font-label-ui text-xs">
+<span>Architecture</span>
+<span>Computational Design</span>
+<span>Creative Code</span>
+</div>
+</div>
+</footer>
+
+
+
+
+
+
+</body></html>

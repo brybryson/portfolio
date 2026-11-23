@@ -14,6 +14,8 @@ import { Route as CertificatesRouteImport } from './routes/certificates'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as ProfileVisitorsRouteImport } from './routes/profile-visitors'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TechReviewsRouteImport } from './routes/tech-reviews'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 
@@ -42,6 +44,16 @@ const ProfileVisitorsRoute = ProfileVisitorsRouteImport.update({
   path: '/profile-visitors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TechReviewsRoute = TechReviewsRouteImport.update({
+  id: '/tech-reviews',
+  path: '/tech-reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -59,6 +71,8 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/home': typeof HomeRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
+  '/services': typeof ServicesRoute
+  '/tech-reviews': typeof TechReviewsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -68,6 +82,8 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/home': typeof HomeRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
+  '/services': typeof ServicesRoute
+  '/tech-reviews': typeof TechReviewsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects': typeof ProjectsIndexRoute
 }
@@ -78,6 +94,8 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/home': typeof HomeRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
+  '/services': typeof ServicesRoute
+  '/tech-reviews': typeof TechReviewsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -89,6 +107,8 @@ export interface FileRouteTypes {
     | '/experience'
     | '/home'
     | '/profile-visitors'
+    | '/services'
+    | '/tech-reviews'
     | '/projects/$slug'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +118,8 @@ export interface FileRouteTypes {
     | '/experience'
     | '/home'
     | '/profile-visitors'
+    | '/services'
+    | '/tech-reviews'
     | '/projects/$slug'
     | '/projects'
   id:
@@ -107,6 +129,8 @@ export interface FileRouteTypes {
     | '/experience'
     | '/home'
     | '/profile-visitors'
+    | '/services'
+    | '/tech-reviews'
     | '/projects/$slug'
     | '/projects/'
   fileRoutesById: FileRoutesById
@@ -117,6 +141,8 @@ export interface RootRouteChildren {
   ExperienceRoute: typeof ExperienceRoute
   HomeRoute: typeof HomeRoute
   ProfileVisitorsRoute: typeof ProfileVisitorsRoute
+  ServicesRoute: typeof ServicesRoute
+  TechReviewsRoute: typeof TechReviewsRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
@@ -158,6 +184,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileVisitorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tech-reviews': {
+      id: '/tech-reviews'
+      path: '/tech-reviews'
+      fullPath: '/tech-reviews'
+      preLoaderRoute: typeof TechReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/': {
       id: '/projects/'
       path: '/projects'
@@ -181,6 +221,8 @@ const rootRouteChildren: RootRouteChildren = {
   ExperienceRoute: ExperienceRoute,
   HomeRoute: HomeRoute,
   ProfileVisitorsRoute: ProfileVisitorsRoute,
+  ServicesRoute: ServicesRoute,
+  TechReviewsRoute: TechReviewsRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }

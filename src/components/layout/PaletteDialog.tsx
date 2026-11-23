@@ -21,6 +21,7 @@ import {
   Palette,
   Terminal,
   Zap,
+  Sparkles,
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 
@@ -33,6 +34,18 @@ const SECTIONS = [
 ];
 
 const PAGES = [
+  {
+    label: "What I Build — Interactive Services",
+    hint: "Services in Motion",
+    route: "/services",
+    icon: Sparkles,
+  },
+  {
+    label: "Technologies & Client Reviews",
+    hint: "Tech Cloud & Reviews",
+    route: "/tech-reviews",
+    icon: Zap,
+  },
   {
     label: "Projects & Pipelines Hub",
     hint: "20 Shipped Systems",

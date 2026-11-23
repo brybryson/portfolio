@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "generate:pdfs": "node scripts/generate-portfolio-pdfs.mjs"
+    "generate:pdfs": "node scripts/generate-portfolio-pdfs.mjs",
+    "generate:cvs": "node scripts/generate-cvs.mjs",
+    "generate:ai-portfolio-pdf": "node scripts/generate-portfolio-ai-developer-pdf.mjs",
+    "generate:portfolio-word": "node scripts/generate-portfolio-word-doc.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -74,6 +77,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "docx": "^9.7.1",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-prettier": "^5.2.6",
@@ -83,6 +87,7 @@
     "nitro": "3.0.260603-beta",
     "pdfkit": "^0.20.1",
     "prettier": "^3.7.3",
+    "sharp": "^0.35.4",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^8.0.16"
