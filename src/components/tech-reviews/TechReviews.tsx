@@ -107,6 +107,9 @@ export function TechReviews() {
             <a className="nl" data-nav="stack" href="#stack">
               Technologies
             </a>
+            <Link className="nl" to="/how-i-work">
+              Process
+            </Link>
             <a className="nl" data-nav="reviews" href="#reviews">
               Reviews
             </a>

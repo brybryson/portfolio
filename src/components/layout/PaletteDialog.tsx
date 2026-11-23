@@ -47,6 +47,12 @@ const PAGES = [
     icon: Zap,
   },
   {
+    label: "How I Work — Engineering Methodology",
+    hint: "5-Phase Process Deck",
+    route: "/how-i-work",
+    icon: Layers,
+  },
+  {
     label: "Projects & Pipelines Hub",
     hint: "20 Shipped Systems",
     route: "/projects",

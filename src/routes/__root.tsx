@@ -129,7 +129,10 @@ function RootComponent() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
-  const isStandalonePage = currentPath === "/services" || currentPath === "/tech-reviews";
+  const isStandalonePage =
+    currentPath === "/services" ||
+    currentPath === "/tech-reviews" ||
+    currentPath === "/how-i-work";
 
   useEffect(() => {
     const currentPath = window.location.pathname;
