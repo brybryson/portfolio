@@ -2107,7 +2107,7 @@
 .wib-vis .lyr:nth-child(3) { animation-delay: 1.6s; }
 .wib-vis .wib-stack-cur {
   position: absolute;
-  left: -16px;
+  left: -2px;
   top: 10px;
   width: 18px;
   height: 18px;
