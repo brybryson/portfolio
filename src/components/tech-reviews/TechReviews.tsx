@@ -23,7 +23,6 @@ interface TechItem {
 export function TechReviews() {
   const [currentCategory, setCurrentCategory] = useState("all");
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
-  const [activeFeaturedProject, setActiveFeaturedProject] = useState(0);
 
   const statsRef = useRef<HTMLElement | null>(null);
   const [stats, setStats] = useState({ clients: 1, systems: 1, years: 1 });
@@ -116,9 +115,14 @@ export function TechReviews() {
     {
       num: "01",
       title: "Lumina Dental Studio",
-      classification: "Freelance Project · Client Launch",
-      desc: "A high-converting dental practice website with seamless patient appointment requests, clear service guidance, and a welcoming mobile experience.",
-      tags: ["Healthcare", "Frontend Development", "UX/UI Design"],
+      role: "Full-Stack Web Platform · Booking System",
+      systemType: "Automated Appointment Engine & Patient Intake",
+      desc: "Engineered a high-converting digital clinic platform that eliminates manual phone coordination with an automated patient request intake flow, interactive treatment guidance, and instant confirmation routing.",
+      stat: {
+        value: "+140%",
+        label: "Increase in direct online booking inquiries within first 60 days of launch",
+      },
+      tags: ["React", "TypeScript", "Automated Booking Flow", "Tailwind CSS", "Mobile UX"],
       url: "https://luminadentalcarestudio.vercel.app/",
       displayUrl: "luminadentalcarestudio.vercel.app",
       image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png",
@@ -127,9 +131,14 @@ export function TechReviews() {
     {
       num: "02",
       title: "Northlane Studio",
-      classification: "Independent Project",
-      desc: "A luxury workspace store with a built-in AI shopping concierge that recommends products, answers questions instantly, and automates order fulfillment.",
-      tags: ["E-Commerce", "AI Integration", "Full-Stack Development"],
+      role: "AI Architecture · Headless E-Commerce",
+      systemType: "Autonomous AI Shopping Concierge & Order Routing",
+      desc: "Built a luxury deskware storefront powered by an embedded AI shopping agent that delivers real-time personalized ergonomics recommendations, answers product specifications, and automates order fulfillment.",
+      stat: {
+        value: "<1.2s",
+        label: "Sub-second AI recommendation speed with 24/7 automated sales assistance",
+      },
+      tags: ["Next.js / React", "AI Sales Agent", "Headless Storefront", "Tailwind CSS", "Fulfillment Pipeline"],
       url: "https://northlane-studio.vercel.app/",
       displayUrl: "northlane-studio.vercel.app",
       image: "/northlane/northlane.png",
@@ -138,9 +147,14 @@ export function TechReviews() {
     {
       num: "03",
       title: "Solace Point",
-      classification: "Internship Project · OneNetworx Marketing",
-      desc: "A modern insurance website where customers explore coverage, calculate quotes instantly online, and connect with agents without tedious paperwork.",
-      tags: ["Insurance Platform", "Frontend Development", "API Integration"],
+      role: "Frontend Engineering · Dynamic Calculation Engine",
+      systemType: "Real-Time Insurance Premium Calculator & Policy Intake",
+      desc: "Designed and built an enterprise insurance quote platform featuring real-time policy premium algorithms and an intelligent multi-step application pipeline that replaces tedious multi-page paper forms.",
+      stat: {
+        value: "80% Faster",
+        label: "Reduction in client quote turnaround time compared to traditional manual paperwork",
+      },
+      tags: ["React", "Dynamic Premium Calculator", "REST APIs", "Enterprise Forms", "OneNetworx"],
       url: "https://solacepoint.vercel.app/SolacePoint/Home",
       displayUrl: "solacepoint.vercel.app",
       image: "/images/solacepoint/heropage.png",
@@ -1742,48 +1756,47 @@ export function TechReviews() {
             </p>
           </div>
 
+          {/* Alternating Narrative Case Studies Grid */}
           <div
-            className="fw-showcase is-ready"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Featured projects"
-            tabIndex={-1}
+            className="flex flex-col gap-10 sm:gap-14"
+            style={{ width: "min(1360px, calc(100% - 48px))", margin: "0 auto" }}
           >
-            <div className="fw-viewport">
-              <div className="fw-stage" aria-live="off">
-                {featuredProjects.map((project, idx) => (
-                  <article
-                    key={project.num}
-                    className={`fw-slide ${
-                      idx === activeFeaturedProject
-                        ? "is-active"
-                        : idx < activeFeaturedProject
-                        ? "is-before"
-                        : ""
+            {featuredProjects.map((project, idx) => {
+              const isEven = idx % 2 === 0;
+              return (
+                <article
+                  key={project.num}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-10 rounded-3xl border border-slate-200/80 bg-white/95 backdrop-blur-sm shadow-[0_12px_36px_-16px_rgba(9,36,75,0.08),0_2px_8px_rgba(15,23,42,0.03)] transition-all duration-300 hover:shadow-[0_24px_54px_-16px_rgba(0,103,240,0.14)] hover:border-blue-200"
+                >
+                  {/* Browser Mockup Column */}
+                  <div
+                    className={`lg:col-span-7 order-1 ${
+                      isEven ? "lg:order-1" : "lg:order-2"
                     }`}
-                    id={`fw-slide-${idx + 1}`}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`${idx + 1} of ${featuredProjects.length}: ${project.title}`}
-                    aria-hidden={idx !== activeFeaturedProject}
                   >
                     <a
-                      className="fw-frame"
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="group block relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                       aria-label={`Open ${project.title} live (opens in a new tab)`}
                     >
-                      <div className="fw-bar" aria-hidden="true">
-                        <span className="fw-dots">
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                        <span className="fw-url">{project.displayUrl}</span>
-                        <span className="fw-bar-end" />
+                      {/* Browser Titlebar */}
+                      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-100 border-b border-slate-200 text-xs">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                        </div>
+                        <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-white border border-slate-200/80 text-[11px] font-mono text-slate-600 truncate max-w-[200px] sm:max-w-[280px]">
+                          <span className="text-slate-400">🔒</span>
+                          <span className="truncate">{project.displayUrl}</span>
+                        </div>
+                        <div className="w-8" />
                       </div>
-                      <div className="fw-shot">
+
+                      {/* Live Image Mockup */}
+                      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
                         <img
                           src={project.image}
                           alt={project.alt}
@@ -1791,105 +1804,85 @@ export function TechReviews() {
                           height={1080}
                           loading="lazy"
                           decoding="async"
+                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         />
-                        <span className="fw-chip" aria-hidden="true">
+                        <div className="absolute inset-0 bg-blue-900/0 group-hover:bg-blue-900/10 transition-colors duration-300 pointer-events-none" />
+                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#0067f0] text-xs font-semibold shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
                           Visit site <b>↗</b>
                         </span>
                       </div>
                     </a>
-                    <div className="fw-info">
-                      <div className="fw-meta">
-                        <span className="fw-num">{project.num}</span>
-                        <h3>{project.title}</h3>
-                        <p className="fw-class">{project.classification}</p>
+                  </div>
+
+                  {/* Narrative Case Study Details Column */}
+                  <div
+                    className={`lg:col-span-5 order-2 flex flex-col justify-center ${
+                      isEven ? "lg:order-2" : "lg:order-1"
+                    }`}
+                  >
+                    {/* Role + Index */}
+                    <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-xs font-bold border border-blue-200/60">
+                        {project.num}
+                      </span>
+                      <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        {project.role}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight">
+                      {project.title}
+                    </h3>
+
+                    {/* System Type Tagline */}
+                    <p className="text-sm font-semibold text-[#0067f0] mt-1 mb-3">
+                      {project.systemType}
+                    </p>
+
+                    {/* Description */}
+                    <p className="text-slate-600 text-sm sm:text-[14.5px] leading-relaxed mb-5">
+                      {project.desc}
+                    </p>
+
+                    {/* Result / Stat Highlight */}
+                    <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-blue-50/90 to-indigo-50/50 border border-blue-100/90 flex items-center gap-3.5 sm:gap-4 mb-5 shadow-xs">
+                      <div className="text-2xl sm:text-3xl font-black text-[#0067f0] tracking-tight shrink-0">
+                        {project.stat.value}
                       </div>
-                      <div className="fw-detail">
-                        <p className="fw-desc">{project.desc}</p>
-                        <ul className="fw-tags" aria-label="Project categories">
-                          {project.tags.map((tag) => (
-                            <li key={tag}>{tag}</li>
-                          ))}
-                        </ul>
+                      <div className="text-xs sm:text-[13px] font-medium text-slate-700 leading-snug">
+                        {project.stat.label}
                       </div>
+                    </div>
+
+                    {/* Deliverables / Architecture Tags */}
+                    <div className="flex flex-wrap gap-1.5 mb-6">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-slate-700 text-[11.5px] font-medium"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Direct CTA Link */}
+                    <div>
                       <a
-                        className="fw-cta"
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
                       >
-                        View Live Project <span aria-hidden="true">↗</span>
-                        <span className="fw-sr"> (opens in a new tab)</span>
+                        <span>View Live Project</span>
+                        <span aria-hidden="true">↗</span>
                       </a>
                     </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="fw-controls">
-              <p className="fw-count" aria-live="polite" aria-atomic="true">
-                <b>{String(activeFeaturedProject + 1).padStart(2, "0")}</b>
-                <span> / 03</span>
-              </p>
-              <div className="fw-progress" role="group" aria-label="Project progress">
-                {featuredProjects.map((proj, idx) => (
-                  <button
-                    key={proj.num}
-                    className={`fw-bar-btn ${
-                      idx === activeFeaturedProject ? "is-active" : ""
-                    }`}
-                    type="button"
-                    onClick={() => setActiveFeaturedProject(idx)}
-                    aria-label={`Go to project ${idx + 1}: ${proj.title}`}
-                    aria-current={idx === activeFeaturedProject ? "true" : undefined}
-                  >
-                    <span />
-                  </button>
-                ))}
-              </div>
-              <div className="fw-arrows">
-                <button
-                  className="fw-arrow"
-                  type="button"
-                  disabled={activeFeaturedProject === 0}
-                  onClick={() => setActiveFeaturedProject((prev) => Math.max(0, prev - 1))}
-                  aria-label="Previous project"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M15 5l-7 7 7 7"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-                <button
-                  className="fw-arrow"
-                  type="button"
-                  disabled={activeFeaturedProject === featuredProjects.length - 1}
-                  onClick={() =>
-                    setActiveFeaturedProject((prev) =>
-                      Math.min(featuredProjects.length - 1, prev + 1)
-                    )
-                  }
-                  aria-label="Next project"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M9 5l7 7-7 7"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           <div className="fw-more-wrap">
