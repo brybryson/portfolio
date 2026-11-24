@@ -22,7 +22,6 @@ interface TechItem {
 export function TechReviews() {
   const [currentCategory, setCurrentCategory] = useState("all");
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [activeFeaturedProject, setActiveFeaturedProject] = useState(0);
 
   const statsRef = useRef<HTMLElement | null>(null);
@@ -1650,150 +1649,54 @@ export function TechReviews() {
         {/* Featured Reviews / Testimonials Section */}
         <section
           id="reviews"
-          className="relative w-full py-16 sm:py-20 bg-[#06152e] text-white overflow-hidden select-none"
+          className="relative w-full py-20 sm:py-24 bg-[#06152e] text-white overflow-hidden select-none"
           style={{
             background:
               "radial-gradient(ellipse 80% 65% at 50% 45%, #0e2b58 0%, #081a36 60%, #06152e 100%)",
           }}
         >
           <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col items-center">
-            <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#a5d5ff] text-[11px] uppercase tracking-wider mb-3 shadow-xs font-semibold">
-                <svg className="w-3.5 h-3.5 text-[#38bdf8]" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
-                </svg>
-                <span>FEATURED REVIEWS &amp; KIND WORDS</span>
-                <svg className="w-3.5 h-3.5 text-[#38bdf8]" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
-                </svg>
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight">
-                Kind Words From People I&apos;ve Worked With
-              </h2>
-              <p className="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mt-2 w-full text-center max-w-xl mx-auto">
-                Real feedback from the people and teams I&apos;ve collaborated with to bring digital
-                solutions to life.
-              </p>
-            </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight text-center mb-10 sm:mb-12">
+              Client Endorsements
+            </h2>
 
-            {/* 3D Stack Carousel Stage */}
-            <div className="relative w-full max-w-4xl mx-auto h-[440px] flex items-center justify-center">
-              {testimonials.map((t, idx) => {
-                const total = testimonials.length;
-                let diff = (idx - currentTestimonial) % total;
-                if (diff < 0) diff += total;
-
-                let cardClasses = "";
-                let styleObj: React.CSSProperties = {};
-
-                if (diff === 0) {
-                  cardClasses =
-                    "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[390px] h-[370px] bg-white rounded-3xl p-8 border border-white/90 shadow-[0_24px_50px_-12px_rgba(0,10,30,0.65)] z-30 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
-                  styleObj = { zIndex: 30 };
-                } else if (diff === 1) {
-                  cardClasses =
-                    "absolute top-1/2 left-[calc(50%+130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white/95 backdrop-blur-sm rounded-3xl p-8 border border-white/60 shadow-[0_16px_36px_-10px_rgba(0,10,30,0.45)] z-10 rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
-                  styleObj = { zIndex: 10 };
-                } else {
-                  cardClasses =
-                    "absolute top-1/2 left-[calc(50%-130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white/95 backdrop-blur-sm rounded-3xl p-8 border border-white/60 shadow-[0_16px_36px_-10px_rgba(0,10,30,0.45)] z-10 -rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
-                  styleObj = { zIndex: 10 };
-                }
-
-                return (
-                  <div
-                    key={t.author}
-                    className={cardClasses}
-                    style={styleObj}
-                    onClick={() => {
-                      if (currentTestimonial !== idx) setCurrentTestimonial(idx);
-                    }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-6xl leading-none font-serif text-[#0f172a] font-black select-none opacity-90 block -mb-2">
+            {/* 3-Card Grid Layout */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 w-full max-w-6xl mx-auto items-stretch">
+              {testimonials.map((t) => (
+                <div
+                  key={t.author}
+                  className="bg-white rounded-2xl p-7 border border-white/90 shadow-[0_18px_40px_-12px_rgba(0,10,30,0.6)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-12px_rgba(0,10,30,0.7)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-4xl leading-none font-serif text-[#0067f0] font-black select-none block">
                         “
                       </span>
-                    </div>
-                    <p className="text-[#334155] text-sm sm:text-[15px] leading-relaxed italic my-auto">
-                      {t.quote}
-                    </p>
-                    <div className="pt-4 border-t border-[#f1f3f7] flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0`}
-                        >
-                          {t.initials}
-                        </div>
-                        <div className="flex flex-col text-left">
-                          <span className="text-sm font-bold text-[#1b1c1c] leading-tight">
-                            {t.author}
-                          </span>
-                          <span className="text-xs text-[#64748b] font-medium leading-tight mt-0.5">
-                            {t.role}
-                          </span>
-                        </div>
+                      <div className="flex items-center gap-0.5 text-[#f59e0b] text-xs" aria-label="5 stars">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                       </div>
                     </div>
+                    <p className="text-[#263346] text-sm sm:text-[14.5px] leading-relaxed italic">
+                      &quot;{t.quote}&quot;
+                    </p>
                   </div>
-                );
-              })}
-            </div>
-
-            {/* Testimonials Controls */}
-            <div className="mt-4 flex items-center justify-center gap-5 z-20 relative">
-              <button
-                className="fw-arrow"
-                type="button"
-                aria-label="Previous testimonial"
-                onClick={() =>
-                  setCurrentTestimonial(
-                    (prev) => (prev - 1 + testimonials.length) % testimonials.length
-                  )
-                }
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M15 5l-7 7 7 7"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
-              <div className="flex items-center gap-2">
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    aria-label={`Go to slide ${i + 1}`}
-                    onClick={() => setCurrentTestimonial(i)}
-                    className={`test-dot rounded-full transition-all duration-300 cursor-pointer ${
-                      i === currentTestimonial
-                        ? "w-7 h-2 bg-white shadow-xs"
-                        : "w-2 h-2 bg-white/35 hover:bg-white/60"
-                    }`}
-                    type="button"
-                  />
-                ))}
-              </div>
-              <button
-                className="fw-arrow"
-                type="button"
-                aria-label="Next testimonial"
-                onClick={() => setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M9 5l7 7-7 7"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
+                  <div className="pt-5 mt-6 border-t border-slate-100 flex items-center gap-3">
+                    <div
+                      className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0`}
+                    >
+                      {t.initials}
+                    </div>
+                    <div className="flex flex-col text-left min-w-0">
+                      <span className="text-sm font-bold text-[#09244b] leading-tight truncate">
+                        {t.author}
+                      </span>
+                      <span className="text-xs text-[#64748b] font-medium leading-tight mt-1 line-clamp-1">
+                        {t.role}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
