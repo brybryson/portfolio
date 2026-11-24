@@ -1048,10 +1048,10 @@
 .stats-section {
   position: relative;
   z-index: 3;
-  background: #06152e;
-  padding: 22px 24px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: #fff;
+  padding: 18px 24px 22px;
+  border-top: 1px solid #edf2f8;
+  border-bottom: 1px solid #edf2f8;
 }
 
 .stats-inner {
@@ -1065,7 +1065,7 @@
 .stat-item {
   text-align: center;
   padding: 3px 20px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid #edf1f7;
 }
 
 .stat-item:last-child {
@@ -1074,21 +1074,20 @@
 
 .stat-number {
   display: block;
-  color: #38bdf8;
+  color: #0067f0;
   font-size: clamp(31px, 3.5vw, 42px);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.065em;
-  text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
 }
 
 .stat-label {
   display: block;
-  margin-top: 8px;
-  color: #94a3b8;
+  margin-top: 6px;
+  color: #64748b;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 

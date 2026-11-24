@@ -86,7 +86,7 @@ export function TechReviews() {
     {
       quote:
         "Thank you po we were able to defend our capstone project, kuya Bryant. The Kiosk works as intended and all the external components that is connected through bluetooth is working as well.",
-      author: "Gelo Bernardo",
+      author: "Gelo B*****o",
       role: "HSO-TAP · IoT Integration & Kiosk Development",
       initials: "GB",
       tag: "Hardware & IoT Kiosk",
@@ -95,7 +95,7 @@ export function TechReviews() {
     {
       quote:
         "Defended with flying colors! The real-time agricultural dashboard and automated reporting were praised by our panel. Thank you so much, kuya Bryant!",
-      author: "Riggie Dolor Serva",
+      author: "Riggie D**** S****",
       role: "GrainRise · Agricultural Platform",
       initials: "RS",
       tag: "Web App & Defense",
@@ -104,7 +104,7 @@ export function TechReviews() {
     {
       quote:
         "Thank you, Bryant Iverson! The mobile app architecture and intuitive UI flow exceeded our expectations. Ready for our production rollout.",
-      author: "WTA Group of Companies",
+      author: "W** Group of Companies",
       role: "AgoraMart · Mobile App & UI/UX",
       initials: "WG",
       tag: "Mobile App & UI/UX",
@@ -1657,12 +1657,20 @@ export function TechReviews() {
         {/* Featured Reviews / Testimonials Section */}
         <section
           id="reviews"
-          className="relative w-full py-16 sm:py-20 bg-[#06152e] text-white overflow-hidden select-none"
+          className="relative w-full py-20 sm:py-24 bg-[#f8faff] text-[#09244b] overflow-hidden select-none"
           style={{
             background:
-              "radial-gradient(ellipse 80% 65% at 50% 45%, #0e2b58 0%, #081a36 60%, #06152e 100%)",
+              "radial-gradient(ellipse 80% 60% at 50% 25%, #edf4ff 0%, #f6f9fe 55%, #f8faff 100%)",
+            borderTop: "1px solid #e2e8f0",
+            borderBottom: "1px solid #e2e8f0",
           }}
         >
+          {/* Subtle ambient starlight glow */}
+          <div
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-72 bg-blue-100/40 rounded-full blur-[110px] pointer-events-none"
+            aria-hidden="true"
+          />
+
           <div className="relative z-10 flex flex-col w-full">
             {/* Title Left, Description Right */}
             <div className="section-head mb-10 sm:mb-14">
@@ -1680,38 +1688,38 @@ export function TechReviews() {
               {testimonials.map((t) => (
                 <div
                   key={t.author}
-                  className="rounded-2xl p-7 border border-blue-400/20 bg-[#091b3a]/75 backdrop-blur-md shadow-[0_20px_45px_-12px_rgba(0,5,20,0.65)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-400/45 hover:shadow-[0_25px_50px_-12px_rgba(0,103,240,0.3)]"
+                  className="rounded-2xl p-7 border border-blue-200/70 bg-white/85 backdrop-blur-md shadow-[0_12px_32px_-10px_rgba(0,80,200,0.07),0_2px_8px_rgba(15,23,42,0.04)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-400/60 hover:shadow-[0_20px_45px_-12px_rgba(0,103,240,0.18)]"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-3xl leading-none font-serif text-blue-400 font-black select-none block">
+                      <span className="text-3xl leading-none font-serif text-[#0067f0] font-black select-none block">
                         “
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 text-[11px] font-semibold border border-blue-400/30">
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-[11px] font-semibold border border-blue-200/60 shadow-xs">
                         {t.tag}
                       </span>
                     </div>
-                    <p className="text-slate-100 text-sm sm:text-[14.5px] leading-relaxed font-normal">
+                    <p className="text-[#1e293b] text-sm sm:text-[14.5px] leading-relaxed font-normal">
                       &quot;{t.quote}&quot;
                     </p>
                   </div>
-                  <div className="pt-5 mt-6 border-t border-slate-700/60 flex items-center justify-between gap-3">
+                  <div className="pt-5 mt-6 border-t border-slate-100 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-md shrink-0`}
+                        className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0`}
                       >
                         {t.initials}
                       </div>
                       <div className="flex flex-col text-left min-w-0">
-                        <span className="text-sm font-bold text-white leading-tight truncate">
+                        <span className="text-sm font-bold text-[#09244b] leading-tight truncate">
                           {t.author}
                         </span>
-                        <span className="text-xs text-slate-400 font-normal leading-tight mt-1 line-clamp-1">
+                        <span className="text-xs text-[#64748b] font-normal leading-tight mt-1 line-clamp-1">
                           {t.role}
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-0.5 text-amber-400 text-[12px] shrink-0" aria-label="5 stars">
+                    <div className="flex items-center gap-0.5 text-[#f59e0b] text-[12px] shrink-0" aria-label="5 stars">
                       <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                     </div>
                   </div>
