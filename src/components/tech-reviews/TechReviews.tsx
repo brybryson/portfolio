@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Bot,
-  Boxes,
   Cpu,
   Download,
   Github,
@@ -213,6 +212,32 @@ export function TechReviews() {
         </defs>
       </svg>
 
+      {/* Top Global Floating Header */}
+      <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
+        <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
+          <a href="#top" className="flex items-center gap-2.5 shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#881337] via-[#e11d48] to-[#fb7185] grid place-items-center shadow-sm">
+              <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </span>
+            <span className="text-sm font-bold tracking-tight uppercase text-slate-900">Bryant Melliza</span>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+            <a className="hover:text-blue-600 transition" href="#services-section">Services</a>
+            <a className="hover:text-blue-600 transition" href="#how-i-work-section">Methodology</a>
+            <a className="hover:text-blue-600 transition" href="#stack">Technologies</a>
+            <a className="hover:text-blue-600 transition" href="#reviews">Reviews</a>
+            <a className="hover:text-blue-600 transition" href="#projects">Work</a>
+          </nav>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <a href="#contact-inquiry" className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium">
+              Let&apos;s Talk <span className="material-symbols-outlined text-[14px]">north_east</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
       {/* ================= HERO SECTION (FROM BRYANT-HERO-FOOTER.HTML) ================= */}
       <section className="hero" id="top">
         <div className="atmosphere" aria-hidden="true">
@@ -223,25 +248,7 @@ export function TechReviews() {
           <i className="beam b4" />
         </div>
         <div className="glow" aria-hidden="true" />
-        <div className="shell nav-wrap">
-          <nav className="nav" aria-label="Main navigation">
-            <a className="brand" href="#top" aria-label="Bryant Melliza — home">
-              <svg className="brand-logo" viewBox="0 0 320 470" aria-hidden="true">
-                <use href="#bm-full" width="320" height="470" />
-              </svg>
-            </a>
-            <div className="nav-links">
-              <a href="#services-section">Services</a>
-              <a href="#how-i-work-section">Methodology</a>
-              <a href="#stack">Technologies</a>
-              <a href="#reviews">Reviews</a>
-              <a href="#projects">Work</a>
-              <a href="#contact-inquiry">Contact</a>
-            </div>
-            <span className="nav-spacer" aria-hidden="true" />
-          </nav>
-        </div>
-        <div className="hero-copy">
+        <div className="hero-copy pt-8 sm:pt-12">
           <div className="announcement fade-in">
             <span className="new">HELLO</span>
             <span>Thoughtful technology. Practical solutions.</span>
@@ -285,20 +292,7 @@ export function TechReviews() {
       </section>
 
       {/* ================= WHAT I BUILD / SERVICES IN MOTION ================= */}
-      <section id="services-section" className="relative w-full py-16 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0067f0] text-xs font-bold uppercase tracking-widest mb-3">
-            <Boxes className="w-3.5 h-3.5" />
-            <span>What I Build // Core Services</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight">
-            Practical Solutions, Thoughtfully Built.
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2.5 max-w-xl mx-auto">
-            Scroll down to reveal each service as it rises from the production engineering vault.
-          </p>
-        </div>
-
+      <section id="services-section" className="relative w-full py-8 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         <div className="services-in-motion relative">
           <ServicesBox />
         </div>
