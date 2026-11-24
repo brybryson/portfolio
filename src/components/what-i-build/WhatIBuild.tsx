@@ -1,4 +1,4 @@
-import { useState, useRef, type ReactNode, type MouseEvent } from "react";
+import { useState, useEffect, useRef, type ReactNode, type MouseEvent } from "react";
 
 interface ServiceItem {
   id: string;
@@ -297,8 +297,11 @@ const SERVICES: ServiceItem[] = [
 export default function WhatIBuild() {
   const [activeIdx, setActiveIdx] = useState<number>(-1);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [scrollActiveIdx, setScrollActiveIdx] = useState<number | null>(null);
   const [cardTop, setCardTop] = useState<number>(180);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const rowsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   const toggle = (index: number) => {
     setActiveIdx((current) => (current === index ? -1 : index));
@@ -320,10 +323,68 @@ export default function WhatIBuild() {
     setHoveredIdx(null);
   };
 
-  const currentService = hoveredIdx !== null ? SERVICES[hoveredIdx] : null;
+  // Scroll Choreography: As user scrolls down, step through each card one-by-one (01 -> 06)
+  useEffect(() => {
+    let ticking = false;
+
+    const updateOnScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      requestAnimationFrame(() => {
+        ticking = false;
+        // If user is actively hovering over a row with mouse, hover takes priority
+        if (hoveredIdx !== null) return;
+
+        const container = containerRef.current;
+        if (!container) return;
+
+        const cRect = container.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const focalY = vh * 0.46; // Natural reading focal line
+
+        // Check if services container is within view range
+        if (cRect.bottom < focalY - 120 || cRect.top > focalY + 120) {
+          setScrollActiveIdx(null);
+          return;
+        }
+
+        // Calculate scroll progress through the services container (0 to 1)
+        const progress = Math.min(1, Math.max(0, (focalY - cRect.top) / Math.max(1, cRect.height)));
+        const targetIdx = Math.min(SERVICES.length - 1, Math.floor(progress * SERVICES.length));
+
+        setScrollActiveIdx(targetIdx);
+
+        // Update floating card top position to align with active row
+        const targetRow = rowsRef.current[targetIdx];
+        if (targetRow) {
+          const rRect = targetRow.getBoundingClientRect();
+          const maxTop = Math.max(0, cRect.height - 470);
+          const relativeTop = Math.min(Math.max(0, rRect.top - cRect.top), maxTop);
+          setCardTop(relativeTop);
+        }
+      });
+    };
+
+    window.addEventListener("scroll", updateOnScroll, { passive: true });
+    window.addEventListener("resize", updateOnScroll, { passive: true });
+    updateOnScroll();
+
+    return () => {
+      window.removeEventListener("scroll", updateOnScroll);
+      window.removeEventListener("resize", updateOnScroll);
+    };
+  }, [hoveredIdx]);
+
+  const activeIndex = hoveredIdx !== null ? hoveredIdx : scrollActiveIdx;
+  const currentService = activeIndex !== null ? SERVICES[activeIndex] : null;
 
   return (
-    <section id="services" className="wib-section relative w-full py-20 sm:py-28 overflow-hidden">
+    <section
+      ref={sectionRef}
+      id="services"
+      className="wib-section relative w-full py-20 sm:py-28 overflow-hidden"
+    >
       {/* Ambient background glow */}
       <div
         className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-blue-100/30 blur-[120px] pointer-events-none"
@@ -351,11 +412,14 @@ export default function WhatIBuild() {
           {/* Main List */}
           <div className="wib-list" onMouseLeave={handleMouseLeave}>
             {SERVICES.map((s, idx) => {
-              const isExpanded = hoveredIdx !== null ? hoveredIdx === idx : activeIdx === idx;
+              const isExpanded = activeIndex !== null ? activeIndex === idx : activeIdx === idx;
 
               return (
                 <div
                   key={s.id}
+                  ref={(el) => {
+                    rowsRef.current[idx] = el;
+                  }}
                   className={`wib-row ${isExpanded ? "is-open is-hovered" : ""}`}
                   tabIndex={0}
                   role="button"
@@ -409,9 +473,9 @@ export default function WhatIBuild() {
             })}
           </div>
 
-          {/* Floating 3D Tilt Card (Desktop only, completely invisible at first, tilts in on hover) */}
+          {/* Floating 3D Tilt Card (Desktop only, tracks active row on scroll or hover) */}
           <div
-            className={`wib-floating-card ${hoveredIdx !== null ? "is-visible" : "is-hidden"}`}
+            className={`wib-floating-card ${activeIndex !== null ? "is-visible" : "is-hidden"}`}
             style={{ top: `${cardTop}px` }}
             aria-hidden="true"
           >
