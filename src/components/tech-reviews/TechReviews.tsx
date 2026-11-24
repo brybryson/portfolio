@@ -5,21 +5,14 @@ import {
   ArrowUpRight,
   Bot,
   Boxes,
-  CheckCircle2,
   Cpu,
   Download,
-  ExternalLink,
   Github,
-  Layers,
   Linkedin,
   Mail,
   MapPin,
   Phone,
   Send,
-  Sparkles,
-  Terminal,
-  Workflow,
-  Zap,
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { ServicesBox } from "@/components/services/ServicesBox";
@@ -203,7 +196,6 @@ export function TechReviews() {
               </svg>
             </a>
             <div className="nav-links">
-              <a href="#case-study">Case Study</a>
               <a href="#services-section">Services</a>
               <a href="#how-i-work-section">Methodology</a>
               <a href="#stack">Technologies</a>
@@ -229,7 +221,7 @@ export function TechReviews() {
             I build web applications, mobile experiences, intelligent systems, and business automations that help businesses simplify operations and work smarter.
           </p>
           <div className="hero-actions fade-in delay3">
-            <a className="hero-action-primary" href="#case-study">
+            <a className="hero-action-primary" href="#services-section">
               Explore My Work <span aria-hidden="true">↗</span>
             </a>
             <a className="hero-action-secondary" href="#contact-inquiry">
@@ -253,157 +245,6 @@ export function TechReviews() {
           <div className="stat-item">
             <strong className="stat-number">{stats.years}+ years</strong>
             <span className="stat-label">Experience</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= WHAT I HELP BUSINESSES OVERCOME ================= */}
-      <section className="next-section" id="solutions">
-        <div className="next-inner">
-          <div>
-            <div className="section-kicker">WHAT I HELP BUSINESSES OVERCOME</div>
-            <h2>
-              Technology should solve problems, <em>not create more.</em>
-            </h2>
-            <p className="next-copy">
-              I help businesses simplify operations, connect disconnected systems, and create better digital experiences through practical technology solutions.
-            </p>
-          </div>
-          <div className="proof">
-            <div className="proof-card">
-              <div className="proof-icon">↗</div>
-              <strong>Build</strong>
-              <span>Purpose-built digital products</span>
-            </div>
-            <div className="proof-card">
-              <div className="proof-icon">✳</div>
-              <strong>Connect</strong>
-              <span>Systems that work together</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= PRIORITY 3: FEATURED CASE STUDY ================= */}
-      <section id="case-study" className="relative w-full py-20 bg-[#f8fafc] border-y border-slate-200/80 overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-[32rem] h-[32rem] rounded-full bg-[#bfdbfe]/25 blur-[130px] pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-96 h-96 rounded-full bg-[#e0f2fe]/40 blur-[120px] pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="mb-10 text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0067f0] text-xs font-bold uppercase tracking-widest mb-3 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Flagship Case Study · Priority Architecture</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight leading-tight">
-              Lumina Dental Studio — Smart Healthcare Suite
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-3">
-              An enterprise healthcare platform uniting a high-converting Next.js 15 patient booking &amp; administrative portal with an 8-workflow autonomous clinical RAG engine.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Visual Canvas (macOS window preview) */}
-            <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50 px-4 py-3 text-xs text-slate-500 font-mono">
-                <div className="flex items-center gap-2">
-                  <div className="flex gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                  </div>
-                  <span className="ml-2 font-medium">luminadentalcarestudio.vercel.app</span>
-                </div>
-                <span className="text-[#10b981] font-semibold flex items-center gap-1.5 text-[11px]">
-                  <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse" />
-                  LIVE IN PRODUCTION
-                </span>
-              </div>
-              <div className="relative bg-slate-900 p-2 sm:p-3 overflow-hidden">
-                <img
-                  src="/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png"
-                  alt="Lumina Dental Studio Healthcare Suite"
-                  className="w-full h-auto object-contain rounded-lg shadow-md max-h-[420px]"
-                />
-              </div>
-              <div className="p-5 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold">
-                    Next.js 15
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold">
-                    n8n AI Engine
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 text-xs font-semibold">
-                    pgvector
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <a
-                    href="https://luminadentalcarestudio.vercel.app/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-sm"
-                  >
-                    <span>Launch Live App</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <Link
-                    to="/projects"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition-colors"
-                  >
-                    <span>Case Details</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Architecture Details Column */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-wider mb-2">
-                  <Layers className="w-4 h-4 text-blue-600" />
-                  <span>Engine 01 · Patient &amp; Staff Web Suite</span>
-                </div>
-                <h3 className="text-lg font-bold text-[#09244b]">Frame-Accurate Booking Funnel</h3>
-                <p className="text-slate-600 text-xs leading-relaxed mt-1.5">
-                  Engineered dynamic 4-step intake validation with atomic PostgreSQL schedule locking eliminating 100% of conflicting appointments, powered by HTML5 Canvas WebP streaming API for 0ms frame-accurate animation.
-                </p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-                  <span>Intake Paperwork: <strong className="text-emerald-600 font-bold">-80%</strong></span>
-                  <span>Conflicts: <strong className="text-blue-600 font-bold">0 Double-bookings</strong></span>
-                </div>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 uppercase tracking-wider mb-2">
-                  <Bot className="w-4 h-4 text-emerald-600" />
-                  <span>Engine 02 · Autonomous Clinical RAG Engine</span>
-                </div>
-                <h3 className="text-lg font-bold text-[#09244b]">8-Workflow Clinical Orchestration</h3>
-                <p className="text-slate-600 text-xs leading-relaxed mt-1.5">
-                  Autonomous clinical pipeline in n8n integrating Google Gemini 1.5, Supabase pgvector (768-dim), and Slack Block Kit alert routing for sub-3 second instant allergy triage to surgical teams with zero silent failures.
-                </p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-                  <span>Allergy Triage: <strong className="text-emerald-600 font-bold">&lt;3s Direct Alert</strong></span>
-                  <span>Pipelines: <strong className="text-purple-600 font-bold">8 Automated</strong></span>
-                </div>
-              </div>
-
-              {/* 4-Item Metrics Strip */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-100 text-center">
-                  <strong className="block text-2xl font-extrabold text-blue-700 tracking-tight">-80%</strong>
-                  <span className="text-[11px] font-medium text-blue-900/80 uppercase tracking-wide">Intake Overhead</span>
-                </div>
-                <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 text-center">
-                  <strong className="block text-2xl font-extrabold text-emerald-700 tracking-tight">&lt;3s</strong>
-                  <span className="text-[11px] font-medium text-emerald-900/80 uppercase tracking-wide">Critical Triage</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
