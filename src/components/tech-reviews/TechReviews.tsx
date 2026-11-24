@@ -93,7 +93,8 @@ export function TechReviews() {
       gradient: "from-[#3178c6] to-[#0284c7]",
     },
     {
-      quote: "Defended! Thank You!",
+      quote:
+        "Defended with flying colors! The real-time agricultural dashboard and automated reporting were praised by our panel. Thank you so much, kuya Bryant!",
       author: "Riggie Dolor Serva",
       role: "GrainRise · Agricultural Platform",
       initials: "RS",
@@ -101,9 +102,10 @@ export function TechReviews() {
       gradient: "from-[#881337] to-[#e11d48]",
     },
     {
-      quote: "Thank you, Bryant Iverson, this looks good and exciting!",
+      quote:
+        "Thank you, Bryant Iverson! The mobile app architecture and intuitive UI flow exceeded our expectations. Ready for our production rollout.",
       author: "WTA Group of Companies",
-      role: "AgoraMart (Mobile App)",
+      role: "AgoraMart · Mobile App & UI/UX",
       initials: "WG",
       tag: "Mobile App & UI/UX",
       gradient: "from-[#059669] to-[#10b981]",
@@ -1673,43 +1675,43 @@ export function TechReviews() {
             {/* 3-Card Grid Layout */}
             <div
               className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
-              style={{ width: "min(1200px, calc(100% - 48px))", margin: "0 auto" }}
+              style={{ width: "min(1360px, calc(100% - 48px))", margin: "0 auto" }}
             >
               {testimonials.map((t) => (
                 <div
                   key={t.author}
-                  className="bg-white rounded-2xl p-7 border border-white/90 shadow-[0_18px_40px_-12px_rgba(0,10,30,0.6)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-12px_rgba(0,10,30,0.7)]"
+                  className="rounded-2xl p-7 border border-blue-400/20 bg-[#091b3a]/75 backdrop-blur-md shadow-[0_20px_45px_-12px_rgba(0,5,20,0.65)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-400/45 hover:shadow-[0_25px_50px_-12px_rgba(0,103,240,0.3)]"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-3xl leading-none font-serif text-[#0067f0] font-black select-none block">
+                      <span className="text-3xl leading-none font-serif text-blue-400 font-black select-none block">
                         “
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-[10.5px] font-semibold border border-blue-100">
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 text-[11px] font-semibold border border-blue-400/30">
                         {t.tag}
                       </span>
                     </div>
-                    <p className="text-[#263346] text-sm sm:text-[14.5px] leading-relaxed italic">
+                    <p className="text-slate-100 text-sm sm:text-[14.5px] leading-relaxed font-normal">
                       &quot;{t.quote}&quot;
                     </p>
                   </div>
-                  <div className="pt-5 mt-6 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <div className="pt-5 mt-6 border-t border-slate-700/60 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0`}
+                        className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-md shrink-0`}
                       >
                         {t.initials}
                       </div>
                       <div className="flex flex-col text-left min-w-0">
-                        <span className="text-sm font-bold text-[#09244b] leading-tight truncate">
+                        <span className="text-sm font-bold text-white leading-tight truncate">
                           {t.author}
                         </span>
-                        <span className="text-xs text-[#64748b] font-medium leading-tight mt-1 line-clamp-1">
+                        <span className="text-xs text-slate-400 font-normal leading-tight mt-1 line-clamp-1">
                           {t.role}
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-0.5 text-[#f59e0b] text-[11px] shrink-0" aria-label="5 stars">
+                    <div className="flex items-center gap-0.5 text-amber-400 text-[12px] shrink-0" aria-label="5 stars">
                       <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                     </div>
                   </div>

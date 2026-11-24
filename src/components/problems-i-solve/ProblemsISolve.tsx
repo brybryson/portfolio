@@ -419,10 +419,10 @@ export default function ProblemsISolve() {
 
 /* ================= Styles ================= */
 const CSS = `
-.pi-section{--ink:#09244b;--mute:#64748b;--blue:#0067f0;--line:#e2e8f0;--ok:#10b981;position:relative;background:linear-gradient(180deg,#ffffff 0%,#f8faff 40%,#ffffff 100%);color:var(--ink);padding:88px 0 96px;font-family:inherit;overflow:hidden}
+.pi-section{--ink:#09244b;--mute:#64748b;--blue:#0067f0;--line:#e2e8f0;--ok:#10b981;position:relative;background:linear-gradient(180deg,#f8faff 0%,#ffffff 25%,#f8faff 75%,#ffffff 100%);color:var(--ink);padding:88px 0 96px;font-family:inherit;overflow:hidden}
 .pi-section *{box-sizing:border-box}.pi-section button{font:inherit;color:inherit}
-.pi-glow{position:absolute;inset:0 0 auto 0;height:420px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(0,103,240,0.06),transparent 70%);pointer-events:none}
-.pi-wrap{position:relative;width:min(1200px,calc(100% - 48px));margin:0 auto}
+.pi-glow{position:absolute;inset:0 0 auto 0;height:420px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(0,103,240,0.08),transparent 70%);pointer-events:none}
+.pi-wrap{position:relative;width:min(1360px,calc(100% - 48px));margin:0 auto}
 .pi-wrap .section-head{width:100%;margin-left:0;margin-right:0}
 .pi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c12{grid-column:span 12}
