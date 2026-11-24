@@ -1934,7 +1934,15 @@ export function TechReviews() {
               © 2026 <strong>Bryant Melliza.</strong> All rights reserved.
             </span>
             <div className="footer-legal">
-              <a href="#top">Back to top ↑</a>
+              <a
+                href="#top"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              >
+                Back to top ↑
+              </a>
               <a href="#contact">Let&apos;s connect</a>
             </div>
           </div>
