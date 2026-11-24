@@ -1,7 +1,27 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ServicesBox } from "@/components/services/ServicesBox";
-import { HowIWork } from "@/components/how-i-work/HowIWork";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Boxes,
+  CheckCircle2,
+  Cpu,
+  Download,
+  ExternalLink,
+  Github,
+  Layers,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  Sparkles,
+  Terminal,
+  Workflow,
+  Zap,
+} from "lucide-react";
+import { PROJECTS } from "@/data/projects";
 
 interface TechItem {
   id: string;
@@ -19,9 +39,115 @@ export function TechReviews() {
   const [currentCategory, setCurrentCategory] = useState("all");
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [activeMethodologyStep, setActiveMethodologyStep] = useState(0);
+  const [selectedInquiryScope, setSelectedInquiryScope] = useState("Full-Stack Web App");
+  const [inquiryCopied, setInquiryCopied] = useState(false);
 
   const statsRef = useRef<HTMLElement | null>(null);
   const [stats, setStats] = useState({ clients: 1, systems: 1, years: 1 });
+
+  const methodologySteps = [
+    {
+      num: "01",
+      title: "Discover & Understand",
+      kicker: "Requirement Analysis & Alignment",
+      desc: "Deep-dive into business workflows, operational bottlenecks, and measurable ROI targets to define crystal-clear project requirements.",
+      activities: [
+        "Stakeholder alignment & user persona interviews",
+        "Workflow bottleneck & friction audit",
+        "Technical scope definition & metric targets",
+        "Defensive feasibility & risk assessment",
+      ],
+      outcome: "Validated Requirements Matrix & Engineering Roadmap",
+      codeLabel: "DISCOVERY_SPEC.YAML",
+      artifactPreview: [
+        { label: "Target Latency", val: "< 800ms End-to-End" },
+        { label: "Critical Bottleneck", val: "Manual Paperwork Intake (-80%)" },
+        { label: "Primary Persona", val: "Enterprise Clinic & Admin" },
+        { label: "Status", val: "100% Scope Approved" },
+      ],
+    },
+    {
+      num: "02",
+      title: "Plan & Architect",
+      kicker: "System Topology & API Contracts",
+      desc: "Translate business requirements into a resilient full-stack architecture, database schemas, edge-rendering strategies, and UI/UX component blueprints.",
+      activities: [
+        "System architecture & edge deployment schema",
+        "PostgreSQL database schema & indexing",
+        "Strict TypeScript & Zod contract definitions",
+        "Interactive UI/UX component specifications",
+      ],
+      outcome: "High-Confidence Architecture Blueprint & Data Models",
+      codeLabel: "SYSTEM_TOPOLOGY.TS",
+      artifactPreview: [
+        { label: "Frontend Engine", val: "Next.js 15 / TanStack Start" },
+        { label: "Primary Store", val: "Supabase (PostgreSQL 16)" },
+        { label: "AI Orchestration", val: "Groq SDK / Gemini RAG" },
+        { label: "Auth & Security", val: "RBAC + JWT + Pre-flight Sanitizers" },
+      ],
+    },
+    {
+      num: "03",
+      title: "Engineer & Integrate",
+      kicker: "Full-Stack Development & AI Workflows",
+      desc: "Build high-performance web applications, autonomous automation pipelines, real-time database locks, and sub-second AI conversational agents.",
+      activities: [
+        "Atomic database transactions & concurrency locks",
+        "Autonomous multi-stage workflow pipelines (n8n)",
+        "Canvas 0ms ArrayBuffer stream optimization",
+        "Zero-friction payment & receipt dispatch logic",
+      ],
+      outcome: "Production-Grade Codebase with Zero Tech Debt",
+      codeLabel: "PIPELINE_ENGINE.TS",
+      artifactPreview: [
+        { label: "Booking Locks", val: "Atomic DB Mutex (0 Conflicts)" },
+        { label: "AI Search Stream", val: "Groq LLaMA 3.3 70B (<800ms)" },
+        { label: "Receipt Pipeline", val: "100% Automated Nodemailer" },
+        { label: "Type Safety", val: "TypeScript 5.8 Strict Mode" },
+      ],
+    },
+    {
+      num: "04",
+      title: "Test & Refine",
+      kicker: "Automated QA & Visual Regression",
+      desc: "Execute rigorous end-to-end testing, visual regression suites, load benchmarking, and cross-browser verification before touching production.",
+      activities: [
+        "Automated Playwright E2E integration test suites",
+        "Defensive SQL injection & XSS sanitization checks",
+        "Core Web Vitals & mobile rendering audits",
+        "Stress testing concurrent appointment locks",
+      ],
+      outcome: "100% Playwright Test Pass Rate & Zero Regressions",
+      codeLabel: "PLAYWRIGHT_SUITE.SPEC.TS",
+      artifactPreview: [
+        { label: "Playwright E2E", val: "32/32 Tests Passing (100%)" },
+        { label: "Flaky Tests", val: "0 Detected" },
+        { label: "Accessibility (a11y)", val: "WCAG 2.1 AA Compliant" },
+        { label: "Performance", val: "99+ Lighthouse Mobile & Desktop" },
+      ],
+    },
+    {
+      num: "05",
+      title: "Deploy & Scale",
+      kicker: "CI/CD & Real-Time Telemetry",
+      desc: "Roll out to edge production networks with zero downtime, instant DNS switchover, and unified telemetry with automated diagnostic alerts.",
+      activities: [
+        "Automated GitHub Actions CI/CD to Vercel Edge",
+        "Slack alert routing for system anomalies",
+        "Real-time database backup & failover protocols",
+        "Post-launch telemetry & continuous optimization",
+      ],
+      outcome: "Resilient 99.9% Uptime Production System with Zero Silent Failures",
+      codeLabel: "TELEMETRY_DASHBOARD.JSON",
+      artifactPreview: [
+        { label: "Deployment", val: "Vercel Global Edge Network" },
+        { label: "Silent Failures", val: "0% via Slack Diagnostics" },
+        { label: "Database Health", val: "Optimal Connection Pool" },
+        { label: "Uptime SLA", val: "99.98% Monitored 24/7" },
+      ],
+    },
+  ];
 
   useEffect(() => {
     const el = statsRef.current;
@@ -179,12 +305,12 @@ export function TechReviews() {
               </svg>
             </a>
             <div className="nav-links">
-              <Link to="/home">Work</Link>
-              <a href="#services-section">Services</a>
+              <a href="#case-study">Case Study</a>
+              <a href="#how-i-work">Methodology</a>
               <a href="#stack">Technologies</a>
+              <a href="#projects">Projects</a>
               <a href="#reviews">Reviews</a>
-              <a href="#how-i-work-section">Methodology</a>
-              <Link to="/experience">About</Link>
+              <a href="#contact-inquiry">Contact</a>
             </div>
             <span className="nav-spacer" aria-hidden="true" />
           </nav>
@@ -204,10 +330,10 @@ export function TechReviews() {
             I build web applications, mobile experiences, intelligent systems, and business automations that help businesses simplify operations and work smarter.
           </p>
           <div className="hero-actions fade-in delay3">
-            <a className="hero-action-primary" href="#stack">
+            <a className="hero-action-primary" href="#case-study">
               Explore My Work <span aria-hidden="true">↗</span>
             </a>
-            <a className="hero-action-secondary" href="mailto:bryantiversonmelliza03@gmail.com">
+            <a className="hero-action-secondary" href="#contact-inquiry">
               Let&apos;s Talk <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -254,6 +380,248 @@ export function TechReviews() {
               <div className="proof-icon">✳</div>
               <strong>Connect</strong>
               <span>Systems that work together</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= PRIORITY 3: FEATURED CASE STUDY ================= */}
+      <section id="case-study" className="relative w-full py-20 bg-[#f8fafc] border-y border-slate-200/80 overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-[32rem] h-[32rem] rounded-full bg-[#bfdbfe]/25 blur-[130px] pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-96 h-96 rounded-full bg-[#e0f2fe]/40 blur-[120px] pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="mb-10 text-center max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0067f0] text-xs font-bold uppercase tracking-widest mb-3 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Flagship Case Study · Priority Architecture</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight leading-tight">
+              Lumina Dental Studio — Smart Healthcare Suite
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-3">
+              An enterprise healthcare platform uniting a high-converting Next.js 15 patient booking &amp; administrative portal with an 8-workflow autonomous clinical RAG engine.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Visual Canvas (macOS window preview) */}
+            <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl">
+              <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50 px-4 py-3 text-xs text-slate-500 font-mono">
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                  </div>
+                  <span className="ml-2 font-medium">luminadentalcarestudio.vercel.app</span>
+                </div>
+                <span className="text-[#10b981] font-semibold flex items-center gap-1.5 text-[11px]">
+                  <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse" />
+                  LIVE IN PRODUCTION
+                </span>
+              </div>
+              <div className="relative bg-slate-900 p-2 sm:p-3 overflow-hidden">
+                <img
+                  src="/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png"
+                  alt="Lumina Dental Studio Healthcare Suite"
+                  className="w-full h-auto object-contain rounded-lg shadow-md max-h-[420px]"
+                />
+              </div>
+              <div className="p-5 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold">
+                    Next.js 15
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                    n8n AI Engine
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 text-xs font-semibold">
+                    pgvector
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <a
+                    href="https://luminadentalcarestudio.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-sm"
+                  >
+                    <span>Launch Live App</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <Link
+                    to="/projects"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition-colors"
+                  >
+                    <span>Case Details</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Architecture Details Column */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                <div className="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-wider mb-2">
+                  <Layers className="w-4 h-4 text-blue-600" />
+                  <span>Engine 01 · Patient &amp; Staff Web Suite</span>
+                </div>
+                <h3 className="text-lg font-bold text-[#09244b]">Frame-Accurate Booking Funnel</h3>
+                <p className="text-slate-600 text-xs leading-relaxed mt-1.5">
+                  Engineered dynamic 4-step intake validation with atomic PostgreSQL schedule locking eliminating 100% of conflicting appointments, powered by HTML5 Canvas WebP streaming API for 0ms frame-accurate animation.
+                </p>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+                  <span>Intake Paperwork: <strong className="text-emerald-600 font-bold">-80%</strong></span>
+                  <span>Conflicts: <strong className="text-blue-600 font-bold">0 Double-bookings</strong></span>
+                </div>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 uppercase tracking-wider mb-2">
+                  <Bot className="w-4 h-4 text-emerald-600" />
+                  <span>Engine 02 · Autonomous Clinical RAG Engine</span>
+                </div>
+                <h3 className="text-lg font-bold text-[#09244b]">8-Workflow Clinical Orchestration</h3>
+                <p className="text-slate-600 text-xs leading-relaxed mt-1.5">
+                  Autonomous clinical pipeline in n8n integrating Google Gemini 1.5, Supabase pgvector (768-dim), and Slack Block Kit alert routing for sub-3 second instant allergy triage to surgical teams with zero silent failures.
+                </p>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+                  <span>Allergy Triage: <strong className="text-emerald-600 font-bold">&lt;3s Direct Alert</strong></span>
+                  <span>Pipelines: <strong className="text-purple-600 font-bold">8 Automated</strong></span>
+                </div>
+              </div>
+
+              {/* 4-Item Metrics Strip */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-100 text-center">
+                  <strong className="block text-2xl font-extrabold text-blue-700 tracking-tight">-80%</strong>
+                  <span className="text-[11px] font-medium text-blue-900/80 uppercase tracking-wide">Intake Overhead</span>
+                </div>
+                <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 text-center">
+                  <strong className="block text-2xl font-extrabold text-emerald-700 tracking-tight">&lt;3s</strong>
+                  <span className="text-[11px] font-medium text-emerald-900/80 uppercase tracking-wide">Critical Triage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= PRIORITY 4: HOW I WORK (METHODOLOGY) ================= */}
+      <section id="how-i-work" className="relative w-full py-20 bg-white border-b border-slate-200/80 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-widest mb-3">
+              <Workflow className="w-3.5 h-3.5 text-blue-600" />
+              <span>04 // Engineering Methodology</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight leading-tight">
+              From Vision to Production Software with Precision Engineering.
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-3">
+              A structured 5-phase methodology designed to clarify requirements, architect resilient systems, and deliver high-performance applications.
+            </p>
+          </div>
+
+          {/* Stepper Stage Tabs */}
+          <div className="flex items-center justify-center gap-2 flex-wrap mb-10">
+            {methodologySteps.map((step, idx) => (
+              <button
+                key={step.num}
+                onClick={() => setActiveMethodologyStep(idx)}
+                type="button"
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  activeMethodologyStep === idx
+                    ? "bg-[#09244b] text-white shadow-md scale-105"
+                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                }`}
+              >
+                <span
+                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono font-bold ${
+                    activeMethodologyStep === idx ? "bg-blue-500 text-white" : "bg-slate-300 text-slate-700"
+                  }`}
+                >
+                  {step.num}
+                </span>
+                <span>{step.title.split(" ")[0]}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Active Stage Interactive Showcase Card */}
+          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-10 shadow-lg">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left Column: Scope, Activities & Measurable Outcome */}
+              <div className="lg:col-span-6 flex flex-col gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-blue-100 text-blue-800">
+                    STAGE {methodologySteps[activeMethodologyStep].num}
+                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    {methodologySteps[activeMethodologyStep].kicker}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight">
+                  {methodologySteps[activeMethodologyStep].title}
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  {methodologySteps[activeMethodologyStep].desc}
+                </p>
+
+                <div className="mt-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2.5">
+                    Key Execution Activities
+                  </span>
+                  <ul className="grid grid-cols-1 gap-2">
+                    {methodologySteps[activeMethodologyStep].activities.map((act) => (
+                      <li key={act} className="flex items-center gap-2.5 text-xs text-slate-700 font-medium">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                        <span>{act}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-3 p-3.5 rounded-xl bg-white border border-slate-200/80 flex items-center gap-3">
+                  <Zap className="w-5 h-5 text-amber-500 shrink-0" />
+                  <div className="text-xs">
+                    <span className="font-bold text-slate-900 block">Deliverable Outcome:</span>
+                    <span className="text-slate-600">{methodologySteps[activeMethodologyStep].outcome}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: High-Contrast Technical Artifact Preview */}
+              <div className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-800 bg-[#06152e] text-white shadow-2xl">
+                <div className="flex items-center justify-between border-b border-slate-800 bg-[#040e1f] px-4 py-3 text-xs font-mono text-slate-400">
+                  <div className="flex items-center gap-2">
+                    <div className="flex gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                    </div>
+                    <span className="text-slate-300 ml-2 font-bold">{methodologySteps[activeMethodologyStep].codeLabel}</span>
+                  </div>
+                  <span className="text-blue-400 font-bold text-[11px]">● ACTIVE ARTIFACT</span>
+                </div>
+                <div className="p-6 flex flex-col gap-3 font-mono text-xs">
+                  <div className="text-slate-400 text-[11px] border-b border-slate-800 pb-2">
+                    // Verification Telemetry &amp; System Deliverable
+                  </div>
+                  {methodologySteps[activeMethodologyStep].artifactPreview.map((item) => (
+                    <div key={item.label} className="flex items-center justify-between py-1.5 border-b border-slate-800/60">
+                      <span className="text-slate-400">{item.label}</span>
+                      <span className="text-emerald-400 font-semibold">{item.val}</span>
+                    </div>
+                  ))}
+                  <div className="mt-3 pt-2 text-[11px] text-blue-300/80 flex items-center gap-2">
+                    <Terminal className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Validated against production deployment requirements.</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1755,16 +2123,380 @@ export function TechReviews() {
           </div>
         </section>
 
-        {/* ================= WHAT I BUILD / SERVICES IN MOTION ================= */}
-        <section id="services-section" className="relative w-full border-t border-[#f1f3f7]">
-          <div className="services-in-motion relative bg-[oklch(0.985_0.002_250)] text-[oklch(0.25_0.018_255)]">
-            <ServicesBox />
+        {/* ================= PRIORITY 5: PROJECTS (TOP PROJECTS SHOWCASE) ================= */}
+        <section id="projects" className="relative w-full py-20 bg-[#f8fafc] border-t border-slate-200/80 overflow-hidden">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0067f0] text-xs font-bold uppercase tracking-widest mb-3">
+                  <Boxes className="w-3.5 h-3.5" />
+                  <span>05 // Selected Systems Shipped</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight">
+                  Featured Top Projects
+                </h2>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2 max-w-xl">
+                  A curated selection of autonomous AI platforms, healthcare ecosystems, and real-time integration architectures.
+                </p>
+              </div>
+
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-sm shrink-0"
+              >
+                <span>View Full Project Directory (20+)</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* 3 Top Featured Project Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Project 1: Northlane Studio */}
+              <div className="flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-100">
+                  <img
+                    src="/northlane/northlane.png"
+                    alt="Northlane Studio"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 left-3 flex gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                      AI Commerce
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-white text-[10px] font-mono font-bold">
+                      2026.08
+                    </span>
+                  </div>
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-lg font-bold text-[#09244b] group-hover:text-blue-600 transition-colors leading-snug">
+                      Northlane Studio — Autonomous AI-Driven Commerce
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed mt-2">
+                      Luxury Scandinavian e-commerce platform with a sub-second Groq LLaMA 3.3 70B AI shopping assistant, autonomous order dispatch, and Recharts executive analytics.
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600 font-mono">
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-slate-400 text-[10px]">AI LATENCY</span>
+                        <strong className="text-blue-600">&lt;800ms Groq</strong>
+                      </div>
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-slate-400 text-[10px]">DISPATCH</span>
+                        <strong className="text-emerald-600">100% Automated</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div className="flex gap-1.5 flex-wrap">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">TanStack Start</span>
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">Groq 70B</span>
+                    </div>
+                    <a
+                      href="https://northlane-studio.vercel.app/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800"
+                    >
+                      <span>Live</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Project 2: Lumina Clinical Orchestration & RAG Engine */}
+              <div className="flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden border-b border-slate-100 p-3 flex items-center justify-center">
+                  <div className="w-full h-full bg-[#0a192f] rounded-lg border border-slate-800 p-4 flex flex-col justify-between text-white font-mono text-xs">
+                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                      <span>N8N_CLINICAL_ORCHESTRATOR.TS</span>
+                      <span className="text-emerald-400 font-bold">● 8 WORKFLOWS LIVE</span>
+                    </div>
+                    <div className="space-y-1.5 py-2">
+                      <div className="flex justify-between text-[11px]">
+                        <span className="text-slate-400">Allergy Triage:</span>
+                        <span className="text-emerald-400 font-bold">&lt; 3s Alert Direct</span>
+                      </div>
+                      <div className="flex justify-between text-[11px]">
+                        <span className="text-slate-400">Vector Search:</span>
+                        <span className="text-blue-400 font-bold">768-dim RAG</span>
+                      </div>
+                      <div className="flex justify-between text-[11px]">
+                        <span className="text-slate-400">Silent Failures:</span>
+                        <span className="text-purple-400 font-bold">0% Monitored</span>
+                      </div>
+                    </div>
+                    <div className="text-[10px] text-slate-500 truncate">
+                      Slack Block Kit → #clinical-urgent-alerts
+                    </div>
+                  </div>
+                  <div className="absolute top-3 left-3 flex gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                      AI Workflow
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-600/90 backdrop-blur-md text-white text-[10px] font-mono font-bold">
+                      2026.08
+                    </span>
+                  </div>
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-lg font-bold text-[#09244b] group-hover:text-blue-600 transition-colors leading-snug">
+                      Lumina Dental — Clinical Orchestration &amp; RAG
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed mt-2">
+                      Autonomous 8-workflow medical operations engine in n8n integrating Google Gemini 1.5, Supabase pgvector, and Slack Block Kit alert triage.
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600 font-mono">
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-slate-400 text-[10px]">ALLERGY TRIAGE</span>
+                        <strong className="text-emerald-600">&lt;3s Direct Alert</strong>
+                      </div>
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-slate-400 text-[10px]">RAG VECTOR</span>
+                        <strong className="text-purple-600">768-dim Supabase</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div className="flex gap-1.5 flex-wrap">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">n8n Engine</span>
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">Gemini 1.5</span>
+                    </div>
+                    <a
+                      href="https://luminadentalcarestudio.vercel.app/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800"
+                    >
+                      <span>Live</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Project 3: AlertPoint / Café Ops Telegram Automation */}
+              <div className="flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden border-b border-slate-100 p-3 flex items-center justify-center">
+                  <div className="w-full h-full bg-[#111c2e] rounded-lg border border-slate-800 p-4 flex flex-col justify-between text-white font-mono text-xs">
+                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                      <span>TELEGRAM_RAG_BOT.EXE</span>
+                      <span className="text-cyan-400 font-bold">● ACTIVE GATEWAY</span>
+                    </div>
+                    <div className="space-y-1.5 py-2">
+                      <div className="flex justify-between text-[11px]">
+                        <span className="text-slate-400">Turnaround:</span>
+                        <span className="text-cyan-400 font-bold">&lt; 1.2s Response</span>
+                      </div>
+                      <div className="flex justify-between text-[11px]">
+                        <span className="text-slate-400">Conversational:</span>
+                        <span className="text-emerald-400 font-bold">Natural Ordering</span>
+                      </div>
+                      <div className="flex justify-between text-[11px]">
+                        <span className="text-slate-400">Inventory Sync:</span>
+                        <span className="text-amber-400 font-bold">Real-Time DB</span>
+                      </div>
+                    </div>
+                    <div className="text-[10px] text-slate-500 truncate">
+                      Webhook Listener → Supabase Vector Store
+                    </div>
+                  </div>
+                  <div className="absolute top-3 left-3 flex gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                      Bot &amp; AI
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-cyan-600/90 backdrop-blur-md text-white text-[10px] font-mono font-bold">
+                      2026.07
+                    </span>
+                  </div>
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-lg font-bold text-[#09244b] group-hover:text-blue-600 transition-colors leading-snug">
+                      Café Operations Telegram &amp; AI RAG Suite
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed mt-2">
+                      High-throughput Telegram concierge bot with conversational menu search, live order intake, and dynamic inventory synchronization.
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600 font-mono">
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-slate-400 text-[10px]">RESPONSE TIME</span>
+                        <strong className="text-cyan-600">&lt;1.2s Turnaround</strong>
+                      </div>
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-slate-400 text-[10px]">MENU SEARCH</span>
+                        <strong className="text-emerald-600">Vector RAG</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div className="flex gap-1.5 flex-wrap">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">Telegram API</span>
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">Node.js</span>
+                    </div>
+                    <a
+                      href="https://github.com/brybryson"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800"
+                    >
+                      <span>Code</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ================= ENGINEERING METHODOLOGY / PROCESS DECK ================= */}
-        <section id="how-i-work-section" className="relative w-full border-t border-[#f1f3f7]">
-          <HowIWork hideHeader={true} />
+        {/* ================= PRIORITY 6: CONTACT (INQUIRY EXPERIENCE) ================= */}
+        <section id="contact-inquiry" className="relative w-full py-20 bg-white border-t border-slate-200/80 overflow-hidden">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-widest mb-3">
+                <Send className="w-3.5 h-3.5 text-blue-600" />
+                <span>06 // Start a Conversation</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight">
+                Have a System to Build or Scale? Let&apos;s Discuss.
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2.5">
+                Whether you need a full-stack platform, an autonomous AI pipeline, or high-performance architectural engineering, select your scope below to reach out directly.
+              </p>
+            </div>
+
+            {/* Scope Selector Chips */}
+            <div className="max-w-4xl mx-auto mb-10">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block text-center mb-3">
+                Select Your Project Focus:
+              </span>
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                {[
+                  "Full-Stack Web App",
+                  "AI & LLM Workflow Automation",
+                  "Mobile Application",
+                  "System Integration & Cloud DB",
+                  "Performance & E2E Testing",
+                ].map((scope) => (
+                  <button
+                    key={scope}
+                    type="button"
+                    onClick={() => setSelectedInquiryScope(scope)}
+                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      selectedInquiryScope === scope
+                        ? "bg-blue-600 text-white shadow-md scale-105"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    }`}
+                  >
+                    {scope}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Dual Column Inquiry Canvas */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-4xl mx-auto">
+              {/* Left Action Box */}
+              <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider block mb-1">
+                    PROJECT INQUIRY READY
+                  </span>
+                  <h3 className="text-2xl font-extrabold text-[#09244b]">
+                    Let&apos;s engineer {selectedInquiryScope}.
+                  </h3>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mt-2">
+                    Open to Web Developer, Full-Stack, and AI Automation engineering roles — full-time, contract, or high-impact freelance projects.
+                  </p>
+
+                  <div className="mt-6 p-4 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-700 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-mono block">INQUIRY SUBJECT:</span>
+                      <span className="font-semibold text-slate-900">Project Discussion: {selectedInquiryScope}</span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">PRE-CONFIGURED</span>
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:bryantiversonmelliza03@gmail.com?subject=${encodeURIComponent(
+                      `Project Inquiry: ${selectedInquiryScope}`
+                    )}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white text-xs font-bold hover:bg-neutral-800 transition-colors shadow-md"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Send Inquiry Email</span>
+                  </a>
+                  <a
+                    href="https://bryant-melliza.vercel.app/resume/Bryant_Melliza_Resume.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    download
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-100 transition-colors shadow-xs"
+                  >
+                    <Download className="w-4 h-4 text-slate-500" />
+                    <span>Download Resume (PDF)</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Channels Card */}
+              <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+                <div>
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-4">
+                    DIRECT REACHABILITY
+                  </h4>
+                  <ul className="space-y-3.5 text-xs text-slate-700">
+                    <li className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                        <Mail className="w-4 h-4" />
+                      </span>
+                      <a href="mailto:bryantiversonmelliza03@gmail.com" className="hover:text-blue-600 font-medium truncate">
+                        bryantiversonmelliza03@gmail.com
+                      </a>
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <Phone className="w-4 h-4" />
+                      </span>
+                      <a href="tel:+639398170375" className="hover:text-emerald-600 font-medium">
+                        +63 939 817 0375
+                      </a>
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                        <MapPin className="w-4 h-4" />
+                      </span>
+                      <span className="font-medium">Caloocan City, Philippines</span>
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0">
+                        <Github className="w-4 h-4" />
+                      </span>
+                      <a href="https://github.com/brybryson" target="_blank" rel="noreferrer" className="hover:text-blue-600 font-medium">
+                        github.com/brybryson
+                      </a>
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-full bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
+                        <Linkedin className="w-4 h-4" />
+                      </span>
+                      <a href="https://www.linkedin.com/in/bryant-iverson-melliza-6759b8292" target="_blank" rel="noreferrer" className="hover:text-blue-600 font-medium">
+                        LinkedIn Profile ↗
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div className="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-400">
+                  Typical response latency: &lt; 12 hours
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 
