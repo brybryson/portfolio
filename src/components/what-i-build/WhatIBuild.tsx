@@ -408,10 +408,10 @@ export default function WhatIBuild() {
         {/* Standardized Section Head: Title Left, 2-line Description Right */}
         <div className="section-head mb-10 sm:mb-14">
           <h2>
-            What I build.
+            Services & <em>Digital Solutions.</em>
           </h2>
           <p>
-            Clean, scalable, and intuitive engineering tailored for modern digital platforms and systems.
+            Custom web platforms, automated workflows, and AI systems engineered to eliminate operational bottlenecks.
           </p>
         </div>
 
