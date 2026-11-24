@@ -6,7 +6,7 @@ import {
   Cpu,
 } from "lucide-react";
 import { ServicesBox } from "@/components/services/ServicesBox";
-import { HowIWork } from "@/components/how-i-work/HowIWork";
+import ProblemsISolve from "@/components/problems-i-solve/ProblemsISolve";
 
 interface TechItem {
   id: string;
@@ -215,7 +215,7 @@ export function TechReviews() {
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
             <a className="hover:text-blue-600 transition" href="#services-section">Services</a>
-            <a className="hover:text-blue-600 transition" href="#how-i-work-section">Methodology</a>
+            <a className="hover:text-blue-600 transition" href="#problems">Solutions</a>
             <a className="hover:text-blue-600 transition" href="#stack">Technologies</a>
             <a className="hover:text-blue-600 transition" href="#reviews">Reviews</a>
             <a className="hover:text-blue-600 transition" href="#projects">Work</a>
@@ -289,10 +289,8 @@ export function TechReviews() {
         </div>
       </section>
 
-      {/* ================= HOW I WORK / STACKED CARDS ================= */}
-      <section id="how-i-work-section" className="relative w-full border-b border-slate-200/80">
-        <HowIWork hideHeader={true} hideCta={true} />
-      </section>
+      {/* ================= PROBLEMS I SOLVE ================= */}
+      <ProblemsISolve />
 
       {/* ================= MAIN CONTENT ================= */}
       <main className="w-full bg-white flex-1 flex flex-col">
