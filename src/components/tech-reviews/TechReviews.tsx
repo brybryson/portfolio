@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ServicesBox } from "@/components/services/ServicesBox";
 import { HowIWork } from "@/components/how-i-work/HowIWork";
@@ -19,6 +19,39 @@ export function TechReviews() {
   const [currentCategory, setCurrentCategory] = useState("all");
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
+  const statsRef = useRef<HTMLElement | null>(null);
+  const [stats, setStats] = useState({ clients: 1, systems: 1, years: 1 });
+
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const duration = 1450;
+            const start = performance.now();
+            const tick = (now: number) => {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              setStats({
+                clients: Math.round(1 + (8 - 1) * eased),
+                systems: Math.round(1 + (18 - 1) * eased),
+                years: Math.round(1 + (2 - 1) * eased),
+              });
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Keyboard shortcut Escape to close modal
   useEffect(() => {
@@ -79,67 +112,159 @@ export function TechReviews() {
 
   return (
     <div className="min-h-screen bg-white text-[#1b1c1c] font-sans antialiased flex flex-col relative selection:bg-black selection:text-white">
-      {/* ================= USER SPECIFIED HEADER NAVBAR ================= */}
-      <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
-        <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
-          <a href="#stack" className="flex items-center gap-2.5 shrink-0">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#881337] via-[#e11d48] to-[#fb7185] grid place-items-center shadow-sm">
-              <svg
-                className="w-4 h-4 text-white"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      {/* SVG Symbol Definitions */}
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <defs>
+          <symbol id="bm-full" viewBox="350 150 320 470">
+            <defs>
+              <linearGradient id="bm-g" x1="380" y1="170" x2="640" y2="600" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#5FBDFF" />
+                <stop offset="0.35" stopColor="#2A86FF" />
+                <stop offset="1" stopColor="#1B55E0" />
+              </linearGradient>
+              <linearGradient id="bm-f" x1="380" y1="494" x2="470" y2="590" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#D4EEFF" />
+                <stop offset="1" stopColor="#8CCBFF" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#bm-g)"
+              d="M370 175 H434 A36 36 0 0 1 470 211 V345 H520 A122.5 122.5 0 0 1 520 590 H480 Q466 590 456 580 L370 494 Z"
+            />
+            <path
+              fill="url(#bm-f)"
+              d="M370 494 H420 Q462 494 462 536 V566 Q462 588 480 590 Q466 590 456 580 Z"
+            />
+          </symbol>
+          <symbol id="bm-white" viewBox="350 150 320 470">
+            <path
+              fill="#fff"
+              d="M370 175 H434 A36 36 0 0 1 470 211 V345 H520 A122.5 122.5 0 0 1 520 590 H480 Q466 590 456 580 L370 494 Z"
+            />
+            <path
+              fill="#1F6BFF"
+              fillOpacity="0.55"
+              d="M370 494 H420 Q462 494 462 536 V566 Q462 588 480 590 Q466 590 456 580 Z"
+            />
+          </symbol>
+          <symbol id="cube" viewBox="0 0 100 110">
+            <polygon points="50,0 100,27 50,54 0,27" fill="#dcecff" fillOpacity=".34" />
+            <polygon points="0,27 50,54 50,110 0,83" fill="#7db4ff" fillOpacity=".2" />
+            <polygon points="100,27 50,54 50,110 100,83" fill="#3d8bff" fillOpacity=".34" />
+            <path
+              d="M0 27 50 0l50 27v56l-50 27L0 83Z M0 27l50 27 50-27M50 54v56"
+              fill="none"
+              stroke="#fff"
+              strokeOpacity=".18"
+            />
+          </symbol>
+        </defs>
+      </svg>
+
+      {/* ================= HERO SECTION (FROM BRYANT-HERO-FOOTER.HTML) ================= */}
+      <section className="hero" id="top">
+        <div className="atmosphere" aria-hidden="true">
+          <div className="stars" />
+          <i className="beam b1" />
+          <i className="beam b2" />
+          <i className="beam b3" />
+          <i className="beam b4" />
+        </div>
+        <div className="glow" aria-hidden="true" />
+        <div className="shell nav-wrap">
+          <nav className="nav" aria-label="Main navigation">
+            <a className="brand" href="#top" aria-label="Bryant Melliza — home">
+              <svg className="brand-logo" viewBox="0 0 320 470" aria-hidden="true">
+                <use href="#bm-full" width="320" height="470" />
               </svg>
-            </span>
-            <span className="text-sm font-bold tracking-tight uppercase">Bryant Melliza</span>
-          </a>
-
-          <nav className="hidden md:flex items-center gap-6 text-sm">
-            <Link className="nl" to="/home">
-              Work
-            </Link>
-            <a className="nl" href="#services-section">
-              Solutions
             </a>
-            <a className="nl" data-nav="stack" href="#stack">
-              Technologies
-            </a>
-            <a className="nl" data-nav="reviews" href="#reviews">
-              Reviews
-            </a>
-            <a className="nl" href="#how-i-work-section">
-              Methodology
-            </a>
-            <Link className="nl" to="/experience">
-              About
-            </Link>
+            <div className="nav-links">
+              <Link to="/home">Work</Link>
+              <a href="#services-section">Services</a>
+              <a href="#stack">Technologies</a>
+              <a href="#reviews">Reviews</a>
+              <a href="#how-i-work-section">Methodology</a>
+              <Link to="/experience">About</Link>
+            </div>
+            <span className="nav-spacer" aria-hidden="true" />
           </nav>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="mailto:bryantiversonmelliza03@gmail.com"
-              className="inline-flex items-center gap-1.5 bg-black text-white text-sm px-5 py-2 rounded-full hover:bg-neutral-800 transition"
-            >
-              Let’s Talk{" "}
-              <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>
-                north_east
-              </span>
+        </div>
+        <div className="hero-copy">
+          <div className="announcement fade-in">
+            <span className="new">HELLO</span>
+            <span>Thoughtful technology. Practical solutions.</span>
+            <span aria-hidden="true">→</span>
+          </div>
+          <h1 className="fade-in delay1">
+            <span>Building digital solutions,</span>
+            <br />
+            <em>powered by innovation.</em>
+          </h1>
+          <p className="sub fade-in delay2">
+            I build web applications, mobile experiences, intelligent systems, and business automations that help businesses simplify operations and work smarter.
+          </p>
+          <div className="hero-actions fade-in delay3">
+            <a className="hero-action-primary" href="#stack">
+              Explore My Work <span aria-hidden="true">↗</span>
+            </a>
+            <a className="hero-action-secondary" href="mailto:bryantiversonmelliza03@gmail.com">
+              Let&apos;s Talk <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
-      </header>
+      </section>
+
+      {/* ================= STATS SECTION ================= */}
+      <section ref={statsRef} className="stats-section" aria-label="Portfolio highlights">
+        <div className="stats-inner">
+          <div className="stat-item">
+            <strong className="stat-number">{stats.clients}+</strong>
+            <span className="stat-label">Clients</span>
+          </div>
+          <div className="stat-item">
+            <strong className="stat-number">{stats.systems}+</strong>
+            <span className="stat-label">Systems Shipped</span>
+          </div>
+          <div className="stat-item">
+            <strong className="stat-number">{stats.years}+ years</strong>
+            <span className="stat-label">Experience</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= WHAT I HELP BUSINESSES OVERCOME ================= */}
+      <section className="next-section" id="solutions">
+        <div className="next-inner">
+          <div>
+            <div className="section-kicker">WHAT I HELP BUSINESSES OVERCOME</div>
+            <h2>
+              Technology should solve problems, <em>not create more.</em>
+            </h2>
+            <p className="next-copy">
+              I help businesses simplify operations, connect disconnected systems, and create better digital experiences through practical technology solutions.
+            </p>
+          </div>
+          <div className="proof">
+            <div className="proof-card">
+              <div className="proof-icon">↗</div>
+              <strong>Build</strong>
+              <span>Purpose-built digital products</span>
+            </div>
+            <div className="proof-card">
+              <div className="proof-icon">✳</div>
+              <strong>Connect</strong>
+              <span>Systems that work together</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ================= MAIN CONTENT ================= */}
       <main className="w-full bg-white flex-1 flex flex-col">
         {/* Technologies Cloud Section */}
         <section
           id="stack"
-          className="relative w-full pt-20 sm:pt-24 pb-8 bg-white flex flex-col overflow-hidden"
+          className="relative w-full pt-16 sm:pt-20 pb-8 bg-white flex flex-col overflow-hidden"
         >
           {/* Ambient Pastel Glows */}
           <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#bfdbfe]/30 blur-[100px] pointer-events-none" />
@@ -1643,21 +1768,152 @@ export function TechReviews() {
         </section>
       </main>
 
-      {/* Global Footer */}
-      <footer className="w-full bg-white border-t border-[#f1f3f7] mt-auto">
-        <div className="w-full px-6 sm:px-10 lg:px-16 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#94a3b8]">
-          <div className="flex items-center gap-3">
-            <span className="font-semibold tracking-tight text-[#1b1c1c] uppercase text-sm">
-              BRYANT MELLIZA
-            </span>
-            <span className="text-xs uppercase tracking-wider">
-              © 2025 Creative Technology Studio
-            </span>
+      {/* Site Footer from bryant-hero-footer.html */}
+      <footer className="site-footer" id="contact">
+        <section className="footer-cta-card" aria-labelledby="footer-cta-title">
+          <div className="cta-atmosphere" aria-hidden="true">
+            <div className="stars" />
+            <i className="beam b1" />
+            <i className="beam b2" />
+            <i className="beam b3" />
+            <i className="beam b4" />
           </div>
-          <div className="flex items-center gap-6 text-xs">
-            <span>Architecture</span>
-            <span>Computational Design</span>
-            <span>Creative Code</span>
+          <svg className="cta-cube c1" viewBox="0 0 100 110" aria-hidden="true">
+            <use href="#cube" />
+          </svg>
+          <svg className="cta-cube c2" viewBox="0 0 100 110" aria-hidden="true">
+            <use href="#cube" />
+          </svg>
+          <svg className="cta-cube c3" viewBox="0 0 100 110" aria-hidden="true">
+            <use href="#cube" />
+          </svg>
+          <svg className="cta-cube c4" viewBox="0 0 100 110" aria-hidden="true">
+            <use href="#cube" />
+          </svg>
+          <svg className="cta-cube c5" viewBox="0 0 100 110" aria-hidden="true">
+            <use href="#cube" />
+          </svg>
+          <svg className="cta-cube c6" viewBox="0 0 100 110" aria-hidden="true">
+            <use href="#cube" />
+          </svg>
+          <div className="footer-cta">
+            <h2 id="footer-cta-title">
+              <span>Let&apos;s build something</span>
+              <br />
+              <em>meaningful together.</em>
+            </h2>
+            <p>
+              Whether it&apos;s a business challenge, a fresh idea, or a system that needs a smarter way forward, I&apos;d love to hear about it. Let&apos;s turn it into something that works.
+            </p>
+            <div className="footer-cta-actions">
+              <a
+                className="hero-action-primary"
+                href="mailto:bryantiversonmelliza03@gmail.com?subject=Project%20Inquiry"
+              >
+                Start a Conversation <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div className="footer-lower">
+          <div className="footer-main">
+            <div className="footer-brand-column">
+              <a className="footer-brand" href="#top" aria-label="Bryant Melliza — home">
+                <svg className="brand-logo" viewBox="0 0 320 470" aria-hidden="true">
+                  <use href="#bm-white" width="320" height="470" />
+                </svg>
+              </a>
+              <p className="footer-description">
+                Independent digital solutions developer building thoughtful web, mobile, and intelligent systems that help businesses move forward.
+              </p>
+              <div className="footer-socials" aria-label="Social links">
+                <a
+                  href="https://github.com/brybryson"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                  </svg>
+                </a>
+                <a
+                  href="mailto:bryantiversonmelliza03@gmail.com?subject=Project%20Inquiry"
+                  aria-label="Email Bryant"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <path d="m4 7.5 8 6 8-6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div className="footer-column">
+              <h3>Explore</h3>
+              <a href="#top">Home</a>
+              <Link to="/home">Selected Work</Link>
+              <a href="#solutions">Problems I Solve</a>
+              <a href="#services-section">Services</a>
+            </div>
+            <div className="footer-column">
+              <h3>Discover</h3>
+              <a href="#stack">Technologies</a>
+              <a href="#reviews">Testimonials</a>
+              <Link to="/experience">About</Link>
+              <a href="#contact">Let&apos;s Talk</a>
+            </div>
+            <div className="footer-column">
+              <h3>Get in Touch</h3>
+              <a
+                className="footer-contact-link"
+                href="mailto:bryantiversonmelliza03@gmail.com?subject=Project%20Inquiry"
+              >
+                <b>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </b>
+                <span>Discuss a project</span>
+              </a>
+              <a
+                className="footer-contact-link"
+                href="https://github.com/brybryson"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <b>
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                  </svg>
+                </b>
+                <span>GitHub profile</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <span>
+              © 2026 <strong>Bryant Melliza.</strong> All rights reserved.
+            </span>
+            <div className="footer-legal">
+              <a href="#top">Back to top ↑</a>
+              <a href="#contact">Let&apos;s connect</a>
+            </div>
           </div>
         </div>
       </footer>
@@ -1701,7 +1957,6 @@ export function TechReviews() {
                   {selectedTech?.cat}
                 </span>
               </div>
-              <span className="text-xs text-[#0284c7] font-medium">Production Architecture Ready</span>
             </div>
           </div>
 
@@ -1714,20 +1969,11 @@ export function TechReviews() {
           </div>
 
           {/* Companion Technologies */}
-          <div className="pt-4 border-t border-[#edf2f7] flex items-center justify-between gap-4">
-            <div>
-              <span className="text-[11px] text-[#94a3b8] uppercase tracking-wider font-semibold block mb-1">
-                Commonly Paired With
-              </span>
-              <span className="text-xs text-[#1b1c1c] font-semibold">{selectedTech?.companions}</span>
-            </div>
-            <a
-              href="mailto:bryantiversonmelliza03@gmail.com"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black text-white text-xs font-medium hover:bg-neutral-800 transition-colors shrink-0 cursor-pointer"
-            >
-              <span>Connect</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
-            </a>
+          <div className="pt-4 border-t border-[#edf2f7]">
+            <span className="text-[11px] text-[#94a3b8] uppercase tracking-wider font-semibold block mb-1">
+              Commonly Paired With
+            </span>
+            <span className="text-xs text-[#1b1c1c] font-semibold">{selectedTech?.companions}</span>
           </div>
         </div>
       </div>
