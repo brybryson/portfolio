@@ -25,7 +25,7 @@ export function TechReviews() {
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
 
   const statsRef = useRef<HTMLElement | null>(null);
-  const [stats, setStats] = useState({ clients: 1, systems: 1, years: 1 });
+  const [stats, setStats] = useState({ systems: 1, hours: 10, clients: 1 });
 
   useEffect(() => {
     const el = statsRef.current;
@@ -40,9 +40,9 @@ export function TechReviews() {
               const progress = Math.min((now - start) / duration, 1);
               const eased = 1 - Math.pow(1 - progress, 3);
               setStats({
-                clients: Math.round(1 + (8 - 1) * eased),
-                systems: Math.round(1 + (18 - 1) * eased),
-                years: Math.round(1 + (2 - 1) * eased),
+                systems: Math.round(1 + (24 - 1) * eased),
+                hours: Math.round(10 + (500 - 10) * eased),
+                clients: Math.round(1 + (15 - 1) * eased),
               });
               if (progress < 1) requestAnimationFrame(tick);
             };
@@ -85,8 +85,8 @@ export function TechReviews() {
     {
       quote:
         "Thank you po we were able to defend our capstone project, kuya Bryant. The Kiosk works as intended and all the external components that is connected through bluetooth is working as well.",
-      author: "Gelo B*****o",
-      role: "HSO-TAP · IoT Integration & Kiosk Development",
+      author: "Gelo Bernardo",
+      role: "HSO-TAP",
       initials: "GB",
       tag: "Hardware & IoT Kiosk",
       gradient: "from-[#3178c6] to-[#0284c7]",
@@ -94,8 +94,8 @@ export function TechReviews() {
     {
       quote:
         "Defended with flying colors! The real-time agricultural dashboard and automated reporting were praised by our panel. Thank you so much, kuya Bryant!",
-      author: "Riggie D**** S****",
-      role: "GrainRise · Agricultural Platform",
+      author: "Riggie Dolor Serva",
+      role: "GrainRise",
       initials: "RS",
       tag: "Web App & Defense",
       gradient: "from-[#881337] to-[#e11d48]",
@@ -103,8 +103,8 @@ export function TechReviews() {
     {
       quote:
         "Thank you, Bryant Iverson! The mobile app architecture and intuitive UI flow exceeded our expectations. Ready for our production rollout.",
-      author: "W** Group of Companies",
-      role: "AgoraMart · Mobile App & UI/UX",
+      author: "WTA Group of Companies",
+      role: "AgoraMart",
       initials: "WG",
       tag: "Mobile App & UI/UX",
       gradient: "from-[#059669] to-[#10b981]",
@@ -257,19 +257,19 @@ export function TechReviews() {
           <i className="beam b4" />
         </div>
         <div className="glow" aria-hidden="true" />
-        <div className="hero-copy pt-8 sm:pt-12">
+        <div className="hero-copy pt-8 sm:pt-12 pb-10 sm:pb-14">
           <div className="announcement fade-in">
-            <span className="new">HELLO</span>
-            <span>Thoughtful technology. Practical solutions.</span>
+            <span className="new">AI & SYSTEMS</span>
+            <span>Autonomous workflows. Full-stack software.</span>
             <span aria-hidden="true">→</span>
           </div>
           <h1 className="fade-in delay1">
-            <span>Building digital solutions,</span>
+            <span>I build the AI systems & software</span>
             <br />
-            <em>powered by innovation.</em>
+            <em>that run your business.</em>
           </h1>
           <p className="sub fade-in delay2">
-            I build web applications, mobile experiences, intelligent systems, and business automations that help businesses simplify operations and work smarter.
+            Full-stack web applications, autonomous AI agents, and end-to-end workflow automations engineered to eliminate operational bottlenecks and scale operations.
           </p>
           <div className="hero-actions fade-in delay3">
             <a className="hero-action-primary" href="#problems">
@@ -279,6 +279,34 @@ export function TechReviews() {
               Let&apos;s Talk <span aria-hidden="true">↗</span>
             </a>
           </div>
+
+          {/* Visual System Pipeline Preview (Shows what Bryant builds and fills empty space) */}
+          <div className="fade-in delay4 mt-10 sm:mt-12 max-w-xl mx-auto rounded-2xl bg-[#091d3e]/75 border border-blue-400/25 backdrop-blur-md p-3.5 sm:p-4 shadow-[0_24px_50px_-10px_rgba(0,10,40,0.6)]">
+            <div className="flex items-center justify-between text-xs text-blue-200/80 mb-3 px-1">
+              <div className="flex items-center gap-2 font-mono text-[11px]">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-emerald-300 font-semibold tracking-wide">ACTIVE SYSTEM PIPELINE</span>
+              </div>
+              <span className="font-mono text-[10.5px] text-blue-300/80">Autonomous Architecture</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5 text-left">
+              <div className="bg-white/5 border border-white/10 rounded-xl p-2.5 sm:p-3">
+                <div className="text-[10px] text-blue-300 font-mono">01. INTAKE</div>
+                <div className="text-xs font-semibold text-white truncate mt-0.5">Custom Web Apps</div>
+                <div className="text-[10.5px] text-slate-300 truncate mt-0.5">Portals & Booking</div>
+              </div>
+              <div className="bg-blue-500/10 border border-blue-400/30 rounded-xl p-2.5 sm:p-3">
+                <div className="text-[10px] text-cyan-300 font-mono">02. AUTOMATION</div>
+                <div className="text-xs font-semibold text-sky-100 truncate mt-0.5">AI Agent Flow</div>
+                <div className="text-[10.5px] text-sky-200 truncate mt-0.5">RAG & Task Routing</div>
+              </div>
+              <div className="bg-emerald-500/10 border border-emerald-400/25 rounded-xl p-2.5 sm:p-3">
+                <div className="text-[10px] text-emerald-300 font-mono">03. RESULTS</div>
+                <div className="text-xs font-semibold text-emerald-100 truncate mt-0.5">Zero Bottlenecks</div>
+                <div className="text-[10.5px] text-emerald-200 truncate mt-0.5">Hours Saved Weekly</div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -286,16 +314,16 @@ export function TechReviews() {
       <section ref={statsRef} className="stats-section" aria-label="Portfolio highlights">
         <div className="stats-inner">
           <div className="stat-item">
-            <strong className="stat-number">{stats.clients}+</strong>
-            <span className="stat-label">Clients</span>
-          </div>
-          <div className="stat-item">
             <strong className="stat-number">{stats.systems}+</strong>
             <span className="stat-label">Systems Shipped</span>
           </div>
           <div className="stat-item">
-            <strong className="stat-number">{stats.years}+ years</strong>
-            <span className="stat-label">Experience</span>
+            <strong className="stat-number">{stats.hours}+ hrs</strong>
+            <span className="stat-label">Manual Work Saved</span>
+          </div>
+          <div className="stat-item">
+            <strong className="stat-number">{stats.clients}+</strong>
+            <span className="stat-label">Clients & Partners</span>
           </div>
         </div>
       </section>

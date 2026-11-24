@@ -770,15 +770,14 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 700px;
+  min-height: 640px;
   overflow: hidden;
   background: #fff;
 }
 
 .atmosphere {
   position: absolute;
-  inset: 0 0 auto;
-  height: 700px;
+  inset: 0;
   z-index: -2;
   overflow: hidden;
   background:

@@ -405,10 +405,10 @@ export default function ProblemsISolve() {
       <div className="pi-wrap">
         <header className="section-head">
           <h2 id="pi-title">
-            Every challenge deserves a <em>smarter solution.</em>
+            Operational bottlenecks, <em>eliminated.</em>
           </h2>
           <p>
-            I help businesses eliminate operational bottlenecks through practical, custom-built digital solutions.
+            The repetitive workflows, disconnected tools, and manual processes holding your team back—and how I solve them.
           </p>
         </header>
         <div className="pi-grid">{PROBLEMS.map((p, i) => <ProblemCard key={p.id} p={p} index={i} />)}</div>
