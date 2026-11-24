@@ -1674,7 +1674,9 @@ export function TechReviews() {
           <div className="relative z-10 flex flex-col w-full">
             {/* Title Left, Description Right */}
             <div className="section-head mb-10 sm:mb-14">
-              <h2>Client endorsements</h2>
+              <h2>
+                Client <em>endorsements.</em>
+              </h2>
               <p>
                 Direct feedback from founders and engineering teams I&apos;ve collaborated with to build production systems.
               </p>

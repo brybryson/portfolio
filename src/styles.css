@@ -1751,12 +1751,19 @@
 }
 #reviews .section-head {
   padding: 0;
+  width: min(1360px, calc(100% - 48px));
+  max-width: min(1360px, calc(100% - 48px));
 }
 #reviews .section-head h2 {
-  color: #ffffff !important;
+  color: #09244b !important;
+}
+#reviews .section-head h2 em {
+  font-style: italic;
+  font-weight: 500;
+  color: #0067f0;
 }
 #reviews .section-head p {
-  color: rgba(255, 255, 255, 0.92) !important;
+  color: #55607a !important;
 }
 @media (max-width: 760px) {
   .section-head {
