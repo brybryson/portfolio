@@ -257,7 +257,7 @@ export function TechReviews() {
           <i className="beam b4" />
         </div>
         <div className="glow" aria-hidden="true" />
-        <div className="hero-copy pt-8 sm:pt-12 pb-10 sm:pb-14">
+        <div className="hero-copy pt-8 sm:pt-12">
           <div className="announcement fade-in">
             <span className="new">AI & SYSTEMS</span>
             <span>Autonomous workflows. Full-stack software.</span>
@@ -278,34 +278,6 @@ export function TechReviews() {
             <a className="hero-action-secondary" href="#contact">
               Let&apos;s Talk <span aria-hidden="true">↗</span>
             </a>
-          </div>
-
-          {/* Visual System Pipeline Preview (Shows what Bryant builds and fills empty space) */}
-          <div className="fade-in delay4 mt-10 sm:mt-12 max-w-xl mx-auto rounded-2xl bg-[#091d3e]/75 border border-blue-400/25 backdrop-blur-md p-3.5 sm:p-4 shadow-[0_24px_50px_-10px_rgba(0,10,40,0.6)]">
-            <div className="flex items-center justify-between text-xs text-blue-200/80 mb-3 px-1">
-              <div className="flex items-center gap-2 font-mono text-[11px]">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-emerald-300 font-semibold tracking-wide">ACTIVE SYSTEM PIPELINE</span>
-              </div>
-              <span className="font-mono text-[10.5px] text-blue-300/80">Autonomous Architecture</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2 sm:gap-2.5 text-left">
-              <div className="bg-white/5 border border-white/10 rounded-xl p-2.5 sm:p-3">
-                <div className="text-[10px] text-blue-300 font-mono">01. INTAKE</div>
-                <div className="text-xs font-semibold text-white truncate mt-0.5">Custom Web Apps</div>
-                <div className="text-[10.5px] text-slate-300 truncate mt-0.5">Portals & Booking</div>
-              </div>
-              <div className="bg-blue-500/10 border border-blue-400/30 rounded-xl p-2.5 sm:p-3">
-                <div className="text-[10px] text-cyan-300 font-mono">02. AUTOMATION</div>
-                <div className="text-xs font-semibold text-sky-100 truncate mt-0.5">AI Agent Flow</div>
-                <div className="text-[10.5px] text-sky-200 truncate mt-0.5">RAG & Task Routing</div>
-              </div>
-              <div className="bg-emerald-500/10 border border-emerald-400/25 rounded-xl p-2.5 sm:p-3">
-                <div className="text-[10px] text-emerald-300 font-mono">03. RESULTS</div>
-                <div className="text-xs font-semibold text-emerald-100 truncate mt-0.5">Zero Bottlenecks</div>
-                <div className="text-[10.5px] text-emerald-200 truncate mt-0.5">Hours Saved Weekly</div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
