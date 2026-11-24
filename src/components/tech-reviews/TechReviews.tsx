@@ -4,13 +4,6 @@ import {
   ArrowRight,
   Bot,
   Cpu,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
 } from "lucide-react";
 import { ServicesBox } from "@/components/services/ServicesBox";
 import { HowIWork } from "@/components/how-i-work/HowIWork";
@@ -32,8 +25,6 @@ export function TechReviews() {
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [activeFeaturedProject, setActiveFeaturedProject] = useState(0);
-  const [selectedInquiryScope, setSelectedInquiryScope] = useState("Full-Stack Web App");
-  const [inquiryCopied, setInquiryCopied] = useState(false);
 
   const statsRef = useRef<HTMLElement | null>(null);
   const [stats, setStats] = useState({ clients: 1, systems: 1, years: 1 });
@@ -215,10 +206,10 @@ export function TechReviews() {
       {/* Top Global Floating Header */}
       <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
         <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
-          <a href="#top" className="flex items-center gap-2.5 shrink-0">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#881337] via-[#e11d48] to-[#fb7185] grid place-items-center shadow-sm">
-              <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            </span>
+          <a href="#top" className="flex items-center gap-2.5 shrink-0 group" aria-label="Bryant Melliza — home">
+            <svg className="h-8 w-auto aspect-[320/470] shrink-0" viewBox="0 0 320 470" aria-hidden="true">
+              <use href="#bm-full" width="320" height="470" />
+            </svg>
             <span className="text-sm font-bold tracking-tight uppercase text-slate-900">Bryant Melliza</span>
           </a>
 
@@ -231,7 +222,7 @@ export function TechReviews() {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <a href="#contact-inquiry" className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium">
+            <a href="#contact" className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium">
               Let&apos;s Talk <span className="material-symbols-outlined text-[14px]">north_east</span>
             </a>
           </div>
@@ -266,7 +257,7 @@ export function TechReviews() {
             <a className="hero-action-primary" href="#services-section">
               Explore My Work <span aria-hidden="true">↗</span>
             </a>
-            <a className="hero-action-secondary" href="#contact-inquiry">
+            <a className="hero-action-secondary" href="#contact">
               Let&apos;s Talk <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -1967,153 +1958,6 @@ export function TechReviews() {
             <Link className="fw-more" to="/projects">
               Explore More Projects <span aria-hidden="true">→</span>
             </Link>
-          </div>
-        </section>
-
-        {/* ================= PRIORITY 6: CONTACT (INQUIRY EXPERIENCE) ================= */}
-        <section id="contact-inquiry" className="relative w-full py-20 bg-white border-t border-slate-200/80 overflow-hidden">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-widest mb-3">
-                <Send className="w-3.5 h-3.5 text-blue-600" />
-                <span>06 // Start a Conversation</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight">
-                Have a System to Build or Scale? Let&apos;s Discuss.
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2.5">
-                Whether you need a full-stack platform, an autonomous AI pipeline, or high-performance architectural engineering, select your scope below to reach out directly.
-              </p>
-            </div>
-
-            {/* Scope Selector Chips */}
-            <div className="max-w-4xl mx-auto mb-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block text-center mb-3">
-                Select Your Project Focus:
-              </span>
-              <div className="flex flex-wrap items-center justify-center gap-2.5">
-                {[
-                  "Full-Stack Web App",
-                  "AI & LLM Workflow Automation",
-                  "Mobile Application",
-                  "System Integration & Cloud DB",
-                  "Performance & E2E Testing",
-                ].map((scope) => (
-                  <button
-                    key={scope}
-                    type="button"
-                    onClick={() => setSelectedInquiryScope(scope)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                      selectedInquiryScope === scope
-                        ? "bg-blue-600 text-white shadow-md scale-105"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                    }`}
-                  >
-                    {scope}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Dual Column Inquiry Canvas */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-4xl mx-auto">
-              {/* Left Action Box */}
-              <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
-                <div>
-                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider block mb-1">
-                    PROJECT INQUIRY READY
-                  </span>
-                  <h3 className="text-2xl font-extrabold text-[#09244b]">
-                    Let&apos;s engineer {selectedInquiryScope}.
-                  </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mt-2">
-                    Open to Web Developer, Full-Stack, and AI Automation engineering roles — full-time, contract, or high-impact freelance projects.
-                  </p>
-
-                  <div className="mt-6 p-4 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-700 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] text-slate-400 font-mono block">INQUIRY SUBJECT:</span>
-                      <span className="font-semibold text-slate-900">Project Discussion: {selectedInquiryScope}</span>
-                    </div>
-                    <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">PRE-CONFIGURED</span>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:bryantiversonmelliza03@gmail.com?subject=${encodeURIComponent(
-                      `Project Inquiry: ${selectedInquiryScope}`
-                    )}`}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white text-xs font-bold hover:bg-neutral-800 transition-colors shadow-md"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Send Inquiry Email</span>
-                  </a>
-                  <a
-                    href="https://bryant-melliza.vercel.app/resume/Bryant_Melliza_Resume.pdf"
-                    target="_blank"
-                    rel="noreferrer"
-                    download
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-100 transition-colors shadow-xs"
-                  >
-                    <Download className="w-4 h-4 text-slate-500" />
-                    <span>Download Resume (PDF)</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Channels Card */}
-              <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col justify-between shadow-sm">
-                <div>
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-4">
-                    DIRECT REACHABILITY
-                  </h4>
-                  <ul className="space-y-3.5 text-xs text-slate-700">
-                    <li className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                        <Mail className="w-4 h-4" />
-                      </span>
-                      <a href="mailto:bryantiversonmelliza03@gmail.com" className="hover:text-blue-600 font-medium truncate">
-                        bryantiversonmelliza03@gmail.com
-                      </a>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                        <Phone className="w-4 h-4" />
-                      </span>
-                      <a href="tel:+639398170375" className="hover:text-emerald-600 font-medium">
-                        +63 939 817 0375
-                      </a>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                        <MapPin className="w-4 h-4" />
-                      </span>
-                      <span className="font-medium">Caloocan City, Philippines</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0">
-                        <Github className="w-4 h-4" />
-                      </span>
-                      <a href="https://github.com/brybryson" target="_blank" rel="noreferrer" className="hover:text-blue-600 font-medium">
-                        github.com/brybryson
-                      </a>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-full bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
-                        <Linkedin className="w-4 h-4" />
-                      </span>
-                      <a href="https://www.linkedin.com/in/bryant-iverson-melliza-6759b8292" target="_blank" rel="noreferrer" className="hover:text-blue-600 font-medium">
-                        LinkedIn Profile ↗
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-400">
-                  Typical response latency: &lt; 12 hours
-                </div>
-              </div>
-            </div>
           </div>
         </section>
       </main>
