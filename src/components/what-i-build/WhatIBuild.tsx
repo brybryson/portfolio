@@ -30,7 +30,17 @@ function GraphicFullStack() {
           <b>Database</b>
           <span>SQL · Cache</span>
         </div>
-        <i className="pkt" />
+        <span className="wib-stack-cur" aria-hidden="true">
+          <svg viewBox="0 0 16 16">
+            <path
+              d="M2 1l11 6-5 1.5L6 14z"
+              fill="#0067f0"
+              stroke="#ffffff"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
       </div>
     </div>
   );
@@ -296,6 +306,7 @@ export default function WhatIBuild() {
 
   const handleRowEnter = (idx: number, e: MouseEvent<HTMLDivElement>) => {
     setHoveredIdx(idx);
+    setActiveIdx(-1);
     if (containerRef.current) {
       const cRect = containerRef.current.getBoundingClientRect();
       const rRect = e.currentTarget.getBoundingClientRect();
@@ -340,9 +351,7 @@ export default function WhatIBuild() {
           {/* Main List */}
           <div className="wib-list" onMouseLeave={handleMouseLeave}>
             {SERVICES.map((s, idx) => {
-              const isOpen = activeIdx === idx;
-              const isHovered = hoveredIdx === idx;
-              const isExpanded = isOpen || isHovered;
+              const isExpanded = hoveredIdx !== null ? hoveredIdx === idx : activeIdx === idx;
 
               return (
                 <div
