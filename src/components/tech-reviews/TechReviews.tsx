@@ -6,6 +6,7 @@ import {
   Cpu,
 } from "lucide-react";
 import ProblemsISolve from "@/components/problems-i-solve/ProblemsISolve";
+import WhatIBuild from "@/components/what-i-build/WhatIBuild";
 
 interface TechItem {
   id: string;
@@ -216,6 +217,7 @@ export function TechReviews() {
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
             <a className="hover:text-blue-600 transition" href="#problems">Solutions</a>
+            <a className="hover:text-blue-600 transition" href="#services">Services</a>
             <a className="hover:text-blue-600 transition" href="#stack">Technologies</a>
             <a className="hover:text-blue-600 transition" href="#reviews">Reviews</a>
             <a className="hover:text-blue-600 transition" href="#projects">Work</a>
@@ -284,6 +286,9 @@ export function TechReviews() {
 
       {/* ================= PROBLEMS I SOLVE ================= */}
       <ProblemsISolve />
+
+      {/* ================= WHAT I BUILD (SERVICES) ================= */}
+      <WhatIBuild />
 
       {/* ================= MAIN CONTENT ================= */}
       <main className="w-full bg-white flex-1 flex flex-col">
