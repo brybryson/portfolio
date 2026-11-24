@@ -1650,23 +1650,27 @@ export function TechReviews() {
         {/* Featured Reviews / Testimonials Section */}
         <section
           id="reviews"
-          className="relative w-full py-16 sm:py-20 bg-[#edf3fb] border-y border-[#dce6f4] overflow-hidden select-none"
+          className="relative w-full py-16 sm:py-20 bg-[#06152e] text-white overflow-hidden select-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 65% at 50% 45%, #0e2b58 0%, #081a36 60%, #06152e 100%)",
+          }}
         >
           <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col items-center">
             <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#cde0f7] text-[#0067f0] text-[11px] uppercase tracking-wider mb-3 shadow-xs font-semibold">
-                <svg className="w-3.5 h-3.5 text-[#0067f0]" fill="currentColor" viewBox="0 0 24 24">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#a5d5ff] text-[11px] uppercase tracking-wider mb-3 shadow-xs font-semibold">
+                <svg className="w-3.5 h-3.5 text-[#38bdf8]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
                 </svg>
                 <span>FEATURED REVIEWS &amp; KIND WORDS</span>
-                <svg className="w-3.5 h-3.5 text-[#0067f0]" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-3.5 h-3.5 text-[#38bdf8]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
                 </svg>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#09244b] font-bold tracking-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight">
                 Kind Words From People I&apos;ve Worked With
               </h2>
-              <p className="text-[#556987] text-xs sm:text-sm md:text-base leading-relaxed mt-2 w-full text-center max-w-xl mx-auto">
+              <p className="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mt-2 w-full text-center max-w-xl mx-auto">
                 Real feedback from the people and teams I&apos;ve collaborated with to bring digital
                 solutions to life.
               </p>
@@ -1684,15 +1688,15 @@ export function TechReviews() {
 
                 if (diff === 0) {
                   cardClasses =
-                    "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[390px] h-[370px] bg-white rounded-3xl p-8 border border-[#dce6f4] shadow-[0_20px_45px_-12px_rgba(9,36,75,0.12)] z-30 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                    "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[390px] h-[370px] bg-white rounded-3xl p-8 border border-white/90 shadow-[0_24px_50px_-12px_rgba(0,10,30,0.65)] z-30 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
                   styleObj = { zIndex: 30 };
                 } else if (diff === 1) {
                   cardClasses =
-                    "absolute top-1/2 left-[calc(50%+130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white/95 rounded-3xl p-8 border border-[#e2eaf5] shadow-[0_12px_28px_-10px_rgba(9,36,75,0.07)] z-10 rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                    "absolute top-1/2 left-[calc(50%+130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white/95 backdrop-blur-sm rounded-3xl p-8 border border-white/60 shadow-[0_16px_36px_-10px_rgba(0,10,30,0.45)] z-10 rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
                   styleObj = { zIndex: 10 };
                 } else {
                   cardClasses =
-                    "absolute top-1/2 left-[calc(50%-130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white/95 rounded-3xl p-8 border border-[#e2eaf5] shadow-[0_12px_28px_-10px_rgba(9,36,75,0.07)] z-10 -rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                    "absolute top-1/2 left-[calc(50%-130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white/95 backdrop-blur-sm rounded-3xl p-8 border border-white/60 shadow-[0_16px_36px_-10px_rgba(0,10,30,0.45)] z-10 -rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
                   styleObj = { zIndex: 10 };
                 }
 
@@ -1766,8 +1770,8 @@ export function TechReviews() {
                     onClick={() => setCurrentTestimonial(i)}
                     className={`test-dot rounded-full transition-all duration-300 cursor-pointer ${
                       i === currentTestimonial
-                        ? "w-7 h-2 bg-[#0067f0] shadow-xs"
-                        : "w-2 h-2 bg-[#cbd5e1] hover:bg-[#94a3b8]"
+                        ? "w-7 h-2 bg-white shadow-xs"
+                        : "w-2 h-2 bg-white/35 hover:bg-white/60"
                     }`}
                     type="button"
                   />
