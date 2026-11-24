@@ -1,0 +1,519 @@
+import { useState, useEffect, useRef, type ReactNode, type MouseEvent } from "react";
+import ProblemsISolve from "@/components/problems-i-solve/ProblemsISolve";
+
+interface ServiceItem {
+  id: string;
+  num: string;
+  category: string;
+  title: string;
+  description: string;
+  tags: string[];
+  icon: ReactNode;
+  graphic: ReactNode;
+}
+
+function GraphicFullStack() {
+  return (
+    <div className="wib-vis c1">
+      <span className="wib-vis-num">01</span>
+      <div className="stack">
+        <div className="lyr">
+          <b>Interface</b>
+          <span>React · Next.js</span>
+        </div>
+        <div className="lyr">
+          <b>API</b>
+          <span>REST · Auth</span>
+        </div>
+        <div className="lyr">
+          <b>Database</b>
+          <span>SQL · Cache</span>
+        </div>
+        <span className="wib-stack-cur" aria-hidden="true">
+          <svg viewBox="0 0 16 16">
+            <path
+              d="M2 1l11 6-5 1.5L6 14z"
+              fill="#0067f0"
+              stroke="#ffffff"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function GraphicUIUX() {
+  return (
+    <div className="wib-vis c2">
+      <span className="wib-vis-num">02</span>
+      <div className="ui">
+        <div className="u-hd" />
+        <div className="u-row">
+          <div className="u-img" />
+          <div className="u-tx">
+            <i />
+            <i />
+          </div>
+        </div>
+        <div className="u-btn">Book now</div>
+      </div>
+      <span className="cur">
+        <svg viewBox="0 0 16 16">
+          <path d="M2 1l11 6-5 1.5L6 14z" fill="#0b1630" stroke="#fff" strokeWidth="1" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
+function GraphicMobile() {
+  return (
+    <div className="wib-vis c3">
+      <span className="wib-vis-num">03</span>
+      <div className="phone">
+        <div className="scr">
+          <div className="t" />
+          <div className="r">
+            <b />
+            <i />
+          </div>
+          <div className="r">
+            <b />
+            <i />
+          </div>
+          <div className="r">
+            <b />
+            <i />
+          </div>
+          <div className="toast">Order confirmed ✓</div>
+        </div>
+      </div>
+      <span className="chipf">Android-first</span>
+    </div>
+  );
+}
+
+function GraphicAI() {
+  return (
+    <div className="wib-vis c4">
+      <span className="wib-vis-num">04</span>
+      <div className="chat">
+        <div className="bub bq">
+          <span className="bq-type">Where is the latest supplier contract?</span>
+        </div>
+        <div className="bub ba">
+          <div className="dots" aria-label="Thinking">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="ans">
+            <span className="ans-text">Found it, updated this month.</span>
+            <span className="src">
+              <svg
+                className="w-3 h-3 inline-block mr-1 -mt-0.5 text-blue-600"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              contract.pdf
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GraphicAutomation() {
+  return (
+    <div className="wib-vis c5">
+      <span className="wib-vis-num">05</span>
+      <div className="flow">
+        <div className="nd">
+          Form
+          <br />
+          sent
+        </div>
+        <div className="ln" />
+        <div className="nd">Process</div>
+        <div className="ln" />
+        <div className="nd">
+          Email
+          <br />
+          out
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GraphicQA() {
+  return (
+    <div className="wib-vis c6">
+      <span className="wib-vis-num">06</span>
+      <div className="qa">
+        <div className="qr">
+          <span className="ck" />
+          Unit tests
+        </div>
+        <div className="qr">
+          <span className="ck" />
+          API contract
+        </div>
+        <div className="qr">
+          <span className="ck" />
+          Access rules
+        </div>
+        <div className="sum">All checks passed</div>
+      </div>
+    </div>
+  );
+}
+
+const ORIGINAL_SERVICES: ServiceItem[] = [
+  {
+    id: "full-stack",
+    num: "01",
+    category: "Platform engineering",
+    title: "Full-Stack Development",
+    description:
+      "Building complete digital platforms, from intuitive interfaces to robust backend systems and database integrations.",
+    tags: [
+      "Custom web applications",
+      "Business management systems",
+      "E-commerce platforms",
+      "API & database integration",
+    ],
+    icon: (
+      <>
+        <path d="M12 3l9 5-9 5-9-5z" />
+        <path d="M3 13l9 5 9-5" />
+        <path d="M3 18l9 5 9-5" />
+      </>
+    ),
+    graphic: <GraphicFullStack />,
+  },
+  {
+    id: "ui-ux",
+    num: "02",
+    category: "Experience & interface",
+    title: "UI/UX Design",
+    description:
+      "Designing intuitive, accessible, and visually engaging digital experiences that balance user needs with business goals.",
+    tags: [
+      "User interface design",
+      "User experience planning",
+      "Wireframing & prototyping",
+      "Responsive design",
+    ],
+    icon: (
+      <>
+        <path d="M12 20l7-7-4-4-7 7-1 5z" />
+        <path d="M14 7l3-3 4 4-3 3" />
+      </>
+    ),
+    graphic: <GraphicUIUX />,
+  },
+  {
+    id: "mobile",
+    num: "03",
+    category: "Mobile",
+    title: "Mobile Application Development",
+    description:
+      "Creating convenient mobile experiences that make digital services and business processes accessible on the go.",
+    tags: [
+      "Android-first applications",
+      "Cross-platform development",
+      "Mobile interfaces",
+      "Backend integration",
+    ],
+    icon: (
+      <>
+        <rect x="6" y="2" width="12" height="20" rx="3" />
+        <circle cx="12" cy="18" r="1" />
+      </>
+    ),
+    graphic: <GraphicMobile />,
+  },
+  {
+    id: "ai-solutions",
+    num: "04",
+    category: "Artificial intelligence",
+    title: "AI-Powered Solutions",
+    description:
+      "Integrating practical AI capabilities into applications and workflows to make information more accessible and everyday tasks more intelligent.",
+    tags: [
+      "AI chatbots",
+      "RAG knowledge assistants",
+      "Intelligent information retrieval",
+      "AI-powered applications",
+    ],
+    icon: (
+      <>
+        <rect x="4" y="8" width="16" height="11" rx="4" />
+        <path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6" />
+      </>
+    ),
+    graphic: <GraphicAI />,
+  },
+  {
+    id: "workflow-automation",
+    num: "05",
+    category: "Systems integration",
+    title: "Business Workflow Automation",
+    description:
+      "Streamlining business operations by connecting applications, automating repetitive tasks, and improving how information moves between systems.",
+    tags: [
+      "Workflow automation",
+      "Email & notification automation",
+      "Application integrations",
+      "Data processing",
+    ],
+    icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+    graphic: <GraphicAutomation />,
+  },
+  {
+    id: "qa-testing",
+    num: "06",
+    category: "Quality engineering",
+    title: "Software Testing & Quality Assurance",
+    description:
+      "Improving software reliability through structured testing, identifying issues, and validating application functionality before release.",
+    tags: [
+      "Functional testing",
+      "Regression testing",
+      "API validation",
+      "End-to-end testing",
+      "Bug documentation",
+    ],
+    icon: (
+      <>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </>
+    ),
+    graphic: <GraphicQA />,
+  },
+];
+
+function WhatIBuildOriginal() {
+  const [activeIdx, setActiveIdx] = useState<number>(-1);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [scrollActiveIdx, setScrollActiveIdx] = useState<number | null>(null);
+  const [cardTop, setCardTop] = useState<number>(180);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const rowsRef = useRef<(HTMLDivElement | null)[]>([]);
+
+  const toggle = (index: number) => {
+    setActiveIdx((current) => (current === index ? -1 : index));
+  };
+
+  const handleRowEnter = (idx: number, e: MouseEvent<HTMLDivElement>) => {
+    setHoveredIdx(idx);
+    setActiveIdx(-1);
+    if (containerRef.current) {
+      const cRect = containerRef.current.getBoundingClientRect();
+      const rRect = e.currentTarget.getBoundingClientRect();
+      const maxTop = Math.max(0, cRect.height - 470);
+      const relativeTop = Math.min(Math.max(0, rRect.top - cRect.top), maxTop);
+      setCardTop(relativeTop);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredIdx(null);
+  };
+
+  useEffect(() => {
+    let ticking = false;
+
+    const updateOnScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      requestAnimationFrame(() => {
+        ticking = false;
+        if (hoveredIdx !== null) return;
+
+        const container = containerRef.current;
+        if (!container) return;
+
+        const cRect = container.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const focalY = vh * 0.46;
+
+        if (cRect.bottom < focalY - 120 || cRect.top > focalY + 120) {
+          setScrollActiveIdx(null);
+          return;
+        }
+
+        const progress = Math.min(1, Math.max(0, (focalY - cRect.top) / Math.max(1, cRect.height)));
+        const targetIdx = Math.min(ORIGINAL_SERVICES.length - 1, Math.floor(progress * ORIGINAL_SERVICES.length));
+
+        setScrollActiveIdx(targetIdx);
+
+        const targetRow = rowsRef.current[targetIdx];
+        if (targetRow) {
+          const rRect = targetRow.getBoundingClientRect();
+          const maxTop = Math.max(0, cRect.height - 470);
+          const relativeTop = Math.min(Math.max(0, rRect.top - cRect.top), maxTop);
+          setCardTop(relativeTop);
+        }
+      });
+    };
+
+    window.addEventListener("scroll", updateOnScroll, { passive: true });
+    window.addEventListener("resize", updateOnScroll, { passive: true });
+    updateOnScroll();
+
+    return () => {
+      window.removeEventListener("scroll", updateOnScroll);
+      window.removeEventListener("resize", updateOnScroll);
+    };
+  }, [hoveredIdx]);
+
+  const activeIndex = hoveredIdx !== null ? hoveredIdx : scrollActiveIdx;
+  const currentService = activeIndex !== null ? ORIGINAL_SERVICES[activeIndex] : null;
+
+  return (
+    <section
+      ref={sectionRef}
+      id="services-archive"
+      className="wib-section relative w-full py-20 sm:py-28 overflow-hidden"
+    >
+      <div
+        className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-blue-100/30 blur-[120px] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="w-full relative z-10">
+        <div className="section-head mb-10 sm:mb-14">
+          <h2>
+            Services & <em>Digital Solutions.</em>
+          </h2>
+          <p>
+            Custom web platforms, automated workflows, and AI systems engineered to eliminate operational bottlenecks.
+          </p>
+        </div>
+
+        <div
+          ref={containerRef}
+          className="wib-container"
+          role="region"
+          aria-label="Services and capabilities list"
+        >
+          <div className="wib-list" onMouseLeave={handleMouseLeave}>
+            {ORIGINAL_SERVICES.map((s, idx) => {
+              const isExpanded = activeIndex !== null ? activeIndex === idx : activeIdx === idx;
+
+              return (
+                <div
+                  key={s.id}
+                  ref={(el) => {
+                    rowsRef.current[idx] = el;
+                  }}
+                  className={`wib-row ${isExpanded ? "is-open is-hovered" : ""}`}
+                  tabIndex={0}
+                  role="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => toggle(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      toggle(idx);
+                    }
+                  }}
+                  onMouseEnter={(e) => handleRowEnter(idx, e)}
+                >
+                  <div className="wib-header">
+                    <span className="wib-num">{s.num}</span>
+                    <h3 className="wib-title">{s.title}</h3>
+                    <div className="wib-icon-tile" aria-hidden="true">
+                      <svg
+                        className="w-5 h-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {s.icon}
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div className="wib-body">
+                    <div className="wib-content">
+                      <small className="wib-cat">{s.category}</small>
+                      <p className="wib-desc">{s.description}</p>
+                      <div className="wib-tags" aria-label={`Capabilities for ${s.title}`}>
+                        {s.tags.map((tag) => (
+                          <span key={tag} className="wib-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="wib-mobile-graphic" aria-hidden="true">
+                        {s.graphic}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div
+            className={`wib-floating-card ${activeIndex !== null ? "is-visible" : "is-hidden"}`}
+            style={{ top: `${cardTop}px` }}
+            aria-hidden="true"
+          >
+            {currentService && (
+              <div key={currentService.id} className="wib-tilt-card">
+                <div className="wib-card-head">
+                  <span className="wib-card-pill">{currentService.category}</span>
+                  <span className="wib-card-num">{currentService.num}</span>
+                </div>
+
+                <div className="wib-card-graphic">{currentService.graphic}</div>
+
+                <div className="wib-card-foot">
+                  <h4 className="wib-card-title">{currentService.title}</h4>
+                  <p className="wib-card-desc">{currentService.description}</p>
+                  <div className="wib-card-tags">
+                    {currentService.tags.slice(0, 3).map((tag) => (
+                      <span key={tag} className="wib-card-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function ProblemsAndSolutions() {
+  return (
+    <div className="w-full">
+      <ProblemsISolve />
+      <WhatIBuildOriginal />
+    </div>
+  );
+}

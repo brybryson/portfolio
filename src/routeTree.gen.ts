@@ -14,6 +14,7 @@ import { Route as CertificatesRouteImport } from './routes/certificates'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as HowIWorkRouteImport } from './routes/how-i-work'
+import { Route as ProblemsAnswersRouteImport } from './routes/problemsAnswers'
 import { Route as ProfileVisitorsRouteImport } from './routes/profile-visitors'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TechReviewsRouteImport } from './routes/tech-reviews'
@@ -43,6 +44,11 @@ const HomeRoute = HomeRouteImport.update({
 const HowIWorkRoute = HowIWorkRouteImport.update({
   id: '/how-i-work',
   path: '/how-i-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProblemsAnswersRoute = ProblemsAnswersRouteImport.update({
+  id: '/problemsAnswers',
+  path: '/problemsAnswers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileVisitorsRoute = ProfileVisitorsRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/home': typeof HomeRoute
   '/how-i-work': typeof HowIWorkRoute
+  '/problemsAnswers': typeof ProblemsAnswersRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
   '/services': typeof ServicesRoute
   '/tech-reviews': typeof TechReviewsRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/home': typeof HomeRoute
   '/how-i-work': typeof HowIWorkRoute
+  '/problemsAnswers': typeof ProblemsAnswersRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
   '/services': typeof ServicesRoute
   '/tech-reviews': typeof TechReviewsRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/home': typeof HomeRoute
   '/how-i-work': typeof HowIWorkRoute
+  '/problemsAnswers': typeof ProblemsAnswersRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
   '/services': typeof ServicesRoute
   '/tech-reviews': typeof TechReviewsRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/home'
     | '/how-i-work'
+    | '/problemsAnswers'
     | '/profile-visitors'
     | '/services'
     | '/tech-reviews'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/home'
     | '/how-i-work'
+    | '/problemsAnswers'
     | '/profile-visitors'
     | '/services'
     | '/tech-reviews'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/home'
     | '/how-i-work'
+    | '/problemsAnswers'
     | '/profile-visitors'
     | '/services'
     | '/tech-reviews'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   ExperienceRoute: typeof ExperienceRoute
   HomeRoute: typeof HomeRoute
   HowIWorkRoute: typeof HowIWorkRoute
+  ProblemsAnswersRoute: typeof ProblemsAnswersRoute
   ProfileVisitorsRoute: typeof ProfileVisitorsRoute
   ServicesRoute: typeof ServicesRoute
   TechReviewsRoute: typeof TechReviewsRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/how-i-work'
       fullPath: '/how-i-work'
       preLoaderRoute: typeof HowIWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/problemsAnswers': {
+      id: '/problemsAnswers'
+      path: '/problemsAnswers'
+      fullPath: '/problemsAnswers'
+      preLoaderRoute: typeof ProblemsAnswersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile-visitors': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExperienceRoute: ExperienceRoute,
   HomeRoute: HomeRoute,
   HowIWorkRoute: HowIWorkRoute,
+  ProblemsAnswersRoute: ProblemsAnswersRoute,
   ProfileVisitorsRoute: ProfileVisitorsRoute,
   ServicesRoute: ServicesRoute,
   TechReviewsRoute: TechReviewsRoute,

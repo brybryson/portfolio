@@ -185,17 +185,17 @@ function GraphicQA() {
 
 const SERVICES: ServiceItem[] = [
   {
-    id: "full-stack",
+    id: "discovery-architecture",
     num: "01",
-    category: "Platform engineering",
-    title: "Full-Stack Development",
+    category: "Phase 01 · Days 1–3",
+    title: "Discovery & System Architecture",
     description:
-      "Building complete digital platforms, from intuitive interfaces to robust backend systems and database integrations.",
+      "Audit your current workflows, pinpoint manual bottlenecks, and lock in the database schema, API contracts, and technical roadmap.",
     tags: [
-      "Custom web applications",
-      "Business management systems",
-      "E-commerce platforms",
-      "API & database integration",
+      "Deliverable: Technical Blueprint",
+      "Database Schema",
+      "API Contract Spec",
+      "Milestone Plan",
     ],
     icon: (
       <>
@@ -207,17 +207,17 @@ const SERVICES: ServiceItem[] = [
     graphic: <GraphicFullStack />,
   },
   {
-    id: "ui-ux",
+    id: "ui-ux-prototyping",
     num: "02",
-    category: "Experience & interface",
-    title: "UI/UX Design",
+    category: "Phase 02 · Week 1",
+    title: "Interactive UI/UX Prototyping",
     description:
-      "Designing intuitive, accessible, and visually engaging digital experiences that balance user needs with business goals.",
+      "Design clean, conversion-focused interfaces and clickable user flows so you can review and approve every screen before heavy coding begins.",
     tags: [
-      "User interface design",
-      "User experience planning",
-      "Wireframing & prototyping",
-      "Responsive design",
+      "Deliverable: Clickable Prototype",
+      "Design System",
+      "User Flow Sign-off",
+      "Mobile-First Layout",
     ],
     icon: (
       <>
@@ -228,17 +228,17 @@ const SERVICES: ServiceItem[] = [
     graphic: <GraphicUIUX />,
   },
   {
-    id: "mobile",
+    id: "core-platform-build",
     num: "03",
-    category: "Mobile",
-    title: "Mobile Application Development",
+    category: "Phase 03 · Weeks 2–3",
+    title: "Core Platform & Mobile Build",
     description:
-      "Creating convenient mobile experiences that make digital services and business processes accessible on the go.",
+      "Engineer the production web application, backend APIs, role-based access, and mobile views in weekly, testable staging builds.",
     tags: [
-      "Android-first applications",
-      "Cross-platform development",
-      "Mobile interfaces",
-      "Backend integration",
+      "Deliverable: Staging Environment",
+      "Role-Based Auth",
+      "Backend APIs",
+      "Weekly Demo Builds",
     ],
     icon: (
       <>
@@ -249,17 +249,17 @@ const SERVICES: ServiceItem[] = [
     graphic: <GraphicMobile />,
   },
   {
-    id: "ai-solutions",
+    id: "ai-rag-wiring",
     num: "04",
-    category: "Artificial intelligence",
-    title: "AI-Powered Solutions",
+    category: "Phase 04 · Week 3",
+    title: "AI & Knowledge Retrieval Wiring",
     description:
-      "Integrating practical AI capabilities into applications and workflows to make information more accessible and everyday tasks more intelligent.",
+      "Embed RAG document search, intelligent assistants, and automated triage directly into your app with source citations and strict guardrails.",
     tags: [
-      "AI chatbots",
-      "RAG knowledge assistants",
-      "Intelligent information retrieval",
-      "AI-powered applications",
+      "Deliverable: Live AI Assistant",
+      "Document Vector Index",
+      "Source Citations",
+      "Prompt Guardrails",
     ],
     icon: (
       <>
@@ -270,34 +270,33 @@ const SERVICES: ServiceItem[] = [
     graphic: <GraphicAI />,
   },
   {
-    id: "workflow-automation",
+    id: "workflow-integration",
     num: "05",
-    category: "Systems integration",
-    title: "Business Workflow Automation",
+    category: "Phase 05 · Week 4",
+    title: "Workflow & API Automation",
     description:
-      "Streamlining business operations by connecting applications, automating repetitive tasks, and improving how information moves between systems.",
+      "Connect webhooks, CRM syncs, automated email/SMS notifications, and background data pipelines so routine tasks run hands-free.",
     tags: [
-      "Workflow automation",
-      "Email & notification automation",
-      "Application integrations",
-      "Data processing",
+      "Deliverable: Automated Pipelines",
+      "Webhook Triggers",
+      "Email & CRM Sync",
+      "Zero Manual Entry",
     ],
     icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
     graphic: <GraphicAutomation />,
   },
   {
-    id: "qa-testing",
+    id: "qa-launch-handover",
     num: "06",
-    category: "Quality engineering",
-    title: "Software Testing & Quality Assurance",
+    category: "Phase 06 · Launch & Handover",
+    title: "QA Validation & Production Launch",
     description:
-      "Improving software reliability through structured testing, identifying issues, and validating application functionality before release.",
+      "Run end-to-end functional, regression, and security validation before deploying to production with full documentation and team walkthrough.",
     tags: [
-      "Functional testing",
-      "Regression testing",
-      "API validation",
-      "End-to-end testing",
-      "Bug documentation",
+      "Deliverable: Live Production App",
+      "End-to-End Test Suite",
+      "Access Controls Audit",
+      "Docs & Handover",
     ],
     icon: (
       <>
@@ -410,10 +409,10 @@ export default function WhatIBuild() {
         {/* Standardized Section Head: Title Left, 2-line Description Right */}
         <div className="section-head mb-10 sm:mb-14">
           <h2>
-            Services & <em>Digital Solutions.</em>
+            From scope to <em>production launch.</em>
           </h2>
           <p>
-            Custom web platforms, automated workflows, and AI systems engineered to eliminate operational bottlenecks.
+            A transparent, sprint-based delivery process—with clear weekly milestones, concrete deliverables, and zero guesswork.
           </p>
         </div>
 
