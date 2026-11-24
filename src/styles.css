@@ -2326,12 +2326,16 @@
 }
 
 /* 4. AI: question, thinking dots in small bubble, expanded answer, and delayed PDF popup */
+.wib-vis.c4 {
+  padding: 24px 14px 16px;
+}
 .wib-vis .chat {
   width: 88%;
   display: flex;
   flex-direction: column;
   gap: 10px;
   font-size: 0.74rem;
+  margin-top: 22px;
 }
 .wib-vis .bub {
   padding: 10px 14px;
