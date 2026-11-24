@@ -404,11 +404,8 @@ export default function ProblemsISolve() {
       <div className="pi-glow" aria-hidden="true" />
       <div className="pi-wrap">
         <header className="pi-head">
-          <p className="pi-eyebrow">
-            <span>What I Help Businesses Overcome</span>
-          </p>
           <h2 id="pi-title">
-            Every Business Challenge Deserves a <em>Smarter Solution.</em>
+            Every business challenge deserves a <em>smarter solution.</em>
           </h2>
           <p className="pi-sub">
             I help businesses eliminate operational bottlenecks through practical, custom-built digital solutions.

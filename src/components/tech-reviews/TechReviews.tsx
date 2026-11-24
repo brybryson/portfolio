@@ -301,9 +301,9 @@ export function TechReviews() {
           <div className="flex-1 flex flex-col items-center justify-start px-3 sm:px-6 lg:px-10 py-4 relative">
             {/* Title & Subtitle */}
             <div className="text-center max-w-2xl mx-auto z-10 mb-8">
-              <h1 className="text-3xl sm:text-4xl text-[#0f172a] font-bold tracking-tight">
+              <h2 className="text-3xl sm:text-4xl text-[#0f172a] font-bold tracking-tight">
                 Tools &amp; Technologies
-              </h1>
+              </h2>
               <p className="text-[#64748b] text-xs sm:text-sm leading-relaxed mt-2.5 max-w-xl mx-auto">
                 The modern languages, frameworks, cloud databases, and AI systems powering every digital product, workflow automation, and custom service I engineer.
               </p>
@@ -1659,9 +1659,14 @@ export function TechReviews() {
           }}
         >
           <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col items-center">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight text-center mb-8 sm:mb-10">
-              Client Endorsements
-            </h2>
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight text-center">
+                Client endorsements
+              </h2>
+              <p className="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mt-2.5 text-center max-w-xl mx-auto">
+                Words from the people I&apos;ve built with.
+              </p>
+            </div>
 
             {/* 3-Card Grid Layout */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl mx-auto items-stretch">
@@ -1713,7 +1718,6 @@ export function TechReviews() {
         <section className="fw-section" id="projects" aria-labelledby="fw-title">
           <div className="fw-head">
             <div>
-              <div className="section-kicker">SELECTED WORK</div>
               <h2 id="fw-title">
                 Digital products, <em>built with purpose.</em>
               </h2>
