@@ -2325,7 +2325,7 @@
   100% { background: #eaf0ff; }
 }
 
-/* 4. AI: question, thinking dots in small bubble, expanded answer, and delayed PDF popup */
+/* 4. AI: question typing, compact dots, text-only bubble, delayed PDF expansion, and smooth pop disappear */
 .wib-vis.c4 {
   padding: 24px 14px 16px;
 }
@@ -2335,21 +2335,71 @@
   flex-direction: column;
   gap: 10px;
   font-size: 0.74rem;
-  margin-top: 22px;
+  margin-top: 36px; /* Moved down so it sits cleanly centered with breathing room */
 }
+
+/* User Message: Typing Animation + Auto-scaling container */
 .wib-vis .bub {
-  padding: 10px 14px;
   border-radius: 14px;
   line-height: 1.4;
-  max-width: 92%;
 }
 .wib-vis .bq {
   background: rgba(0, 103, 240, 0.12);
   color: #09244b;
-  font-weight: 500;
+  font-weight: 600;
   align-self: flex-end;
   border-bottom-right-radius: 4px;
+  padding: 8px 12px;
+  width: fit-content;
+  max-width: 92%;
+  display: inline-flex;
+  overflow: hidden;
+  animation: wibBqPop 7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  box-shadow: 0 2px 8px -2px rgba(0, 103, 240, 0.1);
 }
+.wib-vis .bq-type {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid #0067f0;
+  animation: wibTypewriter 7s steps(36, end) infinite;
+}
+
+@keyframes wibTypewriter {
+  0%, 4% {
+    width: 0;
+    border-right-color: #0067f0;
+  }
+  18%, 24% {
+    width: 100%;
+    border-right-color: #0067f0;
+  }
+  26%, 88% {
+    width: 100%;
+    border-right-color: transparent;
+  }
+  94%, 100% {
+    width: 0;
+    border-right-color: transparent;
+  }
+}
+
+@keyframes wibBqPop {
+  0%, 4% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  7%, 88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}
+
+/* AI Message: 3-stage adaptive container */
 .wib-vis .ba {
   background: #ffffff;
   color: #0b1630;
@@ -2357,87 +2407,156 @@
   border-bottom-left-radius: 4px;
   position: relative;
   box-shadow: 0 6px 16px -6px rgba(10, 26, 63, 0.16);
-  animation: wibBaBubble 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  width: fit-content;
+  animation: wibBaStages 7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
-@keyframes wibBaBubble {
-  0%, 34% {
-    padding: 8px 14px;
-    min-height: 32px;
-    max-width: 60px;
+
+@keyframes wibBaStages {
+  0%, 23% {
+    opacity: 0;
+    transform: scale(0.85);
+    padding: 7px 12px;
+    max-width: 56px;
+    min-height: 28px;
+    max-height: 32px;
   }
-  42%, 92% {
+  /* Stage 1: Small typing bubble */
+  26%, 41% {
+    opacity: 1;
+    transform: scale(1);
+    padding: 7px 12px;
+    max-width: 56px;
+    min-height: 28px;
+    max-height: 32px;
+  }
+  /* Stage 2: Expanded for text only (not fully stretched) */
+  45%, 61% {
+    opacity: 1;
+    transform: scale(1);
+    padding: 8px 13px;
+    max-width: 86%;
+    min-height: 36px;
+    max-height: 42px;
+  }
+  /* Stage 3: Expanded downward to fit PDF file */
+  65%, 88% {
+    opacity: 1;
+    transform: scale(1);
     padding: 10px 14px;
-    min-height: 64px;
-    max-width: 90%;
+    max-width: 92%;
+    min-height: 68px;
+    max-height: 85px;
   }
-  98%, 100% {
-    padding: 8px 14px;
-    min-height: 32px;
-    max-width: 60px;
+  /* Stage 4: Smooth pop disappear */
+  93%, 100% {
+    opacity: 0;
+    transform: scale(0.75);
+    padding: 7px 12px;
+    max-width: 56px;
+    min-height: 28px;
+    max-height: 32px;
   }
 }
+
+/* Dots: visible only during Stage 1 */
 .wib-vis .dots {
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 16px;
-  animation: wibDotsFade 6s ease-in-out infinite;
+  height: 14px;
+  animation: wibDotsStage 7s ease-in-out infinite;
 }
 .wib-vis .dots i {
-  width: 6px;
-  height: 6px;
+  width: 5.5px;
+  height: 5.5px;
   border-radius: 50%;
   background: #0067f0;
-  animation: wibDotBounce 0.9s infinite;
+  animation: wibDotBounce 0.85s infinite;
 }
 .wib-vis .dots i:nth-child(2) { animation-delay: 0.15s; }
 .wib-vis .dots i:nth-child(3) { animation-delay: 0.3s; }
 
 @keyframes wibDotBounce {
-  0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50% { transform: translateY(-3.5px); opacity: 1; }
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-3px); opacity: 1; }
 }
-@keyframes wibDotsFade {
-  0%, 32% { opacity: 1; transform: scale(1); max-height: 20px; }
-  38%, 95% { opacity: 0; transform: scale(0.6); max-height: 0; margin: 0; pointer-events: none; }
-  98%, 100% { opacity: 1; transform: scale(1); max-height: 20px; }
+
+@keyframes wibDotsStage {
+  0%, 23% { opacity: 0; max-height: 0; }
+  26%, 40% { opacity: 1; max-height: 18px; transform: scale(1); }
+  43%, 100% { opacity: 0; max-height: 0; margin: 0; transform: scale(0.5); pointer-events: none; }
 }
+
+/* Answer text: reveals in Stage 2 */
 .wib-vis .ans {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  animation: wibAnsFade 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: wibAnsStage 7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 .wib-vis .ans-text {
   font-weight: 500;
   color: #0b1630;
-  line-height: 1.4;
+  line-height: 1.35;
 }
-@keyframes wibAnsFade {
-  0%, 34% { opacity: 0; transform: translateY(6px); max-height: 0; overflow: hidden; }
-  42%, 92% { opacity: 1; transform: translateY(0); max-height: 100px; }
-  98%, 100% { opacity: 0; transform: translateY(6px); max-height: 0; overflow: hidden; }
+
+@keyframes wibAnsStage {
+  0%, 42% {
+    opacity: 0;
+    transform: translateY(4px);
+    max-height: 0;
+    overflow: hidden;
+  }
+  45%, 88% {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 90px;
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(4px);
+    max-height: 0;
+    overflow: hidden;
+  }
 }
+
+/* PDF Document Badge: reveals with slight delay in Stage 3 */
 .wib-vis .src {
   display: inline-flex;
   align-items: center;
   font-size: 0.65rem;
   font-weight: 600;
-  padding: 3px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: #eff6ff;
   border: 1px solid #dbeafe;
   color: #0067f0;
   width: fit-content;
-  animation: wibSrcPop 6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  animation: wibSrcStage 7s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
 }
-@keyframes wibSrcPop {
-  0%, 48% { opacity: 0; transform: translateY(8px) scale(0.8); }
-  56%, 92% { opacity: 1; transform: translateY(0) scale(1); }
-  98%, 100% { opacity: 0; transform: translateY(4px) scale(0.9); }
+
+@keyframes wibSrcStage {
+  0%, 62% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.75);
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+  }
+  66%, 88% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    max-height: 30px;
+    margin-top: 6px;
+  }
+  93%, 100% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.75);
+    max-height: 0;
+    margin-top: 0;
+  }
 }
 
 /* 5. Flow: work flows trigger to result */

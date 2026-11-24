@@ -102,7 +102,9 @@ function GraphicAI() {
     <div className="wib-vis c4">
       <span className="wib-vis-num">04</span>
       <div className="chat">
-        <div className="bub bq">Where is the latest supplier contract?</div>
+        <div className="bub bq">
+          <span className="bq-type">Where is the latest supplier contract?</span>
+        </div>
         <div className="bub ba">
           <div className="dots" aria-label="Thinking">
             <i />
