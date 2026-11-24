@@ -1650,27 +1650,32 @@ export function TechReviews() {
         {/* Featured Reviews / Testimonials Section */}
         <section
           id="reviews"
-          className="relative w-full py-12 sm:py-16 bg-white overflow-hidden border-t border-[#f1f3f7] select-none"
+          className="relative w-full py-16 sm:py-20 bg-[#06152e] text-white overflow-hidden select-none"
         >
-          <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#e0f2fe]/40 blur-[120px] pointer-events-none" />
-          <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-[#f3e8ff]/35 blur-[130px] pointer-events-none" />
+          <div className="cta-atmosphere" aria-hidden="true" style={{ zIndex: 0 }}>
+            <div className="stars" />
+            <i className="beam b1" />
+            <i className="beam b2" />
+            <i className="beam b3" />
+            <i className="beam b4" />
+          </div>
 
           <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col items-center">
             <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f8fafc] border border-[#e2e8f0] text-[#444748] text-[11px] uppercase tracking-wider mb-3 shadow-sm font-semibold">
-                <svg className="w-3.5 h-3.5 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#d4eeff] text-[11px] uppercase tracking-wider mb-3 shadow-sm font-semibold">
+                <svg className="w-3.5 h-3.5 text-[#5FBDFF]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
                 </svg>
                 <span>FEATURED REVIEWS &amp; KIND WORDS</span>
-                <svg className="w-3.5 h-3.5 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-3.5 h-3.5 text-[#5FBDFF]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
                 </svg>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#0f172a] font-bold tracking-tight">
-                Kind Words From People I've Worked With
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight">
+                Kind Words From People I&apos;ve Worked With
               </h2>
-              <p className="text-[#64748b] text-xs sm:text-sm md:text-base leading-relaxed mt-2 w-full text-center">
-                Real feedback from the people and teams I've collaborated with to bring digital
+              <p className="text-slate-200 text-xs sm:text-sm md:text-base leading-relaxed mt-2 w-full text-center max-w-xl mx-auto">
+                Real feedback from the people and teams I&apos;ve collaborated with to bring digital
                 solutions to life.
               </p>
             </div>
@@ -1687,15 +1692,15 @@ export function TechReviews() {
 
                 if (diff === 0) {
                   cardClasses =
-                    "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[390px] h-[370px] bg-white rounded-3xl p-8 border border-slate-200/80 shadow-[0_22px_45px_-12px_rgba(0,0,0,0.14)] z-30 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                    "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[390px] h-[370px] bg-white rounded-3xl p-8 border border-white shadow-[0_28px_60px_-15px_rgba(0,18,50,0.45)] z-30 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
                   styleObj = { zIndex: 30 };
                 } else if (diff === 1) {
                   cardClasses =
-                    "absolute top-1/2 left-[calc(50%+130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white rounded-3xl p-8 border border-slate-200/70 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.08)] z-10 rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                    "absolute top-1/2 left-[calc(50%+130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white/95 backdrop-blur-sm rounded-3xl p-8 border border-white/60 shadow-[0_16px_35px_-10px_rgba(0,18,50,0.35)] z-10 rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
                   styleObj = { zIndex: 10 };
                 } else {
                   cardClasses =
-                    "absolute top-1/2 left-[calc(50%-130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white rounded-3xl p-8 border border-slate-200/70 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.08)] z-10 -rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
+                    "absolute top-1/2 left-[calc(50%-130px)] -translate-x-1/2 -translate-y-1/2 w-[370px] h-[350px] bg-white/95 backdrop-blur-sm rounded-3xl p-8 border border-white/60 shadow-[0_16px_35px_-10px_rgba(0,18,50,0.35)] z-10 -rotate-[5deg] scale-95 opacity-90 transition-all duration-500 ease-out flex flex-col justify-between cursor-pointer";
                   styleObj = { zIndex: 10 };
                 }
 
@@ -1741,16 +1746,25 @@ export function TechReviews() {
             {/* Testimonials Controls */}
             <div className="mt-4 flex items-center justify-center gap-5 z-20 relative">
               <button
+                className="fw-arrow"
+                type="button"
                 aria-label="Previous testimonial"
                 onClick={() =>
                   setCurrentTestimonial(
                     (prev) => (prev - 1 + testimonials.length) % testimonials.length
                   )
                 }
-                className="w-10 h-10 rounded-full bg-white border border-[#cbd5e1] text-[#1b1c1c] hover:bg-[#f8fafc] flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
-                type="button"
               >
-                <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M15 5l-7 7 7 7"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
               <div className="flex items-center gap-2">
                 {testimonials.map((_, i) => (
@@ -1760,20 +1774,29 @@ export function TechReviews() {
                     onClick={() => setCurrentTestimonial(i)}
                     className={`test-dot rounded-full transition-all duration-300 cursor-pointer ${
                       i === currentTestimonial
-                        ? "w-7 h-2 bg-[#0f172a]"
-                        : "w-2 h-2 bg-neutral-300 hover:bg-neutral-400"
+                        ? "w-7 h-2 bg-white shadow-sm"
+                        : "w-2 h-2 bg-white/40 hover:bg-white/70"
                     }`}
                     type="button"
                   />
                 ))}
               </div>
               <button
+                className="fw-arrow"
+                type="button"
                 aria-label="Next testimonial"
                 onClick={() => setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)}
-                className="w-10 h-10 rounded-full bg-[#0f172a] text-white hover:bg-neutral-800 flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
-                type="button"
               >
-                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 5l7 7-7 7"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
             </div>
           </div>

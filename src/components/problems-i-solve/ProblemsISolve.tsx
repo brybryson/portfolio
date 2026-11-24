@@ -253,7 +253,7 @@ function IntegrationVisual({ active }: { active: boolean }) {
           style={{ left: `${h.x / 3}%`, top: `${h.y / 1.8}%` }}
           onMouseEnter={() => setHov(k)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(k)} onBlur={() => setHov(null)}
           aria-label={`${h.l}: connected`}>
-          <Ic n={h.i} s={15} /><span>{h.l}</span>
+          <Ic n={h.i} s={13} /><span>{h.l}</span>
         </button>
       ))}
     </div>
@@ -383,7 +383,7 @@ function ProblemCard({ p, index }: { p: Problem; index: number }) {
       style={{
         transitionDelay: `${(p.featured ? 0 : 0.12) + index * 0.06}s`,
       }}
-      className={`pi-card ${p.span} t-${p.tone} ${p.featured ? "feat" : ""} ${p.id === "reliable" ? "wide" : ""}`}
+      className={`pi-card ${p.span} t-${p.tone} ${p.featured ? "feat" : ""} ${p.id === "reliable" ? "wide" : ""} ${active ? "pi-pop" : ""}`}
       aria-labelledby={`${panelId}-h`}
     >
       <div className="pi-visual"><Visual active={active} /></div>
@@ -411,13 +411,13 @@ export default function ProblemsISolve() {
             Every Business Challenge Deserves a <em>Smarter Solution.</em>
           </h2>
           <p className="pi-sub">
-            From repetitive manual work to disconnected platforms, I help businesses eliminate operational bottlenecks through practical digital solutions engineered around real workflows.
+            I help businesses eliminate operational bottlenecks through practical, custom-built digital solutions.
           </p>
         </header>
         <div className="pi-grid">{PROBLEMS.map((p, i) => <ProblemCard key={p.id} p={p} index={i} />)}</div>
         <div className="pi-next">
           <h3>From Challenges to Capabilities.</h3>
-          <p>Explore the autonomous systems, healthcare platforms, and AI architectures I build to solve real business challenges.</p>
+          <p>Explore production systems and AI architectures built to solve real operational bottlenecks.</p>
           <a href="#projects" className="pi-cta">
             Explore Featured Work <span aria-hidden="true">↗</span>
           </a>
@@ -440,9 +440,10 @@ const CSS = `
 .pi-sub{margin:0 auto;color:#475569;font-size:clamp(15px,1.5vw,17px);line-height:1.65;max-width:680px}
 .pi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c12{grid-column:span 12}
-.pi-card{--tint:#edf5ff;--acc:#0067f0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;padding:12px;box-shadow:0 1px 3px rgba(15,23,42,0.04),0 10px 28px -12px rgba(15,23,42,0.08);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.pi-card{--tint:#edf5ff;--acc:#0067f0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;padding:12px;box-shadow:0 1px 3px rgba(15,23,42,0.04),0 10px 28px -12px rgba(15,23,42,0.08);opacity:0;transform:translateY(32px) scale(0.96);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.34,1.4,.64,1),box-shadow .25s ease,border-color .25s ease}
 .t-mint{--tint:#EAF8F1;--acc:#2FB67C}.t-blue{--tint:#EDF5FF;--acc:#0067f0}.t-lavender{--tint:#F1EDFF;--acc:#7B5CE6}.t-violet{--tint:#F1EDFF;--acc:#6D4AE0}.t-peach{--tint:#FFF1E8;--acc:#E8833A}.t-cream{--tint:#FFF5D1;--acc:#D9A21B}
-.pi-card:hover,.pi-card:focus-within{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 4px 12px rgba(15,23,42,0.05),0 20px 40px -16px rgba(0,103,240,0.16)}
+.pi-card.pi-pop{opacity:1;transform:translateY(0) scale(1)}
+.pi-card.pi-pop:hover,.pi-card.pi-pop:focus-within{transform:translateY(-5px) scale(1.008);border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 4px 12px rgba(15,23,42,0.05),0 22px 44px -16px rgba(0,103,240,0.18)}
 .pi-visual{background:radial-gradient(rgba(23,32,51,.07) 1px,transparent 1.2px) 0 0/14px 14px,linear-gradient(160deg,var(--tint),#fff 130%);border-radius:20px;padding:20px 16px;min-height:210px;display:grid;place-items:center;overflow:hidden}
 .feat .pi-visual{min-height:260px}
 .pi-vis{width:100%;max-width:440px;transition:transform .3s}
@@ -513,8 +514,8 @@ const CSS = `
 @keyframes pi-ring{0%{opacity:.5;transform:scale(.8)}100%{opacity:0;transform:scale(1.9)}}
 .hub-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,#8B6CF0,#6D4AE0);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(109,74,224,.6),0 0 0 7px rgba(123,92,230,.14)}
 .hub-core svg{animation:pi-spin 6s linear infinite}@keyframes pi-spin{to{transform:rotate(360deg)}}
-.hub-app{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.1rem;width:3.7rem;padding:.4rem 0 .3rem;background:#fff;border:1px solid var(--line);border-radius:.85rem;color:#6D4AE0;font-size:.48rem;font-weight:600;line-height:1.1;cursor:pointer;box-shadow:0 .4rem .9rem -.5rem rgba(23,32,51,.3);transition:.25s}
-.hub-app span{color:var(--mute)}.hub-app.hot{border-color:#7B5CE6;box-shadow:0 0 0 .25rem rgba(123,92,230,.16),0 .6rem 1.1rem -.5rem rgba(23,32,51,.3);transform:translate(-50%,-56%)}
+.hub-app{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.1rem;width:3.3rem;padding:.32rem 0 .22rem;background:#fff;border:1px solid var(--line);border-radius:.8rem;color:#6D4AE0;font-size:.42rem;font-weight:600;line-height:1.1;cursor:pointer;box-shadow:0 .4rem .9rem -.5rem rgba(23,32,51,.3);transition:.25s}
+.hub-app span{color:var(--mute);font-size:.38rem;letter-spacing:0.01em}.hub-app.hot{border-color:#7B5CE6;box-shadow:0 0 0 .25rem rgba(123,92,230,.16),0 .6rem 1.1rem -.5rem rgba(23,32,51,.3);transform:translate(-50%,-56%)}
 
 /* 04 chat (cream) */
 .chat{display:flex;flex-direction:column;gap:.8rem;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:.8125rem;min-height:12.5rem;width:100%}
@@ -574,5 +575,5 @@ const CSS = `
 .pi-cta:hover{transform:translateY(-2px);background:#0067f0;box-shadow:0 12px 28px rgba(0,103,240,0.28)}
 @media (max-width:1023px){.pi-grid{grid-template-columns:repeat(2,1fr)}.c7,.c5,.c4{grid-column:span 1}.c12,.feat{grid-column:span 2}.wide{flex-direction:column}.wide .pi-visual{order:0}}
 @media (max-width:640px){.pi-section{padding-inline:16px}.pi-grid{grid-template-columns:1fr}.c7,.c5,.c4,.c12,.feat{grid-column:span 1}.pi-card{border-radius:24px}.node{min-width:0;flex:1 1 0;padding:.8rem .3rem}.node small{display:none}.node .nt{font-size:.72rem}.wf .wire{flex-basis:.8rem;min-width:.6rem}.mon{grid-template-columns:1fr}.pi-visual{padding:16px 10px}}
-@media (prefers-reduced-motion:reduce){.pi-section *,.pi-section *::before{animation:none!important;transition:none!important}.pi-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.pi-section *,.pi-section *::before{animation:none!important;transition:none!important}.pi-card{opacity:1!important;transform:none!important}}
 `;
