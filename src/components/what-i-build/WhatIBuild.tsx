@@ -299,7 +299,8 @@ export default function WhatIBuild() {
     if (containerRef.current) {
       const cRect = containerRef.current.getBoundingClientRect();
       const rRect = e.currentTarget.getBoundingClientRect();
-      const relativeTop = rRect.top - cRect.top + rRect.height / 2;
+      const maxTop = Math.max(0, cRect.height - 470);
+      const relativeTop = Math.min(Math.max(0, rRect.top - cRect.top), maxTop);
       setCardTop(relativeTop);
     }
   };
@@ -311,10 +312,10 @@ export default function WhatIBuild() {
   const currentService = hoveredIdx !== null ? SERVICES[hoveredIdx] : null;
 
   return (
-    <section id="services" className="wib-section relative w-full py-16 sm:py-24 bg-white overflow-hidden">
+    <section id="services" className="wib-section relative w-full py-20 sm:py-28 overflow-hidden">
       {/* Ambient background glow */}
       <div
-        className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-blue-50/40 blur-[100px] pointer-events-none"
+        className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-blue-100/30 blur-[120px] pointer-events-none"
         aria-hidden="true"
       />
 
@@ -341,16 +342,15 @@ export default function WhatIBuild() {
             {SERVICES.map((s, idx) => {
               const isOpen = activeIdx === idx;
               const isHovered = hoveredIdx === idx;
+              const isExpanded = isOpen || isHovered;
 
               return (
                 <div
                   key={s.id}
-                  className={`wib-row ${isOpen ? "is-open" : ""} ${
-                    isHovered ? "is-hovered" : ""
-                  }`}
+                  className={`wib-row ${isExpanded ? "is-open is-hovered" : ""}`}
                   tabIndex={0}
                   role="button"
-                  aria-expanded={isOpen}
+                  aria-expanded={isExpanded}
                   onClick={() => toggle(idx)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
