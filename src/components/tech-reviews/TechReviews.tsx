@@ -5,7 +5,6 @@ import {
   Bot,
   Cpu,
 } from "lucide-react";
-import { ServicesBox } from "@/components/services/ServicesBox";
 import ProblemsISolve from "@/components/problems-i-solve/ProblemsISolve";
 
 interface TechItem {
@@ -214,7 +213,6 @@ export function TechReviews() {
           </a>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
-            <a className="hover:text-blue-600 transition" href="#services-section">Services</a>
             <a className="hover:text-blue-600 transition" href="#problems">Solutions</a>
             <a className="hover:text-blue-600 transition" href="#stack">Technologies</a>
             <a className="hover:text-blue-600 transition" href="#reviews">Reviews</a>
@@ -254,8 +252,8 @@ export function TechReviews() {
             I build web applications, mobile experiences, intelligent systems, and business automations that help businesses simplify operations and work smarter.
           </p>
           <div className="hero-actions fade-in delay3">
-            <a className="hero-action-primary" href="#services-section">
-              Explore My Work <span aria-hidden="true">↗</span>
+            <a className="hero-action-primary" href="#problems">
+              Explore Solutions <span aria-hidden="true">↗</span>
             </a>
             <a className="hero-action-secondary" href="#contact">
               Let&apos;s Talk <span aria-hidden="true">↗</span>
@@ -279,13 +277,6 @@ export function TechReviews() {
             <strong className="stat-number">{stats.years}+ years</strong>
             <span className="stat-label">Experience</span>
           </div>
-        </div>
-      </section>
-
-      {/* ================= WHAT I BUILD / SERVICES IN MOTION ================= */}
-      <section id="services-section" className="relative w-full py-8 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
-        <div className="services-in-motion relative">
-          <ServicesBox />
         </div>
       </section>
 

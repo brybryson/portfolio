@@ -404,17 +404,23 @@ export default function ProblemsISolve() {
       <div className="pi-glow" aria-hidden="true" />
       <div className="pi-wrap">
         <header className="pi-head">
-          <p className="pi-eyebrow">What I help businesses overcome</p>
-          <h2 id="pi-title">Every Business Challenge Deserves a <span className="hl">Smarter Solution.</span></h2>
+          <p className="pi-eyebrow">
+            <span>What I Help Businesses Overcome</span>
+          </p>
+          <h2 id="pi-title">
+            Every Business Challenge Deserves a <em>Smarter Solution.</em>
+          </h2>
           <p className="pi-sub">
-            From repetitive manual work to disconnected systems, I help businesses overcome operational challenges through practical digital solutions designed around their needs.
+            From repetitive manual work to disconnected platforms, I help businesses eliminate operational bottlenecks through practical digital solutions engineered around real workflows.
           </p>
         </header>
         <div className="pi-grid">{PROBLEMS.map((p, i) => <ProblemCard key={p.id} p={p} index={i} />)}</div>
         <div className="pi-next">
           <h3>From Challenges to Capabilities.</h3>
-          <p>Explore the digital solutions I offer to help businesses work smarter, operate efficiently, and grow with technology.</p>
-          <a href="#services-section" className="pi-cta">Explore My Services</a>
+          <p>Explore the autonomous systems, healthcare platforms, and AI architectures I build to solve real business challenges.</p>
+          <a href="#projects" className="pi-cta">
+            Explore Featured Work <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -423,20 +429,20 @@ export default function ProblemsISolve() {
 
 /* ================= Styles ================= */
 const CSS = `
-.pi-section{--ink:#172033;--mute:#718096;--blue:#3184E8;--line:#E9EDF3;--ok:#2FB67C;position:relative;background:linear-gradient(180deg,#2F6FE0 0,#8FB8F5 90px,#fff 340px);color:var(--ink);padding:clamp(120px,14vw,200px) 20px 96px;font-family:inherit;overflow:hidden}
+.pi-section{--ink:#09244b;--mute:#64748b;--blue:#0067f0;--line:#e2e8f0;--ok:#10b981;position:relative;background:linear-gradient(180deg,#ffffff 0%,#f8faff 40%,#ffffff 100%);color:var(--ink);padding:88px 20px 96px;font-family:inherit;overflow:hidden}
 .pi-section *{box-sizing:border-box}.pi-section button{font:inherit;color:inherit}
-.pi-glow{position:absolute;inset:0 0 auto 0;height:380px;background:radial-gradient(60% 100% at 50% 0,rgba(49,132,232,.28),transparent 70%);pointer-events:none}
+.pi-glow{position:absolute;inset:0 0 auto 0;height:420px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(0,103,240,0.06),transparent 70%);pointer-events:none}
 .pi-wrap{position:relative;max-width:1200px;margin:0 auto}
-.pi-head{text-align:center;max-width:760px;margin:0 auto 64px}
-.pi-eyebrow{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-.pi-head h2{margin:0 0 20px;font-size:clamp(34px,5.4vw,58px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
-.hl{background:linear-gradient(100deg,#EDF5FF,#F1EDFF);padding:0 .15em;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.pi-sub{margin:0;color:var(--mute);font-size:clamp(16px,1.6vw,18px);line-height:1.65}
+.pi-head{text-align:center;max-width:760px;margin:0 auto 56px}
+.pi-eyebrow{margin:0 0 16px;display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;background:rgba(0,103,240,0.07);border:1px solid rgba(0,103,240,0.18);color:#0067f0;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
+.pi-head h2{margin:0 0 16px;font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-0.045em;font-weight:600;color:#09244b}
+.pi-head h2 em{font-style:italic;font-weight:500;color:#0067f0;letter-spacing:-0.05em;display:inline-block}
+.pi-sub{margin:0 auto;color:#475569;font-size:clamp(15px,1.5vw,17px);line-height:1.65;max-width:680px}
 .pi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c12{grid-column:span 12}
-.pi-card{--tint:#EDF5FF;--acc:#3184E8;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:28px;padding:12px;box-shadow:0 1px 2px rgba(23,32,51,.04),0 12px 32px -16px rgba(23,32,51,.10);transition:transform .25s,box-shadow .25s,border-color .25s}
-.t-mint{--tint:#EAF8F1;--acc:#2FB67C}.t-blue{--tint:#EDF5FF;--acc:#3184E8}.t-lavender{--tint:#F1EDFF;--acc:#7B5CE6}.t-violet{--tint:#F1EDFF;--acc:#6D4AE0}.t-peach{--tint:#FFF1E8;--acc:#E8833A}.t-cream{--tint:#FFF5D1;--acc:#D9A21B}
-.pi-card:hover,.pi-card:focus-within{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 2px 4px rgba(23,32,51,.04),0 24px 48px -18px rgba(23,32,51,.18)}
+.pi-card{--tint:#edf5ff;--acc:#0067f0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;padding:12px;box-shadow:0 1px 3px rgba(15,23,42,0.04),0 10px 28px -12px rgba(15,23,42,0.08);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.t-mint{--tint:#EAF8F1;--acc:#2FB67C}.t-blue{--tint:#EDF5FF;--acc:#0067f0}.t-lavender{--tint:#F1EDFF;--acc:#7B5CE6}.t-violet{--tint:#F1EDFF;--acc:#6D4AE0}.t-peach{--tint:#FFF1E8;--acc:#E8833A}.t-cream{--tint:#FFF5D1;--acc:#D9A21B}
+.pi-card:hover,.pi-card:focus-within{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 4px 12px rgba(15,23,42,0.05),0 20px 40px -16px rgba(0,103,240,0.16)}
 .pi-visual{background:radial-gradient(rgba(23,32,51,.07) 1px,transparent 1.2px) 0 0/14px 14px,linear-gradient(160deg,var(--tint),#fff 130%);border-radius:20px;padding:20px 16px;min-height:210px;display:grid;place-items:center;overflow:hidden}
 .feat .pi-visual{min-height:260px}
 .pi-vis{width:100%;max-width:440px;transition:transform .3s}
@@ -536,13 +542,13 @@ const CSS = `
 .days{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
 .days button,.slots button{border:1px solid #EEF1F6;background:#F8FAFC;border-radius:.7rem;padding:.55rem 0;cursor:pointer;font-size:.72rem;font-weight:600;color:var(--ink);transition:.3s}
 .days button:hover:not(.on),.slots button:hover:not(:disabled):not(.on){background:#EDF5FF}
-.days button.on{background:#3184E8;border-color:#3184E8;color:#fff;box-shadow:0 .4rem .9rem -.45rem rgba(49,132,232,.8)}
+.days button.on{background:#0067f0;border-color:#0067f0;color:#fff;box-shadow:0 .4rem .9rem -.45rem rgba(0,103,240,.8)}
 .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem}.slots button{padding:.5rem 0;font-size:.68rem}
-.slots button.on{background:#EDF5FF;border-color:#3184E8;color:#2A6FCB}
+.slots button.on{background:#EDF5FF;border-color:#0067f0;color:#0067f0}
 .slots button:disabled{color:#B7C0CC;text-decoration:line-through;cursor:not-allowed;background:#fff}
 .bk-f{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.75rem;border-top:1px solid #F1F3F7}
 .sum{font-weight:700;font-size:.8rem;line-height:1.25}.sum small{display:block;font-weight:500;color:var(--mute);font-size:.68rem}
-.cta{display:flex;justify-content:center;align-items:center;gap:.35rem;background:#3184E8;color:#fff;padding:.6rem 1.1rem;border-radius:.8rem;font-weight:700;font-size:.75rem;white-space:nowrap;box-shadow:0 .5rem 1rem -.5rem rgba(49,132,232,.8);transition:background .4s}.cta.done{background:#2A6FCB}
+.cta{display:flex;justify-content:center;align-items:center;gap:.35rem;background:#0067f0;color:#fff;padding:.6rem 1.1rem;border-radius:.8rem;font-weight:700;font-size:.75rem;white-space:nowrap;box-shadow:0 .5rem 1rem -.5rem rgba(0,103,240,.8);transition:background .4s}.cta.done{background:#0052cc}
 @media (max-width:420px){.slots{grid-template-columns:repeat(3,1fr)}.bk-f{flex-direction:column;align-items:stretch}.cta{width:100%}}
 
 /* 06 monitor */
@@ -561,11 +567,11 @@ const CSS = `
 .bar-p{height:.25rem;border-radius:.25rem;background:#F1F3F7;margin:.5rem 0;overflow:hidden}.bar-p i{display:block;height:100%;background:var(--ok);transition:width .6s}
 .pass-b{display:flex;align-items:center;gap:.3rem;justify-content:center;background:#EAF8F1;color:#1E8E5E;border-radius:.5rem;padding:.3rem;font-weight:600;opacity:0;transform:translateY(.25rem);transition:.4s}.pass-b.show{opacity:1;transform:none}
 
-.pi-next{margin:96px auto 0;max-width:640px;text-align:center}
-.pi-next h3{margin:0 0 12px;font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;font-weight:800}
-.pi-next p{margin:0 0 28px;color:var(--mute);line-height:1.65}
-.pi-cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(49,132,232,.7);transition:transform .2s,box-shadow .2s}
-.pi-cta:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(49,132,232,.8)}
+.pi-next{margin:72px auto 0;max-width:680px;text-align:center}
+.pi-next h3{margin:0 0 10px;font-size:clamp(24px,3.5vw,34px);letter-spacing:-.03em;font-weight:700;color:#09244b}
+.pi-next p{margin:0 0 24px;color:#64748b;line-height:1.65;font-size:15px}
+.pi-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#09244b;color:#fff;text-decoration:none;font-weight:600;font-size:12px;letter-spacing:0.02em;padding:12px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(9,36,75,0.18);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.pi-cta:hover{transform:translateY(-2px);background:#0067f0;box-shadow:0 12px 28px rgba(0,103,240,0.28)}
 @media (max-width:1023px){.pi-grid{grid-template-columns:repeat(2,1fr)}.c7,.c5,.c4{grid-column:span 1}.c12,.feat{grid-column:span 2}.wide{flex-direction:column}.wide .pi-visual{order:0}}
 @media (max-width:640px){.pi-section{padding-inline:16px}.pi-grid{grid-template-columns:1fr}.c7,.c5,.c4,.c12,.feat{grid-column:span 1}.pi-card{border-radius:24px}.node{min-width:0;flex:1 1 0;padding:.8rem .3rem}.node small{display:none}.node .nt{font-size:.72rem}.wf .wire{flex-basis:.8rem;min-width:.6rem}.mon{grid-template-columns:1fr}.pi-visual{padding:16px 10px}}
 @media (prefers-reduced-motion:reduce){.pi-section *,.pi-section *::before{animation:none!important;transition:none!important}.pi-card:hover{transform:none}}
