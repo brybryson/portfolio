@@ -1714,6 +1714,47 @@
   }
 }
 
+/* section header: title left, description right (from index-skeleton.html) */
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px clamp(32px, 6vw, 96px);
+  align-items: end;
+  width: 100%;
+}
+.section-head h2 {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: 0;
+  color: #09244b;
+}
+.section-head h2 em {
+  font-style: italic;
+  font-weight: 500;
+  color: #0067f0;
+}
+.section-head p {
+  max-width: 38ch;
+  justify-self: end;
+  line-height: 1.6;
+  color: #55607a;
+  margin: 0;
+  font-size: clamp(14px, 1.4vw, 16px);
+}
+@media (max-width: 760px) {
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .section-head p {
+    justify-self: start;
+    max-width: 100%;
+  }
+}
+
 /* ============ FEATURED WORK — interactive showcase ============ */
 .fw-section {
   position: relative;
@@ -1743,32 +1784,43 @@
   margin-right: auto;
 }
 .fw-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px clamp(32px, 6vw, 96px);
+  align-items: end;
   margin-bottom: 44px;
 }
 .fw-head h2 {
-  font-size: clamp(33px, 4vw, 49px);
-  line-height: 1.1;
-  letter-spacing: -0.055em;
-  font-weight: 560;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
   color: #092b57;
+  text-wrap: balance;
   margin: 0;
-  max-width: 640px;
 }
 .fw-head h2 em {
   font-style: italic;
-  color: #2584eb;
-  font-weight: 480;
+  color: #0067f0;
+  font-weight: 500;
 }
 .fw-intro {
-  margin: 0 0 6px;
-  max-width: 310px;
-  font-size: 13px;
-  line-height: 1.75;
-  color: #7587a0;
+  margin: 0;
+  max-width: 38ch;
+  justify-self: end;
+  font-size: clamp(14px, 1.4vw, 16px);
+  line-height: 1.6;
+  color: #55607a;
+}
+@media (max-width: 760px) {
+  .fw-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .fw-intro {
+    justify-self: start;
+    max-width: 100%;
+  }
 }
 .fw-showcase {
   outline: 0;

@@ -423,11 +423,11 @@ const CSS = `
 .pi-section *{box-sizing:border-box}.pi-section button{font:inherit;color:inherit}
 .pi-glow{position:absolute;inset:0 0 auto 0;height:420px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(0,103,240,0.06),transparent 70%);pointer-events:none}
 .pi-wrap{position:relative;max-width:1200px;margin:0 auto}
-.pi-head{text-align:center;max-width:760px;margin:0 auto 56px}
-.pi-eyebrow{margin:0 0 16px;display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;background:rgba(0,103,240,0.07);border:1px solid rgba(0,103,240,0.18);color:#0067f0;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
-.pi-head h2{margin:0 0 16px;font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-0.045em;font-weight:600;color:#09244b}
-.pi-head h2 em{font-style:italic;font-weight:500;color:#0067f0;letter-spacing:-0.05em;display:inline-block}
-.pi-sub{margin:0 auto;color:#475569;font-size:clamp(15px,1.5vw,17px);line-height:1.65;max-width:680px}
+.pi-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end;margin:0 auto 56px;text-align:left}
+.pi-head h2{margin:0;font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.08;letter-spacing:-0.03em;font-weight:600;color:#09244b;text-wrap:balance}
+.pi-head h2 em{font-style:italic;font-weight:500;color:#0067f0;letter-spacing:-0.03em;display:inline-block}
+.pi-sub{margin:0;max-width:38ch;justify-self:end;color:#55607a;font-size:clamp(14px,1.4vw,16px);line-height:1.6}
+@media (max-width:760px){.pi-head{grid-template-columns:1fr;gap:14px;margin-bottom:36px}.pi-sub{justify-self:start;max-width:100%}}
 .pi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c12{grid-column:span 12}
 .pi-card{--tint:#edf5ff;--acc:#0067f0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;padding:12px;box-shadow:0 1px 3px rgba(15,23,42,0.04),0 10px 28px -12px rgba(15,23,42,0.08);opacity:0;transform:translateY(32px) scale(0.96);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.34,1.4,.64,1),box-shadow .25s ease,border-color .25s ease}

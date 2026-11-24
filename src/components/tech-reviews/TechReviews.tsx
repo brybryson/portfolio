@@ -299,14 +299,10 @@ export function TechReviews() {
 
           {/* Center Dynamic Cloud Stage */}
           <div className="flex-1 flex flex-col items-center justify-start px-3 sm:px-6 lg:px-10 py-4 relative">
-            {/* Title & Subtitle */}
-            <div className="text-center max-w-2xl mx-auto z-10 mb-8">
-              <h2 className="text-3xl sm:text-4xl text-[#0f172a] font-bold tracking-tight">
-                Tools &amp; Technologies
-              </h2>
-              <p className="text-[#64748b] text-xs sm:text-sm leading-relaxed mt-2.5 max-w-xl mx-auto">
-                The modern languages, frameworks, cloud databases, and AI systems powering every digital product, workflow automation, and custom service I engineer.
-              </p>
+            {/* Title Left, Description Right */}
+            <div className="section-head w-full max-w-5xl mx-auto z-10 mb-10 sm:mb-12">
+              <h2>Tools &amp; Technologies</h2>
+              <p>The modern languages, frameworks, cloud databases, and AI systems powering every digital product, workflow automation, and custom service I engineer.</p>
             </div>
 
             {/* Staggered Multi-Row Cloud of Squircle Tech Tiles */}
@@ -1658,14 +1654,11 @@ export function TechReviews() {
               "radial-gradient(ellipse 80% 65% at 50% 45%, #0e2b58 0%, #081a36 60%, #06152e 100%)",
           }}
         >
-          <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col items-center">
-            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight text-center">
-                Client endorsements
-              </h2>
-              <p className="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mt-2.5 text-center max-w-xl mx-auto">
-                Words from the people I&apos;ve built with.
-              </p>
+          <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col w-full">
+            {/* Title Left, Description Right */}
+            <div className="section-head w-full mb-10 sm:mb-14">
+              <h2 className="text-white">Client endorsements</h2>
+              <p className="text-slate-300">Words from the people I&apos;ve built with.</p>
             </div>
 
             {/* 3-Card Grid Layout */}
