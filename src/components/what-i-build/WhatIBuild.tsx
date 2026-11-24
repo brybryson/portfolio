@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, useRef, type ReactNode, type MouseEvent } from "react";
 
 interface ServiceItem {
   id: string;
@@ -285,15 +285,30 @@ const SERVICES: ServiceItem[] = [
 ];
 
 export default function WhatIBuild() {
-  const [activeIdx, setActiveIdx] = useState<number>(0);
+  const [activeIdx, setActiveIdx] = useState<number>(-1);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [cardTop, setCardTop] = useState<number>(180);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   const toggle = (index: number) => {
     setActiveIdx((current) => (current === index ? -1 : index));
   };
 
-  const currentIdx = hoveredIdx !== null ? hoveredIdx : activeIdx >= 0 ? activeIdx : 0;
-  const currentService = SERVICES[currentIdx] || SERVICES[0];
+  const handleRowEnter = (idx: number, e: MouseEvent<HTMLDivElement>) => {
+    setHoveredIdx(idx);
+    if (containerRef.current) {
+      const cRect = containerRef.current.getBoundingClientRect();
+      const rRect = e.currentTarget.getBoundingClientRect();
+      const relativeTop = rRect.top - cRect.top + rRect.height / 2;
+      setCardTop(relativeTop);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredIdx(null);
+  };
+
+  const currentService = hoveredIdx !== null ? SERVICES[hoveredIdx] : null;
 
   return (
     <section id="services" className="wib-section relative w-full py-16 sm:py-24 bg-white overflow-hidden">
@@ -314,104 +329,107 @@ export default function WhatIBuild() {
           </p>
         </div>
 
-        {/* 2-Column Responsive Layout: Interactive List (Left) + 3D Tilting Card (Right) */}
-        <div className="wib-container" role="region" aria-label="Services and capabilities list">
-          <div className="wib-layout">
-            {/* Left Column: Accordion List */}
-            <div className="wib-list" onMouseLeave={() => setHoveredIdx(null)}>
-              {SERVICES.map((s, idx) => {
-                const isOpen = activeIdx === idx;
-                const isHoveredOrActive = currentIdx === idx;
+        {/* Stable Full-Width Container (Layout does NOT shift on hover) */}
+        <div
+          ref={containerRef}
+          className="wib-container"
+          role="region"
+          aria-label="Services and capabilities list"
+        >
+          {/* Main List */}
+          <div className="wib-list" onMouseLeave={handleMouseLeave}>
+            {SERVICES.map((s, idx) => {
+              const isOpen = activeIdx === idx;
+              const isHovered = hoveredIdx === idx;
 
-                return (
-                  <div
-                    key={s.id}
-                    className={`wib-row ${isOpen ? "is-open" : ""} ${
-                      isHoveredOrActive ? "is-highlighted" : ""
-                    }`}
-                    tabIndex={0}
-                    role="button"
-                    aria-expanded={isOpen}
-                    onClick={() => {
+              return (
+                <div
+                  key={s.id}
+                  className={`wib-row ${isOpen ? "is-open" : ""} ${
+                    isHovered ? "is-hovered" : ""
+                  }`}
+                  tabIndex={0}
+                  role="button"
+                  aria-expanded={isOpen}
+                  onClick={() => toggle(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
                       toggle(idx);
-                      setHoveredIdx(idx);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        toggle(idx);
-                        setHoveredIdx(idx);
-                      }
-                    }}
-                    onMouseEnter={() => setHoveredIdx(idx)}
-                  >
-                    <div className="wib-header">
-                      <span className="wib-num">{s.num}</span>
-                      <h3 className="wib-title">{s.title}</h3>
-                      <div className="wib-icon-tile" aria-hidden="true">
-                        <svg
-                          className="w-5 h-5"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          {s.icon}
-                        </svg>
-                      </div>
-                    </div>
-
-                    <div className="wib-body">
-                      <div className="wib-content">
-                        <small className="wib-cat">{s.category}</small>
-                        <p className="wib-desc">{s.description}</p>
-                        <div className="wib-tags" aria-label={`Capabilities for ${s.title}`}>
-                          {s.tags.map((tag) => (
-                            <span key={tag} className="wib-tag">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        {/* Mobile graphic display */}
-                        <div className="wib-mobile-graphic" aria-hidden="true">
-                          {s.graphic}
-                        </div>
-                      </div>
+                    }
+                  }}
+                  onMouseEnter={(e) => handleRowEnter(idx, e)}
+                >
+                  <div className="wib-header">
+                    <span className="wib-num">{s.num}</span>
+                    <h3 className="wib-title">{s.title}</h3>
+                    <div className="wib-icon-tile" aria-hidden="true">
+                      <svg
+                        className="w-5 h-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {s.icon}
+                      </svg>
                     </div>
                   </div>
-                );
-              })}
-            </div>
 
-            {/* Right Column: 3D Tilting Visual Card Showcase (Desktop) */}
-            <div className="wib-stage-wrapper" aria-hidden="true">
-              <div className="wib-stage-sticky">
-                <div key={currentService.id} className="wib-tilt-card">
-                  <div className="wib-card-head">
-                    <span className="wib-card-pill">{currentService.category}</span>
-                    <span className="wib-card-num">{currentService.num}</span>
-                  </div>
-
-                  <div className="wib-card-graphic">
-                    {currentService.graphic}
-                  </div>
-
-                  <div className="wib-card-foot">
-                    <h4 className="wib-card-title">{currentService.title}</h4>
-                    <p className="wib-card-desc">{currentService.description}</p>
-                    <div className="wib-card-tags">
-                      {currentService.tags.slice(0, 3).map((tag) => (
-                        <span key={tag} className="wib-card-tag">
-                          {tag}
-                        </span>
-                      ))}
+                  <div className="wib-body">
+                    <div className="wib-content">
+                      <small className="wib-cat">{s.category}</small>
+                      <p className="wib-desc">{s.description}</p>
+                      <div className="wib-tags" aria-label={`Capabilities for ${s.title}`}>
+                        {s.tags.map((tag) => (
+                          <span key={tag} className="wib-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      {/* Mobile graphic display inside accordion */}
+                      <div className="wib-mobile-graphic" aria-hidden="true">
+                        {s.graphic}
+                      </div>
                     </div>
                   </div>
                 </div>
+              );
+            })}
+          </div>
+
+          {/* Floating 3D Tilt Card (Desktop only, completely invisible at first, tilts in on hover) */}
+          <div
+            className={`wib-floating-card ${hoveredIdx !== null ? "is-visible" : "is-hidden"}`}
+            style={{ top: `${cardTop}px` }}
+            aria-hidden="true"
+          >
+            {currentService && (
+              <div key={currentService.id} className="wib-tilt-card">
+                <div className="wib-card-head">
+                  <span className="wib-card-pill">{currentService.category}</span>
+                  <span className="wib-card-num">{currentService.num}</span>
+                </div>
+
+                <div className="wib-card-graphic">
+                  {currentService.graphic}
+                </div>
+
+                <div className="wib-card-foot">
+                  <h4 className="wib-card-title">{currentService.title}</h4>
+                  <p className="wib-card-desc">{currentService.description}</p>
+                  <div className="wib-card-tags">
+                    {currentService.tags.slice(0, 3).map((tag) => (
+                      <span key={tag} className="wib-card-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

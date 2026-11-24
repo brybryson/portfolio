@@ -1771,23 +1771,19 @@
   }
 }
 
-/* ============ WHAT I BUILD (SERVICES ACCORDION + 3D TILT STAGE) ============ */
+/* ============ WHAT I BUILD (SERVICES ACCORDION + FLOATING 3D TILT CARD) ============ */
 .wib-section {
   position: relative;
   background: #ffffff;
 }
 .wib-container {
+  position: relative;
   width: min(1200px, calc(100% - 48px));
   margin: 0 auto;
   box-sizing: border-box;
 }
-.wib-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(360px, 0.95fr);
-  gap: clamp(32px, 4.5vw, 64px);
-  align-items: start;
-}
 .wib-list {
+  width: 100%;
   border-top: 1px solid #e2e8f0;
 }
 .wib-row {
@@ -1798,7 +1794,7 @@
   transition: background 0.25s ease;
 }
 .wib-row:hover,
-.wib-row.is-highlighted {
+.wib-row.is-hovered {
   background: rgba(248, 250, 255, 0.7);
 }
 .wib-row::after {
@@ -1814,7 +1810,7 @@
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .wib-row.is-open::after,
-.wib-row.is-highlighted::after {
+.wib-row.is-hovered::after {
   transform: scaleX(1);
 }
 .wib-header {
@@ -1833,7 +1829,7 @@
   transition: color 0.3s;
 }
 .wib-row.is-open .wib-num,
-.wib-row.is-highlighted .wib-num {
+.wib-row.is-hovered .wib-num {
   color: #0067f0;
 }
 .wib-title {
@@ -1847,7 +1843,7 @@
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s;
 }
 .wib-row.is-open .wib-title,
-.wib-row.is-highlighted .wib-title {
+.wib-row.is-hovered .wib-title {
   transform: translateX(8px);
   color: #0067f0;
 }
@@ -1864,7 +1860,7 @@
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .wib-row.is-open .wib-icon-tile,
-.wib-row.is-highlighted .wib-icon-tile {
+.wib-row.is-hovered .wib-icon-tile {
   background: #0067f0;
   color: #ffffff;
   border-color: #0067f0;
@@ -1924,42 +1920,50 @@
   padding: 12px 8px 24px calc(32px + clamp(16px, 3vw, 24px));
 }
 
-/* 3D Tilting Stage (Desktop) */
-.wib-stage-wrapper {
-  position: relative;
-  display: block;
+/* Floating 3D Tilt Card (Desktop only, completely invisible until hover) */
+.wib-floating-card {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  width: min(350px, 32vw);
+  pointer-events: none;
+  z-index: 40;
   perspective: 1200px;
+  will-change: transform, opacity, top;
+  transition: top 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.3s ease,
+              transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.3s ease;
 }
-.wib-stage-sticky {
-  position: sticky;
-  top: 100px;
+.wib-floating-card.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) perspective(1000px) rotateY(18deg) rotateX(-8deg) scale(0.88);
+}
+.wib-floating-card.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) perspective(1000px) rotateY(-8deg) rotateX(4deg) scale(1);
 }
 .wib-tilt-card {
   background: #ffffff;
   border: 1px solid #dbeafe;
   border-radius: 24px;
   padding: 16px 16px 20px;
-  box-shadow: 0 1px 3px rgba(10, 26, 63, 0.04), 0 24px 48px -20px rgba(0, 103, 240, 0.22);
-  animation: wibTiltIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: 0 4px 6px -1px rgba(10, 26, 63, 0.04), 0 24px 48px -18px rgba(0, 103, 240, 0.28);
+  animation: wibTiltEntrance 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
 }
-.wib-tilt-card:hover {
-  transform: perspective(1000px) rotateY(-2deg) rotateX(1deg) translateY(-4px) scale(1.01);
-  box-shadow: 0 30px 60px -20px rgba(0, 103, 240, 0.32);
-  border-color: #93c5fd;
-}
-@keyframes wibTiltIn {
+@keyframes wibTiltEntrance {
   0% {
     opacity: 0;
-    transform: perspective(1000px) rotateY(-18deg) rotateX(10deg) translateY(24px) scale(0.92);
+    transform: perspective(1000px) rotateY(-18deg) rotateX(10deg) translateY(18px) scale(0.92);
   }
   60% {
-    transform: perspective(1000px) rotateY(4deg) rotateX(-2deg) translateY(-4px) scale(1.02);
+    transform: perspective(1000px) rotateY(4deg) rotateX(-2deg) translateY(-3px) scale(1.02);
   }
   100% {
     opacity: 1;
-    transform: perspective(1000px) rotateY(-5deg) rotateX(2.5deg) translateY(0) scale(1);
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1);
   }
 }
 
