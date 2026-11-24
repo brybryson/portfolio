@@ -22,6 +22,8 @@ import {
   Zap,
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
+import { ServicesBox } from "@/components/services/ServicesBox";
+import { HowIWork } from "@/components/how-i-work/HowIWork";
 
 interface TechItem {
   id: string;
@@ -39,115 +41,11 @@ export function TechReviews() {
   const [currentCategory, setCurrentCategory] = useState("all");
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [activeMethodologyStep, setActiveMethodologyStep] = useState(0);
   const [selectedInquiryScope, setSelectedInquiryScope] = useState("Full-Stack Web App");
   const [inquiryCopied, setInquiryCopied] = useState(false);
 
   const statsRef = useRef<HTMLElement | null>(null);
   const [stats, setStats] = useState({ clients: 1, systems: 1, years: 1 });
-
-  const methodologySteps = [
-    {
-      num: "01",
-      title: "Discover & Understand",
-      kicker: "Requirement Analysis & Alignment",
-      desc: "Deep-dive into business workflows, operational bottlenecks, and measurable ROI targets to define crystal-clear project requirements.",
-      activities: [
-        "Stakeholder alignment & user persona interviews",
-        "Workflow bottleneck & friction audit",
-        "Technical scope definition & metric targets",
-        "Defensive feasibility & risk assessment",
-      ],
-      outcome: "Validated Requirements Matrix & Engineering Roadmap",
-      codeLabel: "DISCOVERY_SPEC.YAML",
-      artifactPreview: [
-        { label: "Target Latency", val: "< 800ms End-to-End" },
-        { label: "Critical Bottleneck", val: "Manual Paperwork Intake (-80%)" },
-        { label: "Primary Persona", val: "Enterprise Clinic & Admin" },
-        { label: "Status", val: "100% Scope Approved" },
-      ],
-    },
-    {
-      num: "02",
-      title: "Plan & Architect",
-      kicker: "System Topology & API Contracts",
-      desc: "Translate business requirements into a resilient full-stack architecture, database schemas, edge-rendering strategies, and UI/UX component blueprints.",
-      activities: [
-        "System architecture & edge deployment schema",
-        "PostgreSQL database schema & indexing",
-        "Strict TypeScript & Zod contract definitions",
-        "Interactive UI/UX component specifications",
-      ],
-      outcome: "High-Confidence Architecture Blueprint & Data Models",
-      codeLabel: "SYSTEM_TOPOLOGY.TS",
-      artifactPreview: [
-        { label: "Frontend Engine", val: "Next.js 15 / TanStack Start" },
-        { label: "Primary Store", val: "Supabase (PostgreSQL 16)" },
-        { label: "AI Orchestration", val: "Groq SDK / Gemini RAG" },
-        { label: "Auth & Security", val: "RBAC + JWT + Pre-flight Sanitizers" },
-      ],
-    },
-    {
-      num: "03",
-      title: "Engineer & Integrate",
-      kicker: "Full-Stack Development & AI Workflows",
-      desc: "Build high-performance web applications, autonomous automation pipelines, real-time database locks, and sub-second AI conversational agents.",
-      activities: [
-        "Atomic database transactions & concurrency locks",
-        "Autonomous multi-stage workflow pipelines (n8n)",
-        "Canvas 0ms ArrayBuffer stream optimization",
-        "Zero-friction payment & receipt dispatch logic",
-      ],
-      outcome: "Production-Grade Codebase with Zero Tech Debt",
-      codeLabel: "PIPELINE_ENGINE.TS",
-      artifactPreview: [
-        { label: "Booking Locks", val: "Atomic DB Mutex (0 Conflicts)" },
-        { label: "AI Search Stream", val: "Groq LLaMA 3.3 70B (<800ms)" },
-        { label: "Receipt Pipeline", val: "100% Automated Nodemailer" },
-        { label: "Type Safety", val: "TypeScript 5.8 Strict Mode" },
-      ],
-    },
-    {
-      num: "04",
-      title: "Test & Refine",
-      kicker: "Automated QA & Visual Regression",
-      desc: "Execute rigorous end-to-end testing, visual regression suites, load benchmarking, and cross-browser verification before touching production.",
-      activities: [
-        "Automated Playwright E2E integration test suites",
-        "Defensive SQL injection & XSS sanitization checks",
-        "Core Web Vitals & mobile rendering audits",
-        "Stress testing concurrent appointment locks",
-      ],
-      outcome: "100% Playwright Test Pass Rate & Zero Regressions",
-      codeLabel: "PLAYWRIGHT_SUITE.SPEC.TS",
-      artifactPreview: [
-        { label: "Playwright E2E", val: "32/32 Tests Passing (100%)" },
-        { label: "Flaky Tests", val: "0 Detected" },
-        { label: "Accessibility (a11y)", val: "WCAG 2.1 AA Compliant" },
-        { label: "Performance", val: "99+ Lighthouse Mobile & Desktop" },
-      ],
-    },
-    {
-      num: "05",
-      title: "Deploy & Scale",
-      kicker: "CI/CD & Real-Time Telemetry",
-      desc: "Roll out to edge production networks with zero downtime, instant DNS switchover, and unified telemetry with automated diagnostic alerts.",
-      activities: [
-        "Automated GitHub Actions CI/CD to Vercel Edge",
-        "Slack alert routing for system anomalies",
-        "Real-time database backup & failover protocols",
-        "Post-launch telemetry & continuous optimization",
-      ],
-      outcome: "Resilient 99.9% Uptime Production System with Zero Silent Failures",
-      codeLabel: "TELEMETRY_DASHBOARD.JSON",
-      artifactPreview: [
-        { label: "Deployment", val: "Vercel Global Edge Network" },
-        { label: "Silent Failures", val: "0% via Slack Diagnostics" },
-        { label: "Database Health", val: "Optimal Connection Pool" },
-        { label: "Uptime SLA", val: "99.98% Monitored 24/7" },
-      ],
-    },
-  ];
 
   useEffect(() => {
     const el = statsRef.current;
@@ -306,7 +204,8 @@ export function TechReviews() {
             </a>
             <div className="nav-links">
               <a href="#case-study">Case Study</a>
-              <a href="#how-i-work">Methodology</a>
+              <a href="#services-section">Services</a>
+              <a href="#how-i-work-section">Methodology</a>
               <a href="#stack">Technologies</a>
               <a href="#projects">Projects</a>
               <a href="#reviews">Reviews</a>
@@ -509,122 +408,29 @@ export function TechReviews() {
         </div>
       </section>
 
-      {/* ================= PRIORITY 4: HOW I WORK (METHODOLOGY) ================= */}
-      <section id="how-i-work" className="relative w-full py-20 bg-white border-b border-slate-200/80 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-widest mb-3">
-              <Workflow className="w-3.5 h-3.5 text-blue-600" />
-              <span>04 // Engineering Methodology</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight leading-tight">
-              From Vision to Production Software with Precision Engineering.
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-3">
-              A structured 5-phase methodology designed to clarify requirements, architect resilient systems, and deliver high-performance applications.
-            </p>
+      {/* ================= WHAT I BUILD / SERVICES IN MOTION ================= */}
+      <section id="services-section" className="relative w-full py-16 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0067f0] text-xs font-bold uppercase tracking-widest mb-3">
+            <Boxes className="w-3.5 h-3.5" />
+            <span>What I Build // Core Services</span>
           </div>
-
-          {/* Stepper Stage Tabs */}
-          <div className="flex items-center justify-center gap-2 flex-wrap mb-10">
-            {methodologySteps.map((step, idx) => (
-              <button
-                key={step.num}
-                onClick={() => setActiveMethodologyStep(idx)}
-                type="button"
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  activeMethodologyStep === idx
-                    ? "bg-[#09244b] text-white shadow-md scale-105"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
-                }`}
-              >
-                <span
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono font-bold ${
-                    activeMethodologyStep === idx ? "bg-blue-500 text-white" : "bg-slate-300 text-slate-700"
-                  }`}
-                >
-                  {step.num}
-                </span>
-                <span>{step.title.split(" ")[0]}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Active Stage Interactive Showcase Card */}
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-10 shadow-lg">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left Column: Scope, Activities & Measurable Outcome */}
-              <div className="lg:col-span-6 flex flex-col gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-blue-100 text-blue-800">
-                    STAGE {methodologySteps[activeMethodologyStep].num}
-                  </span>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    {methodologySteps[activeMethodologyStep].kicker}
-                  </span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight">
-                  {methodologySteps[activeMethodologyStep].title}
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  {methodologySteps[activeMethodologyStep].desc}
-                </p>
-
-                <div className="mt-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2.5">
-                    Key Execution Activities
-                  </span>
-                  <ul className="grid grid-cols-1 gap-2">
-                    {methodologySteps[activeMethodologyStep].activities.map((act) => (
-                      <li key={act} className="flex items-center gap-2.5 text-xs text-slate-700 font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                        <span>{act}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-3 p-3.5 rounded-xl bg-white border border-slate-200/80 flex items-center gap-3">
-                  <Zap className="w-5 h-5 text-amber-500 shrink-0" />
-                  <div className="text-xs">
-                    <span className="font-bold text-slate-900 block">Deliverable Outcome:</span>
-                    <span className="text-slate-600">{methodologySteps[activeMethodologyStep].outcome}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: High-Contrast Technical Artifact Preview */}
-              <div className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-800 bg-[#06152e] text-white shadow-2xl">
-                <div className="flex items-center justify-between border-b border-slate-800 bg-[#040e1f] px-4 py-3 text-xs font-mono text-slate-400">
-                  <div className="flex items-center gap-2">
-                    <div className="flex gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                    </div>
-                    <span className="text-slate-300 ml-2 font-bold">{methodologySteps[activeMethodologyStep].codeLabel}</span>
-                  </div>
-                  <span className="text-blue-400 font-bold text-[11px]">● ACTIVE ARTIFACT</span>
-                </div>
-                <div className="p-6 flex flex-col gap-3 font-mono text-xs">
-                  <div className="text-slate-400 text-[11px] border-b border-slate-800 pb-2">
-                    // Verification Telemetry &amp; System Deliverable
-                  </div>
-                  {methodologySteps[activeMethodologyStep].artifactPreview.map((item) => (
-                    <div key={item.label} className="flex items-center justify-between py-1.5 border-b border-slate-800/60">
-                      <span className="text-slate-400">{item.label}</span>
-                      <span className="text-emerald-400 font-semibold">{item.val}</span>
-                    </div>
-                  ))}
-                  <div className="mt-3 pt-2 text-[11px] text-blue-300/80 flex items-center gap-2">
-                    <Terminal className="w-3.5 h-3.5 text-blue-400" />
-                    <span>Validated against production deployment requirements.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight">
+            Practical Solutions, Thoughtfully Built.
+          </h2>
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2.5 max-w-xl mx-auto">
+            Scroll down to reveal each service as it rises from the production engineering vault.
+          </p>
         </div>
+
+        <div className="services-in-motion relative">
+          <ServicesBox />
+        </div>
+      </section>
+
+      {/* ================= HOW I WORK / STACKED CARDS ================= */}
+      <section id="how-i-work-section" className="relative w-full border-b border-slate-200/80">
+        <HowIWork hideHeader={true} />
       </section>
 
       {/* ================= MAIN CONTENT ================= */}

@@ -310,36 +310,36 @@
    ========================================================================== */
 
 .services-in-motion {
-  --font-display: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --background: oklch(0.985 0.002 250);
-  --foreground: oklch(0.25 0.018 255);
-  --card: oklch(0.975 0.003 250);
-  --card-foreground: oklch(0.25 0.018 255);
-  --muted: oklch(0.94 0.004 250);
-  --muted-foreground: oklch(0.58 0.014 250);
-  --stage: oklch(0.962 0.003 250);
-  --stage-edge: oklch(0.935 0.004 250);
-  --guide: oklch(0.87 0.005 250);
-  --tile: oklch(0.995 0.001 250);
-  --ghost: oklch(0.955 0.003 250);
-  --ghost-bar: oklch(0.9 0.004 250);
+  --font-display: "Inter", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --background: #f8fafc;
+  --foreground: #09244b;
+  --card: #ffffff;
+  --card-foreground: #09244b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --stage: #ffffff;
+  --stage-edge: #e2e8f0;
+  --guide: #cbd5e1;
+  --tile: #ffffff;
+  --ghost: #f8fafc;
+  --ghost-bar: #e2e8f0;
 
-  /* Box Geometry & Lighting */
-  --box-inner: oklch(0.86 0.005 250);
-  --box-inner-shade: oklch(0.79 0.006 250);
-  --box-lit: oklch(0.975 0.003 250);
-  --box-dim: oklch(0.84 0.005 250);
-  --box-edge: oklch(0.88 0.004 250);
-  --box-cast: oklch(0.45 0.02 255);
-  --box-body-top: oklch(0.925 0.004 250);
-  --box-body-bottom: oklch(0.955 0.003 250);
+  /* Box Geometry & Lighting — Architectural Blue / Sapphire Vault */
+  --box-inner: #0f2d59;
+  --box-inner-shade: #0a1e3f;
+  --box-lit: #38bdf8;
+  --box-dim: #0284c7;
+  --box-edge: #38bdf8;
+  --box-cast: rgba(2, 132, 199, 0.22);
+  --box-body-top: #0284c7;
+  --box-body-bottom: #0369a1;
 
-  --shadow-stage: 0 1px 0 oklch(1 0 0) inset, 0 30px 60px -30px oklch(0.3 0.02 255 / 0.18);
-  --shadow-card: 0 1px 0 oklch(1 0 0) inset, 0 18px 34px -16px oklch(0.3 0.02 255 / 0.22), 0 2px 6px oklch(0.3 0.02 255 / 0.05);
-  --shadow-tile: 0 1px 0 oklch(1 0 0) inset, 0 4px 10px -2px oklch(0.3 0.02 255 / 0.12);
-  --shadow-orb: 0 8px 16px -6px oklch(0.3 0.02 255 / 0.18);
-  --gradient-orb: radial-gradient(circle at 35% 30%, oklch(1 0 0), oklch(0.9 0.004 250) 75%);
-  --gradient-card: linear-gradient(180deg, oklch(0.985 0.002 250), oklch(0.96 0.003 250));
+  --shadow-stage: 0 1px 0 #ffffff inset, 0 25px 65px -20px rgba(6, 21, 46, 0.12), 0 0 0 1px rgba(226, 232, 240, 0.9);
+  --shadow-card: 0 1px 0 #ffffff inset, 0 18px 36px -12px rgba(9, 36, 75, 0.14), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-tile: 0 1px 0 #ffffff inset, 0 4px 14px -2px rgba(2, 132, 199, 0.15);
+  --shadow-orb: 0 8px 20px -4px rgba(2, 132, 199, 0.25);
+  --gradient-orb: radial-gradient(circle at 35% 30%, #e0f2fe, #bae6fd 75%);
+  --gradient-card: linear-gradient(180deg, #ffffff, #f8fafc);
 
   font-family: var(--font-display);
   background-color: var(--background);

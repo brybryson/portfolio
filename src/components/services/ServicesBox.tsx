@@ -221,8 +221,6 @@ export function ServicesBox() {
       if (!raf) raf = requestAnimationFrame(update);
     };
 
-    window.scrollTo(0, 0);
-
     const ro = new ResizeObserver(() => {
       layout();
       update();
