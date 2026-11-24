@@ -88,13 +88,15 @@ export function TechReviews() {
       author: "Gelo Bernardo",
       role: "HSO-TAP · IoT Integration & Kiosk Development",
       initials: "GB",
+      tag: "Hardware & IoT Kiosk",
       gradient: "from-[#3178c6] to-[#0284c7]",
     },
     {
       quote: "Defended! Thank You!",
       author: "Riggie Dolor Serva",
-      role: "GrainRise",
+      role: "GrainRise · Agricultural Platform",
       initials: "RS",
+      tag: "Web App & Defense",
       gradient: "from-[#881337] to-[#e11d48]",
     },
     {
@@ -102,6 +104,7 @@ export function TechReviews() {
       author: "WTA Group of Companies",
       role: "AgoraMart (Mobile App)",
       initials: "WG",
+      tag: "Mobile App & UI/UX",
       gradient: "from-[#059669] to-[#10b981]",
     },
   ];
@@ -151,7 +154,7 @@ export function TechReviews() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1b1c1c] font-sans antialiased flex flex-col relative selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-white text-[#1b1c1c] font-sans antialiased flex flex-col relative">
       {/* SVG Symbol Definitions */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <defs>
@@ -1649,19 +1652,19 @@ export function TechReviews() {
         {/* Featured Reviews / Testimonials Section */}
         <section
           id="reviews"
-          className="relative w-full py-20 sm:py-24 bg-[#06152e] text-white overflow-hidden select-none"
+          className="relative w-full py-16 sm:py-20 bg-[#06152e] text-white overflow-hidden select-none"
           style={{
             background:
               "radial-gradient(ellipse 80% 65% at 50% 45%, #0e2b58 0%, #081a36 60%, #06152e 100%)",
           }}
         >
           <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col items-center">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight text-center mb-10 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl text-white font-bold tracking-tight text-center mb-8 sm:mb-10">
               Client Endorsements
             </h2>
 
             {/* 3-Card Grid Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 w-full max-w-6xl mx-auto items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl mx-auto items-stretch">
               {testimonials.map((t) => (
                 <div
                   key={t.author}
@@ -1669,30 +1672,35 @@ export function TechReviews() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-4xl leading-none font-serif text-[#0067f0] font-black select-none block">
+                      <span className="text-3xl leading-none font-serif text-[#0067f0] font-black select-none block">
                         “
                       </span>
-                      <div className="flex items-center gap-0.5 text-[#f59e0b] text-xs" aria-label="5 stars">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-[10.5px] font-semibold border border-blue-100">
+                        {t.tag}
+                      </span>
                     </div>
                     <p className="text-[#263346] text-sm sm:text-[14.5px] leading-relaxed italic">
                       &quot;{t.quote}&quot;
                     </p>
                   </div>
-                  <div className="pt-5 mt-6 border-t border-slate-100 flex items-center gap-3">
-                    <div
-                      className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0`}
-                    >
-                      {t.initials}
+                  <div className="pt-5 mt-6 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={`w-10 h-10 rounded-full bg-gradient-to-tr ${t.gradient} text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0`}
+                      >
+                        {t.initials}
+                      </div>
+                      <div className="flex flex-col text-left min-w-0">
+                        <span className="text-sm font-bold text-[#09244b] leading-tight truncate">
+                          {t.author}
+                        </span>
+                        <span className="text-xs text-[#64748b] font-medium leading-tight mt-1 line-clamp-1">
+                          {t.role}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex flex-col text-left min-w-0">
-                      <span className="text-sm font-bold text-[#09244b] leading-tight truncate">
-                        {t.author}
-                      </span>
-                      <span className="text-xs text-[#64748b] font-medium leading-tight mt-1 line-clamp-1">
-                        {t.role}
-                      </span>
+                    <div className="flex items-center gap-0.5 text-[#f59e0b] text-[11px] shrink-0" aria-label="5 stars">
+                      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                     </div>
                   </div>
                 </div>

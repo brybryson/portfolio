@@ -139,8 +139,13 @@
   }
 
   ::selection {
-    background: var(--signal-dim);
-    color: var(--foreground);
+    background: #0067f0 !important;
+    color: #ffffff !important;
+  }
+
+  ::-moz-selection {
+    background: #0067f0 !important;
+    color: #ffffff !important;
   }
 }
 
@@ -1043,9 +1048,11 @@
 .stats-section {
   position: relative;
   z-index: 3;
-  background: #fff;
-  padding: 17px 24px 20px;
-  border-bottom: 1px solid #edf2f8;
+  background: #06152e;
+  background-image: radial-gradient(ellipse 80% 80% at 50% 50%, #0d2a56 0%, #06152e 100%);
+  padding: 22px 24px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .stats-inner {
@@ -1058,8 +1065,8 @@
 
 .stat-item {
   text-align: center;
-  padding: 3px 20px;
-  border-right: 1px solid #edf1f7;
+  padding: 4px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .stat-item:last-child {
@@ -1068,7 +1075,7 @@
 
 .stat-number {
   display: block;
-  color: #0067f0;
+  color: #ffffff;
   font-size: clamp(31px, 3.5vw, 42px);
   line-height: 1;
   font-weight: 700;
@@ -1078,10 +1085,10 @@
 .stat-label {
   display: block;
   margin-top: 6px;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
