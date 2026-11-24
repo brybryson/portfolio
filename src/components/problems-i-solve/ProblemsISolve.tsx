@@ -415,13 +415,6 @@ export default function ProblemsISolve() {
           </p>
         </header>
         <div className="pi-grid">{PROBLEMS.map((p, i) => <ProblemCard key={p.id} p={p} index={i} />)}</div>
-        <div className="pi-next">
-          <h3>From Challenges to Capabilities.</h3>
-          <p>Explore production systems and AI architectures built to solve real operational bottlenecks.</p>
-          <a href="#projects" className="pi-cta">
-            Explore Featured Work <span aria-hidden="true">↗</span>
-          </a>
-        </div>
       </div>
     </section>
   );
@@ -568,11 +561,6 @@ const CSS = `
 .bar-p{height:.25rem;border-radius:.25rem;background:#F1F3F7;margin:.5rem 0;overflow:hidden}.bar-p i{display:block;height:100%;background:var(--ok);transition:width .6s}
 .pass-b{display:flex;align-items:center;gap:.3rem;justify-content:center;background:#EAF8F1;color:#1E8E5E;border-radius:.5rem;padding:.3rem;font-weight:600;opacity:0;transform:translateY(.25rem);transition:.4s}.pass-b.show{opacity:1;transform:none}
 
-.pi-next{margin:72px auto 0;max-width:680px;text-align:center}
-.pi-next h3{margin:0 0 10px;font-size:clamp(24px,3.5vw,34px);letter-spacing:-.03em;font-weight:700;color:#09244b}
-.pi-next p{margin:0 0 24px;color:#64748b;line-height:1.65;font-size:15px}
-.pi-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#09244b;color:#fff;text-decoration:none;font-weight:600;font-size:12px;letter-spacing:0.02em;padding:12px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(9,36,75,0.18);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.pi-cta:hover{transform:translateY(-2px);background:#0067f0;box-shadow:0 12px 28px rgba(0,103,240,0.28)}
 @media (max-width:1023px){.pi-grid{grid-template-columns:repeat(2,1fr)}.c7,.c5,.c4{grid-column:span 1}.c12,.feat{grid-column:span 2}.wide{flex-direction:column}.wide .pi-visual{order:0}}
 @media (max-width:640px){.pi-section{padding-inline:16px}.pi-grid{grid-template-columns:1fr}.c7,.c5,.c4,.c12,.feat{grid-column:span 1}.pi-card{border-radius:24px}.node{min-width:0;flex:1 1 0;padding:.8rem .3rem}.node small{display:none}.node .nt{font-size:.72rem}.wf .wire{flex-basis:.8rem;min-width:.6rem}.mon{grid-template-columns:1fr}.pi-visual{padding:16px 10px}}
 @media (prefers-reduced-motion:reduce){.pi-section *,.pi-section *::before{animation:none!important;transition:none!important}.pi-card{opacity:1!important;transform:none!important}}
