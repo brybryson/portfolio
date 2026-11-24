@@ -298,11 +298,13 @@ export function TechReviews() {
           <div className="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] rounded-full bg-[#fbcfe8]/25 blur-[120px] pointer-events-none" />
 
           {/* Center Dynamic Cloud Stage */}
-          <div className="flex-1 flex flex-col items-center justify-start px-3 sm:px-6 lg:px-10 py-4 relative">
+          <div className="w-full relative py-4">
             {/* Title Left, Description Right */}
-            <div className="section-head w-full max-w-5xl mx-auto z-10 mb-10 sm:mb-12">
+            <div className="section-head z-10 mb-10 sm:mb-12">
               <h2>Tools &amp; Technologies</h2>
-              <p>The modern languages, frameworks, cloud databases, and AI systems powering every digital product, workflow automation, and custom service I engineer.</p>
+              <p>
+                The modern frameworks, cloud databases, and AI systems powering every digital product and automation I build.
+              </p>
             </div>
 
             {/* Staggered Multi-Row Cloud of Squircle Tech Tiles */}
@@ -1654,15 +1656,20 @@ export function TechReviews() {
               "radial-gradient(ellipse 80% 65% at 50% 45%, #0e2b58 0%, #081a36 60%, #06152e 100%)",
           }}
         >
-          <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 flex flex-col w-full">
+          <div className="relative z-10 flex flex-col w-full">
             {/* Title Left, Description Right */}
-            <div className="section-head w-full mb-10 sm:mb-14">
-              <h2 className="text-white">Client endorsements</h2>
-              <p className="text-slate-300">Words from the people I&apos;ve built with.</p>
+            <div className="section-head mb-10 sm:mb-14">
+              <h2>Client endorsements</h2>
+              <p>
+                Direct feedback from founders and engineering teams I&apos;ve collaborated with to build production systems.
+              </p>
             </div>
 
             {/* 3-Card Grid Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl mx-auto items-stretch">
+            <div
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+              style={{ width: "min(1200px, calc(100% - 48px))", margin: "0 auto" }}
+            >
               {testimonials.map((t) => (
                 <div
                   key={t.author}
@@ -1709,14 +1716,12 @@ export function TechReviews() {
 
         {/* ================= FEATURED WORK / SELECTED WORK SHOWCASE ================= */}
         <section className="fw-section" id="projects" aria-labelledby="fw-title">
-          <div className="fw-head">
-            <div>
-              <h2 id="fw-title">
-                Digital products, <em>built with purpose.</em>
-              </h2>
-            </div>
-            <p className="fw-intro">
-              A selection of platforms and systems I&apos;ve helped bring to life.
+          <div className="section-head mb-10 sm:mb-14">
+            <h2 id="fw-title">
+              Digital products, <em>built with purpose.</em>
+            </h2>
+            <p>
+              A curated selection of production platforms and systems engineered to solve real-world business challenges.
             </p>
           </div>
 

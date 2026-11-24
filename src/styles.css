@@ -1714,13 +1714,17 @@
   }
 }
 
-/* section header: title left, description right (from index-skeleton.html) */
+/* ============ SECTION HEADERS (Title Left, 2-line Description Right) ============ */
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 24px clamp(32px, 6vw, 96px);
   align-items: end;
-  width: 100%;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto 52px;
+  padding: 0;
+  text-align: left;
+  box-sizing: border-box;
 }
 .section-head h2 {
   font-size: clamp(2rem, 4.2vw, 3.25rem);
@@ -1737,17 +1741,29 @@
   color: #0067f0;
 }
 .section-head p {
-  max-width: 38ch;
+  max-width: 44ch;
   justify-self: end;
   line-height: 1.6;
   color: #55607a;
   margin: 0;
-  font-size: clamp(14px, 1.4vw, 16px);
+  font-size: clamp(14px, 1.4vw, 15.5px);
+}
+#reviews .section-head {
+  padding: 0;
+}
+#reviews .section-head h2 {
+  color: #ffffff !important;
+}
+#reviews .section-head p {
+  color: rgba(255, 255, 255, 0.92) !important;
 }
 @media (max-width: 760px) {
   .section-head {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
+    margin-bottom: 36px;
+    width: calc(100% - 32px);
+    padding: 0;
   }
   .section-head p {
     justify-self: start;
@@ -1777,52 +1793,10 @@
   filter: blur(34px);
   pointer-events: none;
 }
-.fw-head,
 .fw-showcase {
-  width: min(1180px, calc(100% - 64px));
+  width: min(1200px, calc(100% - 48px));
   margin-left: auto;
   margin-right: auto;
-}
-.fw-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 24px clamp(32px, 6vw, 96px);
-  align-items: end;
-  margin-bottom: 44px;
-}
-.fw-head h2 {
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  color: #092b57;
-  text-wrap: balance;
-  margin: 0;
-}
-.fw-head h2 em {
-  font-style: italic;
-  color: #0067f0;
-  font-weight: 500;
-}
-.fw-intro {
-  margin: 0;
-  max-width: 38ch;
-  justify-self: end;
-  font-size: clamp(14px, 1.4vw, 16px);
-  line-height: 1.6;
-  color: #55607a;
-}
-@media (max-width: 760px) {
-  .fw-head {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .fw-intro {
-    justify-self: start;
-    max-width: 100%;
-  }
-}
-.fw-showcase {
   outline: 0;
 }
 .fw-viewport {

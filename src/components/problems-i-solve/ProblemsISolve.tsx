@@ -403,11 +403,11 @@ export default function ProblemsISolve() {
       <style>{CSS}</style>
       <div className="pi-glow" aria-hidden="true" />
       <div className="pi-wrap">
-        <header className="pi-head">
+        <header className="section-head">
           <h2 id="pi-title">
-            Every business challenge deserves a <em>smarter solution.</em>
+            Every challenge deserves a <em>smarter solution.</em>
           </h2>
-          <p className="pi-sub">
+          <p>
             I help businesses eliminate operational bottlenecks through practical, custom-built digital solutions.
           </p>
         </header>
@@ -419,15 +419,11 @@ export default function ProblemsISolve() {
 
 /* ================= Styles ================= */
 const CSS = `
-.pi-section{--ink:#09244b;--mute:#64748b;--blue:#0067f0;--line:#e2e8f0;--ok:#10b981;position:relative;background:linear-gradient(180deg,#ffffff 0%,#f8faff 40%,#ffffff 100%);color:var(--ink);padding:88px 20px 96px;font-family:inherit;overflow:hidden}
+.pi-section{--ink:#09244b;--mute:#64748b;--blue:#0067f0;--line:#e2e8f0;--ok:#10b981;position:relative;background:linear-gradient(180deg,#ffffff 0%,#f8faff 40%,#ffffff 100%);color:var(--ink);padding:88px 0 96px;font-family:inherit;overflow:hidden}
 .pi-section *{box-sizing:border-box}.pi-section button{font:inherit;color:inherit}
 .pi-glow{position:absolute;inset:0 0 auto 0;height:420px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(0,103,240,0.06),transparent 70%);pointer-events:none}
-.pi-wrap{position:relative;max-width:1200px;margin:0 auto}
-.pi-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end;margin:0 auto 56px;text-align:left}
-.pi-head h2{margin:0;font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.08;letter-spacing:-0.03em;font-weight:600;color:#09244b;text-wrap:balance}
-.pi-head h2 em{font-style:italic;font-weight:500;color:#0067f0;letter-spacing:-0.03em;display:inline-block}
-.pi-sub{margin:0;max-width:38ch;justify-self:end;color:#55607a;font-size:clamp(14px,1.4vw,16px);line-height:1.6}
-@media (max-width:760px){.pi-head{grid-template-columns:1fr;gap:14px;margin-bottom:36px}.pi-sub{justify-self:start;max-width:100%}}
+.pi-wrap{position:relative;width:min(1200px,calc(100% - 48px));margin:0 auto}
+.pi-wrap .section-head{width:100%;margin-left:0;margin-right:0}
 .pi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c12{grid-column:span 12}
 .pi-card{--tint:#edf5ff;--acc:#0067f0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;padding:12px;box-shadow:0 1px 3px rgba(15,23,42,0.04),0 10px 28px -12px rgba(15,23,42,0.08);opacity:0;transform:translateY(32px) scale(0.96);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.34,1.4,.64,1),box-shadow .25s ease,border-color .25s ease}
