@@ -1871,6 +1871,15 @@
 .wib-content {
   overflow: hidden;
 }
+.wib-cat {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0067f0;
+  padding: 0 8px 6px calc(36px + clamp(16px, 3vw, 28px));
+}
 .wib-desc {
   padding: 0 8px 6px calc(36px + clamp(16px, 3vw, 28px));
   max-width: 680px;
@@ -1903,6 +1912,7 @@
   .wib-container {
     width: calc(100% - 32px);
   }
+  .wib-cat,
   .wib-desc,
   .wib-tags {
     padding-left: 8px;

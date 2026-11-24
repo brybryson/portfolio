@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 interface ServiceItem {
   id: string;
   num: string;
+  category: string;
   title: string;
   description: string;
   tags: string[];
@@ -11,23 +12,39 @@ interface ServiceItem {
 
 const SERVICES: ServiceItem[] = [
   {
-    id: "automation",
+    id: "full-stack",
     num: "01",
-    title: "AI & Workflow Automation",
+    category: "Platform engineering",
+    title: "Full-Stack Development",
     description:
-      "Hand repetitive work to systems that run themselves, so your team spends its hours on growth, not manual data entry.",
-    tags: ["n8n", "Make", "Zapier", "LLM agents", "API integrations"],
+      "Building complete digital platforms, from intuitive interfaces to robust backend systems and database integrations.",
+    tags: [
+      "Custom web applications",
+      "Business management systems",
+      "E-commerce platforms",
+      "API & database integration",
+    ],
     icon: (
-      <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+      <>
+        <path d="M12 3l9 5-9 5-9-5z" />
+        <path d="M3 13l9 5 9-5" />
+        <path d="M3 18l9 5 9-5" />
+      </>
     ),
   },
   {
-    id: "design",
+    id: "ui-ux",
     num: "02",
-    title: "UI/UX Design & Prototyping",
+    category: "Experience & interface",
+    title: "UI/UX Design",
     description:
-      "Clear, usable interfaces that customers understand on the first try, tested before a single line of code is written.",
-    tags: ["User Research", "Wireframes", "Figma prototypes", "Design systems"],
+      "Designing intuitive, accessible, and visually engaging digital experiences that balance user needs with business goals.",
+    tags: [
+      "User interface design",
+      "User experience planning",
+      "Wireframing & prototyping",
+      "Responsive design",
+    ],
     icon: (
       <>
         <path d="M12 20l7-7-4-4-7 7-1 5z" />
@@ -36,26 +53,38 @@ const SERVICES: ServiceItem[] = [
     ),
   },
   {
-    id: "web-saas",
+    id: "mobile",
     num: "03",
-    title: "Full-Stack Web & SaaS Platforms",
+    category: "Mobile",
+    title: "Mobile Application Development",
     description:
-      "Fast, secure web products that convert visitors and take payments, built to reliably scale with your growing customer base.",
-    tags: ["React / Next.js", "Node.js", "Databases", "Auth", "Stripe payments"],
+      "Creating convenient mobile experiences that make digital services and business processes accessible on the go.",
+    tags: [
+      "Android-first applications",
+      "Cross-platform development",
+      "Mobile interfaces",
+      "Backend integration",
+    ],
     icon: (
       <>
-        <path d="M12 3l9 5-9 5-9-5z" />
-        <path d="M3 13l9 5 9-5" />
+        <rect x="6" y="2" width="12" height="20" rx="3" />
+        <circle cx="12" cy="18" r="1" />
       </>
     ),
   },
   {
-    id: "chatbots",
+    id: "ai-solutions",
     num: "04",
-    title: "AI Chatbots & RAG Companions",
+    category: "Artificial intelligence",
+    title: "AI-Powered Solutions",
     description:
-      "Assistants that answer from your own knowledge base and capture qualified leads after hours, around the clock.",
-    tags: ["Knowledge-base chat", "Vector search", "Custom assistants", "pgvector"],
+      "Integrating practical AI capabilities into applications and workflows to make information more accessible and everyday tasks more intelligent.",
+    tags: [
+      "AI chatbots",
+      "RAG knowledge assistants",
+      "Intelligent information retrieval",
+      "AI-powered applications",
+    ],
     icon: (
       <>
         <rect x="4" y="8" width="16" height="11" rx="4" />
@@ -64,16 +93,38 @@ const SERVICES: ServiceItem[] = [
     ),
   },
   {
-    id: "enterprise-pos",
+    id: "workflow-automation",
     num: "05",
-    title: "Custom Enterprise & POS Systems",
+    category: "Systems integration",
+    title: "Business Workflow Automation",
     description:
-      "One unified system for stock, billing, and reporting, with precise permission controls for every role on your team.",
-    tags: ["Inventory", "Billing", "Role-based dashboards", "Reporting"],
+      "Streamlining business operations by connecting applications, automating repetitive tasks, and improving how information moves between systems.",
+    tags: [
+      "Workflow automation",
+      "Email & notification automation",
+      "Application integrations",
+      "Data processing",
+    ],
+    icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  },
+  {
+    id: "qa-testing",
+    num: "06",
+    category: "Quality engineering",
+    title: "Software Testing & Quality Assurance",
+    description:
+      "Improving software reliability through structured testing, identifying issues, and validating application functionality before release.",
+    tags: [
+      "Functional testing",
+      "Regression testing",
+      "API validation",
+      "End-to-end testing",
+      "Bug documentation",
+    ],
     icon: (
       <>
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h4" />
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
       </>
     ),
   },
@@ -101,7 +152,7 @@ export default function WhatIBuild() {
             What I build.
           </h2>
           <p>
-            Custom web platforms, automated workflows, and AI systems engineered to solve operational bottlenecks.
+            Clean, scalable, and intuitive engineering tailored for modern digital platforms and systems.
           </p>
         </div>
 
@@ -150,8 +201,9 @@ export default function WhatIBuild() {
 
                   <div className="wib-body">
                     <div className="wib-content">
+                      <small className="wib-cat">{s.category}</small>
                       <p className="wib-desc">{s.description}</p>
-                      <div className="wib-tags" aria-label={`Technologies for ${s.title}`}>
+                      <div className="wib-tags" aria-label={`Capabilities for ${s.title}`}>
                         {s.tags.map((tag) => (
                           <span key={tag} className="wib-tag">
                             {tag}
