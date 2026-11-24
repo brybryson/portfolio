@@ -1244,8 +1244,64 @@
 }
 
 .cta-atmosphere .stars {
-  opacity: 0.7;
+  opacity: 0.75;
+  animation: starsTwinkleDrift 14s ease-in-out infinite alternate;
 }
+
+@keyframes starsTwinkleDrift {
+  0% { transform: translateY(0px) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-8px) scale(1.02); opacity: 0.92; }
+  100% { transform: translateY(-3px) scale(1.01); opacity: 0.68; }
+}
+
+.cta-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.cta-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff 15%, rgba(147, 197, 253, 0.95) 55%, rgba(59, 130, 246, 0) 100%);
+  box-shadow: 0 0 10px rgba(147, 197, 253, 0.9), 0 0 20px rgba(96, 165, 250, 0.5);
+  animation-name: particleRise;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translate3d(0, 30px, 0) scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 0px), -130px, 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.cta-particle.cp-1  { width: 4px; height: 4px; left: 12%; bottom: 12%; --drift-x: 18px; animation-duration: 7s; animation-delay: 0s; }
+.cta-particle.cp-2  { width: 3px; height: 3px; left: 23%; bottom: 22%; --drift-x: -12px; animation-duration: 9s; animation-delay: 1.4s; }
+.cta-particle.cp-3  { width: 5px; height: 5px; left: 37%; bottom: 8%; --drift-x: 22px; animation-duration: 8s; animation-delay: 2.8s; }
+.cta-particle.cp-4  { width: 3.5px; height: 3.5px; left: 51%; bottom: 18%; --drift-x: -16px; animation-duration: 10s; animation-delay: 0.6s; }
+.cta-particle.cp-5  { width: 4.5px; height: 4.5px; left: 64%; bottom: 10%; --drift-x: 14px; animation-duration: 7.5s; animation-delay: 3.5s; }
+.cta-particle.cp-6  { width: 6px; height: 6px; left: 78%; bottom: 15%; --drift-x: -20px; animation-duration: 11s; animation-delay: 1.9s; }
+.cta-particle.cp-7  { width: 3px; height: 3px; left: 89%; bottom: 20%; --drift-x: 12px; animation-duration: 8.5s; animation-delay: 4.2s; }
+.cta-particle.cp-8  { width: 4px; height: 4px; left: 17%; bottom: 32%; --drift-x: -15px; animation-duration: 9.5s; animation-delay: 5.1s; }
+.cta-particle.cp-9  { width: 3.5px; height: 3.5px; left: 31%; bottom: 28%; --drift-x: 16px; animation-duration: 8s; animation-delay: 3.1s; }
+.cta-particle.cp-10 { width: 5px; height: 5px; left: 44%; bottom: 6%; --drift-x: -10px; animation-duration: 10.5s; animation-delay: 2.2s; }
+.cta-particle.cp-11 { width: 3px; height: 3px; left: 59%; bottom: 25%; --drift-x: 20px; animation-duration: 7s; animation-delay: 4.8s; }
+.cta-particle.cp-12 { width: 4px; height: 4px; left: 83%; bottom: 5%; --drift-x: -14px; animation-duration: 9s; animation-delay: 0.9s; }
 
 .cta-cube {
   position: absolute;
@@ -1278,7 +1334,7 @@
 }
 
 .footer-cta {
-  width: min(760px, 100%);
+  width: min(840px, 100%);
   margin: 0 auto;
   position: relative;
   z-index: 2;
@@ -1303,10 +1359,10 @@
 }
 
 .footer-cta p {
-  max-width: 540px;
+  max-width: 720px;
   text-wrap: balance;
   margin: 0 auto;
-  color: rgba(235, 244, 255, 0.84);
+  color: rgba(235, 244, 255, 0.88);
   font-size: 15px;
   line-height: 1.65;
   font-weight: 390;

@@ -218,7 +218,13 @@ const STEPS: ProcessStep[] = [
   },
 ];
 
-export function HowIWork({ hideHeader = false }: { hideHeader?: boolean } = {}) {
+export function HowIWork({
+  hideHeader = false,
+  hideCta = false,
+}: {
+  hideHeader?: boolean;
+  hideCta?: boolean;
+} = {}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [modalStep, setModalStep] = useState<number | null>(null);
   const [cardStyles, setCardStyles] = useState<
@@ -597,36 +603,38 @@ export function HowIWork({ hideHeader = false }: { hideHeader?: boolean } = {}) 
       </section>
 
       {/* ================= OUTRO CTA SECTION ================= */}
-      <section id="contact" className="relative bg-white py-20 px-5 sm:px-10 overflow-hidden">
-        <div className="absolute bottom-0 left-1/3 w-[30rem] h-[30rem] rounded-full bg-[#fbcfe8]/25 blur-[120px] pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto text-center p-8 sm:p-14 rounded-[32px] bg-white border border-slate-200 shadow-[0_22px_45px_-20px_rgba(15,23,42,.18)]">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-500 mb-5">
-            Ready to build?
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
-            Let’s Execute Your Next Software Milestone.
-          </h2>
-          <p className="text-slate-500 text-sm sm:text-base max-w-xl mx-auto mb-8">
-            Whether starting from step 1 requirement discovery or scaling an existing system, I
-            bring structured engineering clarity.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <button
-              onClick={() => setModalStep(1)}
-              className="px-6 py-3 rounded-full bg-black text-white text-sm font-semibold hover:bg-neutral-800 transition shadow-md cursor-pointer"
-              type="button"
-            >
-              Start Step 01 Discovery
-            </button>
-            <a
-              href="mailto:bryantiversonmelliza03@gmail.com"
-              className="px-6 py-3 rounded-full bg-white border border-slate-300 text-sm font-semibold hover:bg-slate-50 transition"
-            >
-              Schedule Call
-            </a>
+      {!hideCta && (
+        <section id="contact" className="relative bg-white py-20 px-5 sm:px-10 overflow-hidden">
+          <div className="absolute bottom-0 left-1/3 w-[30rem] h-[30rem] rounded-full bg-[#fbcfe8]/25 blur-[120px] pointer-events-none" />
+          <div className="relative max-w-4xl mx-auto text-center p-8 sm:p-14 rounded-[32px] bg-white border border-slate-200 shadow-[0_22px_45px_-20px_rgba(15,23,42,.18)]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-500 mb-5">
+              Ready to build?
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+              Let’s Execute Your Next Software Milestone.
+            </h2>
+            <p className="text-slate-500 text-sm sm:text-base max-w-xl mx-auto mb-8">
+              Whether starting from step 1 requirement discovery or scaling an existing system, I
+              bring structured engineering clarity.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <button
+                onClick={() => setModalStep(1)}
+                className="px-6 py-3 rounded-full bg-black text-white text-sm font-semibold hover:bg-neutral-800 transition shadow-md cursor-pointer"
+                type="button"
+              >
+                Start Step 01 Discovery
+              </button>
+              <a
+                href="mailto:bryantiversonmelliza03@gmail.com"
+                className="px-6 py-3 rounded-full bg-white border border-slate-300 text-sm font-semibold hover:bg-slate-50 transition"
+              >
+                Schedule Call
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ================= MODAL FULL INSPECT ================= */}
       {currentModal ? (

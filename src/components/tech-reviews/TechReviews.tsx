@@ -300,7 +300,7 @@ export function TechReviews() {
 
       {/* ================= HOW I WORK / STACKED CARDS ================= */}
       <section id="how-i-work-section" className="relative w-full border-b border-slate-200/80">
-        <HowIWork hideHeader={true} />
+        <HowIWork hideHeader={true} hideCta={true} />
       </section>
 
       {/* ================= MAIN CONTENT ================= */}
@@ -2123,6 +2123,20 @@ export function TechReviews() {
         <section className="footer-cta-card" aria-labelledby="footer-cta-title">
           <div className="cta-atmosphere" aria-hidden="true">
             <div className="stars" />
+            <div className="cta-particles">
+              <span className="cta-particle cp-1" />
+              <span className="cta-particle cp-2" />
+              <span className="cta-particle cp-3" />
+              <span className="cta-particle cp-4" />
+              <span className="cta-particle cp-5" />
+              <span className="cta-particle cp-6" />
+              <span className="cta-particle cp-7" />
+              <span className="cta-particle cp-8" />
+              <span className="cta-particle cp-9" />
+              <span className="cta-particle cp-10" />
+              <span className="cta-particle cp-11" />
+              <span className="cta-particle cp-12" />
+            </div>
             <i className="beam b1" />
             <i className="beam b2" />
             <i className="beam b3" />
@@ -2153,7 +2167,7 @@ export function TechReviews() {
               <em>meaningful together.</em>
             </h2>
             <p>
-              Whether it&apos;s a business challenge, a fresh idea, or a system that needs a smarter way forward, I&apos;d love to hear about it. Let&apos;s turn it into something that works.
+              Whether tackling a business challenge, exploring a fresh idea, or scaling a complex system — let&apos;s turn it into software that works.
             </p>
             <div className="footer-cta-actions">
               <a
