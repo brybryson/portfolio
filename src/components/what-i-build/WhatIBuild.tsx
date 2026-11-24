@@ -104,16 +104,29 @@ function GraphicAI() {
       <div className="chat">
         <div className="bub bq">Where is the latest supplier contract?</div>
         <div className="bub ba">
-          <span className="dots">
+          <div className="dots" aria-label="Thinking">
             <i />
             <i />
             <i />
-          </span>
-          <span className="ans">
-            Found it, updated this month.
-            <br />
-            <span className="src">contract.pdf</span>
-          </span>
+          </div>
+          <div className="ans">
+            <span className="ans-text">Found it, updated this month.</span>
+            <span className="src">
+              <svg
+                className="w-3 h-3 inline-block mr-1 -mt-0.5 text-blue-600"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              contract.pdf
+            </span>
+          </div>
         </div>
       </div>
     </div>
