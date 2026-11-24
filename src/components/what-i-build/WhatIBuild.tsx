@@ -8,7 +8,155 @@ interface ServiceItem {
   description: string;
   tags: string[];
   icon: ReactNode;
+  graphic: ReactNode;
 }
+
+/* ================= 6 Animated Graphic Cards from services-2-animated.html ================= */
+
+function GraphicFullStack() {
+  return (
+    <div className="wib-vis c1">
+      <span className="wib-vis-num">01</span>
+      <div className="stack">
+        <div className="lyr">
+          <b>Interface</b>
+          <span>React · Next.js</span>
+        </div>
+        <div className="lyr">
+          <b>API</b>
+          <span>REST · Auth</span>
+        </div>
+        <div className="lyr">
+          <b>Database</b>
+          <span>SQL · Cache</span>
+        </div>
+        <i className="pkt" />
+      </div>
+    </div>
+  );
+}
+
+function GraphicUIUX() {
+  return (
+    <div className="wib-vis c2">
+      <span className="wib-vis-num">02</span>
+      <div className="ui">
+        <div className="u-hd" />
+        <div className="u-row">
+          <div className="u-img" />
+          <div className="u-tx">
+            <i />
+            <i />
+          </div>
+        </div>
+        <div className="u-btn">Book now</div>
+      </div>
+      <span className="cur">
+        <svg viewBox="0 0 16 16">
+          <path d="M2 1l11 6-5 1.5L6 14z" fill="#0b1630" stroke="#fff" strokeWidth="1" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
+function GraphicMobile() {
+  return (
+    <div className="wib-vis c3">
+      <span className="wib-vis-num">03</span>
+      <div className="phone">
+        <div className="scr">
+          <div className="t" />
+          <div className="r">
+            <b />
+            <i />
+          </div>
+          <div className="r">
+            <b />
+            <i />
+          </div>
+          <div className="r">
+            <b />
+            <i />
+          </div>
+          <div className="toast">Order confirmed ✓</div>
+        </div>
+      </div>
+      <span className="chipf">Android-first</span>
+    </div>
+  );
+}
+
+function GraphicAI() {
+  return (
+    <div className="wib-vis c4">
+      <span className="wib-vis-num">04</span>
+      <div className="chat">
+        <div className="bub bq">Where is the latest supplier contract?</div>
+        <div className="bub ba">
+          <span className="dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="ans">
+            Found it, updated this month.
+            <br />
+            <span className="src">contract.pdf</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GraphicAutomation() {
+  return (
+    <div className="wib-vis c5">
+      <span className="wib-vis-num">05</span>
+      <div className="flow">
+        <div className="nd">
+          Form
+          <br />
+          sent
+        </div>
+        <div className="ln" />
+        <div className="nd">Process</div>
+        <div className="ln" />
+        <div className="nd">
+          Email
+          <br />
+          out
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GraphicQA() {
+  return (
+    <div className="wib-vis c6">
+      <span className="wib-vis-num">06</span>
+      <div className="qa">
+        <div className="qr">
+          <span className="ck" />
+          Unit tests
+        </div>
+        <div className="qr">
+          <span className="ck" />
+          API contract
+        </div>
+        <div className="qr">
+          <span className="ck" />
+          Access rules
+        </div>
+        <div className="sum">All checks passed</div>
+      </div>
+    </div>
+  );
+}
+
+/* ================= Service List Definitions ================= */
 
 const SERVICES: ServiceItem[] = [
   {
@@ -31,6 +179,7 @@ const SERVICES: ServiceItem[] = [
         <path d="M3 18l9 5 9-5" />
       </>
     ),
+    graphic: <GraphicFullStack />,
   },
   {
     id: "ui-ux",
@@ -51,6 +200,7 @@ const SERVICES: ServiceItem[] = [
         <path d="M14 7l3-3 4 4-3 3" />
       </>
     ),
+    graphic: <GraphicUIUX />,
   },
   {
     id: "mobile",
@@ -71,6 +221,7 @@ const SERVICES: ServiceItem[] = [
         <circle cx="12" cy="18" r="1" />
       </>
     ),
+    graphic: <GraphicMobile />,
   },
   {
     id: "ai-solutions",
@@ -91,6 +242,7 @@ const SERVICES: ServiceItem[] = [
         <path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6" />
       </>
     ),
+    graphic: <GraphicAI />,
   },
   {
     id: "workflow-automation",
@@ -106,6 +258,7 @@ const SERVICES: ServiceItem[] = [
       "Data processing",
     ],
     icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+    graphic: <GraphicAutomation />,
   },
   {
     id: "qa-testing",
@@ -127,15 +280,20 @@ const SERVICES: ServiceItem[] = [
         <path d="m9 12 2 2 4-4" />
       </>
     ),
+    graphic: <GraphicQA />,
   },
 ];
 
 export default function WhatIBuild() {
   const [activeIdx, setActiveIdx] = useState<number>(0);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const toggle = (index: number) => {
     setActiveIdx((current) => (current === index ? -1 : index));
   };
+
+  const currentIdx = hoveredIdx !== null ? hoveredIdx : activeIdx >= 0 ? activeIdx : 0;
+  const currentService = SERVICES[currentIdx] || SERVICES[0];
 
   return (
     <section id="services" className="wib-section relative w-full py-16 sm:py-24 bg-white overflow-hidden">
@@ -156,65 +314,104 @@ export default function WhatIBuild() {
           </p>
         </div>
 
-        {/* Services Accordion List */}
+        {/* 2-Column Responsive Layout: Interactive List (Left) + 3D Tilting Card (Right) */}
         <div className="wib-container" role="region" aria-label="Services and capabilities list">
-          <div className="wib-list">
-            {SERVICES.map((s, idx) => {
-              const isOpen = activeIdx === idx;
-              return (
-                <div
-                  key={s.id}
-                  className={`wib-row ${isOpen ? "is-open" : ""}`}
-                  tabIndex={0}
-                  role="button"
-                  aria-expanded={isOpen}
-                  onClick={() => toggle(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      toggle(idx);
-                    }
-                  }}
-                  onMouseEnter={() => {
-                    if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
-                      setActiveIdx(idx);
-                    }
-                  }}
-                >
-                  <div className="wib-header">
-                    <span className="wib-num">{s.num}</span>
-                    <h3 className="wib-title">{s.title}</h3>
-                    <div className="wib-icon-tile" aria-hidden="true">
-                      <svg
-                        className="w-5 h-5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        {s.icon}
-                      </svg>
-                    </div>
-                  </div>
+          <div className="wib-layout">
+            {/* Left Column: Accordion List */}
+            <div className="wib-list" onMouseLeave={() => setHoveredIdx(null)}>
+              {SERVICES.map((s, idx) => {
+                const isOpen = activeIdx === idx;
+                const isHoveredOrActive = currentIdx === idx;
 
-                  <div className="wib-body">
-                    <div className="wib-content">
-                      <small className="wib-cat">{s.category}</small>
-                      <p className="wib-desc">{s.description}</p>
-                      <div className="wib-tags" aria-label={`Capabilities for ${s.title}`}>
-                        {s.tags.map((tag) => (
-                          <span key={tag} className="wib-tag">
-                            {tag}
-                          </span>
-                        ))}
+                return (
+                  <div
+                    key={s.id}
+                    className={`wib-row ${isOpen ? "is-open" : ""} ${
+                      isHoveredOrActive ? "is-highlighted" : ""
+                    }`}
+                    tabIndex={0}
+                    role="button"
+                    aria-expanded={isOpen}
+                    onClick={() => {
+                      toggle(idx);
+                      setHoveredIdx(idx);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        toggle(idx);
+                        setHoveredIdx(idx);
+                      }
+                    }}
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                  >
+                    <div className="wib-header">
+                      <span className="wib-num">{s.num}</span>
+                      <h3 className="wib-title">{s.title}</h3>
+                      <div className="wib-icon-tile" aria-hidden="true">
+                        <svg
+                          className="w-5 h-5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          {s.icon}
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div className="wib-body">
+                      <div className="wib-content">
+                        <small className="wib-cat">{s.category}</small>
+                        <p className="wib-desc">{s.description}</p>
+                        <div className="wib-tags" aria-label={`Capabilities for ${s.title}`}>
+                          {s.tags.map((tag) => (
+                            <span key={tag} className="wib-tag">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        {/* Mobile graphic display */}
+                        <div className="wib-mobile-graphic" aria-hidden="true">
+                          {s.graphic}
+                        </div>
                       </div>
                     </div>
                   </div>
+                );
+              })}
+            </div>
+
+            {/* Right Column: 3D Tilting Visual Card Showcase (Desktop) */}
+            <div className="wib-stage-wrapper" aria-hidden="true">
+              <div className="wib-stage-sticky">
+                <div key={currentService.id} className="wib-tilt-card">
+                  <div className="wib-card-head">
+                    <span className="wib-card-pill">{currentService.category}</span>
+                    <span className="wib-card-num">{currentService.num}</span>
+                  </div>
+
+                  <div className="wib-card-graphic">
+                    {currentService.graphic}
+                  </div>
+
+                  <div className="wib-card-foot">
+                    <h4 className="wib-card-title">{currentService.title}</h4>
+                    <p className="wib-card-desc">{currentService.description}</p>
+                    <div className="wib-card-tags">
+                      {currentService.tags.slice(0, 3).map((tag) => (
+                        <span key={tag} className="wib-card-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              );
-            })}
+              </div>
+            </div>
           </div>
         </div>
       </div>
