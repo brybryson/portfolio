@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  ArrowUpRight,
   Bot,
   Boxes,
   Cpu,
@@ -14,7 +13,6 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { PROJECTS } from "@/data/projects";
 import { ServicesBox } from "@/components/services/ServicesBox";
 import { HowIWork } from "@/components/how-i-work/HowIWork";
 
@@ -34,6 +32,7 @@ export function TechReviews() {
   const [currentCategory, setCurrentCategory] = useState("all");
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [activeFeaturedProject, setActiveFeaturedProject] = useState(0);
   const [selectedInquiryScope, setSelectedInquiryScope] = useState("Full-Stack Web App");
   const [inquiryCopied, setInquiryCopied] = useState(false);
 
@@ -119,6 +118,42 @@ export function TechReviews() {
     },
   ];
 
+  const featuredProjects = [
+    {
+      num: "01",
+      title: "Lumina Dental Studio",
+      classification: "Freelance Project · Client Launch",
+      desc: "A high-converting dental practice website with seamless patient appointment requests, clear service guidance, and a welcoming mobile experience.",
+      tags: ["Healthcare", "Frontend Development", "UX/UI Design"],
+      url: "https://luminadentalcarestudio.vercel.app/",
+      displayUrl: "luminadentalcarestudio.vercel.app",
+      image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png",
+      alt: "Lumina Dental Studio homepage with appointment booking and patient services",
+    },
+    {
+      num: "02",
+      title: "Northlane Studio",
+      classification: "Independent Project",
+      desc: "A luxury workspace store with a built-in AI shopping concierge that recommends products, answers questions instantly, and automates order fulfillment.",
+      tags: ["E-Commerce", "AI Integration", "Full-Stack Development"],
+      url: "https://northlane-studio.vercel.app/",
+      displayUrl: "northlane-studio.vercel.app",
+      image: "/northlane/northlane.png",
+      alt: "Northlane Studio workspace essentials storefront",
+    },
+    {
+      num: "03",
+      title: "Solace Point",
+      classification: "Internship Project · OneNetworx Marketing",
+      desc: "A modern insurance website where customers explore coverage, calculate quotes instantly online, and connect with agents without tedious paperwork.",
+      tags: ["Insurance Platform", "Frontend Development", "API Integration"],
+      url: "https://solacepoint.vercel.app/SolacePoint/Home",
+      displayUrl: "solacepoint.vercel.app",
+      image: "/images/solacepoint/heropage.png",
+      alt: "Solace Point insurance platform homepage",
+    },
+  ];
+
   const resetAll = () => {
     setCurrentCategory("all");
   };
@@ -199,8 +234,8 @@ export function TechReviews() {
               <a href="#services-section">Services</a>
               <a href="#how-i-work-section">Methodology</a>
               <a href="#stack">Technologies</a>
-              <a href="#projects">Projects</a>
               <a href="#reviews">Reviews</a>
+              <a href="#projects">Work</a>
               <a href="#contact-inquiry">Contact</a>
             </div>
             <span className="nav-spacer" aria-hidden="true" />
@@ -1770,232 +1805,174 @@ export function TechReviews() {
           </div>
         </section>
 
-        {/* ================= PRIORITY 5: PROJECTS (TOP PROJECTS SHOWCASE) ================= */}
-        <section id="projects" className="relative w-full py-20 bg-[#f8fafc] border-t border-slate-200/80 overflow-hidden">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0067f0] text-xs font-bold uppercase tracking-widest mb-3">
-                  <Boxes className="w-3.5 h-3.5" />
-                  <span>05 // Selected Systems Shipped</span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#09244b] tracking-tight">
-                  Featured Top Projects
-                </h2>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2 max-w-xl">
-                  A curated selection of autonomous AI platforms, healthcare ecosystems, and real-time integration architectures.
-                </p>
-              </div>
+        {/* ================= FEATURED WORK / SELECTED WORK SHOWCASE ================= */}
+        <section className="fw-section" id="projects" aria-labelledby="fw-title">
+          <div className="fw-head">
+            <div>
+              <div className="section-kicker">SELECTED WORK</div>
+              <h2 id="fw-title">
+                Digital products, <em>built with purpose.</em>
+              </h2>
+            </div>
+            <p className="fw-intro">
+              A selection of platforms and systems I&apos;ve helped bring to life.
+            </p>
+          </div>
 
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-sm shrink-0"
-              >
-                <span>View Full Project Directory (20+)</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+          <div
+            className="fw-showcase is-ready"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured projects"
+            tabIndex={-1}
+          >
+            <div className="fw-viewport">
+              <div className="fw-stage" aria-live="off">
+                {featuredProjects.map((project, idx) => (
+                  <article
+                    key={project.num}
+                    className={`fw-slide ${
+                      idx === activeFeaturedProject
+                        ? "is-active"
+                        : idx < activeFeaturedProject
+                        ? "is-before"
+                        : ""
+                    }`}
+                    id={`fw-slide-${idx + 1}`}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${idx + 1} of ${featuredProjects.length}: ${project.title}`}
+                    aria-hidden={idx !== activeFeaturedProject}
+                  >
+                    <a
+                      className="fw-frame"
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} live (opens in a new tab)`}
+                    >
+                      <div className="fw-bar" aria-hidden="true">
+                        <span className="fw-dots">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                        <span className="fw-url">{project.displayUrl}</span>
+                        <span className="fw-bar-end" />
+                      </div>
+                      <div className="fw-shot">
+                        <img
+                          src={project.image}
+                          alt={project.alt}
+                          width={1920}
+                          height={1080}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="fw-chip" aria-hidden="true">
+                          Visit site <b>↗</b>
+                        </span>
+                      </div>
+                    </a>
+                    <div className="fw-info">
+                      <div className="fw-meta">
+                        <span className="fw-num">{project.num}</span>
+                        <h3>{project.title}</h3>
+                        <p className="fw-class">{project.classification}</p>
+                      </div>
+                      <div className="fw-detail">
+                        <p className="fw-desc">{project.desc}</p>
+                        <ul className="fw-tags" aria-label="Project categories">
+                          {project.tags.map((tag) => (
+                            <li key={tag}>{tag}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <a
+                        className="fw-cta"
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View Live Project <span aria-hidden="true">↗</span>
+                        <span className="fw-sr"> (opens in a new tab)</span>
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
 
-            {/* 3 Top Featured Project Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Project 1: Northlane Studio */}
-              <div className="flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
-                <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-100">
-                  <img
-                    src="/northlane/northlane.png"
-                    alt="Northlane Studio"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 flex gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider">
-                      AI Commerce
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-white text-[10px] font-mono font-bold">
-                      2026.08
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-[#09244b] group-hover:text-blue-600 transition-colors leading-snug">
-                      Northlane Studio — Autonomous AI-Driven Commerce
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed mt-2">
-                      Luxury Scandinavian e-commerce platform with a sub-second Groq LLaMA 3.3 70B AI shopping assistant, autonomous order dispatch, and Recharts executive analytics.
-                    </p>
-                    <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600 font-mono">
-                      <div className="bg-slate-50 p-2 rounded">
-                        <span className="block text-slate-400 text-[10px]">AI LATENCY</span>
-                        <strong className="text-blue-600">&lt;800ms Groq</strong>
-                      </div>
-                      <div className="bg-slate-50 p-2 rounded">
-                        <span className="block text-slate-400 text-[10px]">DISPATCH</span>
-                        <strong className="text-emerald-600">100% Automated</strong>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <div className="flex gap-1.5 flex-wrap">
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">TanStack Start</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">Groq 70B</span>
-                    </div>
-                    <a
-                      href="https://northlane-studio.vercel.app/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800"
-                    >
-                      <span>Live</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
+            <div className="fw-controls">
+              <p className="fw-count" aria-live="polite" aria-atomic="true">
+                <b>{String(activeFeaturedProject + 1).padStart(2, "0")}</b>
+                <span> / 03</span>
+              </p>
+              <div className="fw-progress" role="group" aria-label="Project progress">
+                {featuredProjects.map((proj, idx) => (
+                  <button
+                    key={proj.num}
+                    className={`fw-bar-btn ${
+                      idx === activeFeaturedProject ? "is-active" : ""
+                    }`}
+                    type="button"
+                    onClick={() => setActiveFeaturedProject(idx)}
+                    aria-label={`Go to project ${idx + 1}: ${proj.title}`}
+                    aria-current={idx === activeFeaturedProject ? "true" : undefined}
+                  >
+                    <span />
+                  </button>
+                ))}
               </div>
-
-              {/* Project 2: Lumina Clinical Orchestration & RAG Engine */}
-              <div className="flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
-                <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden border-b border-slate-100 p-3 flex items-center justify-center">
-                  <div className="w-full h-full bg-[#0a192f] rounded-lg border border-slate-800 p-4 flex flex-col justify-between text-white font-mono text-xs">
-                    <div className="flex items-center justify-between text-[10px] text-slate-400">
-                      <span>N8N_CLINICAL_ORCHESTRATOR.TS</span>
-                      <span className="text-emerald-400 font-bold">● 8 WORKFLOWS LIVE</span>
-                    </div>
-                    <div className="space-y-1.5 py-2">
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Allergy Triage:</span>
-                        <span className="text-emerald-400 font-bold">&lt; 3s Alert Direct</span>
-                      </div>
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Vector Search:</span>
-                        <span className="text-blue-400 font-bold">768-dim RAG</span>
-                      </div>
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Silent Failures:</span>
-                        <span className="text-purple-400 font-bold">0% Monitored</span>
-                      </div>
-                    </div>
-                    <div className="text-[10px] text-slate-500 truncate">
-                      Slack Block Kit → #clinical-urgent-alerts
-                    </div>
-                  </div>
-                  <div className="absolute top-3 left-3 flex gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider">
-                      AI Workflow
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-600/90 backdrop-blur-md text-white text-[10px] font-mono font-bold">
-                      2026.08
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-[#09244b] group-hover:text-blue-600 transition-colors leading-snug">
-                      Lumina Dental — Clinical Orchestration &amp; RAG
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed mt-2">
-                      Autonomous 8-workflow medical operations engine in n8n integrating Google Gemini 1.5, Supabase pgvector, and Slack Block Kit alert triage.
-                    </p>
-                    <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600 font-mono">
-                      <div className="bg-slate-50 p-2 rounded">
-                        <span className="block text-slate-400 text-[10px]">ALLERGY TRIAGE</span>
-                        <strong className="text-emerald-600">&lt;3s Direct Alert</strong>
-                      </div>
-                      <div className="bg-slate-50 p-2 rounded">
-                        <span className="block text-slate-400 text-[10px]">RAG VECTOR</span>
-                        <strong className="text-purple-600">768-dim Supabase</strong>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <div className="flex gap-1.5 flex-wrap">
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">n8n Engine</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">Gemini 1.5</span>
-                    </div>
-                    <a
-                      href="https://luminadentalcarestudio.vercel.app/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800"
-                    >
-                      <span>Live</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Project 3: AlertPoint / Café Ops Telegram Automation */}
-              <div className="flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
-                <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden border-b border-slate-100 p-3 flex items-center justify-center">
-                  <div className="w-full h-full bg-[#111c2e] rounded-lg border border-slate-800 p-4 flex flex-col justify-between text-white font-mono text-xs">
-                    <div className="flex items-center justify-between text-[10px] text-slate-400">
-                      <span>TELEGRAM_RAG_BOT.EXE</span>
-                      <span className="text-cyan-400 font-bold">● ACTIVE GATEWAY</span>
-                    </div>
-                    <div className="space-y-1.5 py-2">
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Turnaround:</span>
-                        <span className="text-cyan-400 font-bold">&lt; 1.2s Response</span>
-                      </div>
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Conversational:</span>
-                        <span className="text-emerald-400 font-bold">Natural Ordering</span>
-                      </div>
-                      <div className="flex justify-between text-[11px]">
-                        <span className="text-slate-400">Inventory Sync:</span>
-                        <span className="text-amber-400 font-bold">Real-Time DB</span>
-                      </div>
-                    </div>
-                    <div className="text-[10px] text-slate-500 truncate">
-                      Webhook Listener → Supabase Vector Store
-                    </div>
-                  </div>
-                  <div className="absolute top-3 left-3 flex gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider">
-                      Bot &amp; AI
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-cyan-600/90 backdrop-blur-md text-white text-[10px] font-mono font-bold">
-                      2026.07
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-[#09244b] group-hover:text-blue-600 transition-colors leading-snug">
-                      Café Operations Telegram &amp; AI RAG Suite
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed mt-2">
-                      High-throughput Telegram concierge bot with conversational menu search, live order intake, and dynamic inventory synchronization.
-                    </p>
-                    <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600 font-mono">
-                      <div className="bg-slate-50 p-2 rounded">
-                        <span className="block text-slate-400 text-[10px]">RESPONSE TIME</span>
-                        <strong className="text-cyan-600">&lt;1.2s Turnaround</strong>
-                      </div>
-                      <div className="bg-slate-50 p-2 rounded">
-                        <span className="block text-slate-400 text-[10px]">MENU SEARCH</span>
-                        <strong className="text-emerald-600">Vector RAG</strong>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <div className="flex gap-1.5 flex-wrap">
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">Telegram API</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">Node.js</span>
-                    </div>
-                    <a
-                      href="https://github.com/brybryson"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800"
-                    >
-                      <span>Code</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
+              <div className="fw-arrows">
+                <button
+                  className="fw-arrow"
+                  type="button"
+                  disabled={activeFeaturedProject === 0}
+                  onClick={() => setActiveFeaturedProject((prev) => Math.max(0, prev - 1))}
+                  aria-label="Previous project"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M15 5l-7 7 7 7"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+                <button
+                  className="fw-arrow"
+                  type="button"
+                  disabled={activeFeaturedProject === featuredProjects.length - 1}
+                  onClick={() =>
+                    setActiveFeaturedProject((prev) =>
+                      Math.min(featuredProjects.length - 1, prev + 1)
+                    )
+                  }
+                  aria-label="Next project"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M9 5l7 7-7 7"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
               </div>
             </div>
+          </div>
+
+          <div className="fw-more-wrap">
+            <Link className="fw-more" to="/projects">
+              Explore More Projects <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </section>
 
