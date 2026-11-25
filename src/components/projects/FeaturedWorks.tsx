@@ -132,11 +132,44 @@ export function FeaturedWorks() {
 
   // Sticky stacked folder-deck choreography (01 / 05 pattern from /how-i-work)
   const [activeIndex, setActiveIndex] = useState(0);
+  const [modalStep, setModalStep] = useState<number | null>(null);
+  const [modalImgIdx, setModalImgIdx] = useState(0);
   const [cardStyles, setCardStyles] = useState<
     { transform: string; opacity: number; paddingBottom: string }[]
   >([]);
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setModalImgIdx(0);
+  }, [modalStep]);
+
+  useEffect(() => {
+    if (modalStep !== null) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [modalStep]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (modalStep === null) return;
+      const total = FEATURED_ITEMS.length;
+      if (e.key === "Escape") {
+        setModalStep(null);
+      } else if (e.key === "ArrowRight") {
+        setModalStep((prev) => (prev !== null ? (prev % total) + 1 : 1));
+      } else if (e.key === "ArrowLeft") {
+        setModalStep((prev) => (prev !== null ? ((prev - 2 + total) % total) + 1 : total));
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [modalStep]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -419,24 +452,18 @@ export function FeaturedWorks() {
               return (
                 <article
                   key={project.slug}
-                  onClick={() => {
-                    if (i !== activeIndex) jumpTo(i + 1);
-                  }}
+                  onClick={() => (i === activeIndex ? setModalStep(i + 1) : jumpTo(i + 1))}
                   className="process-card"
                   style={{
                     ...toneVars,
                     transform: style.transform,
                     opacity: style.opacity,
                     zIndex: i + 1,
-                    cursor: i === activeIndex ? "default" : "pointer",
+                    cursor: "pointer",
                   }}
                 >
                   {/* Folder Top Lip */}
-                  <div
-                    className="process-lip"
-                    onClick={() => jumpTo(i + 1)}
-                    style={{ cursor: "pointer" }}
-                  >
+                  <div className="process-lip">
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="process-sb">{project.num}</span>
                       <b className="text-[#09244b] truncate">{project.title}</b>
@@ -445,7 +472,7 @@ export function FeaturedWorks() {
                       </span>
                     </div>
                     <span className="hidden sm:inline text-xs font-medium text-slate-400 shrink-0">
-                      {i === activeIndex ? "Active Project" : "Click tab to view →"}
+                      {i === activeIndex ? "Click to Inspect →" : "Click tab to view →"}
                     </span>
                   </div>
 
@@ -801,6 +828,216 @@ export function FeaturedWorks() {
           </div>
         </div>
       </footer>
+
+      {/* ================= MODAL FULL INSPECT ================= */}
+      {modalStep !== null && (() => {
+        const currentModal = FEATURED_ITEMS[modalStep - 1];
+        if (!currentModal) return null;
+        const fullProject = PROJECTS.find((p) => p.slug === currentModal.slug);
+        const galleryImages = fullProject
+          ? Array.isArray(fullProject.image)
+            ? fullProject.image
+            : [fullProject.image]
+          : [currentModal.image];
+        const activeImage = galleryImages[modalImgIdx] || currentModal.image;
+        const total = FEATURED_ITEMS.length;
+
+        return (
+          <div
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-[#f8fafc] animate-in fade-in duration-200"
+            style={{ "--a": "#0067f0" } as React.CSSProperties}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${currentModal.title} full details`}
+          >
+            {/* Sticky Modal Header */}
+            <div className="sticky top-0 z-10 px-4 sm:px-8 py-3 bg-white/90 backdrop-blur border-b border-slate-200 flex items-center justify-between gap-3 shadow-xs">
+              <button
+                onClick={() => setModalStep(null)}
+                className="px-4 py-2 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-[#09244b] flex items-center gap-2 transition cursor-pointer"
+                type="button"
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>
+                  arrow_back
+                </span>
+                Back to Featured Work
+              </button>
+
+              <div className="flex items-center gap-2">
+                <span className="process-sb px-3 py-1 rounded-full text-xs bg-blue-50 border border-blue-200/70">
+                  PROJECT {currentModal.num}
+                </span>
+                <span className="hidden sm:inline font-bold text-sm text-[#09244b]">
+                  {currentModal.title}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  aria-label="Previous project"
+                  onClick={() => setModalStep(((modalStep - 2 + total) % total) + 1)}
+                  className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-[#09244b] grid place-items-center transition cursor-pointer"
+                  type="button"
+                >
+                  <span className="material-symbols-outlined">chevron_left</span>
+                </button>
+                <button
+                  aria-label="Next project"
+                  onClick={() => setModalStep((modalStep % total) + 1)}
+                  className="w-9 h-9 rounded-full bg-[#09244b] text-white hover:bg-[#0067f0] grid place-items-center transition cursor-pointer"
+                  type="button"
+                >
+                  <span className="material-symbols-outlined">chevron_right</span>
+                </button>
+                <button
+                  aria-label="Close"
+                  onClick={() => setModalStep(null)}
+                  className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-[#09244b] grid place-items-center transition cursor-pointer"
+                  type="button"
+                >
+                  <span className="material-symbols-outlined">close</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Body */}
+            <div className="max-w-6xl w-full mx-auto p-5 sm:p-10 my-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left Column: Full Project Narrative */}
+              <div className="lg:col-span-6 space-y-5">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0067f0] mb-2">
+                    Project {currentModal.num} // {fullProject?.role || currentModal.role}
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#09244b] mb-3 leading-[1.1]">
+                    {currentModal.title}
+                  </h2>
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    {fullProject?.summary || currentModal.desc}
+                  </p>
+                </div>
+
+                {fullProject?.problem && (
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <div className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-400 mb-1.5">
+                      The Challenge
+                    </div>
+                    <p className="text-sm text-slate-700 leading-relaxed">{fullProject.problem}</p>
+                  </div>
+                )}
+
+                {fullProject?.solution && (
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <div className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-400 mb-1.5">
+                      What Was Built
+                    </div>
+                    <p className="text-sm text-slate-700 leading-relaxed">{fullProject.solution}</p>
+                  </div>
+                )}
+
+                {fullProject?.outcome && (
+                  <div className="p-5 rounded-2xl bg-blue-50/90 border border-blue-200/80">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#0067f0] mb-1">
+                      Impact &amp; Results
+                    </div>
+                    <div className="text-sm font-medium text-[#09244b] leading-relaxed">
+                      {fullProject.outcome}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  {currentModal.liveUrl && (
+                    <a
+                      href={currentModal.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition shadow-sm"
+                    >
+                      <span>View Live Project</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  <Link
+                    to="/projects/$slug"
+                    params={{ slug: currentModal.slug }}
+                    onClick={() => setModalStep(null)}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:border-blue-300 hover:text-[#0067f0] transition"
+                  >
+                    <span>Open Full Case Study →</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Column: Visual Preview + Metrics + Stack */}
+              <div className="lg:col-span-6 space-y-5">
+                <div className="rounded-[22px] border border-slate-200 bg-white p-2.5 shadow-sm">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
+                    <img
+                      src={activeImage}
+                      alt={currentModal.alt}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                {galleryImages.length > 1 && (
+                  <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                    {galleryImages.map((imgSrc, idx) => (
+                      <button
+                        key={imgSrc}
+                        type="button"
+                        onClick={() => setModalImgIdx(idx)}
+                        className={`relative w-20 aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
+                          modalImgIdx === idx
+                            ? "border-[#0067f0] shadow-sm"
+                            : "border-slate-200 opacity-70 hover:opacity-100"
+                        }`}
+                      >
+                        <img
+                          src={imgSrc}
+                          alt={`${currentModal.title} view ${idx + 1}`}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {fullProject?.metrics && fullProject.metrics.length > 0 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {fullProject.metrics.slice(0, 6).map((m) => (
+                      <div
+                        key={m.label}
+                        className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs"
+                      >
+                        <div className="text-lg font-extrabold text-[#09244b] leading-tight">
+                          {m.value}
+                        </div>
+                        <div className="text-[11px] font-medium text-slate-500 mt-1">
+                          {m.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                  <div className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-400 mb-2.5">
+                    Tech Stack
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(fullProject?.stack || currentModal.tags).map((tech) => (
+                      <span key={tech} className="process-ch">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
