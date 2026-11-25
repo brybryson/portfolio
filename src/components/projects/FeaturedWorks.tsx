@@ -130,75 +130,79 @@ export function FeaturedWorks() {
   const [selectedCat, setSelectedCat] = useState<"all" | Category>("all");
   const [visibleCount, setVisibleCount] = useState(6);
 
-  // Scroll-driven reveal + active zoom choreography matching /tech-reviews
-  const [activeProjectIdx, setActiveProjectIdx] = useState<number | null>(null);
-  const [visibleProjects, setVisibleProjects] = useState<boolean[]>(
-    () => FEATURED_ITEMS.map(() => false)
-  );
-  const projectCardRefs = useRef<(HTMLElement | null)[]>([]);
+  // Sticky stacked folder-deck choreography (01 / 05 pattern from /how-i-work)
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [cardStyles, setCardStyles] = useState<
+    { transform: string; opacity: number; paddingBottom: string }[]
+  >([]);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const cards = projectCardRefs.current;
-    const observers: IntersectionObserver[] = [];
+    const handleScroll = () => {
+      const sec = sectionRef.current;
+      const stage = stageRef.current;
+      if (!sec || !stage) return;
 
-    cards.forEach((card, idx) => {
-      if (!card) return;
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setVisibleProjects((prev) => {
-                if (prev[idx]) return prev;
-                const next = [...prev];
-                next[idx] = true;
-                return next;
-              });
-              obs.disconnect();
-            }
-          });
-        },
-        { threshold: 0.14 }
+      const totalScrollable = sec.offsetHeight - window.innerHeight;
+      if (totalScrollable <= 0) return;
+
+      const progress = Math.min(
+        1,
+        Math.max(0, -sec.getBoundingClientRect().top / totalScrollable)
       );
-      obs.observe(card);
-      observers.push(obs);
-    });
+      const active = Math.min(
+        FEATURED_ITEMS.length - 1,
+        Math.floor(progress * FEATURED_ITEMS.length)
+      );
+      setActiveIndex(active);
 
-    let ticking = false;
-    const handleScrollZoom = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const focalY = window.innerHeight * 0.5;
-        let closestIdx: number | null = null;
-        let closestDist = Infinity;
+      const stageHeight = stage.offsetHeight;
+      const rem = FEATURED_ITEMS.length - 1 - active;
+      const tabHeight = 44;
 
-        projectCardRefs.current.forEach((card, idx) => {
-          if (!card) return;
-          const rect = card.getBoundingClientRect();
-          if (rect.bottom < focalY - 140 || rect.top > focalY + 140) return;
-          const centerY = rect.top + rect.height / 2;
-          const dist = Math.abs(centerY - focalY);
-          if (dist < closestDist) {
-            closestDist = dist;
-            closestIdx = idx;
-          }
-        });
+      const newStyles = FEATURED_ITEMS.map((_, i) => {
+        let y = 0;
+        let s = 1;
+        let o = 1;
 
-        setActiveProjectIdx(closestIdx);
+        if (i < active) {
+          const k = active - i;
+          y = -k * 10;
+          s = 1 - k * 0.03;
+          o = 0.78;
+        } else if (i > active) {
+          y = stageHeight - (rem - (i - active) + 1) * tabHeight;
+        }
+
+        return {
+          transform: `translateY(${y}px) scale(${s})`,
+          opacity: o,
+          paddingBottom: i === active ? `${rem * tabHeight}px` : "0px",
+        };
       });
+
+      setCardStyles(newStyles);
     };
 
-    window.addEventListener("scroll", handleScrollZoom, { passive: true });
-    window.addEventListener("resize", handleScrollZoom, { passive: true });
-    handleScrollZoom();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    handleScroll();
 
     return () => {
-      observers.forEach((o) => o.disconnect());
-      window.removeEventListener("scroll", handleScrollZoom);
-      window.removeEventListener("resize", handleScrollZoom);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, []);
+
+  const jumpTo = (stepNum: number) => {
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const totalScrollable = sec.offsetHeight - window.innerHeight;
+    const secTop = sec.getBoundingClientRect().top + window.scrollY;
+    const targetY = secTop + ((stepNum - 0.5) / FEATURED_ITEMS.length) * totalScrollable;
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
 
   const filteredProjects = PROJECTS.filter(
     (p) => selectedCat === "all" || p.category === selectedCat
@@ -350,115 +354,185 @@ export function FeaturedWorks() {
         </div>
       </section>
 
-      {/* Featured Work — Exact Native /tech-reviews Alternating Editorial Showcase */}
-      <section className="fw-section" id="featured" aria-labelledby="fw-featured-title">
-        <div className="section-head mb-10 sm:mb-14">
+      {/* Featured Work Header */}
+      <section className="pt-20 sm:pt-24 pb-10 bg-white" aria-labelledby="fw-featured-title">
+        <div className="section-head">
           <h2 id="fw-featured-title">Featured Work</h2>
           <p>
-            Production web platforms, AI agents, and automation systems built for real businesses.
+            Scroll gently or click any folder tab below to jump straight to a featured build.
           </p>
         </div>
+      </section>
 
-        <div
-          className="flex flex-col gap-10 sm:gap-12"
-          style={{ width: "min(1360px, calc(100% - 48px))", margin: "0 auto" }}
-        >
-          {FEATURED_ITEMS.map((project, idx) => {
-            const isEven = idx % 2 === 0;
-            const isVisible = visibleProjects[idx];
-            const isZoomed = activeProjectIdx === idx;
-            return (
-              <article
-                key={project.slug}
-                ref={(el) => {
-                  projectCardRefs.current[idx] = el;
-                }}
-                style={{ transitionDelay: `${idx * 60}ms` }}
-                className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-7 lg:p-9 rounded-3xl border bg-white/95 backdrop-blur-sm transition-all duration-700 ease-out ${
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                } ${
-                  isZoomed
-                    ? "border-blue-300/80 shadow-[0_24px_60px_-16px_rgba(0,103,240,0.18)]"
-                    : "border-slate-200/80 shadow-[0_12px_36px_-16px_rgba(9,36,75,0.08),0_2px_8px_rgba(15,23,42,0.03)]"
-                }`}
-              >
-                {/* Concentric Editorial Preview Frame (scroll-zoomed) */}
-                <div className={`lg:col-span-7 order-1 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
-                  <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/80 p-2 sm:p-2.5 shadow-sm">
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100">
-                      <img
-                        src={project.image}
-                        alt={project.alt}
-                        width={1920}
-                        height={1080}
-                        loading={idx === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                        className={`w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isZoomed ? "scale-[1.06]" : "scale-100"
-                        }`}
-                      />
+      {/* Sticky Stacked Folder Deck (01 / 05 pattern from /how-i-work) */}
+      <section
+        id="featured"
+        ref={sectionRef}
+        className="relative w-full h-[340vh] bg-[#f8fafc] border-y border-slate-200/70"
+      >
+        <div className="sticky top-0 h-screen overflow-hidden flex flex-col px-4 sm:px-8 pt-20 pb-3">
+          <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#dbeafe]/60 blur-[120px] pointer-events-none" />
+          <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-[#e0f2fe]/60 blur-[130px] pointer-events-none" />
+
+          {/* Progress Tracker Pill (01 / 05) */}
+          <div className="relative w-full max-w-6xl mx-auto flex justify-center z-10">
+            <div className="px-4 py-2 rounded-full bg-white/95 border border-slate-200 shadow-xs flex items-center gap-4">
+              <div className="flex items-center gap-1.5">
+                {FEATURED_ITEMS.map((item, i) => (
+                  <button
+                    key={item.slug}
+                    onClick={() => jumpTo(i + 1)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      i === activeIndex
+                        ? "w-10 bg-[#09244b]"
+                        : i < activeIndex
+                        ? "w-6 bg-[#0067f0]/50"
+                        : "w-6 bg-slate-200 hover:bg-slate-300"
+                    }`}
+                    title={`${item.num} · ${item.title}`}
+                    type="button"
+                  />
+                ))}
+              </div>
+              <span className="text-xs font-semibold text-[#09244b] flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[#0067f0]" style={{ fontSize: "15px" }}>
+                  layers
+                </span>
+                <span>PROJECT 0{activeIndex + 1} / 05</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Stacked Folder Cards Stage */}
+          <div ref={stageRef} className="relative w-full max-w-6xl mx-auto flex-1 min-h-0 mt-4">
+            {FEATURED_ITEMS.map((project, i) => {
+              const style = cardStyles[i] || {
+                transform: "translateY(0px) scale(1)",
+                opacity: 1,
+                paddingBottom: "0px",
+              };
+              const toneVars = {
+                "--a": "#0067f0",
+                "--pb": style.paddingBottom,
+              } as React.CSSProperties;
+
+              return (
+                <article
+                  key={project.slug}
+                  onClick={() => {
+                    if (i !== activeIndex) jumpTo(i + 1);
+                  }}
+                  className="process-card"
+                  style={{
+                    ...toneVars,
+                    transform: style.transform,
+                    opacity: style.opacity,
+                    zIndex: i + 1,
+                    cursor: i === activeIndex ? "default" : "pointer",
+                  }}
+                >
+                  {/* Folder Top Lip */}
+                  <div
+                    className="process-lip"
+                    onClick={() => jumpTo(i + 1)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="process-sb">{project.num}</span>
+                      <b className="text-[#09244b] truncate">{project.title}</b>
+                      <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-medium shrink-0">
+                        {project.role}
+                      </span>
+                    </div>
+                    <span className="hidden sm:inline text-xs font-medium text-slate-400 shrink-0">
+                      {i === activeIndex ? "Active Project" : "Click tab to view →"}
+                    </span>
+                  </div>
+
+                  {/* Card Content Body */}
+                  <div className="process-cb">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center min-h-full">
+                      {/* Left Project Summary */}
+                      <div className="md:col-span-5 flex flex-col justify-center gap-4">
+                        <span className="process-ph">
+                          Project {project.num} // {project.role}
+                        </span>
+                        <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#09244b] tracking-tight leading-[1.12]">
+                          {project.title}
+                        </h3>
+                        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                          {project.desc}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tags.map((tag) => (
+                            <span key={tag} className="process-ch">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="flex items-center gap-3 flex-wrap pt-1">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                            >
+                              <span>View Live Project</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                          <Link
+                            to="/projects/$slug"
+                            params={{ slug: project.slug }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:border-blue-300 hover:text-[#0067f0] transition-all duration-200"
+                          >
+                            <span>Case Study</span>
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Right Concentric Visual Frame */}
+                      <div className="md:col-span-7">
+                        <div className="relative overflow-hidden rounded-[20px] border border-slate-200/90 bg-slate-50/90 p-2 sm:p-2.5 shadow-sm">
+                          <div className="relative aspect-[16/10] overflow-hidden rounded-[12px] border border-slate-200/70 bg-slate-100">
+                            <img
+                              src={project.image}
+                              alt={project.alt}
+                              width={1920}
+                              height={1080}
+                              loading={i === 0 ? "eager" : "lazy"}
+                              decoding="async"
+                              className="w-full h-full object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </article>
+              );
+            })}
+          </div>
 
-                {/* Direct Project Summary Column */}
-                <div
-                  className={`lg:col-span-5 order-2 flex flex-col justify-center ${
-                    isEven ? "lg:order-2" : "lg:order-1"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 mb-3 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-xs font-bold border border-blue-200/60">
-                      {project.num}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                      {project.role}
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight mb-3">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-5">
-                    {project.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-slate-700 text-[11.5px] font-medium"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-3 flex-wrap">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
-                      >
-                        <span>View Live Project</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                    <Link
-                      to="/projects/$slug"
-                      params={{ slug: project.slug }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:border-blue-300 hover:text-[#0067f0] transition-all duration-200"
-                    >
-                      <span>Case Study</span>
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {/* Stage Footer Bar */}
+          <div className="relative w-full max-w-6xl mx-auto flex items-center justify-between pt-3 text-xs text-slate-500">
+            <span className="hidden sm:inline">Click any project tab lip to jump directly</span>
+            <span className="flex items-center gap-1.5 text-[#0067f0] font-medium">
+              <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>
+                touch_app
+              </span>
+              Interactive Deck • 01–05
+            </span>
+            <a
+              href="#all"
+              className="hover:text-[#09244b] transition flex items-center gap-1 font-medium"
+            >
+              Skip to All Projects ↓
+            </a>
+          </div>
         </div>
       </section>
 
