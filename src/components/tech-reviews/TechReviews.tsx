@@ -332,12 +332,7 @@ export function TechReviews() {
           <i className="beam b4" />
         </div>
         <div className="glow" aria-hidden="true" />
-        <div className="hero-copy pt-8 sm:pt-12">
-          <div className="announcement fade-in">
-            <span className="new">AI & SYSTEMS</span>
-            <span>Autonomous workflows. Full-stack software.</span>
-            <span aria-hidden="true">→</span>
-          </div>
+        <div className="hero-copy pt-14 sm:pt-20">
           <h1 className="fade-in delay1">
             <span>I build the AI systems &amp; software</span>
             <br />
