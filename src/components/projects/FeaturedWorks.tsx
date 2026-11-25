@@ -616,63 +616,42 @@ export function FeaturedWorks() {
           </div>
 
           <div className="fwp-pgrid">
-            {displayedProjects.map((project: Project, i: number) => {
-              const colors = TINT_MAP[project.category] || TINT_MAP.web;
+            {displayedProjects.map((project: Project) => {
               const imgSrc = getFirstImage(project.image);
               const plain = PLAIN_COPY[project.slug];
               const cardSummary = plain ? plain.summary : project.summary;
-              const highlight = plain
-                ? plain.highlight
-                : project.metrics && project.metrics[0]
-                  ? `${project.metrics[0].label}: ${project.metrics[0].value}`
-                  : project.role || CATEGORY_META[project.category].label;
+              const shortCardTitle = project.name.split(" — ")[0];
               return (
-                <article
-                  key={project.slug}
-                  className="fwp-pc"
-                  style={
-                    {
-                      "--tint": colors.tint,
-                      "--acc": colors.acc,
-                    } as React.CSSProperties
-                  }
-                >
-                  <div className="fwp-pv">
-                    <div className="fwp-pv-img">
-                      {imgSrc ? (
-                        <img src={imgSrc} alt={project.name} loading="lazy" />
-                      ) : (
-                        <div className="fwp-ph">
-                          {project.name}
-                        </div>
-                      )}
-                    </div>
+                <article key={project.slug} className="fwp-pc">
+                  <div className="fwp-pv-img">
+                    {imgSrc ? (
+                      <img src={imgSrc} alt={shortCardTitle} loading="lazy" />
+                    ) : (
+                      <div className="fwp-ph">{shortCardTitle}</div>
+                    )}
                   </div>
                   <div className="fwp-pb">
                     <div className="fwp-meta">
-                      <span className="fwp-n">{String(i + 1).padStart(2, "0")}</span>
                       <span className="fwp-cat">{CATEGORY_META[project.category].label}</span>
                       <span className="fwp-dt">{formatDateLabel(project.date)}</span>
                     </div>
-                    <h3 className="line-clamp-2">{project.name}</h3>
-                    <p className="line-clamp-3">{cardSummary}</p>
-                    <div className="fwp-sol">
-                      <small>Highlight</small>
-                      <p>{highlight}</p>
+                    <h3 className="line-clamp-1">{shortCardTitle}</h3>
+                    <p className="line-clamp-2">{cardSummary}</p>
+                    <div className="fwp-card-foot">
+                      <div className="fwp-card-tags">
+                        {project.stack.slice(0, 2).map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
+                      </div>
+                      <Link
+                        className="fwp-go"
+                        to="/projects/$slug"
+                        params={{ slug: project.slug }}
+                      >
+                        <span>View</span>
+                        <span aria-hidden="true">↗</span>
+                      </Link>
                     </div>
-                    <div className="fwp-tags">
-                      {project.stack.slice(0, 3).map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                    <Link
-                      className="fwp-go"
-                      to="/projects/$slug"
-                      params={{ slug: project.slug }}
-                    >
-                      <span>View project</span>
-                      <span aria-hidden="true">↗</span>
-                    </Link>
                   </div>
                 </article>
               );
@@ -897,7 +876,7 @@ const FEATURED_WORKS_CSS = `
 
 .fwp-lift { position: relative; z-index: 3; margin-top: -104px; }
 .fwp-fgrid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; }
-.fwp-big { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; border-radius: 28px; overflow: hidden; color: #fff; background: #071831; box-shadow: 0 26px 54px -28px #09244b73; }
+.fwp-big { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; border-radius: 24px; overflow: hidden; color: #fff; background: #071831; box-shadow: 0 26px 54px -28px #09244b73; }
 .fwp-big-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.03); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
 .fwp-big-img.is-active { opacity: 1; transform: scale(1); }
 .fwp-bt { position: relative; z-index: 2; padding: 48px 26px 22px; background: linear-gradient(to bottom, rgba(6,21,46,0) 0%, rgba(6,21,46,0.75) 45%, rgba(6,21,46,0.94) 100%); }
@@ -907,12 +886,12 @@ const FEATURED_WORKS_CSS = `
 .fwp-m b { color: #fff; }
 .fwp-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 
-.fwp-side { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 22px 22px 14px; box-shadow: 0 26px 54px -30px #09244b59; display: flex; flex-direction: column; }
+.fwp-side { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 20px 20px 14px; box-shadow: 0 26px 54px -30px #09244b59; display: flex; flex-direction: column; }
 .fwp-side h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -0.03em; font-weight: 650; }
 .fwp-list { display: flex; flex-direction: column; gap: 4px; }
-.fwp-li { display: flex; gap: 12px; align-items: center; padding: 10px 10px; margin: 0 -10px; border-radius: 16px; transition: background .2s, border-color .2s; border: 1px solid transparent; }
+.fwp-li { display: flex; gap: 12px; align-items: center; padding: 10px; margin: 0 -10px; border-radius: 14px; transition: background .2s, border-color .2s; border: 1px solid transparent; }
 .fwp-li:hover, .fwp-li.is-current { background: var(--soft); border-color: #dbeafe; }
-.fwp-li .fwp-th { flex: 0 0 60px; height: 48px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; }
+.fwp-li .fwp-th { flex: 0 0 60px; height: 48px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; }
 .fwp-li .fwp-th img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .fwp-li b { display: block; font-size: 14px; line-height: 1.3; font-weight: 650; color: var(--ink); }
 .fwp-li small { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
@@ -933,7 +912,7 @@ const FEATURED_WORKS_CSS = `
 .fwp-arrows button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #d8e6f7; background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 6px 16px -8px #092b5740; transition: background .25s, color .25s, border-color .25s, transform .25s; }
 .fwp-arrows button:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-1px); }
 
-.fwp-cs { margin-top: 32px; padding: 30px; border-radius: 30px; background: var(--soft); border: 1px solid var(--line); }
+.fwp-cs { margin-top: 32px; padding: 26px; border-radius: 24px; background: var(--soft); border: 1px solid var(--line); }
 .fwp-rowh { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
 .fwp-rowh h2 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.035em; font-weight: 650; }
 .fwp-btns { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -943,7 +922,7 @@ const FEATURED_WORKS_CSS = `
 .fwp-b1:hover { background: var(--blue); }
 .fwp-b2 { background: #fff; border: 1px solid #cfe0f6; color: var(--ink); }
 .fwp-psoc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.fwp-psoc > div { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.fwp-psoc > div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
 .fwp-n { display: inline-block; color: var(--blue); background: #eff6ff; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; }
 .fwp-psoc h4 { margin: 12px 0 6px; font-size: 17px; letter-spacing: -0.02em; font-weight: 700; }
 .fwp-psoc p { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.6; }
@@ -963,23 +942,22 @@ const FEATURED_WORKS_CSS = `
 .fwp-pill i { font-style: normal; opacity: .6; }
 
 .fwp-pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.fwp-pc { --tint: #edf5ff; --acc: #0067f0; display: flex; flex-direction: column; padding: 12px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px #0f172a0a, 0 10px 28px -12px #0f172a14; transition: transform .35s, border-color .25s, box-shadow .25s; }
-.fwp-pc:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--acc) 35%, #e2e8f0); box-shadow: 0 4px 12px #0f172a0d, 0 22px 44px -16px #0067f02e; }
-.fwp-pv { padding: 16px 14px; border-radius: 20px; background: radial-gradient(#17203312 1px, #0000 1.2px) 0 0/14px 14px, linear-gradient(160deg, var(--tint), #fff 130%); }
-.fwp-pv-img { aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 30px -18px #09244b66; background: #0f172a; }
-.fwp-pv-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .35s ease; }
+.fwp-pc { display: flex; flex-direction: column; padding: 10px; border-radius: 22px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 10px 28px -12px rgba(15,23,42,0.08); transition: transform .3s ease, border-color .25s ease, box-shadow .25s ease; }
+.fwp-pc:hover { transform: translateY(-4px); border-color: #bfdbfe; box-shadow: 0 18px 40px -16px rgba(0,103,240,0.16); }
+.fwp-pv-img { aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7; background: #f8fafc; }
+.fwp-pv-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s cubic-bezier(0.22, 1, 0.36, 1); }
 .fwp-pc:hover .fwp-pv-img img { transform: scale(1.03); }
-.fwp-pb { display: flex; flex-direction: column; flex: 1; padding: 20px 12px 8px; }
-.fwp-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; }
-.fwp-pc .fwp-n { color: var(--acc); background: var(--tint); }
-.fwp-cat { color: #64748b; font-weight: 600; }
-.fwp-dt { margin-left: auto; color: #8999af; font-weight: 600; }
-.fwp-pb h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
-.fwp-pb > p { margin: 0 0 16px; color: #64748b; font-size: 14px; line-height: 1.6; }
-.fwp-sol { border-left: 3px solid var(--acc); padding: 2px 0 2px 14px; margin: auto 0 16px; }
-.fwp-sol small { display: block; font-size: 12px; font-weight: 700; color: var(--acc); margin-bottom: 3px; }
-.fwp-sol p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
-.fwp-go { margin-top: 16px; padding-top: 14px; border-top: 1px solid #eef1f6; display: flex; justify-content: space-between; font-size: 13px; font-weight: 650; color: var(--blue); }
+.fwp-pb { display: flex; flex-direction: column; flex: 1; padding: 16px 10px 8px; }
+.fwp-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.fwp-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); }
+.fwp-dt { font-size: 11.5px; color: #94a3b8; font-weight: 500; }
+.fwp-pb h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
+.fwp-pb > p { margin: 0 0 16px; color: #64748b; font-size: 13.5px; line-height: 1.55; }
+.fwp-card-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fwp-card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.fwp-card-tags span { padding: 3px 9px; border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; font-size: 11px; font-weight: 500; }
+.fwp-go { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 650; color: var(--blue); white-space: nowrap; transition: transform .2s ease; }
+.fwp-pc:hover .fwp-go { transform: translateX(2px); }
 .fwp-more { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 44px; }
 .fwp-more span { font-size: 13px; color: var(--mute); }
 .fwp-fm { cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #fff; border: 1px solid #cfe0f6; color: #092b57; font-size: 13px; font-weight: 680; transition: all .25s; }
