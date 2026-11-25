@@ -404,11 +404,9 @@ export default function ProblemsISolve() {
       <div className="pi-glow" aria-hidden="true" />
       <div className="pi-wrap">
         <header className="section-head">
-          <h2 id="pi-title">
-            Operational bottlenecks, <em>eliminated.</em>
-          </h2>
+          <h2 id="pi-title">Problems I Solve</h2>
           <p>
-            The repetitive workflows, disconnected tools, and manual processes holding your team back—and how I solve them.
+            Common operational bottlenecks and manual workflows slowing down your business—and how I fix them.
           </p>
         </header>
         <div className="pi-grid">{PROBLEMS.map((p, i) => <ProblemCard key={p.id} p={p} index={i} />)}</div>

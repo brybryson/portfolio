@@ -408,11 +408,9 @@ export default function WhatIBuild() {
       <div className="w-full relative z-10">
         {/* Standardized Section Head: Title Left, 2-line Description Right */}
         <div className="section-head mb-10 sm:mb-14">
-          <h2>
-            From scope to <em>production launch.</em>
-          </h2>
+          <h2>How I Work</h2>
           <p>
-            A transparent, sprint-based delivery process—with clear weekly milestones, concrete deliverables, and zero guesswork.
+            A clear, step-by-step engineering process with weekly milestones and concrete deliverables.
           </p>
         </div>
 

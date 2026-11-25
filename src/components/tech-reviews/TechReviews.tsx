@@ -57,6 +57,75 @@ export function TechReviews() {
     return () => observer.disconnect();
   }, []);
 
+  // Scroll-driven reveal + active zoom choreography for Selected Work cards
+  const [activeProjectIdx, setActiveProjectIdx] = useState<number | null>(null);
+  const [visibleProjects, setVisibleProjects] = useState<boolean[]>([false, false, false]);
+  const projectCardRefs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    const cards = projectCardRefs.current;
+    const observers: IntersectionObserver[] = [];
+
+    cards.forEach((card, idx) => {
+      if (!card) return;
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setVisibleProjects((prev) => {
+                if (prev[idx]) return prev;
+                const next = [...prev];
+                next[idx] = true;
+                return next;
+              });
+              obs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      obs.observe(card);
+      observers.push(obs);
+    });
+
+    let ticking = false;
+    const handleScrollZoom = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const focalY = window.innerHeight * 0.5;
+        let closestIdx: number | null = null;
+        let closestDist = Infinity;
+
+        projectCardRefs.current.forEach((card, idx) => {
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          // Only consider cards overlapping the middle band of the viewport
+          if (rect.bottom < focalY - 140 || rect.top > focalY + 140) return;
+          const centerY = rect.top + rect.height / 2;
+          const dist = Math.abs(centerY - focalY);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = idx;
+          }
+        });
+
+        setActiveProjectIdx(closestIdx);
+      });
+    };
+
+    window.addEventListener("scroll", handleScrollZoom, { passive: true });
+    window.addEventListener("resize", handleScrollZoom, { passive: true });
+    handleScrollZoom();
+
+    return () => {
+      observers.forEach((o) => o.disconnect());
+      window.removeEventListener("scroll", handleScrollZoom);
+      window.removeEventListener("resize", handleScrollZoom);
+    };
+  }, []);
+
   // Keyboard shortcut Escape to close modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -1673,9 +1742,7 @@ export function TechReviews() {
           <div className="relative z-10 flex flex-col w-full">
             {/* Title Left, Description Right */}
             <div className="section-head mb-10 sm:mb-14">
-              <h2>
-                Client <em>endorsements.</em>
-              </h2>
+              <h2>Client Endorsements</h2>
               <p>
                 Direct feedback from founders and engineering teams I&apos;ve collaborated with to build production systems.
               </p>
@@ -1733,9 +1800,7 @@ export function TechReviews() {
         {/* ================= FEATURED WORK / SELECTED WORK SHOWCASE ================= */}
         <section className="fw-section" id="projects" aria-labelledby="fw-title">
           <div className="section-head mb-10 sm:mb-14">
-            <h2 id="fw-title">
-              Selected <em>work.</em>
-            </h2>
+            <h2 id="fw-title">Selected Work</h2>
             <p>
               Production web apps, AI integrations, and client platforms.
             </p>
@@ -1748,24 +1813,30 @@ export function TechReviews() {
           >
             {featuredProjects.map((project, idx) => {
               const isEven = idx % 2 === 0;
+              const isVisible = visibleProjects[idx];
+              const isZoomed = activeProjectIdx === idx;
               return (
                 <article
                   key={project.num}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-7 lg:p-9 rounded-3xl border border-slate-200/80 bg-white/95 backdrop-blur-sm shadow-[0_12px_36px_-16px_rgba(9,36,75,0.08),0_2px_8px_rgba(15,23,42,0.03)] transition-all duration-300 hover:shadow-[0_24px_54px_-16px_rgba(0,103,240,0.14)] hover:border-blue-200"
+                  ref={(el) => {
+                    projectCardRefs.current[idx] = el;
+                  }}
+                  style={{ transitionDelay: `${idx * 70}ms` }}
+                  className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-7 lg:p-9 rounded-3xl border bg-white/95 backdrop-blur-sm transition-all duration-700 ease-out ${
+                    isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                  } ${
+                    isZoomed
+                      ? "border-blue-300/80 shadow-[0_24px_60px_-16px_rgba(0,103,240,0.18)]"
+                      : "border-slate-200/80 shadow-[0_12px_36px_-16px_rgba(9,36,75,0.08),0_2px_8px_rgba(15,23,42,0.03)]"
+                  }`}
                 >
-                  {/* Editorial Preview Frame */}
+                  {/* Editorial Preview Frame (non-link, scroll-zoomed) */}
                   <div
                     className={`lg:col-span-7 order-1 ${
                       isEven ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group block relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/80 p-2 sm:p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-200/80"
-                      aria-label={`Open ${project.title} live preview (opens in a new tab)`}
-                    >
+                    <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/80 p-2 sm:p-2.5 shadow-sm transition-shadow duration-500">
                       <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100">
                         <img
                           src={project.image}
@@ -1774,15 +1845,12 @@ export function TechReviews() {
                           height={1080}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                          className={`w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isZoomed ? "scale-[1.06]" : "scale-100"
+                          }`}
                         />
-                        <div className="absolute inset-0 bg-[#09244b]/0 group-hover:bg-[#09244b]/8 transition-colors duration-300 pointer-events-none" />
-                        <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[#09244b] text-xs font-semibold tracking-[-0.01em] shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-                          <span>Open site</span>
-                          <span className="text-[#0067f0]">↗</span>
-                        </span>
                       </div>
-                    </a>
+                    </div>
                   </div>
 
                   {/* Direct Project Summary Column */}
@@ -1819,7 +1887,7 @@ export function TechReviews() {
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-4 flex-wrap">
+                    <div>
                       <a
                         href={project.url}
                         target="_blank"
@@ -1828,15 +1896,6 @@ export function TechReviews() {
                       >
                         <span>View Live Project</span>
                         <span aria-hidden="true">↗</span>
-                      </a>
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[13px] font-medium tracking-[-0.01em] text-slate-500 hover:text-[#0067f0] transition-colors border-b border-transparent hover:border-[#0067f0]/40 pb-0.5"
-                        style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}
-                      >
-                        {project.displayUrl}
                       </a>
                     </div>
                   </div>
@@ -1978,6 +2037,59 @@ export function TechReviews() {
               <a href="#reviews">Testimonials</a>
               <Link to="/experience">About</Link>
               <a href="#contact">Let&apos;s Talk</a>
+            </div>
+            <div className="footer-column">
+              <h3>Contact</h3>
+              <a
+                className="footer-contact-link"
+                href="mailto:bryantiversonmelliza03@gmail.com?subject=Project%20Inquiry"
+              >
+                <b>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <path d="m4 7.5 8 6 8-6" />
+                  </svg>
+                </b>
+                <span>bryantiversonmelliza03@gmail.com</span>
+              </a>
+              <a className="footer-contact-link" href="tel:+639398170375">
+                <b>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </b>
+                <span>+63 939 817 0375</span>
+              </a>
+              <div className="footer-contact-link cursor-default">
+                <b>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </b>
+                <span>Caloocan City, PH</span>
+              </div>
             </div>
           </div>
 
