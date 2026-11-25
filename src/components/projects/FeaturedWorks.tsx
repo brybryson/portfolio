@@ -8,6 +8,9 @@ interface FeaturedItem {
   title: string;
   role: string;
   desc: string;
+  highlights: string[];
+  impact: string;
+  stats: { label: string; value: string }[];
   tags: string[];
   liveUrl?: string;
   image: string;
@@ -21,6 +24,18 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     title: "Northlane Studio",
     role: "AI E-Commerce Store",
     desc: "Workspace essentials storefront with a built-in AI shopping concierge for instant product recommendations and automated order routing.",
+    highlights: [
+      "AI Shopping Concierge (Groq LLaMA 3.3)",
+      "1-Click Cart & Live Stock Sync",
+      "Automated HTML Receipt Dispatch",
+      "Executive Revenue & Query Dashboard",
+    ],
+    impact: "Sub-second AI product guidance & zero manual order receipt work.",
+    stats: [
+      { value: "< 800ms", label: "AI Response Time" },
+      { value: "100%", label: "Auto Receipt Flow" },
+      { value: "1-Click", label: "Bundle Cart Add" },
+    ],
     tags: ["TanStack Start", "React 19", "Groq AI", "Supabase"],
     liveUrl: "https://northlane-studio.vercel.app/",
     image: "/northlane/northlane.png",
@@ -32,6 +47,18 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     title: "Lumina Dental Studio",
     role: "Dental Booking Platform",
     desc: "Patient-facing clinic website with 4-step online appointment booking, live slot locking, and a role-based staff management portal.",
+    highlights: [
+      "4-Step Patient Online Booking",
+      "Real-Time Double-Booking Lock",
+      "Role-Based Staff & Doctor Portal",
+      "Instant Appointment Confirmation",
+    ],
+    impact: "Eliminated phone scheduling bottlenecks & double-booked slots.",
+    stats: [
+      { value: "4 Steps", label: "Booking Flow" },
+      { value: "0", label: "Double Bookings" },
+      { value: "24/7", label: "Self-Service Access" },
+    ],
     tags: ["Next.js 15", "TypeScript", "Supabase", "Booking Flow"],
     liveUrl: "https://luminadentalcarestudio.vercel.app/",
     image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png",
@@ -43,6 +70,18 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     title: "Solace Point",
     role: "Insurance Quote Platform",
     desc: "Modern insurance web app where customers compare coverage, calculate instant quotes online, and connect directly with agents.",
+    highlights: [
+      "Instant Coverage Quote Calculator",
+      "Side-by-Side Plan Comparison",
+      "Direct Agent Lead Routing",
+      "Paperless Digital Onboarding",
+    ],
+    impact: "Replaced slow paper quote requests with instant self-service estimates.",
+    stats: [
+      { value: "Instant", label: "Quote Calculation" },
+      { value: "3x Faster", label: "Plan Comparison" },
+      { value: "100%", label: "Paperless Intake" },
+    ],
     tags: ["React", "Vite", "PostgreSQL", "Quote Engine"],
     liveUrl: "https://solacepoint.vercel.app/SolacePoint/Home",
     image: "/images/solacepoint/heropage.png",
@@ -54,6 +93,18 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     title: "Café Operations Suite",
     role: "Telegram & AI Automation",
     desc: "Automated Telegram assistant that sends 4x daily ingredient stock digests, reminds staff of shift tasks, and answers store SOP questions.",
+    highlights: [
+      "4x Daily Ingredient Stock Alerts",
+      "Automated Shift Task Reminders",
+      "Instant Store SOP AI Q&A",
+      "5 Connected n8n Workflows",
+    ],
+    impact: "Cut daily manual inventory checks & sped up staff onboarding.",
+    stats: [
+      { value: "5", label: "Active Workflows" },
+      { value: "4x / Day", label: "Stock Digests" },
+      { value: "24/7", label: "SOP Assistant" },
+    ],
     tags: ["n8n", "Telegram Bot", "Groq Llama 3.1", "pgvector RAG"],
     liveUrl: "https://drive.google.com/file/d/1T5IKOOaFuTXqngxqMSXE7ASvuaKj7ll-/view?usp=sharing",
     image: "/automation/cafe bot/39.png",
@@ -65,6 +116,18 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     title: "Lumina Clinical AI",
     role: "Clinical Workflow & RAG",
     desc: "Autonomous 8-workflow clinic engine featuring instant allergy alerts to doctors, 2-way calendar sync, post-op follow-ups, and 24/7 patient Q&A.",
+    highlights: [
+      "Instant Doctor Allergy Triage",
+      "2-Way Google Calendar Sync",
+      "Automated Post-Op Follow-Ups",
+      "24/7 Clinical RAG Patient Q&A",
+    ],
+    impact: "Zero missed allergy flags & fully automated post-visit patient care.",
+    stats: [
+      { value: "8", label: "Clinic Workflows" },
+      { value: "Real-Time", label: "Allergy Alerts" },
+      { value: "24/7", label: "Patient Support" },
+    ],
     tags: ["n8n", "Google Gemini", "Slack Alerts", "pgvector RAG"],
     liveUrl: "https://drive.google.com/file/d/1sEEmW5fjaorBb_zEMg2sUu4PP0W1_Jro/view?usp=sharing",
     image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/45.png",
@@ -900,50 +963,52 @@ export function FeaturedWorks() {
               </div>
             </div>
 
-            {/* Modal Body */}
-            <div className="max-w-6xl w-full mx-auto p-5 sm:p-10 my-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              {/* Left Column: Full Project Narrative */}
-              <div className="lg:col-span-6 space-y-5">
+            {/* Modal Body — Crisp Scannable Layout */}
+            <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-10 my-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Left Column: Brief, Key Highlights & Measurable Impact */}
+              <div className="lg:col-span-5 space-y-5">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-[#0067f0] mb-2">
-                    Project {currentModal.num} // {fullProject?.role || currentModal.role}
+                    Project {currentModal.num} // {currentModal.role}
                   </div>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#09244b] mb-3 leading-[1.1]">
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#09244b] mb-2.5 leading-[1.1]">
                     {currentModal.title}
                   </h2>
-                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    {fullProject?.summary || currentModal.desc}
+                  <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                    {currentModal.desc}
                   </p>
                 </div>
 
-                {fullProject?.problem && (
-                  <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                    <div className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-400 mb-1.5">
-                      The Challenge
-                    </div>
-                    <p className="text-sm text-slate-700 leading-relaxed">{fullProject.problem}</p>
+                <div className="space-y-2">
+                  <div className="text-[11px] font-bold uppercase tracking-[.14em] text-slate-400">
+                    Key Deliverables
                   </div>
-                )}
+                  <div className="grid gap-2">
+                    {currentModal.highlights.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-center gap-2.5 text-sm font-medium text-[#09244b] px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 shadow-xs"
+                      >
+                        <span
+                          className="material-symbols-outlined text-[#0067f0]"
+                          style={{ fontSize: "18px" }}
+                        >
+                          check_circle
+                        </span>
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
-                {fullProject?.solution && (
-                  <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                    <div className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-400 mb-1.5">
-                      What Was Built
-                    </div>
-                    <p className="text-sm text-slate-700 leading-relaxed">{fullProject.solution}</p>
+                <div className="p-4 rounded-2xl bg-blue-50/90 border border-blue-200/80">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#0067f0] mb-1">
+                    Measurable Impact
                   </div>
-                )}
-
-                {fullProject?.outcome && (
-                  <div className="p-5 rounded-2xl bg-blue-50/90 border border-blue-200/80">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#0067f0] mb-1">
-                      Impact &amp; Results
-                    </div>
-                    <div className="text-sm font-medium text-[#09244b] leading-relaxed">
-                      {fullProject.outcome}
-                    </div>
+                  <div className="text-sm font-semibold text-[#09244b] leading-snug">
+                    {currentModal.impact}
                   </div>
-                )}
+                </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   {currentModal.liveUrl && (
@@ -963,13 +1028,13 @@ export function FeaturedWorks() {
                     onClick={() => setModalStep(null)}
                     className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:border-blue-300 hover:text-[#0067f0] transition"
                   >
-                    <span>Open Full Case Study →</span>
+                    <span>Full Case Study →</span>
                   </Link>
                 </div>
               </div>
 
-              {/* Right Column: Visual Preview + Metrics + Stack */}
-              <div className="lg:col-span-6 space-y-5">
+              {/* Right Column: Visual Showcase + Key Metrics + Stack */}
+              <div className="lg:col-span-7 space-y-4">
                 <div className="rounded-[22px] border border-slate-200 bg-white p-2.5 shadow-sm">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
                     <img
@@ -981,13 +1046,13 @@ export function FeaturedWorks() {
                 </div>
 
                 {galleryImages.length > 1 && (
-                  <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                  <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
                     {galleryImages.map((imgSrc, idx) => (
                       <button
                         key={imgSrc}
                         type="button"
                         onClick={() => setModalImgIdx(idx)}
-                        className={`relative w-20 aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
+                        className={`relative w-16 aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
                           modalImgIdx === idx
                             ? "border-[#0067f0] shadow-sm"
                             : "border-slate-200 opacity-70 hover:opacity-100"
@@ -1003,35 +1068,31 @@ export function FeaturedWorks() {
                   </div>
                 )}
 
-                {fullProject?.metrics && fullProject.metrics.length > 0 && (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {fullProject.metrics.slice(0, 6).map((m) => (
-                      <div
-                        key={m.label}
-                        className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs"
-                      >
-                        <div className="text-lg font-extrabold text-[#09244b] leading-tight">
-                          {m.value}
-                        </div>
-                        <div className="text-[11px] font-medium text-slate-500 mt-1">
-                          {m.label}
-                        </div>
+                <div className="grid grid-cols-3 gap-3">
+                  {currentModal.stats.map((s) => (
+                    <div
+                      key={s.label}
+                      className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs text-center sm:text-left"
+                    >
+                      <div className="text-lg sm:text-xl font-extrabold text-[#0067f0] leading-tight">
+                        {s.value}
                       </div>
-                    ))}
-                  </div>
-                )}
+                      <div className="text-[11px] font-medium text-slate-500 mt-0.5">
+                        {s.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
 
-                <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                  <div className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-400 mb-2.5">
-                    Tech Stack
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {(fullProject?.stack || currentModal.tags).map((tech) => (
-                      <span key={tech} className="process-ch">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-400 mr-1.5">
+                    Stack:
+                  </span>
+                  {currentModal.tags.map((tech) => (
+                    <span key={tech} className="process-ch">
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
