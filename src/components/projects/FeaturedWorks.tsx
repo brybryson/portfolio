@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { PROJECTS, CATEGORY_META, type Category, type Project } from "@/data/projects";
 
@@ -229,38 +229,12 @@ function formatDateLabel(dateStr: string): string {
 
 export function FeaturedWorks() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isSliderInView, setIsSliderInView] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [selectedCat, setSelectedCat] = useState<"all" | Category>("all");
   const [visibleCount, setVisibleCount] = useState(6);
 
-  const sliderRef = useRef<HTMLDivElement | null>(null);
   const currentSlide = FEATURED_SLIDES[activeIdx];
-
-  // Auto-advance every 7s without blinking
-  useEffect(() => {
-    if (isPaused || !isSliderInView) return;
-    const timer = window.setTimeout(() => {
-      setActiveIdx((prev) => (prev + 1) % FEATURED_SLIDES.length);
-    }, 7000);
-    return () => window.clearTimeout(timer);
-  }, [activeIdx, isPaused, isSliderInView]);
-
-  // Pause auto-advance when slider is off-screen
-  useEffect(() => {
-    const el = sliderRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        setIsSliderInView(entries[0]?.isIntersecting ?? true);
-      },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
 
   const filteredProjects = PROJECTS.filter(
     (p) => selectedCat === "all" || p.category === selectedCat
@@ -411,22 +385,16 @@ export function FeaturedWorks() {
         </div>
       </section>
 
-      {/* Option A: Unified Split Showcase (Zero Text Over Image, Smooth Cross-Fade) */}
+      {/* Option A: Unified Split Showcase (Zero Text Over Image, Calm Manual Navigation) */}
       <section id="featured" className="py-10 sm:py-14 bg-white">
         <div
-          ref={sliderRef}
           className="fwp-wrap"
           role="region"
-          aria-roledescription="carousel"
           aria-label="Featured projects"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocusCapture={() => setIsPaused(true)}
-          onBlurCapture={() => setIsPaused(false)}
         >
-          {/* Top Selector Tabs + Arrows */}
-          <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
-            <div className="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Choose featured project">
+          {/* Quiet Minimal Underline Tab Bar + Arrows */}
+          <div className="fwp-tabs-row">
+            <div className="fwp-tabs" role="tablist" aria-label="Choose featured project">
               {FEATURED_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeIdx;
                 return (
@@ -436,51 +404,36 @@ export function FeaturedWorks() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveIdx(idx)}
-                    className={`fwp-tab ${isActive ? "is-active" : ""}`}
+                    className={`fwp-tab-link ${isActive ? "is-active" : ""}`}
                   >
-                    <span className="fwp-tab-num">{String(idx + 1).padStart(2, "0")}</span>
-                    <span>{slide.shortTitle}</span>
+                    {slide.shortTitle}
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center gap-3 ml-auto">
-              <span className="fwp-cnt text-right">
-                {String(activeIdx + 1).padStart(2, "0")} / {String(FEATURED_SLIDES.length).padStart(2, "0")}
-              </span>
-              <div className="fwp-arrows">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveIdx((prev) => (prev - 1 + FEATURED_SLIDES.length) % FEATURED_SLIDES.length)
-                  }
-                  aria-label="Previous featured project"
-                >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveIdx((prev) => (prev + 1) % FEATURED_SLIDES.length)}
-                  aria-label="Next featured project"
-                >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
+            <div className="fwp-arrows">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIdx((prev) => (prev - 1 + FEATURED_SLIDES.length) % FEATURED_SLIDES.length)
+                }
+                aria-label="Previous featured project"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveIdx((prev) => (prev + 1) % FEATURED_SLIDES.length)}
+                aria-label="Next featured project"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
             </div>
-          </div>
-
-          {/* Slim 7s Progress Indicator */}
-          <div className={`fwp-prog-bar mb-6 ${isPaused ? "paused" : ""}`} aria-hidden="true">
-            {FEATURED_SLIDES.map((slide, idx) => (
-              <div key={slide.slug} className={`fwp-prog-seg ${idx === activeIdx ? "on" : ""}`}>
-                <span key={`${idx}-${activeIdx === idx ? "active" : "idle"}`} />
-              </div>
-            ))}
           </div>
 
           {/* Unified Split Stage Card */}
@@ -893,24 +846,19 @@ const FEATURED_WORKS_CSS = `
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Option A Unified Split Stage */
-.fwp-tab { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #475569; background: #fff; border: 1px solid #e2e8f0; transition: all .22s ease; }
-.fwp-tab:hover { border-color: #bfdbfe; color: var(--ink); background: #f8faff; }
-.fwp-tab.is-active { background: #09244b; color: #fff; border-color: #09244b; box-shadow: 0 8px 20px -8px rgba(9,36,75,0.4); }
-.fwp-tab-num { font-size: 11px; font-weight: 700; opacity: 0.7; }
-.fwp-tab.is-active .fwp-tab-num { color: #93c5fd; opacity: 1; }
+/* Quiet Underline Tab Bar */
+.fwp-tabs-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e2e8f0; margin-bottom: 24px; }
+.fwp-tabs { display: flex; align-items: center; gap: 24px; overflow-x: auto; scrollbar-width: none; }
+.fwp-tabs::-webkit-scrollbar { display: none; }
+.fwp-tab-link { position: relative; cursor: pointer; background: none; border: 0; padding: 12px 2px 14px; font-size: 13.5px; font-weight: 500; color: #64748b; white-space: nowrap; transition: color .2s ease; }
+.fwp-tab-link:hover { color: var(--ink); }
+.fwp-tab-link.is-active { color: var(--blue); font-weight: 650; }
+.fwp-tab-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--blue); transform: scaleX(0); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1); }
+.fwp-tab-link.is-active::after { transform: scaleX(1); }
 
-.fwp-cnt { font-size: 13px; font-weight: 600; color: #8999af; font-variant-numeric: tabular-nums; min-width: 52px; }
-.fwp-arrows { display: flex; gap: 8px; }
-.fwp-arrows button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #d8e6f7; background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-.fwp-arrows button:hover { background: #087cff; border-color: #087cff; color: #fff; }
-
-.fwp-prog-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.fwp-prog-seg { height: 3px; border-radius: 99px; background: #e2e8f0; overflow: hidden; position: relative; }
-.fwp-prog-seg span { display: block; position: absolute; inset: 0; background: linear-gradient(90deg, #0067f0, #38bdf8); transform: scaleX(0); transform-origin: left; }
-.fwp-prog-seg.on span { animation: fwPfill 7s linear forwards; }
-.fwp-prog-bar.paused .fwp-prog-seg.on span { animation-play-state: paused; }
-@keyframes fwPfill { to { transform: scaleX(1); } }
+.fwp-arrows { display: flex; gap: 8px; padding-bottom: 6px; flex-shrink: 0; }
+.fwp-arrows button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #e2e8f0; background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.fwp-arrows button:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 .fwp-stage-card { padding: 24px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 18px 48px -20px rgba(9, 36, 75, 0.12), 0 2px 8px rgba(15, 23, 42, 0.03); }
 .fwp-stage-frame { padding: 10px; border-radius: 18px; background: #f8fafc; border: 1px solid #e2e8f0; }
