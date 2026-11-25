@@ -288,7 +288,7 @@ export function TechReviews() {
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
             <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
-            <Link className="hover:text-blue-600 transition" to="/projects">Projects</Link>
+            <Link className="hover:text-blue-600 transition" to="/featured-works">Projects</Link>
             <Link className="hover:text-blue-600 transition" to="/experience">Experiences</Link>
             <Link className="hover:text-blue-600 transition" to="/certificates">Awards</Link>
           </nav>
@@ -315,7 +315,7 @@ export function TechReviews() {
         {mobileMenuOpen && (
           <div className="md:hidden max-w-6xl mx-auto mt-2 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-lg flex flex-col gap-1 text-sm font-medium text-slate-700">
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/tech-reviews" onClick={() => setMobileMenuOpen(false)}>Home</Link>
-            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/projects" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
+            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/featured-works" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experience" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/certificates" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
           </div>
@@ -1921,7 +1921,7 @@ export function TechReviews() {
           </div>
 
           <div className="fw-more-wrap">
-            <Link className="fw-more" to="/projects">
+            <Link className="fw-more" to="/featured-works">
               Explore More Projects <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -2043,7 +2043,7 @@ export function TechReviews() {
             <div className="footer-column">
               <h3>Explore</h3>
               <Link to="/tech-reviews">Home</Link>
-              <Link to="/projects">Projects</Link>
+              <Link to="/featured-works">Projects</Link>
               <a href="#problems">Problems I Solve</a>
               <a href="#services">How I Work</a>
             </div>
