@@ -175,7 +175,7 @@ export function FeaturedWorks() {
   const displayedProjects = filteredProjects.slice(0, visibleCount);
 
   return (
-    <div className="fw-page min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
+    <div className="fwp-page min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
       <style>{FEATURED_WORKS_CSS}</style>
 
       {/* SVG Symbols matching TechReviews */}
@@ -276,28 +276,28 @@ export function FeaturedWorks() {
       </header>
 
       {/* Hero Section (Midnight Signature Atmosphere) */}
-      <section className="fw-hero" id="top">
-        <div className="fw-atm" aria-hidden="true">
-          <div className="fw-stars" />
-          <i className="fw-beam" style={{ left: "17%" }} />
-          <i className="fw-beam" style={{ left: "43%" }} />
-          <i className="fw-beam" style={{ left: "68%" }} />
-          <i className="fw-beam" style={{ left: "84%" }} />
+      <section className="fwp-hero" id="top">
+        <div className="fwp-atm" aria-hidden="true">
+          <div className="fwp-stars" />
+          <i className="fwp-beam" style={{ left: "17%" }} />
+          <i className="fwp-beam" style={{ left: "43%" }} />
+          <i className="fwp-beam" style={{ left: "68%" }} />
+          <i className="fwp-beam" style={{ left: "84%" }} />
         </div>
-        <div className="fw-wrap">
-          <h1 className="fw-rise">
+        <div className="fwp-wrap">
+          <h1 className="fwp-rise">
             Real systems.
             <br />
             <span className="text-[#d6eaff]">Real results.</span>
           </h1>
-          <p className="fw-sub fw-rise d2">
+          <p className="fwp-sub fwp-rise d2">
             AI agents, web apps, and automations, shipped and working for real businesses.
           </p>
-          <div className="fw-acts fw-rise d3">
-            <a className="fw-hp" href="#all">
+          <div className="fwp-acts fwp-rise d3">
+            <a className="fwp-hp" href="#all">
               Browse projects <span aria-hidden="true">↓</span>
             </a>
-            <a className="fw-hs" href="#contact">
+            <a className="fwp-hs" href="#contact">
               Let&apos;s Talk <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -305,10 +305,10 @@ export function FeaturedWorks() {
       </section>
 
       {/* Featured 5-Project Showcase Slider (Smooth Cross-Fade, Zero Blink) */}
-      <section id="featured" className="fw-lift">
+      <section id="featured" className="fwp-lift">
         <div
           ref={sliderRef}
-          className="fw-wrap"
+          className="fwp-wrap"
           role="region"
           aria-roledescription="carousel"
           aria-label="Featured projects"
@@ -317,32 +317,32 @@ export function FeaturedWorks() {
           onFocusCapture={() => setIsPaused(true)}
           onBlurCapture={() => setIsPaused(false)}
         >
-          <div className="fw-fgrid">
+          <div className="fwp-fgrid">
             {/* Big Featured Card with Layered Smooth Image Cross-Fade */}
-            <div className="fw-big">
+            <div className="fwp-big">
               {FEATURED_SLIDES.map((slide, idx) => (
                 <img
                   key={slide.slug}
                   src={slide.image}
                   alt={slide.shortTitle}
-                  className={`fw-big-img ${idx === activeIdx ? "is-active" : ""}`}
+                  className={`fwp-big-img ${idx === activeIdx ? "is-active" : ""}`}
                   loading={idx === 0 ? "eager" : "lazy"}
                 />
               ))}
-              <div className="fw-bt">
-                <div key={currentSlide.slug} className="fw-smooth-in">
-                  <span className="fw-chip">
+              <div className="fwp-bt">
+                <div key={currentSlide.slug} className="fwp-smooth-in">
+                  <span className="fwp-chip">
                     <i />
                     {currentSlide.categoryLabel}
                   </span>
                   <h3>{currentSlide.headline}</h3>
-                  <div className="fw-m">
+                  <div className="fwp-m">
                     <span>{currentSlide.year}</span>
-                    <span className="fw-dot" />
+                    <span className="fwp-dot" />
                     <span>
                       <b>{currentSlide.kpiPrimary.value}</b> {currentSlide.kpiPrimary.label}
                     </span>
-                    <span className="fw-dot" />
+                    <span className="fwp-dot" />
                     <span>{currentSlide.kpiSecondary}</span>
                   </div>
                 </div>
@@ -350,9 +350,9 @@ export function FeaturedWorks() {
             </div>
 
             {/* Sidebar: More Builds */}
-            <aside className="fw-side">
+            <aside className="fwp-side">
               <h2>Featured builds</h2>
-              <div className="fw-list">
+              <div className="fwp-list">
                 {FEATURED_SLIDES.map((slide, idx) => {
                   const isActive = idx === activeIdx;
                   return (
@@ -360,11 +360,11 @@ export function FeaturedWorks() {
                       key={slide.slug}
                       type="button"
                       onClick={() => setActiveIdx(idx)}
-                      className={`fw-li w-full text-left cursor-pointer border-0 bg-transparent ${
+                      className={`fwp-li w-full text-left cursor-pointer border-0 bg-transparent ${
                         isActive ? "is-current" : ""
                       }`}
                     >
-                      <div className="fw-th">
+                      <div className="fwp-th">
                         <img src={slide.image} alt={slide.shortTitle} loading="lazy" />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -373,7 +373,7 @@ export function FeaturedWorks() {
                           {slide.categoryLabel} · {slide.kpiPrimary.value} {slide.kpiPrimary.label}
                         </small>
                       </div>
-                      <span className="fw-ar" aria-hidden="true">↗</span>
+                      <span className="fwp-ar" aria-hidden="true">↗</span>
                     </button>
                   );
                 })}
@@ -382,11 +382,11 @@ export function FeaturedWorks() {
           </div>
 
           {/* Controls */}
-          <div className="fw-ctrl">
-            <span className="fw-cnt">
+          <div className="fwp-ctrl">
+            <span className="fwp-cnt">
               {String(activeIdx + 1).padStart(2, "0")} / {String(FEATURED_SLIDES.length).padStart(2, "0")}
             </span>
-            <div className={`fw-prog ${isPaused ? "paused" : ""}`} aria-label="Choose featured project">
+            <div className={`fwp-prog ${isPaused ? "paused" : ""}`} aria-label="Choose featured project">
               {FEATURED_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.slug}
@@ -399,7 +399,7 @@ export function FeaturedWorks() {
                 </button>
               ))}
             </div>
-            <div className="fw-arrows">
+            <div className="fwp-arrows">
               <button
                 type="button"
                 onClick={() =>
@@ -424,16 +424,16 @@ export function FeaturedWorks() {
           </div>
 
           {/* Case Study Panel (Smooth non-blinking update) */}
-          <div className="fw-cs">
-            <div key={currentSlide.slug} className="fw-smooth-in">
-              <div className="fw-rowh">
+          <div className="fwp-cs">
+            <div key={currentSlide.slug} className="fwp-smooth-in">
+              <div className="fwp-rowh">
                 <h2>
                   Case study: <span className="text-[#0067f0]">{currentSlide.shortTitle}</span>
                 </h2>
-                <div className="fw-btns">
+                <div className="fwp-btns">
                   {currentSlide.liveUrl && (
                     <a
-                      className="fw-btn fw-b1"
+                      className="fwp-btn fwp-b1"
                       href={currentSlide.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -442,7 +442,7 @@ export function FeaturedWorks() {
                     </a>
                   )}
                   <Link
-                    className="fw-btn fw-b2"
+                    className="fwp-btn fwp-b2"
                     to="/projects/$slug"
                     params={{ slug: currentSlide.slug }}
                   >
@@ -450,7 +450,7 @@ export function FeaturedWorks() {
                   </Link>
                   {currentSlide.githubUrl && (
                     <a
-                      className="fw-btn fw-b2"
+                      className="fwp-btn fwp-b2"
                       href={currentSlide.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -460,24 +460,24 @@ export function FeaturedWorks() {
                   )}
                 </div>
               </div>
-              <div className="fw-psoc">
+              <div className="fwp-psoc">
                 <div>
-                  <span className="fw-n">01</span>
+                  <span className="fwp-n">01</span>
                   <h4>Problem</h4>
                   <p>{currentSlide.problem}</p>
                 </div>
                 <div>
-                  <span className="fw-n">02</span>
+                  <span className="fwp-n">02</span>
                   <h4>Solution</h4>
                   <p>{currentSlide.solution}</p>
                 </div>
                 <div>
-                  <span className="fw-n">03</span>
+                  <span className="fwp-n">03</span>
                   <h4>Outcome</h4>
                   <p>{currentSlide.outcome}</p>
                 </div>
               </div>
-              <div className="fw-tags fw-cstags">
+              <div className="fwp-tags fwp-cstags">
                 {currentSlide.tags.map((tag) => (
                   <span key={tag}>{tag}</span>
                 ))}
@@ -488,16 +488,16 @@ export function FeaturedWorks() {
       </section>
 
       {/* Latest Projects Filterable Bento Grid (Powered by real PROJECTS data) */}
-      <section id="all" className="fw-band">
-        <div className="fw-wrap">
-          <div className="fw-sh">
+      <section id="all" className="fwp-band">
+        <div className="fwp-wrap">
+          <div className="fwp-sh">
             <h2>Latest projects</h2>
             <p>
               Web apps, automations, systems, and hardware work, newest first. Filter by category to find what fits.
             </p>
           </div>
 
-          <div className="fw-pills" role="tablist" aria-label="Filter projects">
+          <div className="fwp-pills" role="tablist" aria-label="Filter projects">
             {CATEGORIES.map((cat) => {
               const count =
                 cat === "all"
@@ -515,7 +515,7 @@ export function FeaturedWorks() {
                     setSelectedCat(cat);
                     setVisibleCount(6);
                   }}
-                  className={`fw-pill ${isSelected ? "on" : ""}`}
+                  className={`fwp-pill ${isSelected ? "on" : ""}`}
                 >
                   {label} <i>{count}</i>
                 </button>
@@ -523,7 +523,7 @@ export function FeaturedWorks() {
             })}
           </div>
 
-          <div className="fw-pgrid">
+          <div className="fwp-pgrid">
             {displayedProjects.map((project: Project, i: number) => {
               const colors = TINT_MAP[project.category] || TINT_MAP.web;
               const imgSrc = getFirstImage(project.image);
@@ -534,7 +534,7 @@ export function FeaturedWorks() {
               return (
                 <article
                   key={project.slug}
-                  className="fw-pc"
+                  className="fwp-pc"
                   style={
                     {
                       "--tint": colors.tint,
@@ -542,36 +542,36 @@ export function FeaturedWorks() {
                     } as React.CSSProperties
                   }
                 >
-                  <div className="fw-pv">
-                    <div className="fw-pv-img">
+                  <div className="fwp-pv">
+                    <div className="fwp-pv-img">
                       {imgSrc ? (
                         <img src={imgSrc} alt={project.name} loading="lazy" />
                       ) : (
-                        <div className="fw-ph">
+                        <div className="fwp-ph">
                           {project.name}
                         </div>
                       )}
                     </div>
                   </div>
-                  <div className="fw-pb">
-                    <div className="fw-meta">
-                      <span className="fw-n">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="fw-cat">{CATEGORY_META[project.category].label}</span>
-                      <span className="fw-dt">{formatDateLabel(project.date)}</span>
+                  <div className="fwp-pb">
+                    <div className="fwp-meta">
+                      <span className="fwp-n">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="fwp-cat">{CATEGORY_META[project.category].label}</span>
+                      <span className="fwp-dt">{formatDateLabel(project.date)}</span>
                     </div>
                     <h3 className="line-clamp-2">{project.name}</h3>
                     <p className="line-clamp-3">{project.summary}</p>
-                    <div className="fw-sol">
+                    <div className="fwp-sol">
                       <small>Highlight</small>
                       <p>{highlight}</p>
                     </div>
-                    <div className="fw-tags">
+                    <div className="fwp-tags">
                       {project.stack.slice(0, 3).map((tag) => (
                         <span key={tag}>{tag}</span>
                       ))}
                     </div>
                     <Link
-                      className="fw-go"
+                      className="fwp-go"
                       to="/projects/$slug"
                       params={{ slug: project.slug }}
                     >
@@ -585,13 +585,13 @@ export function FeaturedWorks() {
           </div>
 
           {filteredProjects.length > 6 && (
-            <div className="fw-more">
+            <div className="fwp-more">
               <span>
                 Showing {displayedProjects.length} of {filteredProjects.length}
               </span>
               <button
                 type="button"
-                className="fw-fm"
+                className="fwp-fm"
                 onClick={() => {
                   if (visibleCount < filteredProjects.length) {
                     setVisibleCount((prev) => Math.min(prev + 3, filteredProjects.length));
@@ -613,6 +613,20 @@ export function FeaturedWorks() {
         <section className="footer-cta-card" aria-labelledby="fw-cta-title">
           <div className="cta-atmosphere" aria-hidden="true">
             <div className="stars" />
+            <div className="cta-particles">
+              <span className="cta-particle cp-1" />
+              <span className="cta-particle cp-2" />
+              <span className="cta-particle cp-3" />
+              <span className="cta-particle cp-4" />
+              <span className="cta-particle cp-5" />
+              <span className="cta-particle cp-6" />
+              <span className="cta-particle cp-7" />
+              <span className="cta-particle cp-8" />
+              <span className="cta-particle cp-9" />
+              <span className="cta-particle cp-10" />
+              <span className="cta-particle cp-11" />
+              <span className="cta-particle cp-12" />
+            </div>
             <i className="beam b1" />
             <i className="beam b2" />
             <i className="beam b3" />
@@ -756,141 +770,141 @@ export function FeaturedWorks() {
 }
 
 const FEATURED_WORKS_CSS = `
-.fw-page { --ink: #09244b; --mute: #55607a; --line: #dce4f2; --blue: #0067f0; --soft: #f4f7fe; }
-.fw-wrap { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
+.fwp-page { --ink: #09244b; --mute: #55607a; --line: #dce4f2; --blue: #0067f0; --soft: #f4f7fe; }
+.fwp-wrap { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
 
-.fw-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff; padding: 148px 0 182px; }
-.fw-atm { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(76% 40% at 50% 64%, #0075fffa, #0067f0d4 28%, #004cb94d 61%, #0000 78%), radial-gradient(42% 25% at 49% 18%, #1b70ff6b, #0000 75%), radial-gradient(70% 45% at 50% -10%, #102e62, #071831 58%, #06152e); }
-.fw-atm::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000, #2286ff21 31%, #0000 37%, #2c90ff2e 51%, #0000 56%, #1571ff1f 72%, #0000 78%); }
-.fw-atm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 47%, #cee5ff8c 73%, #fff); }
-.fw-stars { position: absolute; inset: 0; opacity: .75; background-image: radial-gradient(1px 1px at 9% 19%, #d9edff 98%, #0000), radial-gradient(1px 1px at 24% 14%, #b8dcff 98%, #0000), radial-gradient(1px 1px at 48% 16%, #c7e5ff 98%, #0000), radial-gradient(1px 1px at 69% 17%, #d9edff 98%, #0000), radial-gradient(1px 1px at 91% 20%, #c8e4ff 98%, #0000), radial-gradient(1px 1px at 13% 45%, #fff 98%, #0000), radial-gradient(1px 1px at 88% 48%, #d8edff 98%, #0000), radial-gradient(1px 1px at 35% 33%, #fff 98%, #0000); }
-.fw-beam { position: absolute; top: 0; width: 2px; height: 100%; opacity: .35; filter: blur(2px); background: linear-gradient(#0000, #4ca6ffa6, #0000); }
-.fw-rise { animation: fwRise .8s cubic-bezier(.2,.7,.2,1) both; }
-.fw-rise.d2 { animation-delay: .1s; }
-.fw-rise.d3 { animation-delay: .2s; }
+.fwp-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff; padding: 148px 0 182px; }
+.fwp-atm { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(76% 40% at 50% 64%, #0075fffa, #0067f0d4 28%, #004cb94d 61%, #0000 78%), radial-gradient(42% 25% at 49% 18%, #1b70ff6b, #0000 75%), radial-gradient(70% 45% at 50% -10%, #102e62, #071831 58%, #06152e); }
+.fwp-atm::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000, #2286ff21 31%, #0000 37%, #2c90ff2e 51%, #0000 56%, #1571ff1f 72%, #0000 78%); }
+.fwp-atm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 47%, #cee5ff8c 73%, #fff); }
+.fwp-stars { position: absolute; inset: 0; opacity: .75; background-image: radial-gradient(1px 1px at 9% 19%, #d9edff 98%, #0000), radial-gradient(1px 1px at 24% 14%, #b8dcff 98%, #0000), radial-gradient(1px 1px at 48% 16%, #c7e5ff 98%, #0000), radial-gradient(1px 1px at 69% 17%, #d9edff 98%, #0000), radial-gradient(1px 1px at 91% 20%, #c8e4ff 98%, #0000), radial-gradient(1px 1px at 13% 45%, #fff 98%, #0000), radial-gradient(1px 1px at 88% 48%, #d8edff 98%, #0000), radial-gradient(1px 1px at 35% 33%, #fff 98%, #0000); }
+.fwp-beam { position: absolute; top: 0; width: 2px; height: 100%; opacity: .35; filter: blur(2px); background: linear-gradient(#0000, #4ca6ffa6, #0000); }
+.fwp-rise { animation: fwRise .8s cubic-bezier(.2,.7,.2,1) both; }
+.fwp-rise.d2 { animation-delay: .1s; }
+.fwp-rise.d3 { animation-delay: .2s; }
 @keyframes fwRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-.fw-hero h1 { margin: 0; font-size: clamp(44px, 6vw, 76px); line-height: 1.03; letter-spacing: -0.055em; font-weight: 590; text-wrap: balance; }
-.fw-sub { max-width: 540px; margin: 18px auto 0; color: #ebf4ffd6; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.65; }
-.fw-acts { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.fw-hp, .fw-hs { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 24px; border-radius: 999px; font-size: 13px; font-weight: 680; transition: transform .25s, box-shadow .25s, background .25s; }
-.fw-hp { background: #fff; color: var(--ink); box-shadow: 0 8px 24px #00184833; }
-.fw-hs { background: #ffffff14; border: 1px solid #deefff7a; backdrop-filter: blur(8px); color: #fff; }
-.fw-hp:hover, .fw-hs:hover { transform: translateY(-2px); }
-.fw-hs:hover { background: #ffffff29; }
+.fwp-hero h1 { margin: 0; font-size: clamp(44px, 6vw, 76px); line-height: 1.03; letter-spacing: -0.055em; font-weight: 590; text-wrap: balance; }
+.fwp-sub { max-width: 540px; margin: 18px auto 0; color: #ebf4ffd6; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.65; }
+.fwp-acts { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.fwp-hp, .fwp-hs { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 24px; border-radius: 999px; font-size: 13px; font-weight: 680; transition: transform .25s, box-shadow .25s, background .25s; }
+.fwp-hp { background: #fff; color: var(--ink); box-shadow: 0 8px 24px #00184833; }
+.fwp-hs { background: #ffffff14; border: 1px solid #deefff7a; backdrop-filter: blur(8px); color: #fff; }
+.fwp-hp:hover, .fwp-hs:hover { transform: translateY(-2px); }
+.fwp-hs:hover { background: #ffffff29; }
 
 /* Smooth non-blinking content transition */
-.fw-smooth-in { animation: fwSmoothIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fwp-smooth-in { animation: fwSmoothIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes fwSmoothIn {
   from { opacity: 0.45; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.fw-lift { position: relative; z-index: 3; margin-top: -104px; }
-.fw-fgrid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; }
-.fw-big { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; border-radius: 28px; overflow: hidden; color: #fff; background: #071831; box-shadow: 0 26px 54px -28px #09244b73; }
-.fw-big-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.03); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
-.fw-big-img.is-active { opacity: 1; transform: scale(1); }
-.fw-bt { position: relative; z-index: 2; padding: 120px 30px 30px; background: linear-gradient(to bottom, rgba(6,21,46,0) 0%, rgba(6,21,46,0.72) 48%, rgba(6,21,46,0.94) 100%); }
-.fw-chip { display: inline-flex; align-items: center; gap: 8px; background: #ffffffeb; color: var(--ink); border-radius: 999px; padding: 6px 14px 6px 10px; font-size: 12px; font-weight: 600; }
-.fw-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
-.fw-big h3 { margin: 14px 0 8px; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; max-width: 26ch; }
-.fw-m { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: #ebf4ffd6; }
-.fw-m b { color: #fff; }
-.fw-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.fwp-lift { position: relative; z-index: 3; margin-top: -104px; }
+.fwp-fgrid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; }
+.fwp-big { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; border-radius: 28px; overflow: hidden; color: #fff; background: #071831; box-shadow: 0 26px 54px -28px #09244b73; }
+.fwp-big-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.03); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+.fwp-big-img.is-active { opacity: 1; transform: scale(1); }
+.fwp-bt { position: relative; z-index: 2; padding: 120px 30px 30px; background: linear-gradient(to bottom, rgba(6,21,46,0) 0%, rgba(6,21,46,0.72) 48%, rgba(6,21,46,0.94) 100%); }
+.fwp-chip { display: inline-flex; align-items: center; gap: 8px; background: #ffffffeb; color: var(--ink); border-radius: 999px; padding: 6px 14px 6px 10px; font-size: 12px; font-weight: 600; }
+.fwp-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.fwp-big h3 { margin: 14px 0 8px; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; max-width: 26ch; }
+.fwp-m { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: #ebf4ffd6; }
+.fwp-m b { color: #fff; }
+.fwp-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 
-.fw-side { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 22px 22px 14px; box-shadow: 0 26px 54px -30px #09244b59; display: flex; flex-direction: column; }
-.fw-side h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -0.03em; font-weight: 650; }
-.fw-list { display: flex; flex-direction: column; gap: 4px; }
-.fw-li { display: flex; gap: 12px; align-items: center; padding: 10px 10px; margin: 0 -10px; border-radius: 16px; transition: background .2s, border-color .2s; border: 1px solid transparent; }
-.fw-li:hover, .fw-li.is-current { background: var(--soft); border-color: #dbeafe; }
-.fw-li .fw-th { flex: 0 0 60px; height: 48px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; }
-.fw-li .fw-th img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.fw-li b { display: block; font-size: 14px; line-height: 1.3; font-weight: 650; color: var(--ink); }
-.fw-li small { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
-.fw-li .fw-ar { margin-left: auto; color: var(--blue); font-weight: 700; opacity: 0; transition: opacity .2s; }
-.fw-li:hover .fw-ar, .fw-li.is-current .fw-ar { opacity: 1; }
+.fwp-side { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 22px 22px 14px; box-shadow: 0 26px 54px -30px #09244b59; display: flex; flex-direction: column; }
+.fwp-side h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -0.03em; font-weight: 650; }
+.fwp-list { display: flex; flex-direction: column; gap: 4px; }
+.fwp-li { display: flex; gap: 12px; align-items: center; padding: 10px 10px; margin: 0 -10px; border-radius: 16px; transition: background .2s, border-color .2s; border: 1px solid transparent; }
+.fwp-li:hover, .fwp-li.is-current { background: var(--soft); border-color: #dbeafe; }
+.fwp-li .fwp-th { flex: 0 0 60px; height: 48px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; }
+.fwp-li .fwp-th img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.fwp-li b { display: block; font-size: 14px; line-height: 1.3; font-weight: 650; color: var(--ink); }
+.fwp-li small { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
+.fwp-li .fwp-ar { margin-left: auto; color: var(--blue); font-weight: 700; opacity: 0; transition: opacity .2s; }
+.fwp-li:hover .fwp-ar, .fwp-li.is-current .fwp-ar { opacity: 1; }
 
-.fw-ctrl { display: flex; align-items: center; gap: 28px; margin-top: 28px; }
-.fw-cnt { font-size: 13px; font-weight: 600; color: #8999af; font-variant-numeric: tabular-nums; min-width: 60px; }
-.fw-prog { display: flex; gap: 10px; flex: 1; max-width: 440px; }
-.fw-prog button { flex: 1; height: 22px; display: flex; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; }
-.fw-prog span { position: relative; display: block; width: 100%; height: 4px; border-radius: 99px; background: #d9e6f7; overflow: hidden; }
-.fw-prog span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #087cff, #2f9bff); transform: scaleX(0); transform-origin: left; }
-.fw-prog button.on span::after { animation: fwPfill 7s linear forwards; }
-.fw-prog.paused button.on span::after { animation-play-state: paused; }
+.fwp-ctrl { display: flex; align-items: center; gap: 28px; margin-top: 28px; }
+.fwp-cnt { font-size: 13px; font-weight: 600; color: #8999af; font-variant-numeric: tabular-nums; min-width: 60px; }
+.fwp-prog { display: flex; gap: 10px; flex: 1; max-width: 440px; }
+.fwp-prog button { flex: 1; height: 22px; display: flex; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; }
+.fwp-prog span { position: relative; display: block; width: 100%; height: 4px; border-radius: 99px; background: #d9e6f7; overflow: hidden; }
+.fwp-prog span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #087cff, #2f9bff); transform: scaleX(0); transform-origin: left; }
+.fwp-prog button.on span::after { animation: fwPfill 7s linear forwards; }
+.fwp-prog.paused button.on span::after { animation-play-state: paused; }
 @keyframes fwPfill { to { transform: scaleX(1); } }
 
-.fw-arrows { margin-left: auto; display: flex; gap: 10px; }
-.fw-arrows button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #d8e6f7; background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 6px 16px -8px #092b5740; transition: background .25s, color .25s, border-color .25s, transform .25s; }
-.fw-arrows button:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-1px); }
+.fwp-arrows { margin-left: auto; display: flex; gap: 10px; }
+.fwp-arrows button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #d8e6f7; background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 6px 16px -8px #092b5740; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.fwp-arrows button:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-1px); }
 
-.fw-cs { margin-top: 32px; padding: 30px; border-radius: 30px; background: var(--soft); border: 1px solid var(--line); }
-.fw-rowh { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
-.fw-rowh h2 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.035em; font-weight: 650; }
-.fw-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-.fw-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font-size: 13px; font-weight: 650; transition: transform .2s, background .2s; }
-.fw-btn:hover { transform: translateY(-2px); }
-.fw-b1 { background: var(--ink); color: #fff; box-shadow: 0 8px 20px -10px #09244b99; }
-.fw-b1:hover { background: var(--blue); }
-.fw-b2 { background: #fff; border: 1px solid #cfe0f6; color: var(--ink); }
-.fw-psoc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.fw-psoc > div { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
-.fw-n { display: inline-block; color: var(--blue); background: #eff6ff; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; }
-.fw-psoc h4 { margin: 12px 0 6px; font-size: 17px; letter-spacing: -0.02em; font-weight: 700; }
-.fw-psoc p { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.6; }
-.fw-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.fw-tags span { color: var(--blue); background: #eff6ff; border: 1px solid #dbeafe; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
-.fw-cstags { margin-top: 20px; }
+.fwp-cs { margin-top: 32px; padding: 30px; border-radius: 30px; background: var(--soft); border: 1px solid var(--line); }
+.fwp-rowh { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+.fwp-rowh h2 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.035em; font-weight: 650; }
+.fwp-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.fwp-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font-size: 13px; font-weight: 650; transition: transform .2s, background .2s; }
+.fwp-btn:hover { transform: translateY(-2px); }
+.fwp-b1 { background: var(--ink); color: #fff; box-shadow: 0 8px 20px -10px #09244b99; }
+.fwp-b1:hover { background: var(--blue); }
+.fwp-b2 { background: #fff; border: 1px solid #cfe0f6; color: var(--ink); }
+.fwp-psoc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.fwp-psoc > div { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.fwp-n { display: inline-block; color: var(--blue); background: #eff6ff; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; }
+.fwp-psoc h4 { margin: 12px 0 6px; font-size: 17px; letter-spacing: -0.02em; font-weight: 700; }
+.fwp-psoc p { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.6; }
+.fwp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.fwp-tags span { color: var(--blue); background: #eff6ff; border: 1px solid #dbeafe; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+.fwp-cstags { margin-top: 20px; }
 
-.fw-band { margin-top: 80px; padding: 84px 0 90px; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.fw-sh { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: 40px; }
-.fw-sh h2 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
-.fw-sh p { margin: 0; justify-self: end; max-width: 44ch; color: var(--mute); line-height: 1.6; font-size: 15.5px; }
+.fwp-band { margin-top: 80px; padding: 84px 0 90px; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fwp-sh { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: 40px; }
+.fwp-sh h2 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
+.fwp-sh p { margin: 0; justify-self: end; max-width: 44ch; color: var(--mute); line-height: 1.6; font-size: 15.5px; }
 
-.fw-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
-.fw-pill { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #475569; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px #0000000d; transition: all .22s; }
-.fw-pill:hover { background: #f8fafc; }
-.fw-pill.on { color: #fff; background: #0f172a; border-color: #0f172a; box-shadow: 0 4px 12px #0f172a26; }
-.fw-pill i { font-style: normal; opacity: .6; }
+.fwp-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
+.fwp-pill { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #475569; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px #0000000d; transition: all .22s; }
+.fwp-pill:hover { background: #f8fafc; }
+.fwp-pill.on { color: #fff; background: #0f172a; border-color: #0f172a; box-shadow: 0 4px 12px #0f172a26; }
+.fwp-pill i { font-style: normal; opacity: .6; }
 
-.fw-pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.fw-pc { --tint: #edf5ff; --acc: #0067f0; display: flex; flex-direction: column; padding: 12px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px #0f172a0a, 0 10px 28px -12px #0f172a14; transition: transform .35s, border-color .25s, box-shadow .25s; }
-.fw-pc:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--acc) 35%, #e2e8f0); box-shadow: 0 4px 12px #0f172a0d, 0 22px 44px -16px #0067f02e; }
-.fw-pv { padding: 16px 14px; border-radius: 20px; background: radial-gradient(#17203312 1px, #0000 1.2px) 0 0/14px 14px, linear-gradient(160deg, var(--tint), #fff 130%); }
-.fw-pv-img { aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 30px -18px #09244b66; background: #0f172a; }
-.fw-pv-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .35s ease; }
-.fw-pc:hover .fw-pv-img img { transform: scale(1.03); }
-.fw-pb { display: flex; flex-direction: column; flex: 1; padding: 20px 12px 8px; }
-.fw-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; }
-.fw-pc .fw-n { color: var(--acc); background: var(--tint); }
-.fw-cat { color: #64748b; font-weight: 600; }
-.fw-dt { margin-left: auto; color: #8999af; font-weight: 600; }
-.fw-pb h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
-.fw-pb > p { margin: 0 0 16px; color: #64748b; font-size: 14px; line-height: 1.6; }
-.fw-sol { border-left: 3px solid var(--acc); padding: 2px 0 2px 14px; margin: auto 0 16px; }
-.fw-sol small { display: block; font-size: 12px; font-weight: 700; color: var(--acc); margin-bottom: 3px; }
-.fw-sol p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
-.fw-go { margin-top: 16px; padding-top: 14px; border-top: 1px solid #eef1f6; display: flex; justify-content: space-between; font-size: 13px; font-weight: 650; color: var(--blue); }
-.fw-more { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 44px; }
-.fw-more span { font-size: 13px; color: var(--mute); }
-.fw-fm { cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #fff; border: 1px solid #cfe0f6; color: #092b57; font-size: 13px; font-weight: 680; transition: all .25s; }
-.fw-fm:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-2px); }
+.fwp-pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.fwp-pc { --tint: #edf5ff; --acc: #0067f0; display: flex; flex-direction: column; padding: 12px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px #0f172a0a, 0 10px 28px -12px #0f172a14; transition: transform .35s, border-color .25s, box-shadow .25s; }
+.fwp-pc:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--acc) 35%, #e2e8f0); box-shadow: 0 4px 12px #0f172a0d, 0 22px 44px -16px #0067f02e; }
+.fwp-pv { padding: 16px 14px; border-radius: 20px; background: radial-gradient(#17203312 1px, #0000 1.2px) 0 0/14px 14px, linear-gradient(160deg, var(--tint), #fff 130%); }
+.fwp-pv-img { aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 30px -18px #09244b66; background: #0f172a; }
+.fwp-pv-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .35s ease; }
+.fwp-pc:hover .fwp-pv-img img { transform: scale(1.03); }
+.fwp-pb { display: flex; flex-direction: column; flex: 1; padding: 20px 12px 8px; }
+.fwp-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; }
+.fwp-pc .fwp-n { color: var(--acc); background: var(--tint); }
+.fwp-cat { color: #64748b; font-weight: 600; }
+.fwp-dt { margin-left: auto; color: #8999af; font-weight: 600; }
+.fwp-pb h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
+.fwp-pb > p { margin: 0 0 16px; color: #64748b; font-size: 14px; line-height: 1.6; }
+.fwp-sol { border-left: 3px solid var(--acc); padding: 2px 0 2px 14px; margin: auto 0 16px; }
+.fwp-sol small { display: block; font-size: 12px; font-weight: 700; color: var(--acc); margin-bottom: 3px; }
+.fwp-sol p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.fwp-go { margin-top: 16px; padding-top: 14px; border-top: 1px solid #eef1f6; display: flex; justify-content: space-between; font-size: 13px; font-weight: 650; color: var(--blue); }
+.fwp-more { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 44px; }
+.fwp-more span { font-size: 13px; color: var(--mute); }
+.fwp-fm { cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #fff; border: 1px solid #cfe0f6; color: #092b57; font-size: 13px; font-weight: 680; transition: all .25s; }
+.fwp-fm:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-2px); }
 
 @media (max-width: 960px) {
-  .fw-fgrid { grid-template-columns: 1fr; }
-  .fw-big { min-height: 380px; }
-  .fw-psoc { grid-template-columns: 1fr; }
-  .fw-pgrid { grid-template-columns: repeat(2, 1fr); }
+  .fwp-fgrid { grid-template-columns: 1fr; }
+  .fwp-big { min-height: 380px; }
+  .fwp-psoc { grid-template-columns: 1fr; }
+  .fwp-pgrid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
-  .fw-sh { grid-template-columns: 1fr; gap: 12px; }
-  .fw-sh p { justify-self: start; }
+  .fwp-sh { grid-template-columns: 1fr; gap: 12px; }
+  .fwp-sh p { justify-self: start; }
 }
 @media (max-width: 600px) {
-  .fw-cs { padding: 20px; }
-  .fw-ctrl { flex-wrap: wrap; gap: 14px; }
-  .fw-prog { flex-basis: 100%; order: 3; max-width: none; }
-  .fw-pgrid { grid-template-columns: 1fr; }
+  .fwp-cs { padding: 20px; }
+  .fwp-ctrl { flex-wrap: wrap; gap: 14px; }
+  .fwp-prog { flex-basis: 100%; order: 3; max-width: none; }
+  .fwp-pgrid { grid-template-columns: 1fr; }
 }
 `;

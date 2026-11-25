@@ -132,7 +132,8 @@ function RootComponent() {
   const isStandalonePage =
     currentPath === "/services" ||
     currentPath === "/tech-reviews" ||
-    currentPath === "/how-i-work";
+    currentPath === "/how-i-work" ||
+    currentPath === "/featured-works";
 
   useEffect(() => {
     const currentPath = window.location.pathname;
