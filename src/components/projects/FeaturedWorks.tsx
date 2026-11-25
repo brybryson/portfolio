@@ -200,8 +200,68 @@ const PLAIN_COPY: Record<string, string> = {
 
 const CATEGORIES: ("all" | Category)[] = ["all", "web", "ai", "system", "iot"];
 
-function getFirstImage(img: string | string[]): string {
-  return Array.isArray(img) ? img[0] || "" : img;
+function getProjectImages(project?: Project, fallback?: string): string[] {
+  if (!project) return fallback ? [fallback] : [];
+  const base = Array.isArray(project.image)
+    ? project.image
+    : project.image
+    ? [project.image]
+    : [];
+  const wf = project.workflows ? project.workflows.flatMap((w) => w.images) : [];
+  const combined = Array.from(new Set([...base, ...wf].filter(Boolean)));
+  if (combined.length > 0) return combined;
+  return fallback ? [fallback] : [];
+}
+
+function ProjectSlideshow({
+  images,
+  alt,
+  intervalMs = 3200,
+  compact = false,
+}: {
+  images: string[];
+  alt: string;
+  intervalMs?: number;
+  compact?: boolean;
+}) {
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    setIdx(0);
+    if (images.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setIdx((prev) => (prev + 1) % images.length);
+    }, intervalMs);
+    return () => window.clearInterval(timer);
+  }, [images.length, intervalMs]);
+
+  if (images.length === 0) return null;
+
+  return (
+    <div className="relative w-full h-full overflow-hidden">
+      {images.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={i === 0 ? alt : `${alt} (${i + 1})`}
+          loading={i === 0 ? "eager" : "lazy"}
+          decoding="async"
+          className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out ${
+            i === idx ? "opacity-100 z-[1]" : "opacity-0 z-0"
+          }`}
+        />
+      ))}
+      {images.length > 1 && (
+        <div
+          className={`absolute bottom-2 right-2 z-[2] rounded-full bg-slate-950/65 backdrop-blur-xs text-white font-semibold tabular-nums pointer-events-none ${
+            compact ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]"
+          }`}
+        >
+          {idx + 1} / {images.length}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function formatDateLabel(dateStr: string): string {
@@ -229,6 +289,16 @@ export function FeaturedWorks() {
 
   useEffect(() => {
     setModalImgIdx(0);
+    if (modalStep === null) return;
+    const item = FEATURED_ITEMS[modalStep - 1];
+    if (!item) return;
+    const full = PROJECTS.find((p) => p.slug === item.slug);
+    const imgs = getProjectImages(full, item.image);
+    if (imgs.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setModalImgIdx((prev) => (prev + 1) % imgs.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
   }, [modalStep]);
 
   useEffect(() => {
@@ -563,36 +633,42 @@ export function FeaturedWorks() {
 
                   {/* Card Content Body (Exact /how-i-work container rhythm & alternating columns) */}
                   <div className="process-cb">
-                    <div className="grid md:grid-cols-12 gap-8 md:gap-10 items-stretch min-h-full">
+                    <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-stretch min-h-full">
                       {/* Details Column */}
                       <div
                         className={`md:col-span-5 ${
                           i % 2 ? "md:order-2" : ""
-                        } flex flex-col justify-center gap-4`}
+                        } flex flex-col justify-center gap-6 py-2`}
                       >
-                        <span className="process-ph">
-                          Project {project.num} // {project.role}
-                        </span>
-                        <h3 className="text-3xl lg:text-[38px] font-extrabold text-[#09244b] tracking-tight leading-[1.1]">
-                          {project.title}
-                        </h3>
+                        <div className="space-y-2.5">
+                          <span className="process-ph block">
+                            Project {project.num} // {project.role}
+                          </span>
+                          <h3 className="text-3xl lg:text-[38px] font-extrabold text-[#09244b] tracking-tight leading-[1.12]">
+                            {project.title}
+                          </h3>
+                        </div>
+
                         <p className="text-slate-500 text-base lg:text-[17px] leading-relaxed">
                           {project.desc}
                         </p>
-                        <div className="flex flex-wrap gap-2">
+
+                        <div className="flex flex-wrap gap-2 py-0.5">
                           {project.tags.map((tag) => (
                             <span key={tag} className="process-ch">
                               {tag}
                             </span>
                           ))}
                         </div>
-                        <div className="process-oc">
+
+                        <div className="process-oc mt-1">
                           <span className="material-symbols-outlined">check_circle</span>
                           <div>
                             <b className="text-slate-900">Key Impact:</b> {project.impact}
                           </div>
                         </div>
-                        <div className="flex items-center gap-3 flex-wrap pt-1">
+
+                        <div className="flex items-center gap-3 flex-wrap pt-2">
                           {project.liveUrl && (
                             <a
                               href={project.liveUrl}
@@ -627,14 +703,12 @@ export function FeaturedWorks() {
                           </span>
                           <div className="w-full max-w-[560px] bg-white border border-[#e5e9f0] rounded-[22px] p-2.5 shadow-[0_24px_44px_-24px_rgba(15,23,42,0.32)]">
                             <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
-                              <img
-                                src={project.image}
+                              <ProjectSlideshow
+                                images={getProjectImages(
+                                  PROJECTS.find((p) => p.slug === project.slug),
+                                  project.image
+                                )}
                                 alt={project.alt}
-                                width={1920}
-                                height={1080}
-                                loading={i === 0 ? "eager" : "lazy"}
-                                decoding="async"
-                                className="w-full h-full object-cover object-top"
                               />
                             </div>
                             <div className="grid grid-cols-3 gap-2 pt-2.5 px-1">
@@ -706,14 +780,19 @@ export function FeaturedWorks() {
 
           <div className="fwp-pgrid">
             {displayedProjects.map((project: Project) => {
-              const imgSrc = getFirstImage(project.image);
+              const archiveImages = getProjectImages(project);
               const cardSummary = PLAIN_COPY[project.slug] || project.summary;
               const shortCardTitle = project.name.split(" — ")[0];
               return (
                 <article key={project.slug} className="fwp-pc">
                   <div className="fwp-pv-img">
-                    {imgSrc ? (
-                      <img src={imgSrc} alt={shortCardTitle} loading="lazy" />
+                    {archiveImages.length > 0 ? (
+                      <ProjectSlideshow
+                        images={archiveImages}
+                        alt={shortCardTitle}
+                        intervalMs={3500}
+                        compact
+                      />
                     ) : (
                       <div className="fwp-ph">{shortCardTitle}</div>
                     )}
@@ -933,12 +1012,7 @@ export function FeaturedWorks() {
         const currentModal = FEATURED_ITEMS[modalStep - 1];
         if (!currentModal) return null;
         const fullProject = PROJECTS.find((p) => p.slug === currentModal.slug);
-        const galleryImages = fullProject
-          ? Array.isArray(fullProject.image)
-            ? fullProject.image
-            : [fullProject.image]
-          : [currentModal.image];
-        const activeImage = galleryImages[modalImgIdx] || currentModal.image;
+        const galleryImages = getProjectImages(fullProject, currentModal.image);
         const total = FEATURED_ITEMS.length;
 
         return (
@@ -1089,11 +1163,21 @@ export function FeaturedWorks() {
                   <div className="w-full max-w-[580px] space-y-4">
                     <div className="rounded-[22px] border border-[#e5e9f0] bg-white p-2.5 shadow-[0_24px_44px_-24px_rgba(15,23,42,0.32)]">
                       <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
-                        <img
-                          src={activeImage}
-                          alt={currentModal.alt}
-                          className="w-full h-full object-cover object-top"
-                        />
+                        {galleryImages.map((imgSrc, idx) => (
+                          <img
+                            key={imgSrc}
+                            src={imgSrc}
+                            alt={idx === 0 ? currentModal.alt : `${currentModal.alt} (${idx + 1})`}
+                            className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out ${
+                              modalImgIdx === idx ? "opacity-100 z-[1]" : "opacity-0 z-0"
+                            }`}
+                          />
+                        ))}
+                        {galleryImages.length > 1 && (
+                          <div className="absolute bottom-2 right-2 z-[2] rounded-full bg-slate-950/65 backdrop-blur-xs text-white font-semibold tabular-nums px-2.5 py-1 text-[11px] pointer-events-none">
+                            {modalImgIdx + 1} / {galleryImages.length}
+                          </div>
+                        )}
                       </div>
                     </div>
 
