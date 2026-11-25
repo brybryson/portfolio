@@ -1,216 +1,114 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { PROJECTS, CATEGORY_META, type Category, type Project } from "@/data/projects";
 
-interface FeaturedSlide {
+interface FeaturedItem {
+  num: string;
   slug: string;
-  shortTitle: string;
-  headline: string;
-  categoryLabel: string;
-  year: string;
-  kpiPrimary: { value: string; label: string };
-  kpiSecondary: string;
-  image: string;
-  problem: string;
-  solution: string;
-  outcome: string;
+  title: string;
+  role: string;
+  desc: string;
   tags: string[];
   liveUrl?: string;
-  githubUrl?: string;
+  image: string;
+  alt: string;
 }
 
-const FEATURED_SLIDES: FeaturedSlide[] = [
+const FEATURED_ITEMS: FeaturedItem[] = [
   {
+    num: "01",
     slug: "northlane-studio",
-    shortTitle: "Northlane Studio",
-    headline: "Northlane Studio: storefront with an AI shopping assistant",
-    categoryLabel: "AI E-Commerce",
-    year: "2026",
-    kpiPrimary: { value: "< 800 ms", label: "AI response" },
-    kpiSecondary: "Automated order pipeline",
-    image: "/northlane/northlane.png",
-    problem:
-      "Traditional online stores lose shoppers to rigid search filters and slow pages, while owners spend hours manually handling orders and support.",
-    solution:
-      "Built a fast online store with a sub-second AI shopping assistant, automated order receipts, and a live business dashboard for revenue and stock.",
-    outcome:
-      "Instant AI product recommendations, 100% automated order receipts, and one-click bundle additions.",
-    tags: ["TanStack Start", "React 19", "TypeScript", "Supabase", "Groq AI"],
+    title: "Northlane Studio",
+    role: "AI E-Commerce Store",
+    desc: "Workspace essentials storefront with a built-in AI shopping concierge for instant product recommendations and automated order routing.",
+    tags: ["TanStack Start", "React 19", "Groq AI", "Supabase"],
     liveUrl: "https://northlane-studio.vercel.app/",
-    githubUrl: "https://github.com/brybryson/northlane-workspace",
+    image: "/northlane/northlane.png",
+    alt: "Northlane Studio workspace essentials storefront",
   },
   {
+    num: "02",
     slug: "lumina-dental-studio",
-    shortTitle: "Lumina Dental Studio",
-    headline: "Lumina Dental Studio: online booking & clinic staff portal",
-    categoryLabel: "Web Applications",
-    year: "2026",
-    kpiPrimary: { value: "-80%", label: "intake time" },
-    kpiSecondary: "Zero double-bookings",
-    image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png",
-    problem:
-      "Dental clinics lose patients to phone-only booking and waiting-room paperwork, with no live schedule sync between visitors and staff.",
-    solution:
-      "Built a 4-step mobile booking flow that locks time slots in real time, paired with a private staff portal to manage patient check-ins and alerts.",
-    outcome:
-      "Cut front-desk paperwork time by ~80%, eliminated double-bookings, and verified every booking flow with automated tests.",
-    tags: ["Next.js 15", "React 19", "TypeScript", "Supabase", "Playwright E2E"],
+    title: "Lumina Dental Studio",
+    role: "Dental Booking Platform",
+    desc: "Patient-facing clinic website with 4-step online appointment booking, live slot locking, and a role-based staff management portal.",
+    tags: ["Next.js 15", "TypeScript", "Supabase", "Booking Flow"],
     liveUrl: "https://luminadentalcarestudio.vercel.app/",
+    image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png",
+    alt: "Lumina Dental Studio homepage with online appointment booking",
   },
   {
+    num: "03",
     slug: "solace-point",
-    shortTitle: "Solace Point",
-    headline: "Solace Point: instant insurance quotes & client portal",
-    categoryLabel: "Web Applications",
-    year: "2026",
-    kpiPrimary: { value: "Real-Time", label: "auto quotes" },
-    kpiSecondary: "OneNetworx deployment",
-    image: "/images/solacepoint/heropage.png",
-    problem:
-      "Offline insurance processes slowed down lead capture and forced prospective clients through tedious paper quote requests.",
-    solution:
-      "Created an online insurance portal where visitors explore plans, get instant automated quotes, and register directly with agents.",
-    outcome:
-      "Replaced manual quote paperwork with instant online estimates and faster client onboarding for OneNetworx Marketing.",
-    tags: ["React", "Vite", "Tailwind CSS", "PostgreSQL", "Supabase"],
+    title: "Solace Point",
+    role: "Insurance Quote Platform",
+    desc: "Modern insurance web app where customers compare coverage, calculate instant quotes online, and connect directly with agents.",
+    tags: ["React", "Vite", "PostgreSQL", "Quote Engine"],
     liveUrl: "https://solacepoint.vercel.app/SolacePoint/Home",
+    image: "/images/solacepoint/heropage.png",
+    alt: "Solace Point insurance platform homepage",
   },
   {
+    num: "04",
     slug: "cafe-ops-telegram-automation-suite",
-    shortTitle: "Café Operations AI & Telegram",
-    headline: "Café Operations: Telegram alerts & staff AI assistant",
-    categoryLabel: "AI & Automation",
-    year: "2026",
-    kpiPrimary: { value: "< 2s", label: "staff answers" },
-    kpiSecondary: "4x daily stock checks",
-    image: "/automation/cafe bot/39.png",
-    problem:
-      "Café teams dealt with unexpected ingredient stockouts, missed shift reminders, cluttered group chats, and repetitive staff procedure questions.",
-    solution:
-      "Built an automated Telegram assistant that sends 4x daily stock alerts, answers staff SOP questions from Google Drive manuals, and sends private error alerts.",
-    outcome:
-      "Prevented stockouts with scheduled alerts, gave staff instant answers in under 2 seconds, and kept technical logs out of team chats.",
-    tags: ["n8n", "Telegram Bot API", "Groq Llama 3.1", "Supabase pgvector", "Gemini Embeddings"],
+    title: "Café Operations Suite",
+    role: "Telegram & AI Automation",
+    desc: "Automated Telegram assistant that sends 4x daily ingredient stock digests, reminds staff of shift tasks, and answers store SOP questions.",
+    tags: ["n8n", "Telegram Bot", "Groq Llama 3.1", "pgvector RAG"],
     liveUrl: "https://drive.google.com/file/d/1T5IKOOaFuTXqngxqMSXE7ASvuaKj7ll-/view?usp=sharing",
+    image: "/automation/cafe bot/39.png",
+    alt: "Café Operations Telegram automation workflow diagram",
   },
   {
+    num: "05",
     slug: "lumina-clinical-orchestration-rag",
-    shortTitle: "Lumina Clinical RAG Engine",
-    headline: "Lumina Clinical AI: patient follow-ups & allergy alerts",
-    categoryLabel: "AI & Automation",
-    year: "2026",
-    kpiPrimary: { value: "< 3s", label: "allergy triage" },
-    kpiSecondary: "8 automated workflows",
-    image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/45.png",
-    problem:
-      "Clinics risk missing critical patient allergies hidden in paper forms, losing leads who drop off mid-booking, and fielding endless FAQ calls.",
-    solution:
-      "Connected 8 automated workflows: instant Slack allergy alerts for doctors, 2-way Google Calendar sync, post-visit care emails, and a 24/7 AI dental assistant.",
-    outcome:
-      "Alerted surgical teams to allergies in under 3 seconds, reduced repetitive front-desk phone calls by ~70%, and prevented silent system errors.",
-    tags: ["n8n", "Google Gemini", "Supabase pgvector", "Slack Block Kit", "Google Workspace"],
+    title: "Lumina Clinical AI",
+    role: "Clinical Workflow & RAG",
+    desc: "Autonomous 8-workflow clinic engine featuring instant allergy alerts to doctors, 2-way calendar sync, post-op follow-ups, and 24/7 patient Q&A.",
+    tags: ["n8n", "Google Gemini", "Slack Alerts", "pgvector RAG"],
     liveUrl: "https://drive.google.com/file/d/1sEEmW5fjaorBb_zEMg2sUu4PP0W1_Jro/view?usp=sharing",
+    image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/45.png",
+    alt: "Lumina Clinical AI orchestration workflow diagram",
   },
 ];
 
-const PLAIN_COPY: Record<string, { summary: string; highlight: string }> = {
-  "northlane-studio": {
-    summary:
-      "An online workspace store with a built-in AI shopping helper that recommends products, sends automatic receipts, and tracks sales.",
-    highlight: "AI answers shoppers in under 1 second",
-  },
-  "lumina-dental-studio": {
-    summary:
-      "A dental clinic website where patients book appointments online in 4 easy steps and staff manage schedules without double-bookings.",
-    highlight: "80% less front-desk intake paperwork",
-  },
-  "lumina-clinical-orchestration-rag": {
-    summary:
-      "Automated clinic assistant that flags patient allergies to doctors immediately, syncs calendars, and answers patient questions 24/7.",
-    highlight: "Critical allergy alerts sent in under 3 seconds",
-  },
-  "solace-point": {
-    summary:
-      "An insurance website where customers compare plans, calculate instant quotes online, and connect with agents without paper forms.",
-    highlight: "Instant online quotes replacing paperwork",
-  },
-  "enterprise-ai-email-pipeline": {
-    summary:
-      "Smart email assistant that sorts incoming messages into support, sales leads, or spam and drafts accurate replies from company docs.",
-    highlight: "Drafts accurate email replies in under 30 seconds",
-  },
-  "cafe-ops-telegram-automation-suite": {
-    summary:
-      "A Telegram helper for cafés that monitors ingredient stock 4 times a day, reminds staff of tasks, and answers store rulebook questions.",
-    highlight: "4x daily stock checks & instant staff answers",
-  },
-  alertpoint: {
-    summary:
-      "Community flood and disaster alert system that monitors water levels and notifies residents early with emergency evacuation maps.",
-    highlight: "Real-time flood monitoring & community alerts",
-  },
-  "clickup-ai-bug-triage-pipeline": {
-    summary:
-      "Automated QA helper that reviews incoming bug reports, groups duplicates, and assigns priority tasks to developers in ClickUp.",
-    highlight: "Zero manual sorting for incoming bug reports",
-  },
-  "live-traffic-telegram-notifier": {
-    summary:
-      "Commuter bot that checks live road conditions along your route and sends instant Telegram traffic updates before you leave.",
-    highlight: "Live route alerts straight to Telegram",
-  },
-  vetflow: {
-    summary:
-      "Veterinary clinic system for managing pet patient records, vaccination schedules, and appointment check-ins in one place.",
-    highlight: "All-in-one pet health & clinic scheduling",
-  },
-  "property-custodian": {
-    summary:
-      "School and office inventory tracker for logging equipment loans, returns, and item conditions with clear accountability.",
-    highlight: "Tracks borrowed equipment & asset history",
-  },
-  "prefect-system": {
-    summary:
-      "Digital student conduct portal that helps school prefects log incidents, track cases, and notify parents cleanly.",
-    highlight: "Streamlined student case & conduct tracking",
-  },
-  petsense: {
-    summary:
-      "Pet grooming management system using smart tags to track each pet's grooming status from check-in to pickup.",
-    highlight: "Live grooming status tracking with smart tags",
-  },
-  "safety-heroes": {
-    summary:
-      "Interactive safety learning game and guide designed to teach everyday emergency preparedness in an engaging way.",
-    highlight: "Interactive disaster & safety education",
-  },
-  "personal-portfolio": {
-    summary:
-      "Earlier edition of my personal website showcasing my software projects, skills, and freelance engineering background.",
-    highlight: "Custom responsive portfolio showcase",
-  },
-  salbag: {
-    summary:
-      "Smart anti-theft bag hardware prototype with motion alerts and location tracking to keep personal belongings safe.",
-    highlight: "Anti-theft hardware sensor & alert prototype",
-  },
-  "confession-wall": {
-    summary:
-      "Anonymous community message board where users share thoughts freely in a clean, moderated online space.",
-    highlight: "Real-time anonymous community feed",
-  },
-  "xoxo-tictactoe": {
-    summary:
-      "Classic Tic-Tac-Toe web game with clean animations, instant turn feedback, and score tracking.",
-    highlight: "Fast, responsive browser mini-game",
-  },
-};
-
-const TINT_MAP: Record<Category, { tint: string; acc: string }> = {
-  web: { tint: "#EDF5FF", acc: "#0067f0" },
-  ai: { tint: "#F1EDFF", acc: "#7B5CE6" },
-  system: { tint: "#EAF8F1", acc: "#2FB67C" },
-  iot: { tint: "#FFF1E8", acc: "#E8833A" },
+const PLAIN_COPY: Record<string, string> = {
+  "northlane-studio":
+    "An online workspace store with a built-in AI shopping helper that recommends products, sends automatic receipts, and tracks sales.",
+  "lumina-dental-studio":
+    "A dental clinic website where patients book appointments online in 4 easy steps and staff manage schedules without double-bookings.",
+  "lumina-clinical-orchestration-rag":
+    "Automated clinic assistant that flags patient allergies to doctors immediately, syncs calendars, and answers patient questions 24/7.",
+  "solace-point":
+    "An insurance website where customers compare plans, calculate instant quotes online, and connect with agents without paper forms.",
+  "enterprise-ai-email-pipeline":
+    "Smart email assistant that sorts incoming messages into support, sales leads, or spam and drafts accurate replies from company docs.",
+  "cafe-ops-telegram-automation-suite":
+    "A Telegram helper for cafés that monitors ingredient stock 4 times a day, reminds staff of tasks, and answers store rulebook questions.",
+  alertpoint:
+    "Community flood and disaster alert system that monitors water levels and notifies residents early with emergency evacuation maps.",
+  "clickup-ai-bug-triage-pipeline":
+    "Automated QA helper that reviews incoming bug reports, groups duplicates, and assigns priority tasks to developers in ClickUp.",
+  "live-traffic-telegram-notifier":
+    "Commuter bot that checks live road conditions along your route and sends instant Telegram traffic updates before you leave.",
+  vetflow:
+    "Veterinary clinic system for managing pet patient records, vaccination schedules, and appointment check-ins in one place.",
+  "property-custodian":
+    "School and office inventory tracker for logging equipment loans, returns, and item conditions with clear accountability.",
+  "prefect-system":
+    "Digital student conduct portal that helps school prefects log incidents, track cases, and notify parents cleanly.",
+  petsense:
+    "Pet grooming management system using smart tags to track each pet's grooming status from check-in to pickup.",
+  "safety-heroes":
+    "Interactive safety learning game and guide designed to teach everyday emergency preparedness in an engaging way.",
+  "personal-portfolio":
+    "Earlier edition of my personal website showcasing my software projects, skills, and freelance engineering background.",
+  salbag:
+    "Smart anti-theft bag hardware prototype with motion alerts and location tracking to keep personal belongings safe.",
+  "confession-wall":
+    "Anonymous community message board where users share thoughts freely in a clean, moderated online space.",
+  "xoxo-tictactoe":
+    "Classic Tic-Tac-Toe web game with clean animations, instant turn feedback, and score tracking.",
 };
 
 const CATEGORIES: ("all" | Category)[] = ["all", "web", "ai", "system", "iot"];
@@ -228,13 +126,79 @@ function formatDateLabel(dateStr: string): string {
 }
 
 export function FeaturedWorks() {
-  const [activeIdx, setActiveIdx] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   const [selectedCat, setSelectedCat] = useState<"all" | Category>("all");
   const [visibleCount, setVisibleCount] = useState(6);
 
-  const currentSlide = FEATURED_SLIDES[activeIdx];
+  // Scroll-driven reveal + active zoom choreography matching /tech-reviews
+  const [activeProjectIdx, setActiveProjectIdx] = useState<number | null>(null);
+  const [visibleProjects, setVisibleProjects] = useState<boolean[]>(
+    () => FEATURED_ITEMS.map(() => false)
+  );
+  const projectCardRefs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    const cards = projectCardRefs.current;
+    const observers: IntersectionObserver[] = [];
+
+    cards.forEach((card, idx) => {
+      if (!card) return;
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setVisibleProjects((prev) => {
+                if (prev[idx]) return prev;
+                const next = [...prev];
+                next[idx] = true;
+                return next;
+              });
+              obs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      obs.observe(card);
+      observers.push(obs);
+    });
+
+    let ticking = false;
+    const handleScrollZoom = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const focalY = window.innerHeight * 0.5;
+        let closestIdx: number | null = null;
+        let closestDist = Infinity;
+
+        projectCardRefs.current.forEach((card, idx) => {
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          if (rect.bottom < focalY - 140 || rect.top > focalY + 140) return;
+          const centerY = rect.top + rect.height / 2;
+          const dist = Math.abs(centerY - focalY);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = idx;
+          }
+        });
+
+        setActiveProjectIdx(closestIdx);
+      });
+    };
+
+    window.addEventListener("scroll", handleScrollZoom, { passive: true });
+    window.addEventListener("resize", handleScrollZoom, { passive: true });
+    handleScrollZoom();
+
+    return () => {
+      observers.forEach((o) => o.disconnect());
+      window.removeEventListener("scroll", handleScrollZoom);
+      window.removeEventListener("resize", handleScrollZoom);
+    };
+  }, []);
 
   const filteredProjects = PROJECTS.filter(
     (p) => selectedCat === "all" || p.category === selectedCat
@@ -242,7 +206,7 @@ export function FeaturedWorks() {
   const displayedProjects = filteredProjects.slice(0, visibleCount);
 
   return (
-    <div className="fwp-page min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
+    <div className="min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
       <style>{FEATURED_WORKS_CSS}</style>
 
       {/* SVG Symbols matching TechReviews */}
@@ -294,7 +258,7 @@ export function FeaturedWorks() {
         </defs>
       </svg>
 
-      {/* Top Floating Navbar (Cohesive with /tech-reviews) */}
+      {/* Top Floating Navbar (Identical to /tech-reviews) */}
       <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
         <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
           <Link to="/tech-reviews" className="flex items-center gap-2.5 shrink-0" aria-label="Bryant Melliza — home">
@@ -342,10 +306,10 @@ export function FeaturedWorks() {
         )}
       </header>
 
-      {/* Hero Section (Midnight Signature Atmosphere) */}
-      <section className="fwp-hero" id="top">
-        <div className="fwp-atm" aria-hidden="true">
-          <div className="fwp-stars" />
+      {/* Hero Section (Matching /tech-reviews Midnight Atmosphere + Particles) */}
+      <section className="hero" id="top">
+        <div className="atmosphere" aria-hidden="true">
+          <div className="stars" />
           <div className="cta-particles">
             <span className="cta-particle cp-1" />
             <span className="cta-particle cp-2" />
@@ -360,228 +324,181 @@ export function FeaturedWorks() {
             <span className="cta-particle cp-11" />
             <span className="cta-particle cp-12" />
           </div>
-          <i className="fwp-beam" style={{ left: "17%" }} />
-          <i className="fwp-beam" style={{ left: "43%" }} />
-          <i className="fwp-beam" style={{ left: "68%" }} />
-          <i className="fwp-beam" style={{ left: "84%" }} />
+          <i className="beam b1" />
+          <i className="beam b2" />
+          <i className="beam b3" />
+          <i className="beam b4" />
         </div>
-        <div className="fwp-wrap">
-          <h1 className="fwp-rise">
-            Real systems.
+        <div className="glow" aria-hidden="true" />
+        <div className="hero-copy pt-14 sm:pt-20">
+          <h1 className="fade-in delay1">
+            <span>Real systems.</span>
             <br />
             <span className="text-[#d6eaff]">Real results.</span>
           </h1>
-          <p className="fwp-sub fwp-rise d2">
+          <p className="sub fade-in delay2">
             AI agents, web apps, and automations, shipped and working for real businesses.
           </p>
-          <div className="fwp-acts fwp-rise d3">
-            <a className="fwp-hp" href="#all">
-              Browse projects <span aria-hidden="true">↓</span>
+          <div className="hero-actions fade-in delay3">
+            <a className="hero-action-primary" href="#featured">
+              Featured Work <span aria-hidden="true">↓</span>
             </a>
-            <a className="fwp-hs" href="#contact">
-              Let&apos;s Talk <span aria-hidden="true">↗</span>
+            <a className="hero-action-secondary" href="#all">
+              All Projects <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Option A: Unified Split Showcase (Zero Text Over Image, Calm Manual Navigation) */}
-      <section id="featured" className="py-10 sm:py-14 bg-white">
+      {/* Featured Work — Exact Native /tech-reviews Alternating Editorial Showcase */}
+      <section className="fw-section" id="featured" aria-labelledby="fw-featured-title">
+        <div className="section-head mb-10 sm:mb-14">
+          <h2 id="fw-featured-title">Featured Work</h2>
+          <p>
+            Production web platforms, AI agents, and automation systems built for real businesses.
+          </p>
+        </div>
+
         <div
-          className="fwp-wrap"
-          role="region"
-          aria-label="Featured projects"
+          className="flex flex-col gap-10 sm:gap-12"
+          style={{ width: "min(1360px, calc(100% - 48px))", margin: "0 auto" }}
         >
-          {/* Quiet Minimal Underline Tab Bar + Arrows */}
-          <div className="fwp-tabs-row">
-            <div className="fwp-tabs" role="tablist" aria-label="Choose featured project">
-              {FEATURED_SLIDES.map((slide, idx) => {
-                const isActive = idx === activeIdx;
-                return (
-                  <button
-                    key={slide.slug}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveIdx(idx)}
-                    className={`fwp-tab-link ${isActive ? "is-active" : ""}`}
-                  >
-                    {slide.shortTitle}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="fwp-arrows">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveIdx((prev) => (prev - 1 + FEATURED_SLIDES.length) % FEATURED_SLIDES.length)
-                }
-                aria-label="Previous featured project"
+          {FEATURED_ITEMS.map((project, idx) => {
+            const isEven = idx % 2 === 0;
+            const isVisible = visibleProjects[idx];
+            const isZoomed = activeProjectIdx === idx;
+            return (
+              <article
+                key={project.slug}
+                ref={(el) => {
+                  projectCardRefs.current[idx] = el;
+                }}
+                style={{ transitionDelay: `${idx * 60}ms` }}
+                className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-7 lg:p-9 rounded-3xl border bg-white/95 backdrop-blur-sm transition-all duration-700 ease-out ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                } ${
+                  isZoomed
+                    ? "border-blue-300/80 shadow-[0_24px_60px_-16px_rgba(0,103,240,0.18)]"
+                    : "border-slate-200/80 shadow-[0_12px_36px_-16px_rgba(9,36,75,0.08),0_2px_8px_rgba(15,23,42,0.03)]"
+                }`}
               >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveIdx((prev) => (prev + 1) % FEATURED_SLIDES.length)}
-                aria-label="Next featured project"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {/* Unified Split Stage Card */}
-          <div className="fwp-stage-card">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left (60%): Clean Unobstructed Screenshot Frame */}
-              <div className="lg:col-span-7">
-                <div className="fwp-stage-frame">
-                  <div className="fwp-stage-viewport">
-                    {FEATURED_SLIDES.map((slide, idx) => (
+                {/* Concentric Editorial Preview Frame (scroll-zoomed) */}
+                <div className={`lg:col-span-7 order-1 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
+                  <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/80 p-2 sm:p-2.5 shadow-sm">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100">
                       <img
-                        key={slide.slug}
-                        src={slide.image}
-                        alt={slide.shortTitle}
-                        className={`fwp-big-img ${idx === activeIdx ? "is-active" : ""}`}
+                        src={project.image}
+                        alt={project.alt}
+                        width={1920}
+                        height={1080}
                         loading={idx === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                        className={`w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isZoomed ? "scale-[1.06]" : "scale-100"
+                        }`}
                       />
-                    ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Right (40%): Title, Metrics, Problem/Solution/Outcome & CTAs */}
-              <div className="lg:col-span-5">
-                <div key={currentSlide.slug} className="fwp-smooth-in">
-                  <div className="flex items-center gap-2.5 flex-wrap mb-2.5">
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-xs font-bold border border-blue-200/70">
-                      {currentSlide.categoryLabel}
+                {/* Direct Project Summary Column */}
+                <div
+                  className={`lg:col-span-5 order-2 flex flex-col justify-center ${
+                    isEven ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 mb-3 flex-wrap">
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-xs font-bold border border-blue-200/60">
+                      {project.num}
                     </span>
-                    <span className="text-xs font-medium text-slate-400">{currentSlide.year}</span>
-                    <span className="text-xs font-semibold text-slate-700 ml-auto">
-                      <b className="text-[#0067f0]">{currentSlide.kpiPrimary.value}</b>{" "}
-                      {currentSlide.kpiPrimary.label}
+                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                      {project.role}
                     </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight mb-1.5">
-                    {currentSlide.shortTitle}
-                  </h2>
-                  <p className="text-sm font-medium text-slate-500 mb-5">
-                    {currentSlide.headline.replace(`${currentSlide.shortTitle}: `, "")}
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight mb-3">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-5">
+                    {project.desc}
                   </p>
 
-                  {/* Concise 3-Row Narrative */}
-                  <div className="flex flex-col gap-3 mb-5">
-                    <div className="fwp-pso-row">
-                      <span className="fwp-n">01</span>
-                      <div>
-                        <small>Problem</small>
-                        <p>{currentSlide.problem}</p>
-                      </div>
-                    </div>
-                    <div className="fwp-pso-row">
-                      <span className="fwp-n">02</span>
-                      <div>
-                        <small>Solution</small>
-                        <p>{currentSlide.solution}</p>
-                      </div>
-                    </div>
-                    <div className="fwp-pso-row">
-                      <span className="fwp-n">03</span>
-                      <div>
-                        <small>Outcome</small>
-                        <p>{currentSlide.outcome}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Stack Pills */}
                   <div className="flex flex-wrap gap-1.5 mb-6">
-                    {currentSlide.tags.slice(0, 4).map((tag) => (
+                    {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-slate-600 text-[11px] font-medium"
+                        className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-slate-700 text-[11.5px] font-medium"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="fwp-btns">
-                    {currentSlide.liveUrl && (
+                  <div className="flex items-center gap-3 flex-wrap">
+                    {project.liveUrl && (
                       <a
-                        className="fwp-btn fwp-b1"
-                        href={currentSlide.liveUrl}
+                        href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
                       >
-                        View live project ↗
+                        <span>View Live Project</span>
+                        <span aria-hidden="true">↗</span>
                       </a>
                     )}
                     <Link
-                      className="fwp-btn fwp-b2"
                       to="/projects/$slug"
-                      params={{ slug: currentSlide.slug }}
+                      params={{ slug: project.slug }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:border-blue-300 hover:text-[#0067f0] transition-all duration-200"
                     >
-                      Full case study
+                      <span>Case Study</span>
                     </Link>
-                    {currentSlide.githubUrl && (
-                      <a
-                        className="fwp-btn fwp-b2"
-                        href={currentSlide.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        GitHub
-                      </a>
-                    )}
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* Project Archive Filterable Grid (Powered by real PROJECTS data) */}
+      {/* All Projects Archive (Matches /tech-reviews Pills & Clean Cards) */}
       <section id="all" className="fwp-band">
         <div className="fwp-wrap">
-          <div className="fwp-sh">
-            <h2>Project archive</h2>
+          <div className="section-head mb-10 sm:mb-12" style={{ width: "100%" }}>
+            <h2>All Projects</h2>
             <p>
               Filter by category to explore every web app, AI workflow, system, and hardware build.
             </p>
           </div>
 
-          <div className="fwp-pills" role="tablist" aria-label="Filter projects">
+          {/* Category Filter Pills matching Tools & Technologies */}
+          <div className="mb-10 flex items-center justify-center flex-wrap gap-2 sm:gap-2.5">
             {CATEGORIES.map((cat) => {
               const count =
                 cat === "all"
                   ? PROJECTS.length
                   : PROJECTS.filter((p) => p.category === cat).length;
-              const label = cat === "all" ? "All projects" : CATEGORY_META[cat].label;
+              const label = cat === "all" ? "All Projects" : CATEGORY_META[cat].label;
               const isSelected = selectedCat === cat;
               return (
                 <button
                   key={cat}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
                   onClick={() => {
                     setSelectedCat(cat);
                     setVisibleCount(6);
                   }}
-                  className={`fwp-pill ${isSelected ? "on" : ""}`}
+                  className={`category-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border cursor-pointer shadow-sm transition-all ${
+                    isSelected
+                      ? "bg-[#0f172a] text-white border-[#0f172a] shadow-md"
+                      : "border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc]"
+                  }`}
                 >
-                  {label} <i>{count}</i>
+                  <span>{label}</span>
+                  <span className={`text-[11px] ${isSelected ? "text-slate-300" : "text-slate-400"}`}>
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -590,8 +507,7 @@ export function FeaturedWorks() {
           <div className="fwp-pgrid">
             {displayedProjects.map((project: Project) => {
               const imgSrc = getFirstImage(project.image);
-              const plain = PLAIN_COPY[project.slug];
-              const cardSummary = plain ? plain.summary : project.summary;
+              const cardSummary = PLAIN_COPY[project.slug] || project.summary;
               const shortCardTitle = project.name.split(" — ")[0];
               return (
                 <article key={project.slug} className="fwp-pc">
@@ -816,79 +732,8 @@ export function FeaturedWorks() {
 }
 
 const FEATURED_WORKS_CSS = `
-.fwp-page { --ink: #09244b; --mute: #55607a; --line: #dce4f2; --blue: #0067f0; --soft: #f4f7fe; }
 .fwp-wrap { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
-
-.fwp-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff; padding: 140px 0 84px; }
-.fwp-atm { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(76% 40% at 50% 64%, #0075fffa, #0067f0d4 28%, #004cb94d 61%, #0000 78%), radial-gradient(42% 25% at 49% 18%, #1b70ff6b, #0000 75%), radial-gradient(70% 45% at 50% -10%, #102e62, #071831 58%, #06152e); }
-.fwp-atm::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000, #2286ff21 31%, #0000 37%, #2c90ff2e 51%, #0000 56%, #1571ff1f 72%, #0000 78%); }
-.fwp-atm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 47%, #cee5ff8c 73%, #fff); }
-.fwp-stars { position: absolute; inset: 0; opacity: .75; background-image: radial-gradient(1px 1px at 9% 19%, #d9edff 98%, #0000), radial-gradient(1px 1px at 24% 14%, #b8dcff 98%, #0000), radial-gradient(1px 1px at 48% 16%, #c7e5ff 98%, #0000), radial-gradient(1px 1px at 69% 17%, #d9edff 98%, #0000), radial-gradient(1px 1px at 91% 20%, #c8e4ff 98%, #0000), radial-gradient(1px 1px at 13% 45%, #fff 98%, #0000), radial-gradient(1px 1px at 88% 48%, #d8edff 98%, #0000), radial-gradient(1px 1px at 35% 33%, #fff 98%, #0000); }
-.fwp-beam { position: absolute; top: 0; width: 2px; height: 100%; opacity: .35; filter: blur(2px); background: linear-gradient(#0000, #4ca6ffa6, #0000); }
-.fwp-rise { animation: fwRise .8s cubic-bezier(.2,.7,.2,1) both; }
-.fwp-rise.d2 { animation-delay: .1s; }
-.fwp-rise.d3 { animation-delay: .2s; }
-@keyframes fwRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-.fwp-hero h1 { margin: 0; font-size: clamp(44px, 6vw, 76px); line-height: 1.03; letter-spacing: -0.055em; font-weight: 590; text-wrap: balance; }
-.fwp-sub { max-width: 540px; margin: 18px auto 0; color: #ebf4ffd6; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.65; }
-.fwp-acts { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.fwp-hp, .fwp-hs { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 24px; border-radius: 999px; font-size: 13px; font-weight: 680; transition: transform .25s, box-shadow .25s, background .25s; }
-.fwp-hp { background: #fff; color: var(--ink); box-shadow: 0 8px 24px #00184833; }
-.fwp-hs { background: #ffffff14; border: 1px solid #deefff7a; backdrop-filter: blur(8px); color: #fff; }
-.fwp-hp:hover, .fwp-hs:hover { transform: translateY(-2px); }
-.fwp-hs:hover { background: #ffffff29; }
-
-/* Smooth non-blinking content transition */
-.fwp-smooth-in { animation: fwSmoothIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes fwSmoothIn {
-  from { opacity: 0.45; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Quiet Underline Tab Bar */
-.fwp-tabs-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e2e8f0; margin-bottom: 24px; }
-.fwp-tabs { display: flex; align-items: center; gap: 24px; overflow-x: auto; scrollbar-width: none; }
-.fwp-tabs::-webkit-scrollbar { display: none; }
-.fwp-tab-link { position: relative; cursor: pointer; background: none; border: 0; padding: 12px 2px 14px; font-size: 13.5px; font-weight: 500; color: #64748b; white-space: nowrap; transition: color .2s ease; }
-.fwp-tab-link:hover { color: var(--ink); }
-.fwp-tab-link.is-active { color: var(--blue); font-weight: 650; }
-.fwp-tab-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--blue); transform: scaleX(0); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1); }
-.fwp-tab-link.is-active::after { transform: scaleX(1); }
-
-.fwp-arrows { display: flex; gap: 8px; padding-bottom: 6px; flex-shrink: 0; }
-.fwp-arrows button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #e2e8f0; background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-.fwp-arrows button:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
-
-.fwp-stage-card { padding: 24px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 18px 48px -20px rgba(9, 36, 75, 0.12), 0 2px 8px rgba(15, 23, 42, 0.03); }
-.fwp-stage-frame { padding: 10px; border-radius: 18px; background: #f8fafc; border: 1px solid #e2e8f0; }
-.fwp-stage-viewport { position: relative; aspect-ratio: 16/10; border-radius: 10px; overflow: hidden; background: #0f172a; }
-.fwp-big-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.02); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
-.fwp-big-img.is-active { opacity: 1; transform: scale(1); }
-
-.fwp-pso-row { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; border-radius: 12px; background: #f8faff; border: 1px solid #e2e8f0; }
-.fwp-pso-row small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); margin-bottom: 2px; }
-.fwp-pso-row p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--mute); }
-
-.fwp-n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--blue); background: #eff6ff; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; margin-top: 2px; }
-.fwp-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-.fwp-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 10px 18px; font-size: 12.5px; font-weight: 650; transition: transform .2s, background .2s; }
-.fwp-btn:hover { transform: translateY(-2px); }
-.fwp-b1 { background: var(--ink); color: #fff; box-shadow: 0 8px 20px -10px #09244b99; }
-.fwp-b1:hover { background: var(--blue); }
-.fwp-b2 { background: #fff; border: 1px solid #cfe0f6; color: var(--ink); }
-.fwp-b2:hover { border-color: var(--blue); color: var(--blue); }
-
-.fwp-band { margin-top: 48px; padding: 80px 0 90px; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.fwp-sh { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: 40px; }
-.fwp-sh h2 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
-.fwp-sh p { margin: 0; justify-self: end; max-width: 44ch; color: var(--mute); line-height: 1.6; font-size: 15.5px; }
-
-.fwp-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
-.fwp-pill { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #475569; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px #0000000d; transition: all .22s; }
-.fwp-pill:hover { background: #f8fafc; }
-.fwp-pill.on { color: #fff; background: #0f172a; border-color: #0f172a; box-shadow: 0 4px 12px #0f172a26; }
-.fwp-pill i { font-style: normal; opacity: .6; }
+.fwp-band { padding: 84px 0 96px; background: #f8faff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
 
 .fwp-pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .fwp-pc { display: flex; flex-direction: column; padding: 10px; border-radius: 22px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 10px 28px -12px rgba(15,23,42,0.08); transition: transform .3s ease, border-color .25s ease, box-shadow .25s ease; }
@@ -896,36 +741,29 @@ const FEATURED_WORKS_CSS = `
 .fwp-pv-img { aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; border: 1px solid #edf2f7; background: #f8fafc; }
 .fwp-pv-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s cubic-bezier(0.22, 1, 0.36, 1); }
 .fwp-pc:hover .fwp-pv-img img { transform: scale(1.03); }
+.fwp-ph { width: 100%; height: 100%; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #64748b; background: #f1f5f9; }
+
 .fwp-pb { display: flex; flex-direction: column; flex: 1; padding: 16px 10px 8px; }
 .fwp-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-.fwp-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); }
+.fwp-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0067f0; }
 .fwp-dt { font-size: 11.5px; color: #94a3b8; font-weight: 500; }
-.fwp-pb h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
+.fwp-pb h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; color: #09244b; }
 .fwp-pb > p { margin: 0 0 16px; color: #64748b; font-size: 13.5px; line-height: 1.55; }
 .fwp-card-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .fwp-card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .fwp-card-tags span { padding: 3px 9px; border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; font-size: 11px; font-weight: 500; }
-.fwp-go { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 650; color: var(--blue); white-space: nowrap; transition: transform .2s ease; }
+.fwp-go { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 650; color: #0067f0; white-space: nowrap; transition: transform .2s ease; }
 .fwp-pc:hover .fwp-go { transform: translateX(2px); }
+
 .fwp-more { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 44px; }
-.fwp-more span { font-size: 13px; color: var(--mute); }
-.fwp-fm { cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #fff; border: 1px solid #cfe0f6; color: #092b57; font-size: 13px; font-weight: 680; transition: all .25s; }
-.fwp-fm:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-2px); }
+.fwp-more span { font-size: 13px; color: #64748b; }
+.fwp-fm { cursor: pointer; display: inline-flex; align-items: center; min-height: 46px; padding: 0 28px; border-radius: 999px; background: #fff; border: 1px solid #cfe0f6; color: #09244b; font-size: 13px; font-weight: 650; transition: all .25s; }
+.fwp-fm:hover { background: #0067f0; border-color: #0067f0; color: #fff; transform: translateY(-2px); }
 
 @media (max-width: 960px) {
-  .fwp-fgrid { grid-template-columns: 1fr; }
-  .fwp-big { min-height: 380px; }
-  .fwp-psoc { grid-template-columns: 1fr; }
   .fwp-pgrid { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 760px) {
-  .fwp-sh { grid-template-columns: 1fr; gap: 12px; }
-  .fwp-sh p { justify-self: start; }
-}
 @media (max-width: 600px) {
-  .fwp-cs { padding: 20px; }
-  .fwp-ctrl { flex-wrap: wrap; gap: 14px; }
-  .fwp-prog { flex-basis: 100%; order: 3; max-width: none; }
   .fwp-pgrid { grid-template-columns: 1fr; }
 }
 `;
