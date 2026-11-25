@@ -1119,11 +1119,11 @@ export function FeaturedWorks() {
           onClick={() => setLightbox(null)}
         >
           <div
-            className="w-full max-w-6xl rounded-[28px] bg-[#F4F7FB] border border-slate-200/90 shadow-[0_32px_80px_-20px_rgba(10,22,40,0.3)] overflow-hidden flex flex-col max-h-[92vh]"
+            className="w-full max-w-[94vw] xl:max-w-[1360px] rounded-[28px] bg-[#F4F7FB] border border-slate-200/90 shadow-[0_32px_80px_-20px_rgba(10,22,40,0.3)] overflow-hidden flex flex-col max-h-[94vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Bar */}
-            <div className="flex items-center justify-between gap-3 px-5 sm:px-7 py-4 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+            <div className="flex items-center justify-between gap-3 px-5 sm:px-7 py-3 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
               <div className="flex items-center gap-3 min-w-0">
                 {lightbox.images.length > 1 && (
                   <span className="px-2.5 py-1 rounded-full bg-[#EBF2FE] border border-blue-200/70 text-[#1D63ED] text-xs font-bold tabular-nums shrink-0">
@@ -1146,9 +1146,9 @@ export function FeaturedWorks() {
             </div>
 
             {/* Coverflow Stage (for 2+ images) or Single Centered Card */}
-            <div className="relative py-6 sm:py-9 px-2 sm:px-6 flex flex-col items-center justify-center overflow-hidden">
+            <div className="relative py-5 sm:py-6 px-2 sm:px-6 flex flex-col items-center justify-center overflow-hidden">
               {lightbox.images.length === 1 ? (
-                <div className="w-full max-w-4xl aspect-[16/10] max-h-[62vh] rounded-[22px] bg-white border border-slate-200/90 p-2 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.16)] overflow-hidden">
+                <div className="w-full max-w-6xl aspect-[16/10] max-h-[76vh] rounded-[22px] bg-white border border-slate-200/90 p-1.5 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.16)] overflow-hidden">
                   <img
                     src={lightbox.images[0]}
                     alt={lightbox.title}
@@ -1209,7 +1209,7 @@ export function FeaturedWorks() {
                             <img
                               src={src}
                               alt={`${lightbox.title} slide ${i + 1}`}
-                              className="w-full h-full object-contain bg-white p-1.5"
+                              className="w-full h-full object-contain bg-white p-0.5"
                             />
                           </div>
                         );
@@ -1269,19 +1269,19 @@ const FEATURED_WORKS_CSS = `
 .fwp-cf-stage {
   position: relative;
   width: 100%;
-  height: 280px;
+  height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
   touch-action: pan-y;
 }
-@media (min-width: 640px) { .fwp-cf-stage { height: 360px; } }
-@media (min-width: 1024px) { .fwp-cf-stage { height: 420px; } }
+@media (min-width: 640px) { .fwp-cf-stage { height: 440px; } }
+@media (min-width: 1024px) { .fwp-cf-stage { height: 540px; } }
 
 .fwp-cf-card {
   position: absolute;
-  width: min(76vw, 580px);
+  width: min(86vw, 820px);
   aspect-ratio: 16 / 10;
   border-radius: 22px;
   background: #ffffff;
