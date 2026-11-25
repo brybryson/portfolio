@@ -23,9 +23,10 @@ interface TechItem {
 export function TechReviews() {
   const [currentCategory, setCurrentCategory] = useState("all");
   const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const statsRef = useRef<HTMLElement | null>(null);
-  const [stats, setStats] = useState({ systems: 1, hours: 10, clients: 1 });
+  const [stats, setStats] = useState({ clients: 1, systems: 1, years: 1 });
 
   useEffect(() => {
     const el = statsRef.current;
@@ -40,9 +41,9 @@ export function TechReviews() {
               const progress = Math.min((now - start) / duration, 1);
               const eased = 1 - Math.pow(1 - progress, 3);
               setStats({
-                systems: Math.round(1 + (24 - 1) * eased),
-                hours: Math.round(10 + (500 - 10) * eased),
-                clients: Math.round(1 + (15 - 1) * eased),
+                clients: Math.round(1 + (8 - 1) * eased),
+                systems: Math.round(1 + (20 - 1) * eased),
+                years: Math.round(1 + (2 - 1) * eased),
               });
               if (progress < 1) requestAnimationFrame(tick);
             };
@@ -278,27 +279,47 @@ export function TechReviews() {
       {/* Top Global Floating Header */}
       <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
         <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
-          <a href="#top" className="flex items-center gap-2.5 shrink-0 group" aria-label="Bryant Melliza — home">
+          <Link to="/tech-reviews" className="flex items-center gap-2.5 shrink-0 group" aria-label="Bryant Melliza — home">
             <svg className="h-8 w-auto aspect-[320/470] shrink-0" viewBox="0 0 320 470" aria-hidden="true">
               <use href="#bm-full" width="320" height="470" />
             </svg>
             <span className="text-sm font-bold tracking-tight uppercase text-slate-900">Bryant Melliza</span>
-          </a>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
-            <a className="hover:text-blue-600 transition" href="#problems">Solutions</a>
-            <a className="hover:text-blue-600 transition" href="#services">Services</a>
-            <a className="hover:text-blue-600 transition" href="#stack">Technologies</a>
-            <a className="hover:text-blue-600 transition" href="#reviews">Reviews</a>
-            <a className="hover:text-blue-600 transition" href="#projects">Work</a>
+            <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
+            <Link className="hover:text-blue-600 transition" to="/projects">Projects</Link>
+            <Link className="hover:text-blue-600 transition" to="/experience">Experiences</Link>
+            <Link className="hover:text-blue-600 transition" to="/certificates">Awards</Link>
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 bg-white/90 text-slate-700 hover:text-slate-900 transition"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              <span className="material-symbols-outlined text-[18px]">
+                {mobileMenuOpen ? "close" : "menu"}
+              </span>
+            </button>
             <a href="#contact" className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium">
               Let&apos;s Talk <span className="material-symbols-outlined text-[14px]">north_east</span>
             </a>
           </div>
         </div>
+
+        {/* Mobile Nav Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden max-w-6xl mx-auto mt-2 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-lg flex flex-col gap-1 text-sm font-medium text-slate-700">
+            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/tech-reviews" onClick={() => setMobileMenuOpen(false)}>Home</Link>
+            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/projects" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
+            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experience" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
+            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/certificates" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
+          </div>
+        )}
       </header>
 
       {/* ================= HERO SECTION (FROM BRYANT-HERO-FOOTER.HTML) ================= */}
@@ -318,9 +339,9 @@ export function TechReviews() {
             <span aria-hidden="true">→</span>
           </div>
           <h1 className="fade-in delay1">
-            <span>I build the AI systems & software</span>
+            <span>I build the AI systems &amp; software</span>
             <br />
-            <em>that run your business.</em>
+            <span className="text-[#d6eaff]">that run your business.</span>
           </h1>
           <p className="sub fade-in delay2">
             Full-stack web applications, autonomous AI agents, and end-to-end workflow automations engineered to eliminate operational bottlenecks and scale operations.
@@ -340,16 +361,16 @@ export function TechReviews() {
       <section ref={statsRef} className="stats-section" aria-label="Portfolio highlights">
         <div className="stats-inner">
           <div className="stat-item">
-            <strong className="stat-number">{stats.systems}+</strong>
-            <span className="stat-label">Systems Shipped</span>
-          </div>
-          <div className="stat-item">
-            <strong className="stat-number">{stats.hours}+ hrs</strong>
-            <span className="stat-label">Manual Work Saved</span>
-          </div>
-          <div className="stat-item">
             <strong className="stat-number">{stats.clients}+</strong>
-            <span className="stat-label">Clients & Partners</span>
+            <span className="stat-label">Clients</span>
+          </div>
+          <div className="stat-item">
+            <strong className="stat-number">{stats.systems}+</strong>
+            <span className="stat-label">Systems &amp; Automations Deployed</span>
+          </div>
+          <div className="stat-item">
+            <strong className="stat-number">{stats.years}+ years</strong>
+            <span className="stat-label">Freelance Dev Experience</span>
           </div>
         </div>
       </section>
@@ -1958,7 +1979,7 @@ export function TechReviews() {
             <h2 id="footer-cta-title">
               <span>Let&apos;s build something</span>
               <br />
-              <em>meaningful together.</em>
+              <span className="text-[#d6eaff]">meaningful together.</span>
             </h2>
             <p>
               Whether tackling a business challenge, exploring a fresh idea, or scaling a complex system — let&apos;s turn it into software that works.
@@ -2026,17 +2047,17 @@ export function TechReviews() {
             </div>
             <div className="footer-column">
               <h3>Explore</h3>
-              <a href="#top">Home</a>
-              <Link to="/home">Selected Work</Link>
-              <a href="#solutions">Problems I Solve</a>
-              <a href="#services-section">Services</a>
+              <Link to="/tech-reviews">Home</Link>
+              <Link to="/projects">Projects</Link>
+              <a href="#problems">Problems I Solve</a>
+              <a href="#services">How I Work</a>
             </div>
             <div className="footer-column">
               <h3>Discover</h3>
               <a href="#stack">Technologies</a>
               <a href="#reviews">Testimonials</a>
-              <Link to="/experience">About</Link>
-              <a href="#contact">Let&apos;s Talk</a>
+              <Link to="/experience">Experiences</Link>
+              <Link to="/certificates">Awards</Link>
             </div>
             <div className="footer-column">
               <h3>Contact</h3>
