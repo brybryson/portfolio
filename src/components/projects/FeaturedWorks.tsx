@@ -450,23 +450,13 @@ export function FeaturedWorks() {
         </div>
       </section>
 
-      {/* Featured Work Header */}
-      <section className="pt-20 sm:pt-24 pb-10 bg-white" aria-labelledby="fw-featured-title">
-        <div className="section-head">
-          <h2 id="fw-featured-title">Featured Work</h2>
-          <p>
-            Scroll gently or click any folder tab below to jump straight to a featured build.
-          </p>
-        </div>
-      </section>
-
       {/* Sticky Stacked Folder Deck (01 / 05 pattern from /how-i-work) */}
       <section
         id="featured"
         ref={sectionRef}
         className="relative w-full h-[340vh] bg-[#f8fafc] border-y border-slate-200/70"
       >
-        <div className="sticky top-0 h-screen overflow-hidden flex flex-col px-4 sm:px-8 pt-20 pb-3">
+        <div className="sticky top-0 h-screen overflow-hidden flex flex-col px-4 sm:px-8 pt-20 pb-6">
           <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#dbeafe]/60 blur-[120px] pointer-events-none" />
           <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-[#e0f2fe]/60 blur-[130px] pointer-events-none" />
 
@@ -491,10 +481,13 @@ export function FeaturedWorks() {
                 ))}
               </div>
               <span className="text-xs font-semibold text-[#09244b] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#0067f0]" style={{ fontSize: "15px" }}>
-                  layers
+                <span
+                  className="material-symbols-outlined text-[#0067f0] animate-bounce"
+                  style={{ fontSize: "16px" }}
+                >
+                  arrow_downward
                 </span>
-                <span>PROJECT 0{activeIndex + 1} / 05</span>
+                <span>Scroll</span>
               </span>
             </div>
           </div>
@@ -605,23 +598,6 @@ export function FeaturedWorks() {
                 </article>
               );
             })}
-          </div>
-
-          {/* Stage Footer Bar */}
-          <div className="relative w-full max-w-6xl mx-auto flex items-center justify-between pt-3 text-xs text-slate-500">
-            <span className="hidden sm:inline">Click any project tab lip to jump directly</span>
-            <span className="flex items-center gap-1.5 text-[#0067f0] font-medium">
-              <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>
-                touch_app
-              </span>
-              Interactive Deck • 01–05
-            </span>
-            <a
-              href="#all"
-              className="hover:text-[#09244b] transition flex items-center gap-1 font-medium"
-            >
-              Skip to All Projects ↓
-            </a>
           </div>
         </div>
       </section>
@@ -1010,8 +986,8 @@ export function FeaturedWorks() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  {currentModal.liveUrl && (
+                {currentModal.liveUrl && (
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
                     <a
                       href={currentModal.liveUrl}
                       target="_blank"
@@ -1021,16 +997,8 @@ export function FeaturedWorks() {
                       <span>View Live Project</span>
                       <span aria-hidden="true">↗</span>
                     </a>
-                  )}
-                  <Link
-                    to="/projects/$slug"
-                    params={{ slug: currentModal.slug }}
-                    onClick={() => setModalStep(null)}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:border-blue-300 hover:text-[#0067f0] transition"
-                  >
-                    <span>Full Case Study →</span>
-                  </Link>
-                </div>
+                  </div>
+                )}
               </div>
 
               {/* Right Column: Visual Showcase + Key Metrics + Stack */}
@@ -1105,7 +1073,7 @@ export function FeaturedWorks() {
 
 const FEATURED_WORKS_CSS = `
 .fwp-wrap { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
-.fwp-band { padding: 84px 0 96px; background: #f8faff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+.fwp-band { padding: 112px 0 96px; background: #f8faff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
 
 .fwp-pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .fwp-pc { display: flex; flex-direction: column; padding: 10px; border-radius: 22px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 10px 28px -12px rgba(15,23,42,0.08); transition: transform .3s ease, border-color .25s ease, box-shadow .25s ease; }
