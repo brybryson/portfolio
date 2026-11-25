@@ -1110,35 +1110,56 @@ export function FeaturedWorks() {
         </div>
       </footer>
 
-      {/* ================= IMAGE SLIDESHOW LIGHTBOX MODAL ================= */}
+      {/* ================= IMAGE SLIDESHOW COVERFLOW MODAL ================= */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#09244b]/35 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 bg-[#0A1628]/40 backdrop-blur-md animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
           aria-label={`${lightbox.title} image slideshow`}
           onClick={() => setLightbox(null)}
         >
           <div
-            className="w-full max-w-5xl rounded-[26px] bg-white border border-slate-200/90 shadow-[0_32px_80px_-20px_rgba(9,36,75,0.28)] overflow-hidden flex flex-col max-h-[90vh]"
+            className="w-full max-w-6xl rounded-[28px] bg-[#F4F7FB] border border-slate-200/90 shadow-[0_32px_80px_-20px_rgba(10,22,40,0.3)] overflow-hidden flex flex-col max-h-[92vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Bar */}
-            <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-3.5 bg-white border-b border-slate-100">
+            <div className="flex items-center justify-between gap-3 px-5 sm:px-7 py-4 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
               <div className="flex items-center gap-3 min-w-0">
                 {lightbox.images.length > 1 && (
-                  <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-[#0067f0] text-xs font-bold tabular-nums shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-[#EBF2FE] border border-blue-200/70 text-[#1D63ED] text-xs font-bold tabular-nums shrink-0">
                     {lightbox.index + 1} / {lightbox.images.length}
                   </span>
                 )}
-                <h3 className="text-sm sm:text-base font-bold text-[#09244b] truncate">
+                <h3 className="text-sm sm:text-base font-bold text-[#0A1628] truncate">
                   {lightbox.title}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                {lightbox.images.length > 1 && (
-                  <>
+              <button
+                aria-label="Close slideshow"
+                onClick={() => setLightbox(null)}
+                className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-100 text-[#0A1628] grid place-items-center transition cursor-pointer shrink-0"
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+
+            {/* Coverflow Stage (for 2+ images) or Single Centered Card */}
+            <div className="relative py-6 sm:py-9 px-2 sm:px-6 flex flex-col items-center justify-center overflow-hidden">
+              {lightbox.images.length === 1 ? (
+                <div className="w-full max-w-4xl aspect-[16/10] max-h-[62vh] rounded-[22px] bg-white border border-slate-200/90 p-2 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.16)] overflow-hidden">
+                  <img
+                    src={lightbox.images[0]}
+                    alt={lightbox.title}
+                    className="w-full h-full object-contain rounded-[14px] bg-slate-50"
+                  />
+                </div>
+              ) : (
+                <>
+                  <div className="relative w-full flex items-center justify-center">
+                    {/* Left Flanking Arrow */}
                     <button
                       aria-label="Previous image"
                       onClick={() =>
@@ -1152,11 +1173,51 @@ export function FeaturedWorks() {
                             : null
                         )
                       }
-                      className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[#09244b] grid place-items-center transition cursor-pointer"
+                      className="z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 text-[#0A1628] hover:text-[#1D63ED] shadow-[0_8px_20px_-6px_rgba(10,22,40,0.14)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 ml-1 sm:ml-2 cursor-pointer"
                       type="button"
                     >
-                      <span className="material-symbols-outlined text-[18px]">chevron_left</span>
+                      <span className="material-symbols-outlined text-[20px]">arrow_back</span>
                     </button>
+
+                    {/* 3D Coverflow Stage */}
+                    <div className="fwp-cf-stage flex-1 overflow-visible">
+                      {lightbox.images.map((src, i) => {
+                        const total = lightbox.images.length;
+                        let diff = i - lightbox.index;
+                        if (diff > total / 2) diff -= total;
+                        if (diff < -total / 2) diff += total;
+
+                        let offsetAttr = "hidden-right";
+                        if (diff === 0) offsetAttr = "0";
+                        else if (diff === -1) offsetAttr = "-1";
+                        else if (diff === 1) offsetAttr = "1";
+                        else if (diff === -2) offsetAttr = "-2";
+                        else if (diff === 2) offsetAttr = "2";
+                        else if (diff < -2) offsetAttr = "hidden-left";
+
+                        return (
+                          <div
+                            key={src}
+                            data-offset={offsetAttr}
+                            onClick={() => {
+                              if (diff !== 0) {
+                                setLightbox((prev) => (prev ? { ...prev, index: i } : null));
+                              }
+                            }}
+                            className="fwp-cf-card"
+                          >
+                            <div className="fwp-cf-dimmer" />
+                            <img
+                              src={src}
+                              alt={`${lightbox.title} slide ${i + 1}`}
+                              className="w-full h-full object-contain bg-white p-1.5"
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Right Flanking Arrow */}
                     <button
                       aria-label="Next image"
                       onClick={() =>
@@ -1166,65 +1227,38 @@ export function FeaturedWorks() {
                             : null
                         )
                       }
-                      className="w-8 h-8 rounded-full bg-[#09244b] hover:bg-[#0067f0] text-white grid place-items-center transition cursor-pointer"
+                      className="z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 text-[#0A1628] hover:text-[#1D63ED] shadow-[0_8px_20px_-6px_rgba(10,22,40,0.14)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 mr-1 sm:mr-2 cursor-pointer"
                       type="button"
                     >
-                      <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+                      <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
                     </button>
-                  </>
-                )}
-                <button
-                  aria-label="Close slideshow"
-                  onClick={() => setLightbox(null)}
-                  className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[#09244b] grid place-items-center transition cursor-pointer"
-                  type="button"
-                >
-                  <span className="material-symbols-outlined text-[18px]">close</span>
-                </button>
-              </div>
-            </div>
+                  </div>
 
-            {/* Concentric Image Stage */}
-            <div className="relative p-4 sm:p-6 bg-[#f8faff] flex items-center justify-center">
-              <div className="relative w-full aspect-[16/10] max-h-[62vh] rounded-[18px] border border-slate-200/90 bg-white p-1.5 shadow-sm overflow-hidden">
-                <div className="relative w-full h-full rounded-[12px] overflow-hidden bg-slate-50">
-                  {lightbox.images.map((src, i) => (
-                    <img
-                      key={src}
-                      src={src}
-                      alt={`${lightbox.title} slide ${i + 1}`}
-                      className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-in-out ${
-                        lightbox.index === i ? "opacity-100 z-[1]" : "opacity-0 z-0"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Thumbnail Dock */}
-            {lightbox.images.length > 1 && (
-              <div className="px-5 sm:px-6 py-3.5 bg-white border-t border-slate-100 flex items-center justify-center gap-2 overflow-x-auto">
-                {lightbox.images.map((src, idx) => (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => setLightbox((prev) => (prev ? { ...prev, index: idx } : null))}
-                    className={`relative w-16 sm:w-20 aspect-[16/10] rounded-[10px] overflow-hidden border-2 shrink-0 transition cursor-pointer ${
-                      lightbox.index === idx
-                        ? "border-[#0067f0] ring-2 ring-[#0067f0]/20 opacity-100"
-                        : "border-slate-200 opacity-60 hover:opacity-95"
-                    }`}
+                  {/* Morphing Dot Pagination */}
+                  <div
+                    className="mt-6 flex items-center justify-center gap-2"
+                    role="tablist"
+                    aria-label="Gallery slides"
                   >
-                    <img
-                      src={src}
-                      alt={`${lightbox.title} thumbnail ${idx + 1}`}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
+                    {lightbox.images.map((src, idx) => (
+                      <button
+                        key={src}
+                        type="button"
+                        aria-label={`View slide ${idx + 1}`}
+                        onClick={() =>
+                          setLightbox((prev) => (prev ? { ...prev, index: idx } : null))
+                        }
+                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                          lightbox.index === idx
+                            ? "w-7 bg-[#1D63ED]"
+                            : "w-2 bg-slate-300 hover:bg-slate-400"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       )}
@@ -1233,6 +1267,99 @@ export function FeaturedWorks() {
 }
 
 const FEATURED_WORKS_CSS = `
+.fwp-cf-stage {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: pan-y;
+}
+@media (min-width: 640px) { .fwp-cf-stage { height: 360px; } }
+@media (min-width: 1024px) { .fwp-cf-stage { height: 420px; } }
+
+.fwp-cf-card {
+  position: absolute;
+  width: min(76vw, 580px);
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 22, 40, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 400ms ease;
+}
+.fwp-cf-card[data-offset="0"] {
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 30;
+  opacity: 1;
+  cursor: default;
+  border-color: rgba(29, 99, 237, 0.24);
+  box-shadow: 0 28px 60px -15px rgba(10, 22, 40, 0.16), 0 10px 24px -8px rgba(29, 99, 237, 0.10);
+}
+.fwp-cf-card[data-offset="-1"] {
+  transform: translate3d(-56%, 0, 0) scale(0.84);
+  z-index: 20;
+  opacity: 0.94;
+  box-shadow: 0 18px 36px -14px rgba(10, 22, 40, 0.12);
+}
+.fwp-cf-card[data-offset="1"] {
+  transform: translate3d(56%, 0, 0) scale(0.84);
+  z-index: 20;
+  opacity: 0.94;
+  box-shadow: 0 18px 36px -14px rgba(10, 22, 40, 0.12);
+}
+.fwp-cf-card[data-offset="-2"] {
+  transform: translate3d(-98%, 0, 0) scale(0.70);
+  z-index: 10;
+  opacity: 0.72;
+  box-shadow: 0 12px 24px -12px rgba(10, 22, 40, 0.08);
+}
+.fwp-cf-card[data-offset="2"] {
+  transform: translate3d(98%, 0, 0) scale(0.70);
+  z-index: 10;
+  opacity: 0.72;
+  box-shadow: 0 12px 24px -12px rgba(10, 22, 40, 0.08);
+}
+.fwp-cf-card[data-offset="hidden-left"] {
+  transform: translate3d(-125%, 0, 0) scale(0.58);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.fwp-cf-card[data-offset="hidden-right"] {
+  transform: translate3d(125%, 0, 0) scale(0.58);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fwp-cf-dimmer {
+  position: absolute;
+  inset: 0;
+  background: rgba(244, 247, 251, 0.28);
+  backdrop-filter: blur(0.5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 15;
+}
+.fwp-cf-card[data-offset="-1"] .fwp-cf-dimmer,
+.fwp-cf-card[data-offset="1"] .fwp-cf-dimmer { opacity: 0.65; }
+.fwp-cf-card[data-offset="-2"] .fwp-cf-dimmer,
+.fwp-cf-card[data-offset="2"] .fwp-cf-dimmer { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fwp-cf-card, .fwp-cf-dimmer { transition: none !important; }
+}
+
 .fwp-wrap { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
 .fwp-band { padding: 112px 0 96px; background: #f8faff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
 
