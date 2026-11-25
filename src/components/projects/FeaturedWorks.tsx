@@ -23,18 +23,18 @@ const FEATURED_SLIDES: FeaturedSlide[] = [
   {
     slug: "northlane-studio",
     shortTitle: "Northlane Studio",
-    headline: "Northlane Studio: storefront with a built-in AI shopping assistant",
+    headline: "Northlane Studio: storefront with an AI shopping assistant",
     categoryLabel: "AI E-Commerce",
     year: "2026",
     kpiPrimary: { value: "< 800 ms", label: "AI response" },
     kpiSecondary: "Automated order pipeline",
     image: "/northlane/northlane.png",
     problem:
-      "Traditional storefronts lose shoppers to rigid keyword filters and slow page loads, while owners spend hours handling manual order dispatch and support.",
+      "Traditional online stores lose shoppers to rigid search filters and slow pages, while owners spend hours manually handling orders and support.",
     solution:
-      "Built a TanStack Start SSR storefront with a sub-second Groq LLaMA-3.3-70B shopping concierge, automated Supabase order routing, HTML receipt dispatch, and an executive analytics dashboard.",
+      "Built a fast online store with a sub-second AI shopping assistant, automated order receipts, and a live business dashboard for revenue and stock.",
     outcome:
-      "Sub-second (<800ms) AI product recommendations, 100% automated receipt dispatch, 1-click bundle additions, and end-to-end TypeScript safety.",
+      "Instant AI product recommendations, 100% automated order receipts, and one-click bundle additions.",
     tags: ["TanStack Start", "React 19", "TypeScript", "Supabase", "Groq AI"],
     liveUrl: "https://northlane-studio.vercel.app/",
     githubUrl: "https://github.com/brybryson/northlane-workspace",
@@ -42,76 +42,169 @@ const FEATURED_SLIDES: FeaturedSlide[] = [
   {
     slug: "lumina-dental-studio",
     shortTitle: "Lumina Dental Studio",
-    headline: "Lumina Dental Studio: 4-step online booking & clinic staff portal",
+    headline: "Lumina Dental Studio: online booking & clinic staff portal",
     categoryLabel: "Web Applications",
     year: "2026",
     kpiPrimary: { value: "-80%", label: "intake time" },
     kpiSecondary: "Zero double-bookings",
     image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png",
     problem:
-      "Dental practices lose bookings to phone-only scheduling and waiting-room paperwork, with no real-time schedule locking between visitors and front-desk staff.",
+      "Dental clinics lose patients to phone-only booking and waiting-room paperwork, with no live schedule sync between visitors and staff.",
     solution:
-      "Engineered a 4-step mobile-first booking funnel with atomic slot locking, a role-based staff portal (Admin/Doctor/Receptionist), and a 0ms-latency HTML5 Canvas stream.",
+      "Built a 4-step mobile booking flow that locks time slots in real time, paired with a private staff portal to manage patient check-ins and alerts.",
     outcome:
-      "Reduced front-desk intake paperwork time by ~80% via digital tokens, eliminated conflicting bookings, and achieved 100% Playwright E2E coverage.",
+      "Cut front-desk paperwork time by ~80%, eliminated double-bookings, and verified every booking flow with automated tests.",
     tags: ["Next.js 15", "React 19", "TypeScript", "Supabase", "Playwright E2E"],
     liveUrl: "https://luminadentalcarestudio.vercel.app/",
   },
   {
     slug: "solace-point",
     shortTitle: "Solace Point",
-    headline: "Solace Point: real-time insurance quoting & client onboarding portal",
+    headline: "Solace Point: instant insurance quotes & client portal",
     categoryLabel: "Web Applications",
     year: "2026",
     kpiPrimary: { value: "Real-Time", label: "auto quotes" },
     kpiSecondary: "OneNetworx deployment",
     image: "/images/solacepoint/heropage.png",
     problem:
-      "Offline insurance pipelines slowed down lead generation and forced prospective policyholders through tedious manual quote requests.",
+      "Offline insurance processes slowed down lead capture and forced prospective clients through tedious paper quote requests.",
     solution:
-      "Engineered a full-stack insurance portal featuring real-time automated quote generation, secure database registration, and a responsive high-clarity UI.",
+      "Created an online insurance portal where visitors explore plans, get instant automated quotes, and register directly with agents.",
     outcome:
-      "Replaced paper quote workflows with instant online estimation and accelerated visitor-to-policyholder onboarding for OneNetworx Marketing.",
+      "Replaced manual quote paperwork with instant online estimates and faster client onboarding for OneNetworx Marketing.",
     tags: ["React", "Vite", "Tailwind CSS", "PostgreSQL", "Supabase"],
     liveUrl: "https://solacepoint.vercel.app/SolacePoint/Home",
   },
   {
     slug: "cafe-ops-telegram-automation-suite",
     shortTitle: "Café Operations AI & Telegram",
-    headline: "Café Operations: 5-workflow Telegram automation & SOP RAG assistant",
+    headline: "Café Operations: Telegram alerts & staff AI assistant",
     categoryLabel: "AI & Automation",
     year: "2026",
-    kpiPrimary: { value: "< 2s", label: "vector RAG" },
-    kpiSecondary: "4x daily inventory digests",
+    kpiPrimary: { value: "< 2s", label: "staff answers" },
+    kpiSecondary: "4x daily stock checks",
     image: "/automation/cafe bot/39.png",
     problem:
-      "Café operations faced ingredient stockouts, delayed shift handovers, cluttered group chats, repetitive staff SOP questions, and untracked automation errors.",
+      "Café teams dealt with unexpected ingredient stockouts, missed shift reminders, cluttered group chats, and repetitive staff procedure questions.",
     solution:
-      "Built a 5-workflow n8n suite: 4x daily inventory digests, Google Drive SOP RAG ingestion into Supabase pgvector, Llama 3.1 intent routing, scheduled reminders, and private error DMs.",
+      "Built an automated Telegram assistant that sends 4x daily stock alerts, answers staff SOP questions from Google Drive manuals, and sends private error alerts.",
     outcome:
-      "Eliminated ingredient stockouts with multi-tier alerts, cut SOP lookup latency to under 2 seconds, and isolated technical error logs from staff group chats.",
+      "Prevented stockouts with scheduled alerts, gave staff instant answers in under 2 seconds, and kept technical logs out of team chats.",
     tags: ["n8n", "Telegram Bot API", "Groq Llama 3.1", "Supabase pgvector", "Gemini Embeddings"],
     liveUrl: "https://drive.google.com/file/d/1T5IKOOaFuTXqngxqMSXE7ASvuaKj7ll-/view?usp=sharing",
   },
   {
     slug: "lumina-clinical-orchestration-rag",
     shortTitle: "Lumina Clinical RAG Engine",
-    headline: "Lumina Clinical RAG Engine: 8-workflow patient lifecycle & allergy triage",
+    headline: "Lumina Clinical AI: patient follow-ups & allergy alerts",
     categoryLabel: "AI & Automation",
     year: "2026",
     kpiPrimary: { value: "< 3s", label: "allergy triage" },
-    kpiSecondary: "8 autonomous n8n pipelines",
+    kpiSecondary: "8 automated workflows",
     image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/45.png",
     problem:
-      "Clinics risk critical medical allergies going unnoticed before procedures, lose revenue from uncontacted booking drop-offs, and suffer silent background workflow failures.",
+      "Clinics risk missing critical patient allergies hidden in paper forms, losing leads who drop off mid-booking, and fielding endless FAQ calls.",
     solution:
-      "Architected 8 autonomous n8n pipelines integrating Gemini 768-dim pgvector RAG, Slack Block Kit urgent allergy alerts, 2-way Google Calendar sync, post-op follow-ups, and central error telemetry.",
+      "Connected 8 automated workflows: instant Slack allergy alerts for doctors, 2-way Google Calendar sync, post-visit care emails, and a 24/7 AI dental assistant.",
     outcome:
-      "Under 3-second critical allergy triage to surgical teams, ~70% reduction in repetitive front-desk FAQ calls, and zero silent workflow failures.",
+      "Alerted surgical teams to allergies in under 3 seconds, reduced repetitive front-desk phone calls by ~70%, and prevented silent system errors.",
     tags: ["n8n", "Google Gemini", "Supabase pgvector", "Slack Block Kit", "Google Workspace"],
     liveUrl: "https://drive.google.com/file/d/1sEEmW5fjaorBb_zEMg2sUu4PP0W1_Jro/view?usp=sharing",
   },
 ];
+
+const PLAIN_COPY: Record<string, { summary: string; highlight: string }> = {
+  "northlane-studio": {
+    summary:
+      "An online workspace store with a built-in AI shopping helper that recommends products, sends automatic receipts, and tracks sales.",
+    highlight: "AI answers shoppers in under 1 second",
+  },
+  "lumina-dental-studio": {
+    summary:
+      "A dental clinic website where patients book appointments online in 4 easy steps and staff manage schedules without double-bookings.",
+    highlight: "80% less front-desk intake paperwork",
+  },
+  "lumina-clinical-orchestration-rag": {
+    summary:
+      "Automated clinic assistant that flags patient allergies to doctors immediately, syncs calendars, and answers patient questions 24/7.",
+    highlight: "Critical allergy alerts sent in under 3 seconds",
+  },
+  "solace-point": {
+    summary:
+      "An insurance website where customers compare plans, calculate instant quotes online, and connect with agents without paper forms.",
+    highlight: "Instant online quotes replacing paperwork",
+  },
+  "enterprise-ai-email-pipeline": {
+    summary:
+      "Smart email assistant that sorts incoming messages into support, sales leads, or spam and drafts accurate replies from company docs.",
+    highlight: "Drafts accurate email replies in under 30 seconds",
+  },
+  "cafe-ops-telegram-automation-suite": {
+    summary:
+      "A Telegram helper for cafés that monitors ingredient stock 4 times a day, reminds staff of tasks, and answers store rulebook questions.",
+    highlight: "4x daily stock checks & instant staff answers",
+  },
+  alertpoint: {
+    summary:
+      "Community flood and disaster alert system that monitors water levels and notifies residents early with emergency evacuation maps.",
+    highlight: "Real-time flood monitoring & community alerts",
+  },
+  "clickup-ai-bug-triage-pipeline": {
+    summary:
+      "Automated QA helper that reviews incoming bug reports, groups duplicates, and assigns priority tasks to developers in ClickUp.",
+    highlight: "Zero manual sorting for incoming bug reports",
+  },
+  "live-traffic-telegram-notifier": {
+    summary:
+      "Commuter bot that checks live road conditions along your route and sends instant Telegram traffic updates before you leave.",
+    highlight: "Live route alerts straight to Telegram",
+  },
+  vetflow: {
+    summary:
+      "Veterinary clinic system for managing pet patient records, vaccination schedules, and appointment check-ins in one place.",
+    highlight: "All-in-one pet health & clinic scheduling",
+  },
+  "property-custodian": {
+    summary:
+      "School and office inventory tracker for logging equipment loans, returns, and item conditions with clear accountability.",
+    highlight: "Tracks borrowed equipment & asset history",
+  },
+  "prefect-system": {
+    summary:
+      "Digital student conduct portal that helps school prefects log incidents, track cases, and notify parents cleanly.",
+    highlight: "Streamlined student case & conduct tracking",
+  },
+  petsense: {
+    summary:
+      "Pet grooming management system using smart tags to track each pet's grooming status from check-in to pickup.",
+    highlight: "Live grooming status tracking with smart tags",
+  },
+  "safety-heroes": {
+    summary:
+      "Interactive safety learning game and guide designed to teach everyday emergency preparedness in an engaging way.",
+    highlight: "Interactive disaster & safety education",
+  },
+  "personal-portfolio": {
+    summary:
+      "Earlier edition of my personal website showcasing my software projects, skills, and freelance engineering background.",
+    highlight: "Custom responsive portfolio showcase",
+  },
+  salbag: {
+    summary:
+      "Smart anti-theft bag hardware prototype with motion alerts and location tracking to keep personal belongings safe.",
+    highlight: "Anti-theft hardware sensor & alert prototype",
+  },
+  "confession-wall": {
+    summary:
+      "Anonymous community message board where users share thoughts freely in a clean, moderated online space.",
+    highlight: "Real-time anonymous community feed",
+  },
+  "xoxo-tictactoe": {
+    summary:
+      "Classic Tic-Tac-Toe web game with clean animations, instant turn feedback, and score tracking.",
+    highlight: "Fast, responsive browser mini-game",
+  },
+};
 
 const TINT_MAP: Record<Category, { tint: string; acc: string }> = {
   web: { tint: "#EDF5FF", acc: "#0067f0" },
@@ -332,7 +425,6 @@ export function FeaturedWorks() {
               <div className="fwp-bt">
                 <div key={currentSlide.slug} className="fwp-smooth-in">
                   <span className="fwp-chip">
-                    <i />
                     {currentSlide.categoryLabel}
                   </span>
                   <h3>{currentSlide.headline}</h3>
@@ -527,8 +619,11 @@ export function FeaturedWorks() {
             {displayedProjects.map((project: Project, i: number) => {
               const colors = TINT_MAP[project.category] || TINT_MAP.web;
               const imgSrc = getFirstImage(project.image);
-              const highlight =
-                project.metrics && project.metrics[0]
+              const plain = PLAIN_COPY[project.slug];
+              const cardSummary = plain ? plain.summary : project.summary;
+              const highlight = plain
+                ? plain.highlight
+                : project.metrics && project.metrics[0]
                   ? `${project.metrics[0].label}: ${project.metrics[0].value}`
                   : project.role || CATEGORY_META[project.category].label;
               return (
@@ -560,7 +655,7 @@ export function FeaturedWorks() {
                       <span className="fwp-dt">{formatDateLabel(project.date)}</span>
                     </div>
                     <h3 className="line-clamp-2">{project.name}</h3>
-                    <p className="line-clamp-3">{project.summary}</p>
+                    <p className="line-clamp-3">{cardSummary}</p>
                     <div className="fwp-sol">
                       <small>Highlight</small>
                       <p>{highlight}</p>
@@ -805,11 +900,10 @@ const FEATURED_WORKS_CSS = `
 .fwp-big { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; border-radius: 28px; overflow: hidden; color: #fff; background: #071831; box-shadow: 0 26px 54px -28px #09244b73; }
 .fwp-big-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.03); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
 .fwp-big-img.is-active { opacity: 1; transform: scale(1); }
-.fwp-bt { position: relative; z-index: 2; padding: 120px 30px 30px; background: linear-gradient(to bottom, rgba(6,21,46,0) 0%, rgba(6,21,46,0.72) 48%, rgba(6,21,46,0.94) 100%); }
-.fwp-chip { display: inline-flex; align-items: center; gap: 8px; background: #ffffffeb; color: var(--ink); border-radius: 999px; padding: 6px 14px 6px 10px; font-size: 12px; font-weight: 600; }
-.fwp-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
-.fwp-big h3 { margin: 14px 0 8px; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; max-width: 26ch; }
-.fwp-m { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: #ebf4ffd6; }
+.fwp-bt { position: relative; z-index: 2; padding: 48px 26px 22px; background: linear-gradient(to bottom, rgba(6,21,46,0) 0%, rgba(6,21,46,0.75) 45%, rgba(6,21,46,0.94) 100%); }
+.fwp-chip { display: inline-flex; align-items: center; background: #ffffffeb; color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 600; }
+.fwp-big h3 { margin: 8px 0 6px; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.18; letter-spacing: -0.025em; font-weight: 600; max-width: 32ch; }
+.fwp-m { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; color: #ebf4ffd6; }
 .fwp-m b { color: #fff; }
 .fwp-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 
