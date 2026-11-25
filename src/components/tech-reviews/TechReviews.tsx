@@ -378,7 +378,7 @@ export function TechReviews() {
             <div className="section-head z-10 mb-10 sm:mb-12">
               <h2>Tools &amp; Technologies</h2>
               <p>
-                The modern frameworks, cloud databases, and AI systems powering every digital product and automation I build.
+                The modern frameworks, cloud databases, and AI tools powering every system I build.
               </p>
             </div>
 
