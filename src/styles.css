@@ -1406,7 +1406,7 @@
   width: min(1180px, calc(100% - 64px));
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.6fr 0.8fr 0.8fr 1fr;
+  grid-template-columns: 1.8fr 0.85fr 0.85fr;
   gap: 48px;
   padding: 64px 0 52px;
 }

@@ -115,14 +115,9 @@ export function TechReviews() {
     {
       num: "01",
       title: "Lumina Dental Studio",
-      role: "Full-Stack Web Platform · Booking System",
-      systemType: "Automated Appointment Engine & Patient Intake",
-      desc: "Engineered a high-converting digital clinic platform that eliminates manual phone coordination with an automated patient request intake flow, interactive treatment guidance, and instant confirmation routing.",
-      stat: {
-        value: "+140%",
-        label: "Increase in direct online booking inquiries within first 60 days of launch",
-      },
-      tags: ["React", "TypeScript", "Automated Booking Flow", "Tailwind CSS", "Mobile UX"],
+      role: "Dental Booking Platform",
+      desc: "Patient-facing clinic website with online appointment requests, clear service guides, and mobile-first scheduling.",
+      tags: ["React", "TypeScript", "Booking Flow"],
       url: "https://luminadentalcarestudio.vercel.app/",
       displayUrl: "luminadentalcarestudio.vercel.app",
       image: "/automation/LUMINA WORKFLOW (PORTFOLIO)/LUMINA WEBSITE .png",
@@ -131,14 +126,9 @@ export function TechReviews() {
     {
       num: "02",
       title: "Northlane Studio",
-      role: "AI Architecture · Headless E-Commerce",
-      systemType: "Autonomous AI Shopping Concierge & Order Routing",
-      desc: "Built a luxury deskware storefront powered by an embedded AI shopping agent that delivers real-time personalized ergonomics recommendations, answers product specifications, and automates order fulfillment.",
-      stat: {
-        value: "<1.2s",
-        label: "Sub-second AI recommendation speed with 24/7 automated sales assistance",
-      },
-      tags: ["Next.js / React", "AI Sales Agent", "Headless Storefront", "Tailwind CSS", "Fulfillment Pipeline"],
+      role: "AI E-Commerce Store",
+      desc: "Workspace essentials storefront with a built-in AI shopping concierge for instant product recommendations and order routing.",
+      tags: ["Next.js", "AI Concierge", "E-Commerce"],
       url: "https://northlane-studio.vercel.app/",
       displayUrl: "northlane-studio.vercel.app",
       image: "/northlane/northlane.png",
@@ -147,14 +137,9 @@ export function TechReviews() {
     {
       num: "03",
       title: "Solace Point",
-      role: "Frontend Engineering · Dynamic Calculation Engine",
-      systemType: "Real-Time Insurance Premium Calculator & Policy Intake",
-      desc: "Designed and built an enterprise insurance quote platform featuring real-time policy premium algorithms and an intelligent multi-step application pipeline that replaces tedious multi-page paper forms.",
-      stat: {
-        value: "80% Faster",
-        label: "Reduction in client quote turnaround time compared to traditional manual paperwork",
-      },
-      tags: ["React", "Dynamic Premium Calculator", "REST APIs", "Enterprise Forms", "OneNetworx"],
+      role: "Insurance Quote Platform",
+      desc: "Modern insurance web app where customers compare coverage, calculate instant quotes online, and connect with agents.",
+      tags: ["React", "Quote Engine", "REST API"],
       url: "https://solacepoint.vercel.app/SolacePoint/Home",
       displayUrl: "solacepoint.vercel.app",
       image: "/images/solacepoint/heropage.png",
@@ -1749,16 +1734,16 @@ export function TechReviews() {
         <section className="fw-section" id="projects" aria-labelledby="fw-title">
           <div className="section-head mb-10 sm:mb-14">
             <h2 id="fw-title">
-              Digital products, <em>built with purpose.</em>
+              Selected <em>work.</em>
             </h2>
             <p>
-              A curated selection of production platforms and systems engineered to solve real-world business challenges.
+              Production web apps, AI integrations, and client platforms.
             </p>
           </div>
 
-          {/* Alternating Narrative Case Studies Grid */}
+          {/* Alternating Editorial Showcase */}
           <div
-            className="flex flex-col gap-10 sm:gap-14"
+            className="flex flex-col gap-10 sm:gap-12"
             style={{ width: "min(1360px, calc(100% - 48px))", margin: "0 auto" }}
           >
             {featuredProjects.map((project, idx) => {
@@ -1766,9 +1751,9 @@ export function TechReviews() {
               return (
                 <article
                   key={project.num}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-10 rounded-3xl border border-slate-200/80 bg-white/95 backdrop-blur-sm shadow-[0_12px_36px_-16px_rgba(9,36,75,0.08),0_2px_8px_rgba(15,23,42,0.03)] transition-all duration-300 hover:shadow-[0_24px_54px_-16px_rgba(0,103,240,0.14)] hover:border-blue-200"
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-7 lg:p-9 rounded-3xl border border-slate-200/80 bg-white/95 backdrop-blur-sm shadow-[0_12px_36px_-16px_rgba(9,36,75,0.08),0_2px_8px_rgba(15,23,42,0.03)] transition-all duration-300 hover:shadow-[0_24px_54px_-16px_rgba(0,103,240,0.14)] hover:border-blue-200"
                 >
-                  {/* Browser Mockup Column */}
+                  {/* Editorial Preview Frame */}
                   <div
                     className={`lg:col-span-7 order-1 ${
                       isEven ? "lg:order-1" : "lg:order-2"
@@ -1778,25 +1763,10 @@ export function TechReviews() {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group block relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                      aria-label={`Open ${project.title} live (opens in a new tab)`}
+                      className="group block relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/80 p-2 sm:p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-200/80"
+                      aria-label={`Open ${project.title} live preview (opens in a new tab)`}
                     >
-                      {/* Browser Titlebar */}
-                      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-100 border-b border-slate-200 text-xs">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-                        </div>
-                        <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-white border border-slate-200/80 text-[11px] font-mono text-slate-600 truncate max-w-[200px] sm:max-w-[280px]">
-                          <span className="text-slate-400">🔒</span>
-                          <span className="truncate">{project.displayUrl}</span>
-                        </div>
-                        <div className="w-8" />
-                      </div>
-
-                      {/* Live Image Mockup */}
-                      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100">
                         <img
                           src={project.image}
                           alt={project.alt}
@@ -1804,24 +1774,24 @@ export function TechReviews() {
                           height={1080}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                         />
-                        <div className="absolute inset-0 bg-blue-900/0 group-hover:bg-blue-900/10 transition-colors duration-300 pointer-events-none" />
-                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#0067f0] text-xs font-semibold shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-                          Visit site <b>↗</b>
+                        <div className="absolute inset-0 bg-[#09244b]/0 group-hover:bg-[#09244b]/8 transition-colors duration-300 pointer-events-none" />
+                        <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[#09244b] text-xs font-semibold tracking-[-0.01em] shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                          <span>Open site</span>
+                          <span className="text-[#0067f0]">↗</span>
                         </span>
                       </div>
                     </a>
                   </div>
 
-                  {/* Narrative Case Study Details Column */}
+                  {/* Direct Project Summary Column */}
                   <div
                     className={`lg:col-span-5 order-2 flex flex-col justify-center ${
                       isEven ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    {/* Role + Index */}
-                    <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
+                    <div className="flex items-center gap-2.5 mb-3 flex-wrap">
                       <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-xs font-bold border border-blue-200/60">
                         {project.num}
                       </span>
@@ -1830,32 +1800,14 @@ export function TechReviews() {
                       </span>
                     </div>
 
-                    {/* Title */}
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight mb-3">
                       {project.title}
                     </h3>
 
-                    {/* System Type Tagline */}
-                    <p className="text-sm font-semibold text-[#0067f0] mt-1 mb-3">
-                      {project.systemType}
-                    </p>
-
-                    {/* Description */}
-                    <p className="text-slate-600 text-sm sm:text-[14.5px] leading-relaxed mb-5">
+                    <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-5">
                       {project.desc}
                     </p>
 
-                    {/* Result / Stat Highlight */}
-                    <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-blue-50/90 to-indigo-50/50 border border-blue-100/90 flex items-center gap-3.5 sm:gap-4 mb-5 shadow-xs">
-                      <div className="text-2xl sm:text-3xl font-black text-[#0067f0] tracking-tight shrink-0">
-                        {project.stat.value}
-                      </div>
-                      <div className="text-xs sm:text-[13px] font-medium text-slate-700 leading-snug">
-                        {project.stat.label}
-                      </div>
-                    </div>
-
-                    {/* Deliverables / Architecture Tags */}
                     <div className="flex flex-wrap gap-1.5 mb-6">
                       {project.tags.map((tag) => (
                         <span
@@ -1867,8 +1819,7 @@ export function TechReviews() {
                       ))}
                     </div>
 
-                    {/* Direct CTA Link */}
-                    <div>
+                    <div className="flex items-center gap-4 flex-wrap">
                       <a
                         href={project.url}
                         target="_blank"
@@ -1877,6 +1828,15 @@ export function TechReviews() {
                       >
                         <span>View Live Project</span>
                         <span aria-hidden="true">↗</span>
+                      </a>
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[13px] font-medium tracking-[-0.01em] text-slate-500 hover:text-[#0067f0] transition-colors border-b border-transparent hover:border-[#0067f0]/40 pb-0.5"
+                        style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}
+                      >
+                        {project.displayUrl}
                       </a>
                     </div>
                   </div>
@@ -2019,53 +1979,6 @@ export function TechReviews() {
               <Link to="/experience">About</Link>
               <a href="#contact">Let&apos;s Talk</a>
             </div>
-            <div className="footer-column">
-              <h3>Get in Touch</h3>
-              <a
-                className="footer-contact-link"
-                href="mailto:bryantiversonmelliza03@gmail.com?subject=Project%20Inquiry"
-              >
-                <b>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M7 17 17 7M8 7h9v9" />
-                  </svg>
-                </b>
-                <span>Discuss a project</span>
-              </a>
-              <a
-                className="footer-contact-link"
-                href="https://github.com/brybryson"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <b>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-                  </svg>
-                </b>
-                <span>GitHub profile</span>
-              </a>
-              <a
-                className="footer-contact-link"
-                href="https://www.linkedin.com/in/bryant-iverson-melliza-6759b8292"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <b>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z" />
-                  </svg>
-                </b>
-                <span>LinkedIn profile</span>
-              </a>
-            </div>
           </div>
 
           <div className="footer-bottom">
@@ -2082,7 +1995,6 @@ export function TechReviews() {
               >
                 Back to top ↑
               </a>
-              <a href="#contact">Let&apos;s connect</a>
             </div>
           </div>
         </div>
