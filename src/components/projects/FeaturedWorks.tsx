@@ -1113,120 +1113,119 @@ export function FeaturedWorks() {
       {/* ================= IMAGE SLIDESHOW LIGHTBOX MODAL ================= */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-[70] flex flex-col bg-slate-950/92 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#09244b]/35 backdrop-blur-md animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
           aria-label={`${lightbox.title} image slideshow`}
           onClick={() => setLightbox(null)}
         >
-          {/* Top Bar */}
           <div
-            className="flex items-center justify-between gap-4 px-4 sm:px-8 py-4 border-b border-white/10"
+            className="w-full max-w-5xl rounded-[26px] bg-white border border-slate-200/90 shadow-[0_32px_80px_-20px_rgba(9,36,75,0.28)] overflow-hidden flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="text-sm sm:text-base font-bold text-white truncate">
-                {lightbox.title}
-              </span>
-              {lightbox.images.length > 1 && (
-                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 text-xs font-semibold tabular-nums shrink-0">
-                  {lightbox.index + 1} / {lightbox.images.length}
-                </span>
-              )}
-            </div>
+            {/* Header Bar */}
+            <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-3.5 bg-white border-b border-slate-100">
+              <div className="flex items-center gap-3 min-w-0">
+                {lightbox.images.length > 1 && (
+                  <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-[#0067f0] text-xs font-bold tabular-nums shrink-0">
+                    {lightbox.index + 1} / {lightbox.images.length}
+                  </span>
+                )}
+                <h3 className="text-sm sm:text-base font-bold text-[#09244b] truncate">
+                  {lightbox.title}
+                </h3>
+              </div>
 
-            <button
-              aria-label="Close slideshow"
-              onClick={() => setLightbox(null)}
-              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white grid place-items-center transition cursor-pointer shrink-0"
-              type="button"
-            >
-              <span className="material-symbols-outlined">close</span>
-            </button>
-          </div>
-
-          {/* Main Image Stage */}
-          <div
-            className="relative flex-1 min-h-0 flex items-center justify-center px-4 sm:px-14 py-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {lightbox.images.length > 1 && (
-              <button
-                aria-label="Previous image"
-                onClick={() =>
-                  setLightbox((prev) =>
-                    prev
-                      ? {
-                          ...prev,
-                          index: (prev.index - 1 + prev.images.length) % prev.images.length,
-                        }
-                      : null
-                  )
-                }
-                className="absolute left-3 sm:left-6 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white grid place-items-center transition cursor-pointer backdrop-blur-xs"
-                type="button"
-              >
-                <span className="material-symbols-outlined">chevron_left</span>
-              </button>
-            )}
-
-            <div className="relative w-full max-w-5xl h-full max-h-[74vh] rounded-2xl overflow-hidden bg-slate-900 border border-white/10 shadow-2xl">
-              {lightbox.images.map((src, i) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt={`${lightbox.title} slide ${i + 1}`}
-                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-in-out ${
-                    lightbox.index === i ? "opacity-100 z-[1]" : "opacity-0 z-0"
-                  }`}
-                />
-              ))}
-            </div>
-
-            {lightbox.images.length > 1 && (
-              <button
-                aria-label="Next image"
-                onClick={() =>
-                  setLightbox((prev) =>
-                    prev
-                      ? { ...prev, index: (prev.index + 1) % prev.images.length }
-                      : null
-                  )
-                }
-                className="absolute right-3 sm:right-6 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white grid place-items-center transition cursor-pointer backdrop-blur-xs"
-                type="button"
-              >
-                <span className="material-symbols-outlined">chevron_right</span>
-              </button>
-            )}
-          </div>
-
-          {/* Thumbnail Strip */}
-          {lightbox.images.length > 1 && (
-            <div
-              className="px-4 sm:px-8 pb-5 pt-1 flex items-center justify-center gap-2 overflow-x-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {lightbox.images.map((src, idx) => (
+              <div className="flex items-center gap-2 shrink-0">
+                {lightbox.images.length > 1 && (
+                  <>
+                    <button
+                      aria-label="Previous image"
+                      onClick={() =>
+                        setLightbox((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                index:
+                                  (prev.index - 1 + prev.images.length) % prev.images.length,
+                              }
+                            : null
+                        )
+                      }
+                      className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[#09244b] grid place-items-center transition cursor-pointer"
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">chevron_left</span>
+                    </button>
+                    <button
+                      aria-label="Next image"
+                      onClick={() =>
+                        setLightbox((prev) =>
+                          prev
+                            ? { ...prev, index: (prev.index + 1) % prev.images.length }
+                            : null
+                        )
+                      }
+                      className="w-8 h-8 rounded-full bg-[#09244b] hover:bg-[#0067f0] text-white grid place-items-center transition cursor-pointer"
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+                    </button>
+                  </>
+                )}
                 <button
-                  key={src}
+                  aria-label="Close slideshow"
+                  onClick={() => setLightbox(null)}
+                  className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[#09244b] grid place-items-center transition cursor-pointer"
                   type="button"
-                  onClick={() => setLightbox((prev) => (prev ? { ...prev, index: idx } : null))}
-                  className={`relative w-16 sm:w-20 aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
-                    lightbox.index === idx
-                      ? "border-white opacity-100 scale-105"
-                      : "border-white/20 opacity-55 hover:opacity-90"
-                  }`}
                 >
-                  <img
-                    src={src}
-                    alt={`${lightbox.title} thumbnail ${idx + 1}`}
-                    className="w-full h-full object-cover object-top"
-                  />
+                  <span className="material-symbols-outlined text-[18px]">close</span>
                 </button>
-              ))}
+              </div>
             </div>
-          )}
+
+            {/* Concentric Image Stage */}
+            <div className="relative p-4 sm:p-6 bg-[#f8faff] flex items-center justify-center">
+              <div className="relative w-full aspect-[16/10] max-h-[62vh] rounded-[18px] border border-slate-200/90 bg-white p-1.5 shadow-sm overflow-hidden">
+                <div className="relative w-full h-full rounded-[12px] overflow-hidden bg-slate-50">
+                  {lightbox.images.map((src, i) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${lightbox.title} slide ${i + 1}`}
+                      className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-in-out ${
+                        lightbox.index === i ? "opacity-100 z-[1]" : "opacity-0 z-0"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Thumbnail Dock */}
+            {lightbox.images.length > 1 && (
+              <div className="px-5 sm:px-6 py-3.5 bg-white border-t border-slate-100 flex items-center justify-center gap-2 overflow-x-auto">
+                {lightbox.images.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setLightbox((prev) => (prev ? { ...prev, index: idx } : null))}
+                    className={`relative w-16 sm:w-20 aspect-[16/10] rounded-[10px] overflow-hidden border-2 shrink-0 transition cursor-pointer ${
+                      lightbox.index === idx
+                        ? "border-[#0067f0] ring-2 ring-[#0067f0]/20 opacity-100"
+                        : "border-slate-200 opacity-60 hover:opacity-95"
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt={`${lightbox.title} thumbnail ${idx + 1}`}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>
