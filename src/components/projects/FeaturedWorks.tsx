@@ -213,32 +213,118 @@ function getProjectImages(project?: Project, fallback?: string): string[] {
   return fallback ? [fallback] : [];
 }
 
+const STATIC_SLIDE_MS = 4000;
+const GIF_FALLBACK_MS = 8500;
+const gifDurationCache = new Map<string, number>();
+
+function isGifUrl(src: string): boolean {
+  return src.toLowerCase().split("?")[0].endsWith(".gif");
+}
+
+async function measureGifDuration(src: string): Promise<number> {
+  const cached = gifDurationCache.get(src);
+  if (cached !== undefined) return cached;
+  try {
+    const res = await fetch(src);
+    if (!res.ok) throw new Error("Failed to load gif");
+    const buf = await res.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let totalMs = 0;
+    for (let i = 0; i < bytes.length - 7; i++) {
+      if (bytes[i] === 0x21 && bytes[i + 1] === 0xf9 && bytes[i + 2] === 0x04) {
+        const delayCs = bytes[i + 4] | (bytes[i + 5] << 8);
+        totalMs += (delayCs < 2 ? 10 : delayCs) * 10;
+        i += 7;
+      }
+    }
+    const finalMs = totalMs > 0 ? Math.max(totalMs, STATIC_SLIDE_MS) : GIF_FALLBACK_MS;
+    gifDurationCache.set(src, finalMs);
+    return finalMs;
+  } catch {
+    gifDurationCache.set(src, GIF_FALLBACK_MS);
+    return GIF_FALLBACK_MS;
+  }
+}
+
+function useSlideDuration(src: string | undefined): number {
+  const [ms, setMs] = useState<number>(() => {
+    if (!src || !isGifUrl(src)) return STATIC_SLIDE_MS;
+    return gifDurationCache.get(src) ?? GIF_FALLBACK_MS;
+  });
+
+  useEffect(() => {
+    if (!src || !isGifUrl(src)) {
+      setMs(STATIC_SLIDE_MS);
+      return;
+    }
+    const cached = gifDurationCache.get(src);
+    if (cached !== undefined) {
+      setMs(cached);
+      return;
+    }
+    let cancelled = false;
+    measureGifDuration(src).then((dur) => {
+      if (!cancelled) setMs(dur);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+
+  return ms;
+}
+
 function ProjectSlideshow({
   images,
   alt,
-  intervalMs = 3200,
   compact = false,
+  onOpenLightbox,
 }: {
   images: string[];
   alt: string;
-  intervalMs?: number;
   compact?: boolean;
+  onOpenLightbox?: (startIdx: number) => void;
 }) {
   const [idx, setIdx] = useState(0);
+  const currentSrc = images[idx];
+  const slideMs = useSlideDuration(currentSrc);
 
   useEffect(() => {
     setIdx(0);
+  }, [images]);
+
+  useEffect(() => {
     if (images.length <= 1) return;
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setIdx((prev) => (prev + 1) % images.length);
-    }, intervalMs);
-    return () => window.clearInterval(timer);
-  }, [images.length, intervalMs]);
+    }, slideMs);
+    return () => window.clearTimeout(timer);
+  }, [idx, images.length, slideMs]);
 
   if (images.length === 0) return null;
 
   return (
-    <div className="relative w-full h-full overflow-hidden">
+    <div
+      role={onOpenLightbox ? "button" : undefined}
+      tabIndex={onOpenLightbox ? 0 : undefined}
+      onClick={(e) => {
+        if (!onOpenLightbox) return;
+        e.stopPropagation();
+        onOpenLightbox(idx);
+      }}
+      onKeyDown={(e) => {
+        if (!onOpenLightbox) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          e.stopPropagation();
+          onOpenLightbox(idx);
+        }
+      }}
+      aria-label={onOpenLightbox ? `Open ${alt} gallery` : undefined}
+      className={`relative w-full h-full overflow-hidden group ${
+        onOpenLightbox ? "cursor-zoom-in" : ""
+      }`}
+    >
       {images.map((src, i) => (
         <img
           key={src}
@@ -279,30 +365,32 @@ export function FeaturedWorks() {
 
   // Sticky stacked folder-deck choreography (01 / 05 pattern from /how-i-work)
   const [activeIndex, setActiveIndex] = useState(0);
-  const [modalStep, setModalStep] = useState<number | null>(null);
-  const [modalImgIdx, setModalImgIdx] = useState(0);
+  const [lightbox, setLightbox] = useState<{
+    title: string;
+    images: string[];
+    index: number;
+  } | null>(null);
   const [cardStyles, setCardStyles] = useState<
     { transform: string; opacity: number; paddingBottom: string }[]
   >([]);
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    setModalImgIdx(0);
-    if (modalStep === null) return;
-    const item = FEATURED_ITEMS[modalStep - 1];
-    if (!item) return;
-    const full = PROJECTS.find((p) => p.slug === item.slug);
-    const imgs = getProjectImages(full, item.image);
-    if (imgs.length <= 1) return;
-    const timer = window.setInterval(() => {
-      setModalImgIdx((prev) => (prev + 1) % imgs.length);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [modalStep]);
+  const lightboxCurrentSrc = lightbox ? lightbox.images[lightbox.index] : undefined;
+  const lightboxSlideMs = useSlideDuration(lightboxCurrentSrc);
 
   useEffect(() => {
-    if (modalStep !== null) {
+    if (!lightbox || lightbox.images.length <= 1) return;
+    const timer = window.setTimeout(() => {
+      setLightbox((prev) =>
+        prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null
+      );
+    }, lightboxSlideMs);
+    return () => window.clearTimeout(timer);
+  }, [lightbox?.index, lightbox?.images.length, lightboxSlideMs]);
+
+  useEffect(() => {
+    if (lightbox !== null) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -310,23 +398,25 @@ export function FeaturedWorks() {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [modalStep]);
+  }, [lightbox]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (modalStep === null) return;
-      const total = FEATURED_ITEMS.length;
+      if (!lightbox) return;
+      const total = lightbox.images.length;
       if (e.key === "Escape") {
-        setModalStep(null);
-      } else if (e.key === "ArrowRight") {
-        setModalStep((prev) => (prev !== null ? (prev % total) + 1 : 1));
-      } else if (e.key === "ArrowLeft") {
-        setModalStep((prev) => (prev !== null ? ((prev - 2 + total) % total) + 1 : total));
+        setLightbox(null);
+      } else if (e.key === "ArrowRight" && total > 1) {
+        setLightbox((prev) => (prev ? { ...prev, index: (prev.index + 1) % total } : null));
+      } else if (e.key === "ArrowLeft" && total > 1) {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index - 1 + total) % total } : null
+        );
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [modalStep]);
+  }, [lightbox]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -601,21 +691,32 @@ export function FeaturedWorks() {
                 "--pb": style.paddingBottom,
               } as React.CSSProperties;
 
+              const deckImages = getProjectImages(
+                PROJECTS.find((p) => p.slug === project.slug),
+                project.image
+              );
+
               return (
                 <article
                   key={project.slug}
-                  onClick={() => (i === activeIndex ? setModalStep(i + 1) : jumpTo(i + 1))}
+                  onClick={() => {
+                    if (i !== activeIndex) jumpTo(i + 1);
+                  }}
                   className="process-card"
                   style={{
                     ...toneVars,
                     transform: style.transform,
                     opacity: style.opacity,
                     zIndex: i + 1,
-                    cursor: "pointer",
+                    cursor: i === activeIndex ? "default" : "pointer",
                   }}
                 >
                   {/* Folder Top Lip */}
-                  <div className="process-lip">
+                  <div
+                    className="process-lip"
+                    onClick={() => jumpTo(i + 1)}
+                    style={{ cursor: "pointer" }}
+                  >
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="process-sb">{project.num}</span>
                       <b className="text-[#09244b] truncate">{project.title}</b>
@@ -626,9 +727,11 @@ export function FeaturedWorks() {
                         {project.role}
                       </span>
                     </div>
-                    <span className="hidden sm:inline text-xs font-medium text-slate-400 shrink-0">
-                      {i === activeIndex ? "Click to Inspect →" : "Click tab to view →"}
-                    </span>
+                    {i !== activeIndex && (
+                      <span className="hidden sm:inline text-xs font-medium text-slate-400 shrink-0">
+                        Click tab to view →
+                      </span>
+                    )}
                   </div>
 
                   {/* Card Content Body (Exact /how-i-work container rhythm & alternating columns) */}
@@ -668,8 +771,8 @@ export function FeaturedWorks() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-3 flex-wrap pt-2">
-                          {project.liveUrl && (
+                        {project.liveUrl && (
+                          <div className="flex items-center gap-3 flex-wrap pt-2">
                             <a
                               href={project.liveUrl}
                               target="_blank"
@@ -681,18 +784,8 @@ export function FeaturedWorks() {
                               <span>View Live Project</span>
                               <span aria-hidden="true">↗</span>
                             </a>
-                          )}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setModalStep(i + 1);
-                            }}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:bg-slate-50 transition-all duration-200 cursor-pointer"
-                          >
-                            <span>Inspect Details →</span>
-                          </button>
-                        </div>
+                          </div>
+                        )}
                       </div>
 
                       {/* Visualizer Container Column (.process-vb dotted pastel backdrop) */}
@@ -704,11 +797,15 @@ export function FeaturedWorks() {
                           <div className="w-full max-w-[560px] bg-white border border-[#e5e9f0] rounded-[22px] p-2.5 shadow-[0_24px_44px_-24px_rgba(15,23,42,0.32)]">
                             <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
                               <ProjectSlideshow
-                                images={getProjectImages(
-                                  PROJECTS.find((p) => p.slug === project.slug),
-                                  project.image
-                                )}
+                                images={deckImages}
                                 alt={project.alt}
+                                onOpenLightbox={(startIdx) =>
+                                  setLightbox({
+                                    title: project.title,
+                                    images: deckImages,
+                                    index: startIdx,
+                                  })
+                                }
                               />
                             </div>
                             <div className="grid grid-cols-3 gap-2 pt-2.5 px-1">
@@ -790,8 +887,14 @@ export function FeaturedWorks() {
                       <ProjectSlideshow
                         images={archiveImages}
                         alt={shortCardTitle}
-                        intervalMs={3500}
                         compact
+                        onOpenLightbox={(startIdx) =>
+                          setLightbox({
+                            title: shortCardTitle,
+                            images: archiveImages,
+                            index: startIdx,
+                          })
+                        }
                       />
                     ) : (
                       <div className="fwp-ph">{shortCardTitle}</div>
@@ -1007,242 +1110,125 @@ export function FeaturedWorks() {
         </div>
       </footer>
 
-      {/* ================= MODAL FULL INSPECT ================= */}
-      {modalStep !== null && (() => {
-        const currentModal = FEATURED_ITEMS[modalStep - 1];
-        if (!currentModal) return null;
-        const fullProject = PROJECTS.find((p) => p.slug === currentModal.slug);
-        const galleryImages = getProjectImages(fullProject, currentModal.image);
-        const total = FEATURED_ITEMS.length;
-
-        return (
+      {/* ================= IMAGE SLIDESHOW LIGHTBOX MODAL ================= */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[70] flex flex-col bg-slate-950/92 backdrop-blur-md animate-in fade-in duration-200"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${lightbox.title} image slideshow`}
+          onClick={() => setLightbox(null)}
+        >
+          {/* Top Bar */}
           <div
-            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-[#f8fafc] animate-in fade-in duration-200"
-            style={
-              {
-                "--a": currentModal.a,
-                "--t": currentModal.bg,
-                "--b": currentModal.bd,
-              } as React.CSSProperties
-            }
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${currentModal.title} full details`}
+            className="flex items-center justify-between gap-4 px-4 sm:px-8 py-4 border-b border-white/10"
+            onClick={(e) => e.stopPropagation()}
           >
-            {/* Sticky Modal Header */}
-            <div className="sticky top-0 z-10 px-4 sm:px-8 py-3 bg-white/90 backdrop-blur border-b border-slate-200 flex items-center justify-between gap-3 shadow-xs">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="text-sm sm:text-base font-bold text-white truncate">
+                {lightbox.title}
+              </span>
+              {lightbox.images.length > 1 && (
+                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 text-xs font-semibold tabular-nums shrink-0">
+                  {lightbox.index + 1} / {lightbox.images.length}
+                </span>
+              )}
+            </div>
+
+            <button
+              aria-label="Close slideshow"
+              onClick={() => setLightbox(null)}
+              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white grid place-items-center transition cursor-pointer shrink-0"
+              type="button"
+            >
+              <span className="material-symbols-outlined">close</span>
+            </button>
+          </div>
+
+          {/* Main Image Stage */}
+          <div
+            className="relative flex-1 min-h-0 flex items-center justify-center px-4 sm:px-14 py-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {lightbox.images.length > 1 && (
               <button
-                onClick={() => setModalStep(null)}
-                className="px-4 py-2 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-[#09244b] flex items-center gap-2 transition cursor-pointer"
+                aria-label="Previous image"
+                onClick={() =>
+                  setLightbox((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          index: (prev.index - 1 + prev.images.length) % prev.images.length,
+                        }
+                      : null
+                  )
+                }
+                className="absolute left-3 sm:left-6 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white grid place-items-center transition cursor-pointer backdrop-blur-xs"
                 type="button"
               >
-                <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>
-                  arrow_back
-                </span>
-                Back to Featured Work
+                <span className="material-symbols-outlined">chevron_left</span>
               </button>
+            )}
 
-              <div className="flex items-center gap-2">
-                <span
-                  className="process-sb px-3 py-1 rounded-full text-xs"
-                  style={{ background: currentModal.bg, border: `1px solid ${currentModal.bd}` }}
-                >
-                  PROJECT {currentModal.num}
-                </span>
-                <span className="hidden sm:inline font-bold text-sm text-[#09244b]">
-                  {currentModal.title}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  aria-label="Previous project"
-                  onClick={() => setModalStep(((modalStep - 2 + total) % total) + 1)}
-                  className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-[#09244b] grid place-items-center transition cursor-pointer"
-                  type="button"
-                >
-                  <span className="material-symbols-outlined">chevron_left</span>
-                </button>
-                <button
-                  aria-label="Next project"
-                  onClick={() => setModalStep((modalStep % total) + 1)}
-                  className="w-9 h-9 rounded-full bg-black text-white hover:bg-neutral-800 grid place-items-center transition cursor-pointer"
-                  type="button"
-                >
-                  <span className="material-symbols-outlined">chevron_right</span>
-                </button>
-                <button
-                  aria-label="Close"
-                  onClick={() => setModalStep(null)}
-                  className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-[#09244b] grid place-items-center transition cursor-pointer"
-                  type="button"
-                >
-                  <span className="material-symbols-outlined">close</span>
-                </button>
-              </div>
+            <div className="relative w-full max-w-5xl h-full max-h-[74vh] rounded-2xl overflow-hidden bg-slate-900 border border-white/10 shadow-2xl">
+              {lightbox.images.map((src, i) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`${lightbox.title} slide ${i + 1}`}
+                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-in-out ${
+                    lightbox.index === i ? "opacity-100 z-[1]" : "opacity-0 z-0"
+                  }`}
+                />
+              ))}
             </div>
 
-            {/* Modal Body — Exact /how-i-work Colorful 12-Col Layout */}
-            <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-10 my-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-              {/* Left Column: Brief, Key Deliverables & Measurable Impact */}
-              <div className="lg:col-span-5 flex flex-col justify-center space-y-5">
-                <div>
-                  <div
-                    className="text-xs font-bold uppercase tracking-wider mb-2"
-                    style={{ color: currentModal.a }}
-                  >
-                    Project {currentModal.num} // {currentModal.role}
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#09244b] mb-2.5 leading-[1.1]">
-                    {currentModal.title}
-                  </h2>
-                  <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                    {currentModal.desc}
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-[.14em] text-slate-400">
-                    Key Deliverables
-                  </div>
-                  <div className="grid gap-2">
-                    {currentModal.highlights.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-center gap-2.5 text-sm font-medium text-[#09244b] px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 shadow-xs"
-                      >
-                        <span
-                          className="material-symbols-outlined"
-                          style={{ color: currentModal.a, fontSize: "18px" }}
-                        >
-                          check_circle
-                        </span>
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div
-                  className="p-4 rounded-2xl"
-                  style={{ background: currentModal.bg, border: `1px solid ${currentModal.bd}` }}
-                >
-                  <div
-                    className="text-[11px] font-bold uppercase tracking-wider mb-1"
-                    style={{ color: currentModal.a }}
-                  >
-                    Measurable Impact
-                  </div>
-                  <div className="text-sm font-semibold text-[#09244b] leading-snug">
-                    {currentModal.impact}
-                  </div>
-                </div>
-
-                {currentModal.liveUrl && (
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <a
-                      href={currentModal.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ background: currentModal.a }}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-xs font-bold hover:opacity-90 transition shadow-sm"
-                    >
-                      <span>View Live Project</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                )}
-              </div>
-
-              {/* Right Column: Dotted Pastel Container + Visual Showcase + Stats + Stack */}
-              <div className="lg:col-span-7">
-                <div className="process-vb" style={{ minHeight: "100%" }}>
-                  <span className="process-tl">
-                    <span className="material-symbols-outlined">{currentModal.ic}</span>
-                  </span>
-                  <div className="w-full max-w-[580px] space-y-4">
-                    <div className="rounded-[22px] border border-[#e5e9f0] bg-white p-2.5 shadow-[0_24px_44px_-24px_rgba(15,23,42,0.32)]">
-                      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
-                        {galleryImages.map((imgSrc, idx) => (
-                          <img
-                            key={imgSrc}
-                            src={imgSrc}
-                            alt={idx === 0 ? currentModal.alt : `${currentModal.alt} (${idx + 1})`}
-                            className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out ${
-                              modalImgIdx === idx ? "opacity-100 z-[1]" : "opacity-0 z-0"
-                            }`}
-                          />
-                        ))}
-                        {galleryImages.length > 1 && (
-                          <div className="absolute bottom-2 right-2 z-[2] rounded-full bg-slate-950/65 backdrop-blur-xs text-white font-semibold tabular-nums px-2.5 py-1 text-[11px] pointer-events-none">
-                            {modalImgIdx + 1} / {galleryImages.length}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {galleryImages.length > 1 && (
-                      <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
-                        {galleryImages.map((imgSrc, idx) => (
-                          <button
-                            key={imgSrc}
-                            type="button"
-                            onClick={() => setModalImgIdx(idx)}
-                            style={
-                              modalImgIdx === idx ? { borderColor: currentModal.a } : undefined
-                            }
-                            className={`relative w-16 aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
-                              modalImgIdx === idx
-                                ? "shadow-sm"
-                                : "border-white/80 opacity-75 hover:opacity-100"
-                            }`}
-                          >
-                            <img
-                              src={imgSrc}
-                              alt={`${currentModal.title} view ${idx + 1}`}
-                              className="w-full h-full object-cover object-top"
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="grid grid-cols-3 gap-3">
-                      {currentModal.stats.map((s) => (
-                        <div
-                          key={s.label}
-                          className="p-3.5 rounded-2xl bg-white border border-[#e5e9f0] shadow-xs text-center sm:text-left"
-                        >
-                          <div
-                            className="text-lg sm:text-xl font-extrabold leading-tight"
-                            style={{ color: currentModal.a }}
-                          >
-                            {s.value}
-                          </div>
-                          <div className="text-[11px] font-medium text-slate-500 mt-0.5">
-                            {s.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      <span className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-500 mr-1.5">
-                        Stack:
-                      </span>
-                      {currentModal.tags.map((tech) => (
-                        <span key={tech} className="process-ch">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            {lightbox.images.length > 1 && (
+              <button
+                aria-label="Next image"
+                onClick={() =>
+                  setLightbox((prev) =>
+                    prev
+                      ? { ...prev, index: (prev.index + 1) % prev.images.length }
+                      : null
+                  )
+                }
+                className="absolute right-3 sm:right-6 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white grid place-items-center transition cursor-pointer backdrop-blur-xs"
+                type="button"
+              >
+                <span className="material-symbols-outlined">chevron_right</span>
+              </button>
+            )}
           </div>
-        );
-      })()}
+
+          {/* Thumbnail Strip */}
+          {lightbox.images.length > 1 && (
+            <div
+              className="px-4 sm:px-8 pb-5 pt-1 flex items-center justify-center gap-2 overflow-x-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {lightbox.images.map((src, idx) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setLightbox((prev) => (prev ? { ...prev, index: idx } : null))}
+                  className={`relative w-16 sm:w-20 aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
+                    lightbox.index === idx
+                      ? "border-white opacity-100 scale-105"
+                      : "border-white/20 opacity-55 hover:opacity-90"
+                  }`}
+                >
+                  <img
+                    src={src}
+                    alt={`${lightbox.title} thumbnail ${idx + 1}`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
