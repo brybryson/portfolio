@@ -411,8 +411,8 @@ export function FeaturedWorks() {
         </div>
       </section>
 
-      {/* Featured 5-Project Showcase Slider (Smooth Cross-Fade, Zero Blink) */}
-      <section id="featured" className="fwp-lift">
+      {/* Option A: Unified Split Showcase (Zero Text Over Image, Smooth Cross-Fade) */}
+      <section id="featured" className="py-10 sm:py-14 bg-white">
         <div
           ref={sliderRef}
           className="fwp-wrap"
@@ -424,182 +424,187 @@ export function FeaturedWorks() {
           onFocusCapture={() => setIsPaused(true)}
           onBlurCapture={() => setIsPaused(false)}
         >
-          <div className="fwp-fgrid">
-            {/* Big Featured Card with Layered Smooth Image Cross-Fade */}
-            <div className="fwp-big">
-              {FEATURED_SLIDES.map((slide, idx) => (
-                <img
-                  key={slide.slug}
-                  src={slide.image}
-                  alt={slide.shortTitle}
-                  className={`fwp-big-img ${idx === activeIdx ? "is-active" : ""}`}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                />
-              ))}
-              <div className="fwp-bt">
-                <div key={currentSlide.slug} className="fwp-smooth-in">
-                  <span className="fwp-chip">
-                    {currentSlide.categoryLabel}
-                  </span>
-                  <h3>{currentSlide.headline}</h3>
-                  <div className="fwp-m">
-                    <span>{currentSlide.year}</span>
-                    <span className="fwp-dot" />
-                    <span>
-                      <b>{currentSlide.kpiPrimary.value}</b> {currentSlide.kpiPrimary.label}
-                    </span>
-                    <span className="fwp-dot" />
-                    <span>{currentSlide.kpiSecondary}</span>
+          {/* Top Selector Tabs + Arrows */}
+          <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
+            <div className="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Choose featured project">
+              {FEATURED_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <button
+                    key={slide.slug}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveIdx(idx)}
+                    className={`fwp-tab ${isActive ? "is-active" : ""}`}
+                  >
+                    <span className="fwp-tab-num">{String(idx + 1).padStart(2, "0")}</span>
+                    <span>{slide.shortTitle}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-3 ml-auto">
+              <span className="fwp-cnt text-right">
+                {String(activeIdx + 1).padStart(2, "0")} / {String(FEATURED_SLIDES.length).padStart(2, "0")}
+              </span>
+              <div className="fwp-arrows">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIdx((prev) => (prev - 1 + FEATURED_SLIDES.length) % FEATURED_SLIDES.length)
+                  }
+                  aria-label="Previous featured project"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveIdx((prev) => (prev + 1) % FEATURED_SLIDES.length)}
+                  aria-label="Next featured project"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Slim 7s Progress Indicator */}
+          <div className={`fwp-prog-bar mb-6 ${isPaused ? "paused" : ""}`} aria-hidden="true">
+            {FEATURED_SLIDES.map((slide, idx) => (
+              <div key={slide.slug} className={`fwp-prog-seg ${idx === activeIdx ? "on" : ""}`}>
+                <span key={`${idx}-${activeIdx === idx ? "active" : "idle"}`} />
+              </div>
+            ))}
+          </div>
+
+          {/* Unified Split Stage Card */}
+          <div className="fwp-stage-card">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Left (60%): Clean Unobstructed Screenshot Frame */}
+              <div className="lg:col-span-7">
+                <div className="fwp-stage-frame">
+                  <div className="fwp-stage-viewport">
+                    {FEATURED_SLIDES.map((slide, idx) => (
+                      <img
+                        key={slide.slug}
+                        src={slide.image}
+                        alt={slide.shortTitle}
+                        className={`fwp-big-img ${idx === activeIdx ? "is-active" : ""}`}
+                        loading={idx === 0 ? "eager" : "lazy"}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Sidebar: More Builds */}
-            <aside className="fwp-side">
-              <h2>Featured builds</h2>
-              <div className="fwp-list">
-                {FEATURED_SLIDES.map((slide, idx) => {
-                  const isActive = idx === activeIdx;
-                  return (
-                    <button
-                      key={slide.slug}
-                      type="button"
-                      onClick={() => setActiveIdx(idx)}
-                      className={`fwp-li w-full text-left cursor-pointer border-0 bg-transparent ${
-                        isActive ? "is-current" : ""
-                      }`}
-                    >
-                      <div className="fwp-th">
-                        <img src={slide.image} alt={slide.shortTitle} loading="lazy" />
+              {/* Right (40%): Title, Metrics, Problem/Solution/Outcome & CTAs */}
+              <div className="lg:col-span-5">
+                <div key={currentSlide.slug} className="fwp-smooth-in">
+                  <div className="flex items-center gap-2.5 flex-wrap mb-2.5">
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0067f0] text-xs font-bold border border-blue-200/70">
+                      {currentSlide.categoryLabel}
+                    </span>
+                    <span className="text-xs font-medium text-slate-400">{currentSlide.year}</span>
+                    <span className="text-xs font-semibold text-slate-700 ml-auto">
+                      <b className="text-[#0067f0]">{currentSlide.kpiPrimary.value}</b>{" "}
+                      {currentSlide.kpiPrimary.label}
+                    </span>
+                  </div>
+
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#09244b] tracking-tight mb-1.5">
+                    {currentSlide.shortTitle}
+                  </h2>
+                  <p className="text-sm font-medium text-slate-500 mb-5">
+                    {currentSlide.headline.replace(`${currentSlide.shortTitle}: `, "")}
+                  </p>
+
+                  {/* Concise 3-Row Narrative */}
+                  <div className="flex flex-col gap-3 mb-5">
+                    <div className="fwp-pso-row">
+                      <span className="fwp-n">01</span>
+                      <div>
+                        <small>Problem</small>
+                        <p>{currentSlide.problem}</p>
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <b className="truncate">{slide.shortTitle}</b>
-                        <small className="truncate">
-                          {slide.categoryLabel} · {slide.kpiPrimary.value} {slide.kpiPrimary.label}
-                        </small>
+                    </div>
+                    <div className="fwp-pso-row">
+                      <span className="fwp-n">02</span>
+                      <div>
+                        <small>Solution</small>
+                        <p>{currentSlide.solution}</p>
                       </div>
-                      <span className="fwp-ar" aria-hidden="true">↗</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </aside>
-          </div>
+                    </div>
+                    <div className="fwp-pso-row">
+                      <span className="fwp-n">03</span>
+                      <div>
+                        <small>Outcome</small>
+                        <p>{currentSlide.outcome}</p>
+                      </div>
+                    </div>
+                  </div>
 
-          {/* Controls */}
-          <div className="fwp-ctrl">
-            <span className="fwp-cnt">
-              {String(activeIdx + 1).padStart(2, "0")} / {String(FEATURED_SLIDES.length).padStart(2, "0")}
-            </span>
-            <div className={`fwp-prog ${isPaused ? "paused" : ""}`} aria-label="Choose featured project">
-              {FEATURED_SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.slug}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  className={idx === activeIdx ? "on" : ""}
-                  aria-label={`Show featured project ${idx + 1}: ${slide.shortTitle}`}
-                >
-                  <span key={`${idx}-${activeIdx === idx ? "active" : "idle"}`} />
-                </button>
-              ))}
-            </div>
-            <div className="fwp-arrows">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveIdx((prev) => (prev - 1 + FEATURED_SLIDES.length) % FEATURED_SLIDES.length)
-                }
-                aria-label="Previous featured project"
-              >
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveIdx((prev) => (prev + 1) % FEATURED_SLIDES.length)}
-                aria-label="Next featured project"
-              >
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
+                  {/* Stack Pills */}
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {currentSlide.tags.slice(0, 4).map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-slate-600 text-[11px] font-medium"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
 
-          {/* Case Study Panel (Smooth non-blinking update) */}
-          <div className="fwp-cs">
-            <div key={currentSlide.slug} className="fwp-smooth-in">
-              <div className="fwp-rowh">
-                <h2>
-                  Case study: <span className="text-[#0067f0]">{currentSlide.shortTitle}</span>
-                </h2>
-                <div className="fwp-btns">
-                  {currentSlide.liveUrl && (
-                    <a
-                      className="fwp-btn fwp-b1"
-                      href={currentSlide.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View live project ↗
-                    </a>
-                  )}
-                  <Link
-                    className="fwp-btn fwp-b2"
-                    to="/projects/$slug"
-                    params={{ slug: currentSlide.slug }}
-                  >
-                    Full case study
-                  </Link>
-                  {currentSlide.githubUrl && (
-                    <a
+                  {/* Action Buttons */}
+                  <div className="fwp-btns">
+                    {currentSlide.liveUrl && (
+                      <a
+                        className="fwp-btn fwp-b1"
+                        href={currentSlide.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View live project ↗
+                      </a>
+                    )}
+                    <Link
                       className="fwp-btn fwp-b2"
-                      href={currentSlide.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      to="/projects/$slug"
+                      params={{ slug: currentSlide.slug }}
                     >
-                      GitHub
-                    </a>
-                  )}
+                      Full case study
+                    </Link>
+                    {currentSlide.githubUrl && (
+                      <a
+                        className="fwp-btn fwp-b2"
+                        href={currentSlide.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-              <div className="fwp-psoc">
-                <div>
-                  <span className="fwp-n">01</span>
-                  <h4>Problem</h4>
-                  <p>{currentSlide.problem}</p>
-                </div>
-                <div>
-                  <span className="fwp-n">02</span>
-                  <h4>Solution</h4>
-                  <p>{currentSlide.solution}</p>
-                </div>
-                <div>
-                  <span className="fwp-n">03</span>
-                  <h4>Outcome</h4>
-                  <p>{currentSlide.outcome}</p>
-                </div>
-              </div>
-              <div className="fwp-tags fwp-cstags">
-                {currentSlide.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Latest Projects Filterable Bento Grid (Powered by real PROJECTS data) */}
+      {/* Project Archive Filterable Grid (Powered by real PROJECTS data) */}
       <section id="all" className="fwp-band">
         <div className="fwp-wrap">
           <div className="fwp-sh">
-            <h2>Latest projects</h2>
+            <h2>Project archive</h2>
             <p>
-              Web apps, automations, systems, and hardware work, newest first. Filter by category to find what fits.
+              Filter by category to explore every web app, AI workflow, system, and hardware build.
             </p>
           </div>
 
@@ -861,7 +866,7 @@ const FEATURED_WORKS_CSS = `
 .fwp-page { --ink: #09244b; --mute: #55607a; --line: #dce4f2; --blue: #0067f0; --soft: #f4f7fe; }
 .fwp-wrap { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
 
-.fwp-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff; padding: 148px 0 182px; }
+.fwp-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff; padding: 140px 0 84px; }
 .fwp-atm { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(76% 40% at 50% 64%, #0075fffa, #0067f0d4 28%, #004cb94d 61%, #0000 78%), radial-gradient(42% 25% at 49% 18%, #1b70ff6b, #0000 75%), radial-gradient(70% 45% at 50% -10%, #102e62, #071831 58%, #06152e); }
 .fwp-atm::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000, #2286ff21 31%, #0000 37%, #2c90ff2e 51%, #0000 56%, #1571ff1f 72%, #0000 78%); }
 .fwp-atm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 47%, #cee5ff8c 73%, #fff); }
@@ -888,64 +893,45 @@ const FEATURED_WORKS_CSS = `
   to { opacity: 1; transform: translateY(0); }
 }
 
-.fwp-lift { position: relative; z-index: 3; margin-top: -104px; }
-.fwp-fgrid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; }
-.fwp-big { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; border-radius: 24px; overflow: hidden; color: #fff; background: #071831; box-shadow: 0 26px 54px -28px #09244b73; }
-.fwp-big-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.03); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
-.fwp-big-img.is-active { opacity: 1; transform: scale(1); }
-.fwp-bt { position: relative; z-index: 2; padding: 48px 26px 22px; background: linear-gradient(to bottom, rgba(6,21,46,0) 0%, rgba(6,21,46,0.75) 45%, rgba(6,21,46,0.94) 100%); }
-.fwp-chip { display: inline-flex; align-items: center; background: #ffffffeb; color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 600; }
-.fwp-big h3 { margin: 8px 0 6px; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; max-width: 100%; }
-@media (min-width: 760px) { .fwp-big h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
-.fwp-m { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; color: #ebf4ffd6; }
-.fwp-m b { color: #fff; }
-.fwp-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+/* Option A Unified Split Stage */
+.fwp-tab { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #475569; background: #fff; border: 1px solid #e2e8f0; transition: all .22s ease; }
+.fwp-tab:hover { border-color: #bfdbfe; color: var(--ink); background: #f8faff; }
+.fwp-tab.is-active { background: #09244b; color: #fff; border-color: #09244b; box-shadow: 0 8px 20px -8px rgba(9,36,75,0.4); }
+.fwp-tab-num { font-size: 11px; font-weight: 700; opacity: 0.7; }
+.fwp-tab.is-active .fwp-tab-num { color: #93c5fd; opacity: 1; }
 
-.fwp-side { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 20px 20px 14px; box-shadow: 0 26px 54px -30px #09244b59; display: flex; flex-direction: column; }
-.fwp-side h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -0.03em; font-weight: 650; }
-.fwp-list { display: flex; flex-direction: column; gap: 4px; }
-.fwp-li { display: flex; gap: 12px; align-items: center; padding: 10px; margin: 0 -10px; border-radius: 14px; transition: background .2s, border-color .2s; border: 1px solid transparent; }
-.fwp-li:hover, .fwp-li.is-current { background: var(--soft); border-color: #dbeafe; }
-.fwp-li .fwp-th { flex: 0 0 60px; height: 48px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; }
-.fwp-li .fwp-th img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.fwp-li b { display: block; font-size: 14px; line-height: 1.3; font-weight: 650; color: var(--ink); }
-.fwp-li small { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
-.fwp-li .fwp-ar { margin-left: auto; color: var(--blue); font-weight: 700; opacity: 0; transition: opacity .2s; }
-.fwp-li:hover .fwp-ar, .fwp-li.is-current .fwp-ar { opacity: 1; }
+.fwp-cnt { font-size: 13px; font-weight: 600; color: #8999af; font-variant-numeric: tabular-nums; min-width: 52px; }
+.fwp-arrows { display: flex; gap: 8px; }
+.fwp-arrows button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #d8e6f7; background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.fwp-arrows button:hover { background: #087cff; border-color: #087cff; color: #fff; }
 
-.fwp-ctrl { display: flex; align-items: center; gap: 28px; margin-top: 28px; }
-.fwp-cnt { font-size: 13px; font-weight: 600; color: #8999af; font-variant-numeric: tabular-nums; min-width: 60px; }
-.fwp-prog { display: flex; gap: 10px; flex: 1; max-width: 440px; }
-.fwp-prog button { flex: 1; height: 22px; display: flex; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; }
-.fwp-prog span { position: relative; display: block; width: 100%; height: 4px; border-radius: 99px; background: #d9e6f7; overflow: hidden; }
-.fwp-prog span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #087cff, #2f9bff); transform: scaleX(0); transform-origin: left; }
-.fwp-prog button.on span::after { animation: fwPfill 7s linear forwards; }
-.fwp-prog.paused button.on span::after { animation-play-state: paused; }
+.fwp-prog-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.fwp-prog-seg { height: 3px; border-radius: 99px; background: #e2e8f0; overflow: hidden; position: relative; }
+.fwp-prog-seg span { display: block; position: absolute; inset: 0; background: linear-gradient(90deg, #0067f0, #38bdf8); transform: scaleX(0); transform-origin: left; }
+.fwp-prog-seg.on span { animation: fwPfill 7s linear forwards; }
+.fwp-prog-bar.paused .fwp-prog-seg.on span { animation-play-state: paused; }
 @keyframes fwPfill { to { transform: scaleX(1); } }
 
-.fwp-arrows { margin-left: auto; display: flex; gap: 10px; }
-.fwp-arrows button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #d8e6f7; background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 6px 16px -8px #092b5740; transition: background .25s, color .25s, border-color .25s, transform .25s; }
-.fwp-arrows button:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-1px); }
+.fwp-stage-card { padding: 24px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 18px 48px -20px rgba(9, 36, 75, 0.12), 0 2px 8px rgba(15, 23, 42, 0.03); }
+.fwp-stage-frame { padding: 10px; border-radius: 18px; background: #f8fafc; border: 1px solid #e2e8f0; }
+.fwp-stage-viewport { position: relative; aspect-ratio: 16/10; border-radius: 10px; overflow: hidden; background: #0f172a; }
+.fwp-big-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.02); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+.fwp-big-img.is-active { opacity: 1; transform: scale(1); }
 
-.fwp-cs { margin-top: 32px; padding: 26px; border-radius: 24px; background: var(--soft); border: 1px solid var(--line); }
-.fwp-rowh { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
-.fwp-rowh h2 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.035em; font-weight: 650; }
+.fwp-pso-row { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; border-radius: 12px; background: #f8faff; border: 1px solid #e2e8f0; }
+.fwp-pso-row small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); margin-bottom: 2px; }
+.fwp-pso-row p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--mute); }
+
+.fwp-n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--blue); background: #eff6ff; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; margin-top: 2px; }
 .fwp-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-.fwp-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font-size: 13px; font-weight: 650; transition: transform .2s, background .2s; }
+.fwp-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 10px 18px; font-size: 12.5px; font-weight: 650; transition: transform .2s, background .2s; }
 .fwp-btn:hover { transform: translateY(-2px); }
 .fwp-b1 { background: var(--ink); color: #fff; box-shadow: 0 8px 20px -10px #09244b99; }
 .fwp-b1:hover { background: var(--blue); }
 .fwp-b2 { background: #fff; border: 1px solid #cfe0f6; color: var(--ink); }
-.fwp-psoc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.fwp-psoc > div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-.fwp-n { display: inline-block; color: var(--blue); background: #eff6ff; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; }
-.fwp-psoc h4 { margin: 12px 0 6px; font-size: 17px; letter-spacing: -0.02em; font-weight: 700; }
-.fwp-psoc p { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.6; }
-.fwp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.fwp-tags span { color: var(--blue); background: #eff6ff; border: 1px solid #dbeafe; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
-.fwp-cstags { margin-top: 20px; }
+.fwp-b2:hover { border-color: var(--blue); color: var(--blue); }
 
-.fwp-band { margin-top: 80px; padding: 84px 0 90px; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fwp-band { margin-top: 48px; padding: 80px 0 90px; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .fwp-sh { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: 40px; }
 .fwp-sh h2 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
 .fwp-sh p { margin: 0; justify-self: end; max-width: 44ch; color: var(--mute); line-height: 1.6; font-size: 15.5px; }
