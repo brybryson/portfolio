@@ -372,6 +372,20 @@ export function FeaturedWorks() {
       <section className="fwp-hero" id="top">
         <div className="fwp-atm" aria-hidden="true">
           <div className="fwp-stars" />
+          <div className="cta-particles">
+            <span className="cta-particle cp-1" />
+            <span className="cta-particle cp-2" />
+            <span className="cta-particle cp-3" />
+            <span className="cta-particle cp-4" />
+            <span className="cta-particle cp-5" />
+            <span className="cta-particle cp-6" />
+            <span className="cta-particle cp-7" />
+            <span className="cta-particle cp-8" />
+            <span className="cta-particle cp-9" />
+            <span className="cta-particle cp-10" />
+            <span className="cta-particle cp-11" />
+            <span className="cta-particle cp-12" />
+          </div>
           <i className="fwp-beam" style={{ left: "17%" }} />
           <i className="fwp-beam" style={{ left: "43%" }} />
           <i className="fwp-beam" style={{ left: "68%" }} />
@@ -881,7 +895,8 @@ const FEATURED_WORKS_CSS = `
 .fwp-big-img.is-active { opacity: 1; transform: scale(1); }
 .fwp-bt { position: relative; z-index: 2; padding: 48px 26px 22px; background: linear-gradient(to bottom, rgba(6,21,46,0) 0%, rgba(6,21,46,0.75) 45%, rgba(6,21,46,0.94) 100%); }
 .fwp-chip { display: inline-flex; align-items: center; background: #ffffffeb; color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 600; }
-.fwp-big h3 { margin: 8px 0 6px; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.18; letter-spacing: -0.025em; font-weight: 600; max-width: 32ch; }
+.fwp-big h3 { margin: 8px 0 6px; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; max-width: 100%; }
+@media (min-width: 760px) { .fwp-big h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 .fwp-m { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; color: #ebf4ffd6; }
 .fwp-m b { color: #fff; }
 .fwp-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
