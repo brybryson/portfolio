@@ -7,6 +7,10 @@ interface FeaturedItem {
   slug: string;
   title: string;
   role: string;
+  ic: string;
+  a: string;
+  bg: string;
+  bd: string;
   desc: string;
   highlights: string[];
   impact: string;
@@ -23,6 +27,10 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     slug: "northlane-studio",
     title: "Northlane Studio",
     role: "AI E-Commerce Store",
+    ic: "shopping_bag",
+    a: "#EA6A2E",
+    bg: "#FFEFE5",
+    bd: "#FFD9C2",
     desc: "Workspace essentials storefront with a built-in AI shopping concierge for instant product recommendations and automated order routing.",
     highlights: [
       "AI Shopping Concierge (Groq LLaMA 3.3)",
@@ -46,6 +54,10 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     slug: "lumina-dental-studio",
     title: "Lumina Dental Studio",
     role: "Dental Booking Platform",
+    ic: "calendar_month",
+    a: "#1F9D6B",
+    bg: "#E3F6EC",
+    bd: "#BDE8D3",
     desc: "Patient-facing clinic website with 4-step online appointment booking, live slot locking, and a role-based staff management portal.",
     highlights: [
       "4-Step Patient Online Booking",
@@ -69,6 +81,10 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     slug: "solace-point",
     title: "Solace Point",
     role: "Insurance Quote Platform",
+    ic: "shield",
+    a: "#2F6FE4",
+    bg: "#E4EEFF",
+    bd: "#C5D9FB",
     desc: "Modern insurance web app where customers compare coverage, calculate instant quotes online, and connect directly with agents.",
     highlights: [
       "Instant Coverage Quote Calculator",
@@ -92,6 +108,10 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     slug: "cafe-ops-telegram-automation-suite",
     title: "Café Operations Suite",
     role: "Telegram & AI Automation",
+    ic: "smart_toy",
+    a: "#7457E6",
+    bg: "#EEE8FF",
+    bd: "#D8CCFB",
     desc: "Automated Telegram assistant that sends 4x daily ingredient stock digests, reminds staff of shift tasks, and answers store SOP questions.",
     highlights: [
       "4x Daily Ingredient Stock Alerts",
@@ -115,6 +135,10 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     slug: "lumina-clinical-orchestration-rag",
     title: "Lumina Clinical AI",
     role: "Clinical Workflow & RAG",
+    ic: "hub",
+    a: "#139C86",
+    bg: "#DFF5F1",
+    bd: "#B5E6DD",
     desc: "Autonomous 8-workflow clinic engine featuring instant allergy alerts to doctors, 2-way calendar sync, post-op follow-ups, and 24/7 patient Q&A.",
     highlights: [
       "Instant Doctor Allergy Triage",
@@ -501,7 +525,9 @@ export function FeaturedWorks() {
                 paddingBottom: "0px",
               };
               const toneVars = {
-                "--a": "#0067f0",
+                "--a": project.a,
+                "--t": project.bg,
+                "--b": project.bd,
                 "--pb": style.paddingBottom,
               } as React.CSSProperties;
 
@@ -523,7 +549,10 @@ export function FeaturedWorks() {
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="process-sb">{project.num}</span>
                       <b className="text-[#09244b] truncate">{project.title}</b>
-                      <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-medium shrink-0">
+                      <span
+                        className="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0"
+                        style={{ background: project.bg, color: project.a, border: `1px solid ${project.bd}` }}
+                      >
                         {project.role}
                       </span>
                     </div>
@@ -532,26 +561,36 @@ export function FeaturedWorks() {
                     </span>
                   </div>
 
-                  {/* Card Content Body */}
+                  {/* Card Content Body (Exact /how-i-work container rhythm & alternating columns) */}
                   <div className="process-cb">
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center min-h-full">
-                      {/* Left Project Summary */}
-                      <div className="md:col-span-5 flex flex-col justify-center gap-4">
+                    <div className="grid md:grid-cols-12 gap-8 md:gap-10 items-stretch min-h-full">
+                      {/* Details Column */}
+                      <div
+                        className={`md:col-span-5 ${
+                          i % 2 ? "md:order-2" : ""
+                        } flex flex-col justify-center gap-4`}
+                      >
                         <span className="process-ph">
                           Project {project.num} // {project.role}
                         </span>
-                        <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#09244b] tracking-tight leading-[1.12]">
+                        <h3 className="text-3xl lg:text-[38px] font-extrabold text-[#09244b] tracking-tight leading-[1.1]">
                           {project.title}
                         </h3>
-                        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p className="text-slate-500 text-base lg:text-[17px] leading-relaxed">
                           {project.desc}
                         </p>
-                        <div className="flex flex-wrap gap-1.5">
+                        <div className="flex flex-wrap gap-2">
                           {project.tags.map((tag) => (
                             <span key={tag} className="process-ch">
                               {tag}
                             </span>
                           ))}
+                        </div>
+                        <div className="process-oc">
+                          <span className="material-symbols-outlined">check_circle</span>
+                          <div>
+                            <b className="text-slate-900">Key Impact:</b> {project.impact}
+                          </div>
                         </div>
                         <div className="flex items-center gap-3 flex-wrap pt-1">
                           {project.liveUrl && (
@@ -560,36 +599,57 @@ export function FeaturedWorks() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                              style={{ background: project.a }}
+                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-xs font-bold hover:opacity-90 transition-all duration-200 shadow-sm hover:-translate-y-0.5"
                             >
                               <span>View Live Project</span>
                               <span aria-hidden="true">↗</span>
                             </a>
                           )}
-                          <Link
-                            to="/projects/$slug"
-                            params={{ slug: project.slug }}
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:border-blue-300 hover:text-[#0067f0] transition-all duration-200"
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setModalStep(i + 1);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:bg-slate-50 transition-all duration-200 cursor-pointer"
                           >
-                            <span>Case Study</span>
-                          </Link>
+                            <span>Inspect Details →</span>
+                          </button>
                         </div>
                       </div>
 
-                      {/* Right Concentric Visual Frame */}
-                      <div className="md:col-span-7">
-                        <div className="relative overflow-hidden rounded-[20px] border border-slate-200/90 bg-slate-50/90 p-2 sm:p-2.5 shadow-sm">
-                          <div className="relative aspect-[16/10] overflow-hidden rounded-[12px] border border-slate-200/70 bg-slate-100">
-                            <img
-                              src={project.image}
-                              alt={project.alt}
-                              width={1920}
-                              height={1080}
-                              loading={i === 0 ? "eager" : "lazy"}
-                              decoding="async"
-                              className="w-full h-full object-cover object-top"
-                            />
+                      {/* Visualizer Container Column (.process-vb dotted pastel backdrop) */}
+                      <div className={`md:col-span-7 ${i % 2 ? "md:order-1" : ""}`}>
+                        <div className="process-vb">
+                          <span className="process-tl">
+                            <span className="material-symbols-outlined">{project.ic}</span>
+                          </span>
+                          <div className="w-full max-w-[560px] bg-white border border-[#e5e9f0] rounded-[22px] p-2.5 shadow-[0_24px_44px_-24px_rgba(15,23,42,0.32)]">
+                            <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
+                              <img
+                                src={project.image}
+                                alt={project.alt}
+                                width={1920}
+                                height={1080}
+                                loading={i === 0 ? "eager" : "lazy"}
+                                decoding="async"
+                                className="w-full h-full object-cover object-top"
+                              />
+                            </div>
+                            <div className="grid grid-cols-3 gap-2 pt-2.5 px-1">
+                              {project.stats.map((st) => (
+                                <div key={st.label} className="process-rw text-center sm:text-left">
+                                  <div
+                                    className="text-sm font-extrabold leading-tight"
+                                    style={{ color: project.a }}
+                                  >
+                                    {st.value}
+                                  </div>
+                                  <small className="block truncate mt-0.5">{st.label}</small>
+                                </div>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -884,7 +944,13 @@ export function FeaturedWorks() {
         return (
           <div
             className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-[#f8fafc] animate-in fade-in duration-200"
-            style={{ "--a": "#0067f0" } as React.CSSProperties}
+            style={
+              {
+                "--a": currentModal.a,
+                "--t": currentModal.bg,
+                "--b": currentModal.bd,
+              } as React.CSSProperties
+            }
             role="dialog"
             aria-modal="true"
             aria-label={`${currentModal.title} full details`}
@@ -903,7 +969,10 @@ export function FeaturedWorks() {
               </button>
 
               <div className="flex items-center gap-2">
-                <span className="process-sb px-3 py-1 rounded-full text-xs bg-blue-50 border border-blue-200/70">
+                <span
+                  className="process-sb px-3 py-1 rounded-full text-xs"
+                  style={{ background: currentModal.bg, border: `1px solid ${currentModal.bd}` }}
+                >
                   PROJECT {currentModal.num}
                 </span>
                 <span className="hidden sm:inline font-bold text-sm text-[#09244b]">
@@ -923,7 +992,7 @@ export function FeaturedWorks() {
                 <button
                   aria-label="Next project"
                   onClick={() => setModalStep((modalStep % total) + 1)}
-                  className="w-9 h-9 rounded-full bg-[#09244b] text-white hover:bg-[#0067f0] grid place-items-center transition cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-black text-white hover:bg-neutral-800 grid place-items-center transition cursor-pointer"
                   type="button"
                 >
                   <span className="material-symbols-outlined">chevron_right</span>
@@ -939,12 +1008,15 @@ export function FeaturedWorks() {
               </div>
             </div>
 
-            {/* Modal Body — Crisp Scannable Layout */}
-            <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-10 my-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Column: Brief, Key Highlights & Measurable Impact */}
-              <div className="lg:col-span-5 space-y-5">
+            {/* Modal Body — Exact /how-i-work Colorful 12-Col Layout */}
+            <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-10 my-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+              {/* Left Column: Brief, Key Deliverables & Measurable Impact */}
+              <div className="lg:col-span-5 flex flex-col justify-center space-y-5">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0067f0] mb-2">
+                  <div
+                    className="text-xs font-bold uppercase tracking-wider mb-2"
+                    style={{ color: currentModal.a }}
+                  >
                     Project {currentModal.num} // {currentModal.role}
                   </div>
                   <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#09244b] mb-2.5 leading-[1.1]">
@@ -966,8 +1038,8 @@ export function FeaturedWorks() {
                         className="flex items-center gap-2.5 text-sm font-medium text-[#09244b] px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 shadow-xs"
                       >
                         <span
-                          className="material-symbols-outlined text-[#0067f0]"
-                          style={{ fontSize: "18px" }}
+                          className="material-symbols-outlined"
+                          style={{ color: currentModal.a, fontSize: "18px" }}
                         >
                           check_circle
                         </span>
@@ -977,8 +1049,14 @@ export function FeaturedWorks() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-blue-50/90 border border-blue-200/80">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#0067f0] mb-1">
+                <div
+                  className="p-4 rounded-2xl"
+                  style={{ background: currentModal.bg, border: `1px solid ${currentModal.bd}` }}
+                >
+                  <div
+                    className="text-[11px] font-bold uppercase tracking-wider mb-1"
+                    style={{ color: currentModal.a }}
+                  >
                     Measurable Impact
                   </div>
                   <div className="text-sm font-semibold text-[#09244b] leading-snug">
@@ -992,7 +1070,8 @@ export function FeaturedWorks() {
                       href={currentModal.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition shadow-sm"
+                      style={{ background: currentModal.a }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-xs font-bold hover:opacity-90 transition shadow-sm"
                     >
                       <span>View Live Project</span>
                       <span aria-hidden="true">↗</span>
@@ -1001,66 +1080,79 @@ export function FeaturedWorks() {
                 )}
               </div>
 
-              {/* Right Column: Visual Showcase + Key Metrics + Stack */}
-              <div className="lg:col-span-7 space-y-4">
-                <div className="rounded-[22px] border border-slate-200 bg-white p-2.5 shadow-sm">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
-                    <img
-                      src={activeImage}
-                      alt={currentModal.alt}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </div>
-
-                {galleryImages.length > 1 && (
-                  <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
-                    {galleryImages.map((imgSrc, idx) => (
-                      <button
-                        key={imgSrc}
-                        type="button"
-                        onClick={() => setModalImgIdx(idx)}
-                        className={`relative w-16 aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
-                          modalImgIdx === idx
-                            ? "border-[#0067f0] shadow-sm"
-                            : "border-slate-200 opacity-70 hover:opacity-100"
-                        }`}
-                      >
+              {/* Right Column: Dotted Pastel Container + Visual Showcase + Stats + Stack */}
+              <div className="lg:col-span-7">
+                <div className="process-vb" style={{ minHeight: "100%" }}>
+                  <span className="process-tl">
+                    <span className="material-symbols-outlined">{currentModal.ic}</span>
+                  </span>
+                  <div className="w-full max-w-[580px] space-y-4">
+                    <div className="rounded-[22px] border border-[#e5e9f0] bg-white p-2.5 shadow-[0_24px_44px_-24px_rgba(15,23,42,0.32)]">
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
                         <img
-                          src={imgSrc}
-                          alt={`${currentModal.title} view ${idx + 1}`}
+                          src={activeImage}
+                          alt={currentModal.alt}
                           className="w-full h-full object-cover object-top"
                         />
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-3 gap-3">
-                  {currentModal.stats.map((s) => (
-                    <div
-                      key={s.label}
-                      className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs text-center sm:text-left"
-                    >
-                      <div className="text-lg sm:text-xl font-extrabold text-[#0067f0] leading-tight">
-                        {s.value}
-                      </div>
-                      <div className="text-[11px] font-medium text-slate-500 mt-0.5">
-                        {s.label}
                       </div>
                     </div>
-                  ))}
-                </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-400 mr-1.5">
-                    Stack:
-                  </span>
-                  {currentModal.tags.map((tech) => (
-                    <span key={tech} className="process-ch">
-                      {tech}
-                    </span>
-                  ))}
+                    {galleryImages.length > 1 && (
+                      <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+                        {galleryImages.map((imgSrc, idx) => (
+                          <button
+                            key={imgSrc}
+                            type="button"
+                            onClick={() => setModalImgIdx(idx)}
+                            style={
+                              modalImgIdx === idx ? { borderColor: currentModal.a } : undefined
+                            }
+                            className={`relative w-16 aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 transition cursor-pointer ${
+                              modalImgIdx === idx
+                                ? "shadow-sm"
+                                : "border-white/80 opacity-75 hover:opacity-100"
+                            }`}
+                          >
+                            <img
+                              src={imgSrc}
+                              alt={`${currentModal.title} view ${idx + 1}`}
+                              className="w-full h-full object-cover object-top"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-3 gap-3">
+                      {currentModal.stats.map((s) => (
+                        <div
+                          key={s.label}
+                          className="p-3.5 rounded-2xl bg-white border border-[#e5e9f0] shadow-xs text-center sm:text-left"
+                        >
+                          <div
+                            className="text-lg sm:text-xl font-extrabold leading-tight"
+                            style={{ color: currentModal.a }}
+                          >
+                            {s.value}
+                          </div>
+                          <div className="text-[11px] font-medium text-slate-500 mt-0.5">
+                            {s.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <span className="text-[11px] font-bold uppercase tracking-[.12em] text-slate-500 mr-1.5">
+                        Stack:
+                      </span>
+                      {currentModal.tags.map((tech) => (
+                        <span key={tech} className="process-ch">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
