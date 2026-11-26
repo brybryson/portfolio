@@ -365,6 +365,10 @@ export function FeaturedWorks() {
 
   // Sticky stacked folder-deck choreography (01 / 05 pattern from /how-i-work)
   const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [detailImgIdx, setDetailImgIdx] = useState(0);
+  const [detailTab, setDetailTab] = useState<"all" | "p" | "s" | "o">("all");
+  const detailScrollRef = useRef<HTMLDivElement | null>(null);
   const [lightbox, setLightbox] = useState<{
     title: string;
     images: string[];
@@ -375,6 +379,12 @@ export function FeaturedWorks() {
   >([]);
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setDetailImgIdx(0);
+    setDetailTab("all");
+    detailScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, [selectedProject]);
 
   const lightboxCurrentSrc = lightbox ? lightbox.images[lightbox.index] : undefined;
   const lightboxSlideMs = useSlideDuration(lightboxCurrentSrc);
@@ -390,7 +400,7 @@ export function FeaturedWorks() {
   }, [lightbox?.index, lightbox?.images.length, lightboxSlideMs]);
 
   useEffect(() => {
-    if (lightbox !== null) {
+    if (lightbox !== null || selectedProject !== null) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -398,25 +408,30 @@ export function FeaturedWorks() {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [lightbox]);
+  }, [lightbox, selectedProject]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!lightbox) return;
-      const total = lightbox.images.length;
-      if (e.key === "Escape") {
-        setLightbox(null);
-      } else if (e.key === "ArrowRight" && total > 1) {
-        setLightbox((prev) => (prev ? { ...prev, index: (prev.index + 1) % total } : null));
-      } else if (e.key === "ArrowLeft" && total > 1) {
-        setLightbox((prev) =>
-          prev ? { ...prev, index: (prev.index - 1 + total) % total } : null
-        );
+      if (lightbox) {
+        const total = lightbox.images.length;
+        if (e.key === "Escape") {
+          setLightbox(null);
+        } else if (e.key === "ArrowRight" && total > 1) {
+          setLightbox((prev) => (prev ? { ...prev, index: (prev.index + 1) % total } : null));
+        } else if (e.key === "ArrowLeft" && total > 1) {
+          setLightbox((prev) =>
+            prev ? { ...prev, index: (prev.index - 1 + total) % total } : null
+          );
+        }
+        return;
+      }
+      if (selectedProject && e.key === "Escape") {
+        setSelectedProject(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightbox]);
+  }, [lightbox, selectedProject]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -887,13 +902,7 @@ export function FeaturedWorks() {
                         images={archiveImages}
                         alt={shortCardTitle}
                         compact
-                        onOpenLightbox={(startIdx) =>
-                          setLightbox({
-                            title: shortCardTitle,
-                            images: archiveImages,
-                            index: startIdx,
-                          })
-                        }
+                        onOpenLightbox={() => setSelectedProject(project)}
                       />
                     ) : (
                       <div className="fwp-ph">{shortCardTitle}</div>
@@ -912,14 +921,14 @@ export function FeaturedWorks() {
                           <span key={tag}>{tag}</span>
                         ))}
                       </div>
-                      <Link
+                      <button
+                        type="button"
                         className="fwp-go"
-                        to="/projects/$slug"
-                        params={{ slug: project.slug }}
+                        onClick={() => setSelectedProject(project)}
                       >
                         <span>View</span>
                         <span aria-hidden="true">↗</span>
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 </article>
@@ -1108,6 +1117,328 @@ export function FeaturedWorks() {
           </div>
         </div>
       </footer>
+
+      {/* ================= ALL PROJECTS CASE STUDY MODAL (photo-allprojects-viewing) ================= */}
+      {selectedProject && (() => {
+        const detailImages = getProjectImages(selectedProject);
+        const safeImgIdx = detailImgIdx < detailImages.length ? detailImgIdx : 0;
+        const activeImg = detailImages[safeImgIdx];
+        const shortTitle = selectedProject.name.split(" — ")[0];
+        const liveHref = selectedProject.liveUrl || selectedProject.demoUrl;
+        const curIdx = PROJECTS.findIndex((p) => p.slug === selectedProject.slug);
+        const prevProj = PROJECTS[(curIdx - 1 + PROJECTS.length) % PROJECTS.length];
+        const nextProj = PROJECTS[(curIdx + 1) % PROJECTS.length];
+
+        return (
+          <div
+            ref={detailScrollRef}
+            className="fixed inset-0 z-[60] overflow-y-auto bg-white text-[#09244b] animate-in fade-in duration-200"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${shortTitle} case study`}
+          >
+            {/* Midnight Hero Matching photo-allprojects-viewing.html */}
+            <div className="fwp-pv-hero">
+              <div className="fwp-pv-atm" aria-hidden="true">
+                <div className="fwp-pv-stars" />
+                <i className="fwp-pv-beam" style={{ left: "17%" }} />
+                <i className="fwp-pv-beam" style={{ left: "43%" }} />
+                <i className="fwp-pv-beam" style={{ left: "68%" }} />
+                <i className="fwp-pv-beam" style={{ left: "84%" }} />
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close project view"
+                onClick={() => setSelectedProject(null)}
+                className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[65] w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#09244b] shadow-lg border border-slate-200/80 grid place-items-center transition hover:scale-105 cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[20px]">close</span>
+              </button>
+
+              <div className="fwp-pv-w">
+                <div className="fwp-pv-crumb">
+                  <button type="button" onClick={() => setSelectedProject(null)}>
+                    ← All projects
+                  </button>
+                  <span>/</span>
+                  <b>{selectedProject.slug}</b>
+                </div>
+                <h1>{shortTitle}</h1>
+                <p className="fwp-pv-sub">{selectedProject.summary}</p>
+                <div className="fwp-pv-acts">
+                  {liveHref && (
+                    <a
+                      className="fwp-pv-hp"
+                      href={liveHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View live project ↗
+                    </a>
+                  )}
+                  {selectedProject.githubUrl && (
+                    <a
+                      className="fwp-pv-hs"
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View on GitHub
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Floating Browser Frame Gallery */}
+            {detailImages.length > 0 && (
+              <section className="fwp-pv-lift">
+                <div className="fwp-pv-w">
+                  <div className="fwp-pv-gal">
+                    <div className="fwp-pv-fr">
+                      <div className="fwp-pv-bar">
+                        <i />
+                        <i />
+                        <i />
+                        <span>{selectedProject.slug}</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="fwp-pv-gv"
+                        aria-label="Open image gallery"
+                        onClick={() =>
+                          setLightbox({
+                            title: shortTitle,
+                            images: detailImages,
+                            index: safeImgIdx,
+                          })
+                        }
+                      >
+                        <img src={activeImg} alt={`${shortTitle} preview ${safeImgIdx + 1}`} />
+                        <span className="fwp-pv-exp">Expand ⤢</span>
+                      </button>
+                    </div>
+
+                    <div className="fwp-pv-gb">
+                      {detailImages.length > 1 && (
+                        <div className="fwp-pv-gth" role="tablist" aria-label="Project images">
+                          {detailImages.map((src, idx) => (
+                            <button
+                              key={src}
+                              type="button"
+                              onClick={() => setDetailImgIdx(idx)}
+                              className={`fwp-pv-thb ${idx === safeImgIdx ? "on" : ""}`}
+                              aria-label={`Image ${idx + 1}`}
+                            >
+                              <img src={src} alt={`${shortTitle} view ${idx + 1}`} />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      <span className="fwp-pv-gcap">
+                        <b>
+                          {safeImgIdx + 1} / {detailImages.length}
+                        </b>{" "}
+                        · {shortTitle}
+                      </span>
+                      <button
+                        type="button"
+                        className="fwp-pv-fm"
+                        onClick={() =>
+                          setLightbox({
+                            title: shortTitle,
+                            images: detailImages,
+                            index: safeImgIdx,
+                          })
+                        }
+                      >
+                        Open gallery ⤢
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* Architecture & Case Study + Sticky Project Facts */}
+            <section>
+              <div className="fwp-pv-w fwp-pv-two">
+                <div>
+                  <div className="fwp-pv-sh2">
+                    <h2>
+                      Architecture &amp; <em>case study</em>
+                    </h2>
+                    <div className="fwp-pv-tabs" role="tablist">
+                      {(
+                        [
+                          ["all", "Full view"],
+                          ["p", "Problem"],
+                          ["s", "Solution"],
+                          ["o", "Outcome"],
+                        ] as const
+                      ).map(([k, label]) => (
+                        <button
+                          key={k}
+                          type="button"
+                          onClick={() => setDetailTab(k)}
+                          className={`fwp-pv-tab ${detailTab === k ? "on" : ""}`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {(detailTab === "all" || detailTab === "p") && (
+                    <article
+                      className="fwp-pv-blk"
+                      style={{ "--tint": "#FFF1E8", "--acc": "#E8833A" } as React.CSSProperties}
+                    >
+                      <div className="fwp-pv-bh">
+                        <span className="fwp-pv-n">01</span>
+                        <span className="fwp-pv-bl">Challenge &amp; operational friction</span>
+                      </div>
+                      <p>{selectedProject.problem}</p>
+                    </article>
+                  )}
+
+                  {(detailTab === "all" || detailTab === "s") && (
+                    <article
+                      className="fwp-pv-blk"
+                      style={{ "--tint": "#EDF5FF", "--acc": "#0067f0" } as React.CSSProperties}
+                    >
+                      <div className="fwp-pv-bh">
+                        <span className="fwp-pv-n">02</span>
+                        <span className="fwp-pv-bl">Architecture &amp; system solution</span>
+                      </div>
+                      <p>{selectedProject.solution}</p>
+                    </article>
+                  )}
+
+                  {(detailTab === "all" || detailTab === "o") && (
+                    <article
+                      className="fwp-pv-blk"
+                      style={{ "--tint": "#EAF8F1", "--acc": "#1E9E68" } as React.CSSProperties}
+                    >
+                      <div className="fwp-pv-bh">
+                        <span className="fwp-pv-n">03</span>
+                        <span className="fwp-pv-bl">Measurable outcome &amp; impact</span>
+                      </div>
+                      <p>{selectedProject.outcome}</p>
+                    </article>
+                  )}
+                </div>
+
+                <aside className="fwp-pv-aside">
+                  <div className="fwp-pv-card">
+                    <h3>Project facts</h3>
+                    <dl className="fwp-pv-dl">
+                      <div>
+                        <dt>Role</dt>
+                        <dd>
+                          {selectedProject.role || "Full-Stack Developer & AI Systems Architect"}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Category</dt>
+                        <dd>{CATEGORY_META[selectedProject.category].label}</dd>
+                      </div>
+                      <div>
+                        <dt>Completed</dt>
+                        <dd>{formatDateLabel(selectedProject.date)}</dd>
+                      </div>
+                    </dl>
+
+                    {selectedProject.metrics && selectedProject.metrics.length > 0 && (
+                      <div className="fwp-pv-kp">
+                        {selectedProject.metrics.slice(0, 4).map((m) => (
+                          <div key={m.label}>
+                            <b>{m.value}</b>
+                            <small>{m.label}</small>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <h4>Technology stack &amp; integrations</h4>
+                    <div className="fwp-pv-tags">
+                      {selectedProject.stack.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </section>
+
+            {/* Previous / Next System Navigation */}
+            <section className="fwp-pv-band">
+              <div className="fwp-pv-w">
+                <div className="fwp-pv-pn">
+                  <button
+                    type="button"
+                    className="fwp-pv-pnc text-left"
+                    onClick={() => setSelectedProject(prevProj)}
+                  >
+                    {getProjectImages(prevProj)[0] ? (
+                      <img
+                        src={getProjectImages(prevProj)[0]}
+                        alt={prevProj.name}
+                        className="fwp-pv-th object-cover object-top"
+                      />
+                    ) : (
+                      <span className="fwp-pv-th bg-[#0067f0]/15" />
+                    )}
+                    <span className="min-w-0">
+                      <small>Previous system</small>
+                      <b className="truncate">{prevProj.name.split(" — ")[0]}</b>
+                      <span className="c">{CATEGORY_META[prevProj.category].label}</span>
+                    </span>
+                    <span className="ar" aria-hidden="true">
+                      ←
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="fwp-pv-pnc nx"
+                    onClick={() => setSelectedProject(nextProj)}
+                  >
+                    {getProjectImages(nextProj)[0] ? (
+                      <img
+                        src={getProjectImages(nextProj)[0]}
+                        alt={nextProj.name}
+                        className="fwp-pv-th object-cover object-top"
+                      />
+                    ) : (
+                      <span className="fwp-pv-th bg-[#0067f0]/15" />
+                    )}
+                    <span className="min-w-0">
+                      <small>Next system</small>
+                      <b className="truncate">{nextProj.name.split(" — ")[0]}</b>
+                      <span className="c">{CATEGORY_META[nextProj.category].label}</span>
+                    </span>
+                    <span className="ar" aria-hidden="true">
+                      →
+                    </span>
+                  </button>
+                </div>
+
+                <div className="fwp-pv-all">
+                  <button
+                    type="button"
+                    className="fwp-pv-fm"
+                    onClick={() => setSelectedProject(null)}
+                  >
+                    Explore all projects ↑
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        );
+      })()}
 
       {/* ================= IMAGE SLIDESHOW COVERFLOW MODAL ================= */}
       {lightbox && (
@@ -1423,4 +1754,92 @@ const FEATURED_WORKS_CSS = `
 @media (max-width: 600px) {
   .fwp-pgrid { grid-template-columns: 1fr; }
 }
+
+/* Case Study Modal (photo-allprojects-viewing.html) */
+.fwp-pv-w { width: min(1240px, 100% - 48px); margin: 0 auto; }
+.fwp-pv-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #fff; padding: 92px 0 176px; }
+.fwp-pv-atm { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(76% 40% at 50% 64%, #0075fffa, #0067f0d4 28%, #004cb94d 61%, #0000 78%), radial-gradient(42% 25% at 49% 18%, #1b70ff6b, #0000 75%), radial-gradient(70% 45% at 50% -10%, #102e62, #071831 58%, #06152e); }
+.fwp-pv-atm::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000, #2286ff21 31%, #0000 37%, #2c90ff2e 51%, #0000 56%, #1571ff1f 72%, #0000 78%); }
+.fwp-pv-atm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 47%, #cee5ff8c 73%, #fff); }
+.fwp-pv-stars { position: absolute; inset: 0; opacity: .75; background-image: radial-gradient(1px 1px at 9% 19%, #d9edff 98%, #0000), radial-gradient(1px 1px at 24% 14%, #b8dcff 98%, #0000), radial-gradient(1px 1px at 48% 16%, #c7e5ff 98%, #0000), radial-gradient(1px 1px at 69% 17%, #d9edff 98%, #0000), radial-gradient(1px 1px at 91% 20%, #c8e4ff 98%, #0000), radial-gradient(1px 1px at 13% 45%, #fff 98%, #0000), radial-gradient(1px 1px at 88% 48%, #d8edff 98%, #0000), radial-gradient(1px 1px at 35% 33%, #fff 98%, #0000); }
+.fwp-pv-beam { position: absolute; top: 0; width: 2px; height: 100%; opacity: .35; filter: blur(2px); background: linear-gradient(#0000, #4ca6ffa6, #0000); }
+.fwp-pv-crumb { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 6px 14px; border-radius: 999px; font-size: 12px; color: #eaf4ff; background: #2a7ee03b; border: 1px solid #bcdcff59; backdrop-filter: blur(12px); }
+.fwp-pv-crumb button { font-weight: 600; background: none; border: 0; color: inherit; cursor: pointer; padding: 0; }
+.fwp-pv-crumb button:hover { text-decoration: underline; }
+.fwp-pv-crumb b { font-weight: 500; opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fwp-pv-hero h1 { margin: 22px auto 0; max-width: 980px; font-size: clamp(34px, 5vw, 66px); line-height: 1.06; letter-spacing: -.05em; font-weight: 650; text-wrap: balance; color: #fff; }
+.fwp-pv-sub { max-width: 680px; margin: 18px auto 0; color: #ebf4ffd6; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.65; }
+.fwp-pv-acts { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.fwp-pv-hp, .fwp-pv-hs { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 24px; border-radius: 999px; font-size: 13px; font-weight: 680; transition: transform .25s, background .25s; }
+.fwp-pv-hp { background: #fff; color: #09244b; box-shadow: 0 8px 24px #00184833; }
+.fwp-pv-hs { background: #ffffff14; color: #fff; border: 1px solid #deefff7a; backdrop-filter: blur(8px); }
+.fwp-pv-hp:hover, .fwp-pv-hs:hover { transform: translateY(-2px); }
+.fwp-pv-hs:hover { background: #ffffff29; }
+
+.fwp-pv-lift { position: relative; z-index: 3; margin-top: -112px; }
+.fwp-pv-gal { padding: 14px; border-radius: 32px; background: #fff; border: 1px solid #dce4f2; box-shadow: 0 30px 70px -30px #09244b66, 0 8px 24px -12px #09244b26; }
+.fwp-pv-fr { border-radius: 20px; overflow: hidden; border: 1px solid #dce4f2; background: #f4f7fe; }
+.fwp-pv-bar { display: flex; align-items: center; gap: 6px; padding: 11px 16px; border-bottom: 1px solid #dce4f2; background: linear-gradient(#fff, #f5f9ff); }
+.fwp-pv-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d3e2f6; }
+.fwp-pv-bar span { margin: 0 auto; font-size: 11px; color: #7587a0; background: #eef4fc; border-radius: 999px; padding: 4px 16px; }
+.fwp-pv-gv { position: relative; display: block; width: 100%; aspect-ratio: 16/9; max-height: 600px; padding: 0; border: 0; background: #0b1224; cursor: zoom-in; }
+.fwp-pv-gv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fwp-pv-exp { position: absolute; right: 16px; bottom: 16px; padding: 9px 16px; border-radius: 999px; background: #fffffff2; color: #09244b; font-size: 12px; font-weight: 680; box-shadow: 0 12px 30px #00184838; opacity: 0; transform: translateY(8px); transition: .3s; }
+.fwp-pv-gv:hover .fwp-pv-exp { opacity: 1; transform: none; }
+.fwp-pv-gb { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 4px 2px; flex-wrap: wrap; }
+.fwp-pv-gth { display: flex; gap: 10px; overflow-x: auto; padding: 2px; }
+.fwp-pv-thb { position: relative; flex: none; width: 96px; aspect-ratio: 16/10; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: #0b1224; opacity: .6; transition: .2s; cursor: pointer; }
+.fwp-pv-thb:hover { opacity: 1; }
+.fwp-pv-thb.on { opacity: 1; border-color: #0067f0; box-shadow: 0 0 0 3px #0067f02e; }
+.fwp-pv-thb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fwp-pv-gcap { font-size: 13px; color: #55607a; margin-left: auto; }
+.fwp-pv-gcap b { color: #09244b; }
+.fwp-pv-fm { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 999px; background: #fff; border: 1px solid #cfe0f6; color: #092b57; font-size: 13px; font-weight: 680; transition: all .25s; cursor: pointer; }
+.fwp-pv-fm:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-2px); }
+
+.fwp-pv-two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 36px; align-items: start; margin-top: 64px; }
+.fwp-pv-sh2 { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.fwp-pv-sh2 h2 { margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.035em; font-weight: 650; }
+.fwp-pv-sh2 h2 em { color: #0067f0; font-style: italic; font-weight: 500; }
+.fwp-pv-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f4f7fe; border: 1px solid #dce4f2; flex-wrap: wrap; }
+.fwp-pv-tab { border: 0; background: none; color: #55607a; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fwp-pv-tab.on { background: #0f172a; color: #fff; }
+.fwp-pv-blk { margin-bottom: 18px; padding: 26px 28px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px #0f172a0a, 0 10px 28px -14px #0f172a1f; transition: border-color .25s; }
+.fwp-pv-blk:hover { border-color: color-mix(in srgb, var(--acc) 40%, #e2e8f0); }
+.fwp-pv-bh { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #eef1f6; }
+.fwp-pv-n { display: inline-block; color: var(--acc); background: var(--tint); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; }
+.fwp-pv-bl { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
+.fwp-pv-blk p { margin: 0; color: #3b4a66; font-size: 16px; line-height: 1.8; }
+
+.fwp-pv-aside { position: sticky; top: 32px; }
+.fwp-pv-card { padding: 26px; border-radius: 28px; background: #fff; border: 1px solid #dce4f2; box-shadow: 0 26px 54px -30px #09244b59; }
+.fwp-pv-card h3 { margin: 0; font-size: 20px; letter-spacing: -.03em; font-weight: 700; }
+.fwp-pv-card h4 { margin: 22px 0 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #3385e8; font-weight: 700; }
+.fwp-pv-dl { margin: 14px 0 0; }
+.fwp-pv-dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #eef1f6; font-size: 13.5px; }
+.fwp-pv-dl dt { color: #8999af; }
+.fwp-pv-dl dd { margin: 0; font-weight: 600; text-align: right; color: #09244b; }
+.fwp-pv-kp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.fwp-pv-kp div { background: #f4f7fe; border: 1px solid #dce4f2; border-radius: 16px; padding: 12px 14px; }
+.fwp-pv-kp b { display: block; font-size: 19px; letter-spacing: -.03em; color: #0067f0; }
+.fwp-pv-kp small { font-size: 11px; color: #55607a; display: block; margin-top: 2px; }
+.fwp-pv-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.fwp-pv-tags span { color: #0067f0; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
+
+.fwp-pv-band { margin-top: 84px; padding: 72px 0 80px; background: #f4f7fe; border-top: 1px solid #dce4f2; }
+.fwp-pv-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fwp-pv-pnc { display: flex; align-items: center; gap: 16px; padding: 12px 20px 12px 12px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 10px 28px -14px #0f172a1f; transition: transform .3s, border-color .25s, box-shadow .25s; cursor: pointer; }
+.fwp-pv-pnc:hover { transform: translateY(-4px); border-color: #93c5fd; box-shadow: 0 22px 44px -18px #0067f02e; }
+.fwp-pv-pnc.nx { flex-direction: row-reverse; text-align: right; }
+.fwp-pv-pnc .fwp-pv-th { flex: none; width: 96px; aspect-ratio: 16/10; border-radius: 16px; border: 1px solid #dce4f2; }
+.fwp-pv-pnc small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #3385e8; }
+.fwp-pv-pnc b { display: block; margin: 4px 0; font-size: 17px; line-height: 1.3; color: #09244b; }
+.fwp-pv-pnc span.c { font-size: 12px; color: #55607a; }
+.fwp-pv-pnc .ar { margin: 0 0 0 auto; color: #0067f0; font-weight: 700; font-size: 20px; }
+.fwp-pv-pnc.nx .ar { margin: 0 auto 0 0; }
+.fwp-pv-all { display: flex; justify-content: center; margin-top: 36px; }
+
+@media (max-width: 980px) { .fwp-pv-two { grid-template-columns: 1fr; } .fwp-pv-aside { position: static; } }
+@media (max-width: 760px) { .fwp-pv-pn { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .fwp-pv-blk { padding: 20px; } .fwp-pv-thb { width: 80px; } }
 `;
