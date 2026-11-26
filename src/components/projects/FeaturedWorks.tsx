@@ -350,6 +350,18 @@ function ProjectSlideshow({
   );
 }
 
+function toConcise(text: string, maxChars = 170): string {
+  const cleaned = text.replace(/\(\d+\)\s*/g, "").replace(/\s+/g, " ").trim();
+  if (cleaned.length <= maxChars) return cleaned;
+  const firstSentence = cleaned.match(/^[^.!?]+[.!?]/);
+  if (firstSentence && firstSentence[0].length <= maxChars + 20 && firstSentence[0].length >= 45) {
+    return firstSentence[0].trim();
+  }
+  const sliced = cleaned.slice(0, maxChars);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return `${(lastSpace > 60 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:\s]+$/, "")}.`;
+}
+
 function formatDateLabel(dateStr: string): string {
   const parts = dateStr.split(".");
   if (parts.length !== 2) return dateStr;
@@ -1165,7 +1177,9 @@ export function FeaturedWorks() {
                   <b>{selectedProject.slug}</b>
                 </div>
                 <h1>{shortTitle}</h1>
-                <p className="fwp-pv-sub">{selectedProject.summary}</p>
+                <p className="fwp-pv-sub">
+                  {PLAIN_COPY[selectedProject.slug] || toConcise(selectedProject.summary, 150)}
+                </p>
                 <div className="fwp-pv-acts">
                   {liveHref && (
                     <a
@@ -1299,7 +1313,7 @@ export function FeaturedWorks() {
                         <span className="fwp-pv-n">01</span>
                         <span className="fwp-pv-bl">Challenge &amp; operational friction</span>
                       </div>
-                      <p>{selectedProject.problem}</p>
+                      <p>{toConcise(selectedProject.problem, 165)}</p>
                     </article>
                   )}
 
@@ -1312,7 +1326,7 @@ export function FeaturedWorks() {
                         <span className="fwp-pv-n">02</span>
                         <span className="fwp-pv-bl">Architecture &amp; system solution</span>
                       </div>
-                      <p>{selectedProject.solution}</p>
+                      <p>{toConcise(selectedProject.solution, 175)}</p>
                     </article>
                   )}
 
@@ -1325,7 +1339,7 @@ export function FeaturedWorks() {
                         <span className="fwp-pv-n">03</span>
                         <span className="fwp-pv-bl">Measurable outcome &amp; impact</span>
                       </div>
-                      <p>{selectedProject.outcome}</p>
+                      <p>{toConcise(selectedProject.outcome, 165)}</p>
                     </article>
                   )}
                 </div>
@@ -1363,7 +1377,7 @@ export function FeaturedWorks() {
 
                     <h4>Technology stack &amp; integrations</h4>
                     <div className="fwp-pv-tags">
-                      {selectedProject.stack.map((tech) => (
+                      {selectedProject.stack.slice(0, 8).map((tech) => (
                         <span key={tech}>{tech}</span>
                       ))}
                     </div>
