@@ -379,7 +379,6 @@ export function FeaturedWorks() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [detailImgIdx, setDetailImgIdx] = useState(0);
-  const [detailTab, setDetailTab] = useState<"all" | "p" | "s" | "o">("all");
   const detailScrollRef = useRef<HTMLDivElement | null>(null);
   const [lightbox, setLightbox] = useState<{
     title: string;
@@ -394,7 +393,6 @@ export function FeaturedWorks() {
 
   useEffect(() => {
     setDetailImgIdx(0);
-    setDetailTab("all");
     detailScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, [selectedProject]);
 
@@ -1256,131 +1254,93 @@ export function FeaturedWorks() {
                         </b>{" "}
                         · {shortTitle}
                       </span>
-                      <button
-                        type="button"
-                        className="fwp-pv-fm"
-                        onClick={() =>
-                          setLightbox({
-                            title: shortTitle,
-                            images: detailImages,
-                            index: safeImgIdx,
-                          })
-                        }
-                      >
-                        Open gallery ⤢
-                      </button>
                     </div>
                   </div>
                 </div>
               </section>
             )}
 
-            {/* Architecture & Case Study + Sticky Project Facts */}
+            {/* How It Works & Impact + Clean Project Details */}
             <section>
               <div className="fwp-pv-w fwp-pv-two">
                 <div>
                   <div className="fwp-pv-sh2">
-                    <h2>
-                      Architecture &amp; <em>case study</em>
-                    </h2>
-                    <div className="fwp-pv-tabs" role="tablist">
-                      {(
-                        [
-                          ["all", "Full view"],
-                          ["p", "Problem"],
-                          ["s", "Solution"],
-                          ["o", "Outcome"],
-                        ] as const
-                      ).map(([k, label]) => (
-                        <button
-                          key={k}
-                          type="button"
-                          onClick={() => setDetailTab(k)}
-                          className={`fwp-pv-tab ${detailTab === k ? "on" : ""}`}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
+                    <h2>How It Works &amp; Impact</h2>
                   </div>
 
-                  {(detailTab === "all" || detailTab === "p") && (
-                    <article
-                      className="fwp-pv-blk"
-                      style={{ "--tint": "#FFF1E8", "--acc": "#E8833A" } as React.CSSProperties}
-                    >
-                      <div className="fwp-pv-bh">
-                        <span className="fwp-pv-n">01</span>
-                        <span className="fwp-pv-bl">Challenge &amp; operational friction</span>
-                      </div>
-                      <p>{toConcise(selectedProject.problem, 165)}</p>
-                    </article>
-                  )}
+                  <article
+                    className="fwp-pv-blk"
+                    style={{ "--tint": "#FFF1E8", "--acc": "#E8833A" } as React.CSSProperties}
+                  >
+                    <div className="fwp-pv-bh">
+                      <span className="fwp-pv-n">01</span>
+                      <span className="fwp-pv-bl">The Challenge</span>
+                    </div>
+                    <p>{toConcise(selectedProject.problem, 165)}</p>
+                  </article>
 
-                  {(detailTab === "all" || detailTab === "s") && (
-                    <article
-                      className="fwp-pv-blk"
-                      style={{ "--tint": "#EDF5FF", "--acc": "#0067f0" } as React.CSSProperties}
-                    >
-                      <div className="fwp-pv-bh">
-                        <span className="fwp-pv-n">02</span>
-                        <span className="fwp-pv-bl">Architecture &amp; system solution</span>
-                      </div>
-                      <p>{toConcise(selectedProject.solution, 175)}</p>
-                    </article>
-                  )}
+                  <article
+                    className="fwp-pv-blk"
+                    style={{ "--tint": "#EDF5FF", "--acc": "#0067f0" } as React.CSSProperties}
+                  >
+                    <div className="fwp-pv-bh">
+                      <span className="fwp-pv-n">02</span>
+                      <span className="fwp-pv-bl">What Was Built</span>
+                    </div>
+                    <p>{toConcise(selectedProject.solution, 175)}</p>
+                  </article>
 
-                  {(detailTab === "all" || detailTab === "o") && (
-                    <article
-                      className="fwp-pv-blk"
-                      style={{ "--tint": "#EAF8F1", "--acc": "#1E9E68" } as React.CSSProperties}
-                    >
-                      <div className="fwp-pv-bh">
-                        <span className="fwp-pv-n">03</span>
-                        <span className="fwp-pv-bl">Measurable outcome &amp; impact</span>
-                      </div>
-                      <p>{toConcise(selectedProject.outcome, 165)}</p>
-                    </article>
-                  )}
+                  <article
+                    className="fwp-pv-blk"
+                    style={{ "--tint": "#EAF8F1", "--acc": "#1E9E68" } as React.CSSProperties}
+                  >
+                    <div className="fwp-pv-bh">
+                      <span className="fwp-pv-n">03</span>
+                      <span className="fwp-pv-bl">Outcome &amp; Impact</span>
+                    </div>
+                    <p>{toConcise(selectedProject.outcome, 165)}</p>
+                  </article>
                 </div>
 
                 <aside className="fwp-pv-aside">
                   <div className="fwp-pv-card">
-                    <h3>Project facts</h3>
-                    <dl className="fwp-pv-dl">
-                      <div>
-                        <dt>Role</dt>
-                        <dd>
-                          {selectedProject.role || "Full-Stack Developer & AI Systems Architect"}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>Category</dt>
-                        <dd>{CATEGORY_META[selectedProject.category].label}</dd>
-                      </div>
-                      <div>
-                        <dt>Completed</dt>
-                        <dd>{formatDateLabel(selectedProject.date)}</dd>
-                      </div>
-                    </dl>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0067f0] text-[11px] font-bold uppercase tracking-wider">
+                        {CATEGORY_META[selectedProject.category].label}
+                      </span>
+                      <span className="text-xs font-medium text-slate-400">
+                        {formatDateLabel(selectedProject.date)}
+                      </span>
+                    </div>
 
-                    {selectedProject.metrics && selectedProject.metrics.length > 0 && (
-                      <div className="fwp-pv-kp">
-                        {selectedProject.metrics.slice(0, 4).map((m) => (
-                          <div key={m.label}>
-                            <b>{m.value}</b>
-                            <small>{m.label}</small>
-                          </div>
-                        ))}
+                    <h3>Project Details</h3>
+                    <div className="mt-3 p-3.5 rounded-2xl bg-[#f8faff] border border-[#dce4f2]">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        Role
                       </div>
-                    )}
+                      <div className="text-sm font-semibold text-[#09244b] mt-0.5">
+                        {selectedProject.role || "Full-Stack Developer & AI Systems Architect"}
+                      </div>
+                    </div>
 
-                    <h4>Technology stack &amp; integrations</h4>
+                    <h4>Tech Stack</h4>
                     <div className="fwp-pv-tags">
                       {selectedProject.stack.slice(0, 8).map((tech) => (
                         <span key={tech}>{tech}</span>
                       ))}
                     </div>
+
+                    {liveHref && (
+                      <a
+                        href={liveHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition shadow-xs"
+                      >
+                        <span>View Live Project</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                   </div>
                 </aside>
               </div>
@@ -1811,34 +1771,22 @@ const FEATURED_WORKS_CSS = `
 .fwp-pv-fm { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 999px; background: #fff; border: 1px solid #cfe0f6; color: #092b57; font-size: 13px; font-weight: 680; transition: all .25s; cursor: pointer; }
 .fwp-pv-fm:hover { background: #087cff; border-color: #087cff; color: #fff; transform: translateY(-2px); }
 
-.fwp-pv-two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 36px; align-items: start; margin-top: 64px; }
-.fwp-pv-sh2 { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-.fwp-pv-sh2 h2 { margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.035em; font-weight: 650; }
-.fwp-pv-sh2 h2 em { color: #0067f0; font-style: italic; font-weight: 500; }
-.fwp-pv-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f4f7fe; border: 1px solid #dce4f2; flex-wrap: wrap; }
-.fwp-pv-tab { border: 0; background: none; color: #55607a; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.fwp-pv-tab.on { background: #0f172a; color: #fff; }
-.fwp-pv-blk { margin-bottom: 18px; padding: 26px 28px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px #0f172a0a, 0 10px 28px -14px #0f172a1f; transition: border-color .25s; }
+.fwp-pv-two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; align-items: start; margin-top: 56px; }
+.fwp-pv-sh2 { margin-bottom: 22px; }
+.fwp-pv-sh2 h2 { margin: 0; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -.035em; font-weight: 700; color: #09244b; }
+.fwp-pv-blk { margin-bottom: 16px; padding: 22px 24px; border-radius: 24px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px #0f172a0a, 0 10px 28px -14px #0f172a1f; transition: border-color .25s; }
 .fwp-pv-blk:hover { border-color: color-mix(in srgb, var(--acc) 40%, #e2e8f0); }
-.fwp-pv-bh { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #eef1f6; }
+.fwp-pv-bh { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #eef1f6; }
 .fwp-pv-n { display: inline-block; color: var(--acc); background: var(--tint); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; }
 .fwp-pv-bl { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
-.fwp-pv-blk p { margin: 0; color: #3b4a66; font-size: 16px; line-height: 1.8; }
+.fwp-pv-blk p { margin: 0; color: #3b4a66; font-size: 15px; line-height: 1.7; }
 
 .fwp-pv-aside { position: sticky; top: 32px; }
-.fwp-pv-card { padding: 26px; border-radius: 28px; background: #fff; border: 1px solid #dce4f2; box-shadow: 0 26px 54px -30px #09244b59; }
-.fwp-pv-card h3 { margin: 0; font-size: 20px; letter-spacing: -.03em; font-weight: 700; }
-.fwp-pv-card h4 { margin: 22px 0 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #3385e8; font-weight: 700; }
-.fwp-pv-dl { margin: 14px 0 0; }
-.fwp-pv-dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #eef1f6; font-size: 13.5px; }
-.fwp-pv-dl dt { color: #8999af; }
-.fwp-pv-dl dd { margin: 0; font-weight: 600; text-align: right; color: #09244b; }
-.fwp-pv-kp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.fwp-pv-kp div { background: #f4f7fe; border: 1px solid #dce4f2; border-radius: 16px; padding: 12px 14px; }
-.fwp-pv-kp b { display: block; font-size: 19px; letter-spacing: -.03em; color: #0067f0; }
-.fwp-pv-kp small { font-size: 11px; color: #55607a; display: block; margin-top: 2px; }
-.fwp-pv-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.fwp-pv-tags span { color: #0067f0; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
+.fwp-pv-card { padding: 24px; border-radius: 26px; background: #fff; border: 1px solid #dce4f2; box-shadow: 0 22px 48px -28px #09244b45; }
+.fwp-pv-card h3 { margin: 0; font-size: 19px; letter-spacing: -.03em; font-weight: 700; color: #09244b; }
+.fwp-pv-card h4 { margin: 20px 0 10px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #3385e8; font-weight: 700; }
+.fwp-pv-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.fwp-pv-tags span { color: #0067f0; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; }
 
 .fwp-pv-band { margin-top: 84px; padding: 72px 0 80px; background: #f4f7fe; border-top: 1px solid #dce4f2; }
 .fwp-pv-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
