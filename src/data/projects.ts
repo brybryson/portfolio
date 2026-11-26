@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
       "Playwright E2E",
     ],
     image: "/northlane/northlane.png",
-    demoUrl: "https://northlane-studio.vercel.app/",
+    demoUrl: "https://northlanestudio.vercel.app/",
     githubUrl: "https://github.com/brybryson/northlane-workspace",
   },
   // ==========================================

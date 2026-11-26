@@ -45,7 +45,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
       { value: "1-Click", label: "Bundle Cart Add" },
     ],
     tags: ["TanStack Start", "React 19", "Groq AI", "Supabase"],
-    liveUrl: "https://northlane-studio.vercel.app/",
+    liveUrl: "https://northlanestudio.vercel.app/",
     image: "/northlane/northlane.png",
     alt: "Northlane Studio workspace essentials storefront",
   },
