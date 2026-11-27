@@ -377,7 +377,7 @@ export function FeaturedWorks() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCat, setSelectedCat] = useState<"all" | Category>("all");
 
-  // Sticky stacked folder-deck choreography (01 / 05 pattern from /how-i-work)
+  // Featured Coverflow carousel + Case Study & Lightbox state
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [detailImgIdx, setDetailImgIdx] = useState(0);
@@ -387,11 +387,6 @@ export function FeaturedWorks() {
     images: string[];
     index: number;
   } | null>(null);
-  const [cardStyles, setCardStyles] = useState<
-    { transform: string; opacity: number; paddingBottom: string }[]
-  >([]);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
   const allSecRef = useRef<HTMLElement | null>(null);
   const topRailRef = useRef<HTMLDivElement | null>(null);
   const botRailRef = useRef<HTMLDivElement | null>(null);
@@ -460,72 +455,6 @@ export function FeaturedWorks() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightbox, selectedProject]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sec = sectionRef.current;
-      const stage = stageRef.current;
-      if (!sec || !stage) return;
-
-      const totalScrollable = sec.offsetHeight - window.innerHeight;
-      if (totalScrollable <= 0) return;
-
-      const progress = Math.min(
-        1,
-        Math.max(0, -sec.getBoundingClientRect().top / totalScrollable)
-      );
-      const active = Math.min(
-        FEATURED_ITEMS.length - 1,
-        Math.floor(progress * FEATURED_ITEMS.length)
-      );
-      setActiveIndex(active);
-
-      const stageHeight = stage.offsetHeight;
-      const rem = FEATURED_ITEMS.length - 1 - active;
-      const tabHeight = 44;
-
-      const newStyles = FEATURED_ITEMS.map((_, i) => {
-        let y = 0;
-        let s = 1;
-        let o = 1;
-
-        if (i < active) {
-          const k = active - i;
-          y = -k * 10;
-          s = 1 - k * 0.03;
-          o = 0.78;
-        } else if (i > active) {
-          y = stageHeight - (rem - (i - active) + 1) * tabHeight;
-        }
-
-        return {
-          transform: `translateY(${y}px) scale(${s})`,
-          opacity: o,
-          paddingBottom: i === active ? `${rem * tabHeight}px` : "0px",
-        };
-      });
-
-      setCardStyles(newStyles);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, []);
-
-  const jumpTo = (stepNum: number) => {
-    const sec = sectionRef.current;
-    if (!sec) return;
-    const totalScrollable = sec.offsetHeight - window.innerHeight;
-    const secTop = sec.getBoundingClientRect().top + window.scrollY;
-    const targetY = secTop + ((stepNum - 0.5) / FEATURED_ITEMS.length) * totalScrollable;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  };
 
   const filteredProjects = PROJECTS.filter(
     (p) => selectedCat === "all" || p.category === selectedCat
@@ -733,181 +662,152 @@ export function FeaturedWorks() {
         </div>
       </section>
 
-      {/* Sticky Stacked Folder Deck (01 / 05 pattern from /how-i-work) */}
+      {/* Featured Work — 3D Coverflow Stage (Aligned with /tech-reviews & photos-slideshow.html) */}
       <section
         id="featured"
-        ref={sectionRef}
-        className="relative w-full h-[340vh] bg-[#f8fafc] border-y border-slate-200/70"
+        className="relative w-full bg-white py-20 sm:py-24 overflow-hidden"
+        aria-labelledby="fw-featured-title"
       >
-        <div className="sticky top-0 h-screen overflow-hidden flex flex-col px-4 sm:px-8 pt-20 pb-6">
-          <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#dbeafe]/60 blur-[120px] pointer-events-none" />
-          <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-[#e0f2fe]/60 blur-[130px] pointer-events-none" />
+        <div className="section-head mb-10 sm:mb-12">
+          <h2 id="fw-featured-title">Featured Work</h2>
+          <p>
+            Five flagship builds shipped for real businesses — click any card to inspect the full case study.
+          </p>
+        </div>
 
-          {/* Clean /tech-reviews Section Header */}
-          <div className="relative w-full max-w-6xl mx-auto z-10 mb-2">
-            <div className="section-head" style={{ width: "100%", marginBottom: "6px" }}>
-              <h2>Featured Work</h2>
-              <p>
-                Scroll gently or click any folder tab below to jump straight to a featured build.
-              </p>
-            </div>
-          </div>
+        {/* Coverflow Stage + Flanking Arrows */}
+        <div className="relative w-full max-w-[1380px] mx-auto px-2 sm:px-6 flex items-center justify-center">
+          <button
+            type="button"
+            aria-label="Previous featured project"
+            onClick={() =>
+              setActiveIndex((prev) => (prev - 1 + FEATURED_ITEMS.length) % FEATURED_ITEMS.length)
+            }
+            className="z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 text-[#09244b] hover:text-[#0067f0] shadow-[0_8px_20px_-6px_rgba(9,36,75,0.14)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 ml-1 sm:ml-2 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+          </button>
 
-          {/* Stacked Folder Cards Stage */}
-          <div ref={stageRef} className="relative w-full max-w-6xl mx-auto flex-1 min-h-0 mt-4">
+          <div className="fwp-cf-stage flex-1 overflow-visible">
             {FEATURED_ITEMS.map((project, i) => {
-              const style = cardStyles[i] || {
-                transform: "translateY(0px) scale(1)",
-                opacity: 1,
-                paddingBottom: "0px",
-              };
-              const toneVars = {
-                "--a": project.a,
-                "--t": project.bg,
-                "--b": project.bd,
-                "--pb": style.paddingBottom,
-              } as React.CSSProperties;
+              const total = FEATURED_ITEMS.length;
+              let diff = i - activeIndex;
+              if (diff > total / 2) diff -= total;
+              if (diff < -total / 2) diff += total;
 
-              const deckImages = getProjectImages(
-                PROJECTS.find((p) => p.slug === project.slug),
-                project.image
-              );
+              let offsetAttr = "hidden-right";
+              if (diff === 0) offsetAttr = "0";
+              else if (diff === -1) offsetAttr = "-1";
+              else if (diff === 1) offsetAttr = "1";
+              else if (diff === -2) offsetAttr = "-2";
+              else if (diff === 2) offsetAttr = "2";
+              else if (diff < -2) offsetAttr = "hidden-left";
+
+              const fullProj = PROJECTS.find((p) => p.slug === project.slug);
+              const deckImages = getProjectImages(fullProj, project.image);
 
               return (
-                <article
+                <div
                   key={project.slug}
+                  data-offset={offsetAttr}
                   onClick={() => {
-                    if (i !== activeIndex) jumpTo(i + 1);
+                    if (diff !== 0) {
+                      setActiveIndex(i);
+                    } else if (fullProj) {
+                      setSelectedProject(fullProj);
+                    }
                   }}
-                  className="process-card"
-                  style={{
-                    ...toneVars,
-                    transform: style.transform,
-                    opacity: style.opacity,
-                    zIndex: i + 1,
-                    cursor: i === activeIndex ? "default" : "pointer",
-                  }}
+                  className="fwp-cf-card"
                 >
-                  {/* Folder Top Lip */}
-                  <div
-                    className="process-lip"
-                    onClick={() => jumpTo(i + 1)}
-                    style={{ cursor: "pointer" }}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="process-sb">{project.num}</span>
-                      <b className="text-[#09244b] truncate">{project.title}</b>
-                      <span
-                        className="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0"
-                        style={{ background: project.bg, color: project.a, border: `1px solid ${project.bd}` }}
-                      >
-                        {project.role}
-                      </span>
-                    </div>
-                    {i !== activeIndex && (
-                      <span className="hidden sm:inline text-xs font-medium text-slate-400 shrink-0">
-                        Click tab to view →
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Card Content Body (Exact /how-i-work container rhythm & alternating columns) */}
-                  <div className="process-cb">
-                    <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-stretch min-h-full">
-                      {/* Details Column */}
-                      <div
-                        className={`md:col-span-5 ${
-                          i % 2 ? "md:order-2" : ""
-                        } flex flex-col justify-center gap-6 py-2`}
-                      >
-                        <div className="space-y-2.5">
-                          <span className="process-ph block">
-                            Project {project.num} // {project.role}
-                          </span>
-                          <h3 className="text-3xl lg:text-[38px] font-extrabold text-[#09244b] tracking-tight leading-[1.12]">
-                            {project.title}
-                          </h3>
-                        </div>
-
-                        <p className="text-slate-500 text-base lg:text-[17px] leading-relaxed">
-                          {project.desc}
-                        </p>
-
-                        <div className="flex flex-wrap gap-2 py-0.5">
-                          {project.tags.map((tag) => (
-                            <span key={tag} className="process-ch">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="process-oc mt-1">
-                          <span className="material-symbols-outlined">check_circle</span>
-                          <div>
-                            <b className="text-slate-900">Key Impact:</b> {project.impact}
-                          </div>
-                        </div>
-
-                        {project.liveUrl && (
-                          <div className="flex items-center gap-3 flex-wrap pt-2">
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              style={{ background: project.a }}
-                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-xs font-bold hover:opacity-90 transition-all duration-200 shadow-sm hover:-translate-y-0.5"
-                            >
-                              <span>View Live Project</span>
-                              <span aria-hidden="true">↗</span>
-                            </a>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Visualizer Container Column (.process-vb dotted pastel backdrop) */}
-                      <div className={`md:col-span-7 ${i % 2 ? "md:order-1" : ""}`}>
-                        <div className="process-vb">
-                          <span className="process-tl">
-                            <span className="material-symbols-outlined">{project.ic}</span>
-                          </span>
-                          <div className="w-full max-w-[560px] bg-white border border-[#e5e9f0] rounded-[22px] p-2.5 shadow-[0_24px_44px_-24px_rgba(15,23,42,0.32)]">
-                            <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
-                              <ProjectSlideshow
-                                images={deckImages}
-                                alt={project.alt}
-                                onOpenLightbox={(startIdx) =>
-                                  setLightbox({
-                                    title: project.title,
-                                    images: deckImages,
-                                    index: startIdx,
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="grid grid-cols-3 gap-2 pt-2.5 px-1">
-                              {project.stats.map((st) => (
-                                <div key={st.label} className="process-rw text-center sm:text-left">
-                                  <div
-                                    className="text-sm font-extrabold leading-tight"
-                                    style={{ color: project.a }}
-                                  >
-                                    {st.value}
-                                  </div>
-                                  <small className="block truncate mt-0.5">{st.label}</small>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                  <div className="fwp-cf-dimmer" />
+                  <div className="w-full h-full p-2 bg-white">
+                    <div className="w-full h-full rounded-[14px] overflow-hidden border border-slate-100 bg-slate-50">
+                      <ProjectSlideshow
+                        images={deckImages}
+                        alt={project.alt}
+                        compact
+                      />
                     </div>
                   </div>
-                </article>
+                </div>
               );
             })}
           </div>
+
+          <button
+            type="button"
+            aria-label="Next featured project"
+            onClick={() => setActiveIndex((prev) => (prev + 1) % FEATURED_ITEMS.length)}
+            className="z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 text-[#09244b] hover:text-[#0067f0] shadow-[0_8px_20px_-6px_rgba(9,36,75,0.14)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 mr-1 sm:mr-2 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+          </button>
         </div>
+
+        {/* Active Project Caption + Actions + Morphing Dots */}
+        {(() => {
+          const active = FEATURED_ITEMS[activeIndex];
+          const fullProj = PROJECTS.find((p) => p.slug === active.slug);
+          return (
+            <div className="max-w-2xl mx-auto px-5 text-center mt-6 sm:mt-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDF5FF] border border-[#dce4f2] text-[11px] font-bold uppercase tracking-wider text-[#0067f0] mb-3">
+                <span>{active.num}</span>
+                <span>·</span>
+                <span>{active.role}</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#09244b]">
+                {active.title}
+              </h3>
+              <p className="mt-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl mx-auto">
+                {active.desc}
+              </p>
+
+              <div className="mt-5 flex items-center justify-center gap-3 flex-wrap">
+                {fullProj && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(fullProj)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09244b] text-white text-xs font-bold hover:bg-[#0067f0] transition shadow-sm cursor-pointer"
+                  >
+                    <span>Explore Case Study</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                )}
+                {active.liveUrl && (
+                  <a
+                    href={active.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-slate-200 text-[#09244b] text-xs font-semibold hover:border-blue-300 hover:text-[#0067f0] transition"
+                  >
+                    <span>View Live Project</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+
+              <div
+                className="mt-6 flex items-center justify-center gap-2"
+                role="tablist"
+                aria-label="Featured projects"
+              >
+                {FEATURED_ITEMS.map((item, idx) => (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    aria-label={`View ${item.title}`}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      activeIndex === idx
+                        ? "w-8 bg-[#0067f0]"
+                        : "w-2 bg-slate-300 hover:bg-slate-400"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       {/* All Projects — Dual Opposite-Direction Scroll Showcase */}

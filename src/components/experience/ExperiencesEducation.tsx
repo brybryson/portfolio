@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 
 interface RoleItem {
@@ -7,9 +7,6 @@ interface RoleItem {
   d: string;
   dur: string;
   cur?: boolean;
-  t: [string, string];
-  a: string;
-  b: string;
   ico: string;
   p: string[];
   g: string[];
@@ -22,9 +19,6 @@ const ROLES: RoleItem[] = [
     d: "Jun 2024 → Present",
     dur: "2+ years",
     cur: true,
-    t: ["#EDF5FF", "#0067f0"],
-    a: "#1a3f94",
-    b: "#2a6df0",
     ico: "i-ly-exp",
     p: [
       "Architected end-to-end custom web and mobile platforms for diverse client requirements.",
@@ -46,9 +40,6 @@ const ROLES: RoleItem[] = [
     co: "OneNetworx Marketing",
     d: "May 2026 → Jun 2026",
     dur: "2 months",
-    t: ["#F1EDFF", "#7B5CE6"],
-    a: "#6d4ae0",
-    b: "#a78bfa",
     ico: "i-gl-exp",
     p: [
       "Engineered responsive insurance client portals using React, Vite, and Tailwind CSS.",
@@ -70,9 +61,6 @@ const ROLES: RoleItem[] = [
     co: "JLabs Innovatech Inc.",
     d: "Mar 2026 → Apr 2026",
     dur: "2 months",
-    t: ["#FFF1E8", "#E8833A"],
-    a: "#c2410c",
-    b: "#fb923c",
     ico: "i-ph-exp",
     p: [
       "Contributed to cross-platform mobile solutions using React Native, Expo, and TypeScript.",
@@ -95,9 +83,6 @@ const ROLES: RoleItem[] = [
     co: "NLP Business Development Services",
     d: "Nov 2025 → Feb 2026",
     dur: "4 months",
-    t: ["#EAF8F1", "#1E9E68"],
-    a: "#047857",
-    b: "#34d399",
     ico: "i-db-exp",
     p: [
       "Engineered business management modules with React, Next.js, PostgreSQL, and Prisma ORM.",
@@ -177,10 +162,7 @@ const HS_HONORS: HonorItem[] = [
 export function ExperiencesEducation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openRoleIdx, setOpenRoleIdx] = useState<number | null>(0);
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Reveal animations on scroll
   useEffect(() => {
     const els = Array.from(document.querySelectorAll(".exp-rv"));
     if (!("IntersectionObserver" in window)) {
@@ -201,18 +183,6 @@ export function ExperiencesEducation() {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
-
-  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setAvatarUrl(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
-  };
 
   return (
     <div className="min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
@@ -290,14 +260,6 @@ export function ExperiencesEducation() {
             <ellipse cx="12" cy="5" rx="8" ry="3" />
             <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
           </symbol>
-          <symbol id="i-us-exp" viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
-          </symbol>
-          <symbol id="i-cm-exp" viewBox="0 0 24 24">
-            <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
-            <circle cx="12" cy="13" r="4" />
-          </symbol>
           <symbol id="i-br-exp" viewBox="0 0 24 24">
             <rect x="3" y="7" width="18" height="13" rx="2" />
             <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
@@ -364,71 +326,49 @@ export function ExperiencesEducation() {
         )}
       </header>
 
-      {/* Page Header */}
-      <div className="exp-ph" id="top">
-        <i className="exp-blob b1" />
-        <i className="exp-blob b2" />
-        <div className="exp-w exp-ph-in">
-          <div>
-            <span className="exp-eyebrow exp-rise">Experience · 2022 — 2026</span>
-            <h1 className="exp-rise d1">
-              Professional journey &amp; <em>academic excellence.</em>
-            </h1>
-            <p className="exp-rise d2">
-              Four software developer roles, production client deliveries, and continuous university honors.
-            </p>
-            <div className="exp-chips exp-rise d3">
-              <span>Summa Cum Laude</span>
-              <span>100% Blue Scholar</span>
-              <span>BS Information Technology</span>
-            </div>
+      {/* Midnight Hero Matching /tech-reviews & /featured-works */}
+      <section className="hero" id="top">
+        <div className="atmosphere" aria-hidden="true">
+          <div className="stars" />
+          <div className="cta-particles">
+            <span className="cta-particle cp-1" />
+            <span className="cta-particle cp-2" />
+            <span className="cta-particle cp-3" />
+            <span className="cta-particle cp-4" />
+            <span className="cta-particle cp-5" />
+            <span className="cta-particle cp-6" />
+            <span className="cta-particle cp-7" />
+            <span className="cta-particle cp-8" />
+            <span className="cta-particle cp-9" />
+            <span className="cta-particle cp-10" />
+            <span className="cta-particle cp-11" />
+            <span className="cta-particle cp-12" />
           </div>
-
-          <aside className="exp-me">
-            <label
-              className="exp-av"
-              tabIndex={0}
-              title="Click to add your photo"
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  fileInputRef.current?.click();
-                }
-              }}
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                hidden
-                onChange={handleAvatarChange}
-              />
-              <i className="exp-ring" />
-              <span className="exp-face">
-                {avatarUrl ? (
-                  <img src={avatarUrl} alt="Bryant Melliza" />
-                ) : (
-                  <svg className="exp-ic">
-                    <use href="#i-us-exp" />
-                  </svg>
-                )}
-              </span>
-              <span className="exp-cam">
-                <svg className="exp-ic">
-                  <use href="#i-cm-exp" />
-                </svg>
-              </span>
-            </label>
-            <b>Bryant Melliza</b>
-            <small>Full-Stack Developer</small>
-            <span className="exp-avail">
-              <i />
-              Available for projects
-            </span>
-            <span className="exp-hint">Click the circle to preview your photo</span>
-          </aside>
+          <i className="beam b1" />
+          <i className="beam b2" />
+          <i className="beam b3" />
+          <i className="beam b4" />
         </div>
-      </div>
+        <div className="glow" aria-hidden="true" />
+        <div className="hero-copy pt-14 sm:pt-20">
+          <h1 className="fade-in delay1">
+            <span>Professional journey.</span>
+            <br />
+            <span className="text-[#d6eaff]">Academic excellence.</span>
+          </h1>
+          <p className="sub fade-in delay2">
+            Four software developer roles, production client deliveries, and continuous university honors.
+          </p>
+          <div className="hero-actions fade-in delay3">
+            <a className="hero-action-primary" href="#timeline">
+              Career Timeline <span aria-hidden="true">↓</span>
+            </a>
+            <a className="hero-action-secondary" href="#education">
+              Academic Dossier <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* Highlights Stats Bar */}
       <div className="exp-stats" aria-label="Highlights">
@@ -472,13 +412,11 @@ export function ExperiencesEducation() {
         </div>
       </div>
 
-      {/* Career Timeline */}
+      {/* Career Timeline (Unified Navy + Electric Blue Styling) */}
       <section className="exp-sec-pad" id="timeline">
         <div className="exp-w">
-          <div className="exp-sh exp-rv">
-            <h2>
-              Career <em>timeline</em>
-            </h2>
+          <div className="section-head exp-rv" style={{ width: "100%", marginBottom: "36px" }}>
+            <h2>Career Timeline</h2>
             <p>Four roles, each with the deliverables I owned and the stack I shipped with.</p>
           </div>
 
@@ -492,17 +430,7 @@ export function ExperiencesEducation() {
                   className="exp-rv"
                   style={{ "--i": i } as React.CSSProperties}
                 >
-                  <div
-                    className={`exp-row ${isOpen ? "open" : ""}`}
-                    style={
-                      {
-                        "--tint": r.t[0],
-                        "--acc": r.t[1],
-                        "--a": r.a,
-                        "--b": r.b,
-                      } as React.CSSProperties
-                    }
-                  >
+                  <div className={`exp-row ${isOpen ? "open" : ""}`}>
                     <button
                       className="exp-rh"
                       type="button"
@@ -564,13 +492,11 @@ export function ExperiencesEducation() {
         </div>
       </section>
 
-      {/* Academic Dossier */}
+      {/* Academic Dossier (Unified Navy + Electric Blue Bento) */}
       <section className="exp-band" id="education">
         <div className="exp-w">
-          <div className="exp-sh exp-rv">
-            <h2>
-              Academic <em>dossier</em>
-            </h2>
+          <div className="section-head exp-rv" style={{ width: "100%", marginBottom: "36px" }}>
+            <h2>Academic Dossier</h2>
             <p>
               Degrees, scholarships, and the competitions and leadership roles earned along the way.
             </p>
@@ -579,12 +505,7 @@ export function ExperiencesEducation() {
           <div className="exp-edu">
             <article className="exp-ec exp-rv">
               <div className="exp-ev">
-                <span
-                  className="exp-lg"
-                  style={{ "--a": "#1a3f94", "--b": "#2a6df0" } as React.CSSProperties}
-                >
-                  NU
-                </span>
+                <span className="exp-lg">NU</span>
                 <div>
                   <small>College · 2022 — 2026</small>
                   <h3>National University — Fairview</h3>
@@ -621,12 +542,7 @@ export function ExperiencesEducation() {
 
             <article className="exp-ec sec exp-rv">
               <div className="exp-ev">
-                <span
-                  className="exp-lg"
-                  style={{ "--a": "#6d4ae0", "--b": "#a78bfa" } as React.CSSProperties}
-                >
-                  CN
-                </span>
+                <span className="exp-lg">CN</span>
                 <div>
                   <small>Senior high school · Graduated 2022</small>
                   <h3>Caloocan National Science &amp; Technology High School</h3>
@@ -822,49 +738,16 @@ const EXPERIENCES_CSS = `
 .exp-w { width: min(1240px, 100% - 48px); margin: 0 auto; }
 .exp-ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .exp-rise { animation: expRise .8s cubic-bezier(.2,.7,.2,1) both; }
-.exp-rise.d1 { animation-delay: .1s; }
-.exp-rise.d2 { animation-delay: .2s; }
-.exp-rise.d3 { animation-delay: .3s; }
 @keyframes expRise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes expPop { from { opacity: 0; transform: scale(.8); } }
 
-.exp-ph { position: relative; overflow: hidden; padding: 128px 0 48px; background: linear-gradient(#f4f7fe, #fff); }
-.exp-blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; animation: expDrift 14s ease-in-out infinite alternate; pointer-events: none; }
-.exp-blob.b1 { width: 380px; height: 380px; right: 6%; top: -80px; background: #93c5fd; }
-.exp-blob.b2 { width: 260px; height: 260px; left: -60px; top: 120px; background: #c4b5fd; animation-delay: -5s; }
-@keyframes expDrift { to { transform: translate(40px, 30px) scale(1.15); } }
-.exp-ph-in { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
-.exp-eyebrow { display: inline-block; color: #0067f0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
-.exp-ph h1 { margin: 0; max-width: 760px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.06; letter-spacing: -.05em; font-weight: 600; text-wrap: balance; color: #09244b; }
-.exp-ph h1 em { color: #0067f0; font-weight: 500; font-style: italic; }
-.exp-ph p { max-width: 560px; margin: 16px 0 0; color: #55607a; font-size: 16px; line-height: 1.65; }
 .exp-chips, .exp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.exp-chips { margin-top: 20px; }
+.exp-chips { margin-top: 16px; }
 .exp-chips span, .exp-tags span { color: #0067f0; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
 
-.exp-me { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 250px; padding: 28px 32px; border-radius: 30px; background: #ffffffb8; backdrop-filter: blur(14px); border: 1px solid #e2e8f0; box-shadow: 0 24px 50px -26px #0067f066; animation: expFloat 6s ease-in-out infinite; }
-@keyframes expFloat { 50% { transform: translateY(-8px); } }
-.exp-av { position: relative; display: block; width: 132px; height: 132px; margin-bottom: 18px; border-radius: 50%; cursor: pointer; }
-.exp-ring { position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(#0067f0, #a78bfa, #34d399, #0067f0); animation: expSpin 6s linear infinite; }
-@keyframes expSpin { to { transform: rotate(360deg); } }
-.exp-face { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; border: 4px solid #fff; display: grid; place-items: center; background: linear-gradient(135deg, #dbeafe, #ede9fe); color: #7a98dc; transition: transform .35s; }
-.exp-face img { width: 100%; height: 100%; object-fit: cover; }
-.exp-face .exp-ic { width: 58px; height: 58px; }
-.exp-av:hover .exp-face, .exp-av:focus-visible .exp-face { transform: scale(1.05); }
-.exp-cam { position: absolute; right: 0; bottom: 2px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #0067f0; color: #fff; border: 3px solid #fff; transition: transform .3s; }
-.exp-cam .exp-ic { width: 16px; height: 16px; }
-.exp-av:hover .exp-cam { transform: scale(1.15) rotate(-10deg); }
-.exp-me b { font-size: 19px; letter-spacing: -.02em; }
-.exp-me small { margin: 3px 0 14px; color: #55607a; font-size: 13px; }
-.exp-avail { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: #ecfdf5; color: #1E8E5E; font-size: 12px; font-weight: 600; }
-.exp-avail i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: expPulse 1.8s infinite; }
-@keyframes expPulse { from { box-shadow: 0 0 0 0 #10b98199; } to { box-shadow: 0 0 0 9px #10b98100; } }
-.exp-hint { margin-top: 10px; font-size: 11px; color: #8999af; }
-@media (max-width: 820px) { .exp-ph-in { grid-template-columns: 1fr; gap: 28px; } .exp-me { order: -1; justify-self: start; } }
-
-.exp-stats { border-top: 1px solid #edf2f8; border-bottom: 1px solid #edf2f8; padding: 20px 24px; background: #fff; }
+.exp-stats { border-top: 1px solid #edf2f8; border-bottom: 1px solid #edf2f8; padding: 24px; background: #fff; }
 .exp-si { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto; }
-.exp-st { text-align: center; padding: 3px 16px; border-right: 1px solid #edf1f7; }
+.exp-st { text-align: center; padding: 4px 16px; border-right: 1px solid #edf1f7; }
 .exp-st:last-child { border: 0; }
 .exp-iw { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 10px; border-radius: 13px; background: #eff6ff; color: #0067f0; transition: transform .35s, background .3s, color .3s; }
 .exp-st:hover .exp-iw { transform: translateY(-4px) rotate(-8deg); background: #0067f0; color: #fff; }
@@ -873,31 +756,25 @@ const EXPERIENCES_CSS = `
 @media (max-width: 640px) { .exp-si { grid-template-columns: 1fr 1fr; row-gap: 18px; } .exp-st:nth-child(2) { border: 0; } }
 
 .exp-sec-pad { padding: 80px 0 0; }
-.exp-sh { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: 40px; }
-.exp-sh h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 600; }
-.exp-sh h2 em { color: #0067f0; font-style: italic; font-weight: 500; }
-.exp-sh p { margin: 0; justify-self: end; max-width: 44ch; color: #55607a; line-height: 1.6; font-size: 15.5px; }
-@media (max-width: 760px) { .exp-sh { grid-template-columns: 1fr; gap: 12px; } .exp-sh p { justify-self: start; } }
-
 .exp-rv { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * .08s); }
 .exp-rv.in { opacity: 1; transform: none; }
 .exp-tl { display: grid; gap: 14px; }
 .exp-row { border: 1px solid #e2e8f0; border-radius: 24px; background: #fff; transition: transform .3s, box-shadow .3s, border-color .3s; }
-.exp-row:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px var(--acc); border-color: color-mix(in srgb, var(--acc) 40%, #e2e8f0); }
-.exp-row.open { border-color: color-mix(in srgb, var(--acc) 45%, #e2e8f0); box-shadow: 0 22px 50px -28px var(--acc); }
+.exp-row:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(0,103,240,0.35); border-color: #bfdbfe; }
+.exp-row.open { border-color: #93c5fd; box-shadow: 0 22px 50px -28px rgba(0,103,240,0.28); }
 .exp-rh { width: 100%; display: grid; grid-template-columns: 56px 1fr auto 36px; align-items: center; gap: 18px; padding: 18px 20px; background: none; border: 0; text-align: left; border-radius: 24px; cursor: pointer; }
-.exp-tile { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--tint); color: var(--acc); transition: all .4s cubic-bezier(.2,.8,.2,1); }
+.exp-tile { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: #edf5ff; color: #0067f0; transition: all .4s cubic-bezier(.2,.8,.2,1); }
 .exp-tile .exp-ic { width: 26px; height: 26px; }
 .exp-row:hover .exp-tile { transform: rotate(-8deg) scale(1.08); }
-.exp-row.open .exp-tile { transform: none; color: #fff; background: linear-gradient(135deg, var(--a), var(--b)); box-shadow: 0 12px 22px -10px var(--a); }
-.exp-rh h3 { margin: 0; font-size: clamp(18px, 2vw, 22px); font-weight: 650; letter-spacing: -.02em; transition: color .25s; }
-.exp-row.open .exp-rh h3 { color: var(--acc); }
+.exp-row.open .exp-tile { transform: none; color: #fff; background: linear-gradient(135deg, #09244b, #0067f0); box-shadow: 0 12px 22px -10px rgba(0,103,240,0.45); }
+.exp-rh h3 { margin: 0; font-size: clamp(18px, 2vw, 22px); font-weight: 650; letter-spacing: -.02em; transition: color .25s; color: #09244b; }
+.exp-row.open .exp-rh h3 { color: #0067f0; }
 .exp-rh small { display: block; margin-top: 5px; color: #55607a; font-size: 13.5px; }
-.exp-dt { padding: 5px 12px; border-radius: 999px; background: var(--tint); color: var(--acc); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.exp-dt { padding: 5px 12px; border-radius: 999px; background: #edf5ff; color: #0067f0; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .exp-chev { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; color: #64748b; transition: all .35s; }
 .exp-chev .exp-ic { width: 18px; height: 18px; }
-.exp-row:hover .exp-chev { background: var(--tint); color: var(--acc); }
-.exp-row.open .exp-chev { background: var(--acc); color: #fff; transform: rotate(180deg); }
+.exp-row:hover .exp-chev { background: #edf5ff; color: #0067f0; }
+.exp-row.open .exp-chev { background: #0067f0; color: #fff; transform: rotate(180deg); }
 .exp-live { color: #1E8E5E; font-weight: 700; }
 .exp-rp { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1); }
 .exp-row.open .exp-rp { grid-template-rows: 1fr; }
@@ -905,35 +782,34 @@ const EXPERIENCES_CSS = `
 .exp-rpi { padding: 4px 24px 28px 94px; }
 .exp-rpi ul { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 11px; max-width: 760px; }
 .exp-rpi li { position: relative; padding-left: 32px; color: #3b4a66; font-size: 14.5px; line-height: 1.6; }
-.exp-rpi li::before { content: "\\2713"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--tint); color: var(--acc); font-size: 11px; font-weight: 800; transition: transform .3s, background .3s, color .3s; }
-.exp-rpi li:hover::before { transform: scale(1.25) rotate(-10deg); background: var(--acc); color: #fff; }
+.exp-rpi li::before { content: "\\2713"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #edf5ff; color: #0067f0; font-size: 11px; font-weight: 800; transition: transform .3s, background .3s, color .3s; }
+.exp-rpi li:hover::before { transform: scale(1.25) rotate(-10deg); background: #0067f0; color: #fff; }
 .exp-row.open .exp-rpi li { animation: expRise .5s both; animation-delay: calc(var(--i) * .07s + .1s); }
-.exp-row .exp-tags span { color: var(--acc); background: var(--tint); border-color: transparent; transition: transform .2s; }
+.exp-row .exp-tags span { color: #0067f0; background: #edf5ff; border-color: #dbeafe; transition: transform .2s; }
 .exp-row .exp-tags span:hover { transform: translateY(-3px) scale(1.06); }
 .exp-row.open .exp-tags span { animation: expPop .4s both; animation-delay: calc(var(--i) * .05s + .35s); }
 @media (max-width: 640px) { .exp-rh { grid-template-columns: 48px 1fr 32px; gap: 6px 14px; padding: 16px; } .exp-tile { width: 48px; height: 48px; } .exp-dt { grid-column: 2; grid-row: 2; justify-self: start; } .exp-rpi { padding: 4px 16px 24px; } }
 
-.exp-band { margin-top: 80px; padding: 80px 0 88px; background: #f4f7fe; border-top: 1px solid #dce4f2; border-bottom: 1px solid #dce4f2; }
+.exp-band { margin-top: 80px; padding: 80px 0 88px; background: #f8faff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
 .exp-edu { display: grid; grid-template-columns: 1.85fr 1fr; gap: 20px; }
-.exp-ec { --tint: #edf5ff; --acc: #0067f0; display: flex; flex-direction: column; padding: 12px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 10px 28px -12px #0f172a14; }
-.exp-ev { display: flex; gap: 18px; align-items: center; padding: 24px; border-radius: 20px; background: linear-gradient(160deg, var(--tint), #fff 130%); }
-.exp-ev .exp-lg { flex: none; width: 68px; height: 68px; font-size: 22px; display: grid; place-items: center; border-radius: 18px; color: #fff; font-weight: 800; background: linear-gradient(135deg, var(--a), var(--b)); }
-.exp-ev small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); margin-bottom: 5px; }
-.exp-ev h3 { margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; }
+.exp-ec { display: flex; flex-direction: column; padding: 12px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 10px 28px -12px #0f172a14; }
+.exp-ev { display: flex; gap: 18px; align-items: center; padding: 24px; border-radius: 20px; background: linear-gradient(160deg, #edf5ff, #fff 130%); }
+.exp-ev .exp-lg { flex: none; width: 68px; height: 68px; font-size: 22px; display: grid; place-items: center; border-radius: 18px; color: #fff; font-weight: 800; background: linear-gradient(135deg, #09244b, #0067f0); }
+.exp-ev small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0067f0; margin-bottom: 5px; }
+.exp-ev h3 { margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; color: #09244b; }
 .exp-ev p { margin: 6px 0 0; color: #64748b; font-size: 13.5px; line-height: 1.5; }
 .exp-eb { padding: 20px 12px 10px; }
-.exp-eb h4 { margin: 0 0 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); font-weight: 700; }
+.exp-eb h4 { margin: 0 0 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #0067f0; font-weight: 700; }
 .exp-ev .exp-chips span { background: #fff; }
 .exp-hg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .exp-hn { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; transition: transform .25s, border-color .25s; }
 .exp-hn:hover { transform: translateY(-3px); border-color: #93c5fd; }
 .exp-hn.top { background: linear-gradient(160deg, #edf5ff, #fff); border-color: #cfe0f6; }
-.exp-hi { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--tint); color: var(--acc); transition: transform .4s, background .3s, color .3s; }
-.exp-hn:hover .exp-hi { background: var(--acc); color: #fff; transform: rotate(-10deg) scale(1.12); }
+.exp-hi { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #edf5ff; color: #0067f0; transition: transform .4s, background .3s, color .3s; }
+.exp-hn:hover .exp-hi { background: #0067f0; color: #fff; transform: rotate(-10deg) scale(1.12); }
 .exp-hi svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.exp-hn b { display: block; font-size: 14px; line-height: 1.3; font-weight: 650; }
+.exp-hn b { display: block; font-size: 14px; line-height: 1.3; font-weight: 650; color: #09244b; }
 .exp-hn small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.45; color: #55607a; }
-.exp-ec.sec { --tint: #f1edff; --acc: #7b5ce6; }
 .exp-ec.sec .exp-hg { grid-template-columns: 1fr; }
 .exp-ec.sec .exp-hn { align-items: center; }
 .exp-ef { margin: auto 12px 8px; padding: 12px 14px; border-radius: 14px; background: #f4f7fe; font-size: 12.5px; color: #55607a; }
