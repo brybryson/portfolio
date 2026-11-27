@@ -632,7 +632,7 @@ export function FeaturedWorks() {
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700" aria-label="Main">
             <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
             <Link className="text-blue-600 font-semibold transition" to="/featured-works" aria-current="page">Projects</Link>
-            <Link className="hover:text-blue-600 transition" to="/experience">Experiences</Link>
+            <Link className="hover:text-blue-600 transition" to="/experiences-education">Experiences</Link>
             <Link className="hover:text-blue-600 transition" to="/certificates">Awards</Link>
           </nav>
 
@@ -661,7 +661,7 @@ export function FeaturedWorks() {
           <div className="md:hidden max-w-6xl mx-auto mt-2 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-lg flex flex-col gap-1 text-sm font-medium text-slate-700">
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/tech-reviews" onClick={() => setMobileMenuOpen(false)}>Home</Link>
             <Link className="px-3 py-2 rounded-xl bg-blue-50 text-blue-600 font-semibold transition" to="/featured-works" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
-            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experience" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
+            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-education" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/certificates" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
           </div>
         )}
@@ -1143,7 +1143,7 @@ export function FeaturedWorks() {
               <h3>Discover</h3>
               <Link to="/tech-reviews" hash="stack">Technologies</Link>
               <Link to="/tech-reviews" hash="reviews">Testimonials</Link>
-              <Link to="/experience">Experiences</Link>
+              <Link to="/experiences-education">Experiences</Link>
               <Link to="/certificates">Awards</Link>
             </div>
 

@@ -133,7 +133,8 @@ function RootComponent() {
     currentPath === "/services" ||
     currentPath === "/tech-reviews" ||
     currentPath === "/how-i-work" ||
-    currentPath === "/featured-works";
+    currentPath === "/featured-works" ||
+    currentPath === "/experiences-education";
 
   useEffect(() => {
     const currentPath = window.location.pathname;
