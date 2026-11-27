@@ -290,7 +290,7 @@ export function TechReviews() {
             <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
             <Link className="hover:text-blue-600 transition" to="/featured-works">Projects</Link>
             <Link className="hover:text-blue-600 transition" to="/experiences-education">Experiences</Link>
-            <Link className="hover:text-blue-600 transition" to="/certificates">Awards</Link>
+            <Link className="hover:text-blue-600 transition" to="/experiences-education" hash="awards">Awards</Link>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -317,7 +317,7 @@ export function TechReviews() {
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/tech-reviews" onClick={() => setMobileMenuOpen(false)}>Home</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/featured-works" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-education" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
-            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/certificates" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
+            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-education" hash="awards" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
           </div>
         )}
       </header>
@@ -2052,7 +2052,7 @@ export function TechReviews() {
               <a href="#stack">Technologies</a>
               <a href="#reviews">Testimonials</a>
               <Link to="/experiences-education">Experiences</Link>
-              <Link to="/certificates">Awards</Link>
+              <Link to="/experiences-education" hash="awards">Awards</Link>
             </div>
             <div className="footer-column">
               <h3>Contact</h3>

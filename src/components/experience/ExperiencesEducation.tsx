@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "@tanstack/react-router";
+import { CERTIFICATE_CATEGORIES, CERTIFICATES } from "@/data/certificates";
 
 interface RoleItem {
   n: string;
@@ -162,6 +163,38 @@ const HS_HONORS: HonorItem[] = [
 export function ExperiencesEducation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openRoleIdx, setOpenRoleIdx] = useState<number | null>(0);
+  const [certCategory, setCertCategory] = useState<string>("All");
+  const [certVisibleCount, setCertVisibleCount] = useState<number>(6);
+  const [certLightboxIdx, setCertLightboxIdx] = useState<number | null>(null);
+
+  const filteredCerts = useMemo(() => {
+    if (certCategory === "All") return CERTIFICATES;
+    return CERTIFICATES.filter((c) => c.category === certCategory);
+  }, [certCategory]);
+
+  const displayedCerts = filteredCerts.slice(0, certVisibleCount);
+
+  useEffect(() => {
+    if (certLightboxIdx === null) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      const total = filteredCerts.length;
+      if (e.key === "Escape") setCertLightboxIdx(null);
+      else if (e.key === "ArrowRight" && total > 1) {
+        setCertLightboxIdx((prev) => (prev !== null ? (prev + 1) % total : 0));
+      } else if (e.key === "ArrowLeft" && total > 1) {
+        setCertLightboxIdx((prev) => (prev !== null ? (prev - 1 + total) % total : 0));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [certLightboxIdx, filteredCerts.length]);
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll(".exp-rv"));
@@ -292,7 +325,7 @@ export function ExperiencesEducation() {
             <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
             <Link className="hover:text-blue-600 transition" to="/featured-works">Projects</Link>
             <Link className="text-blue-600 font-semibold transition" to="/experiences-education" aria-current="page">Experiences</Link>
-            <Link className="hover:text-blue-600 transition" to="/certificates">Awards</Link>
+            <Link className="hover:text-blue-600 transition" to="/experiences-education" hash="awards">Awards</Link>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -321,7 +354,7 @@ export function ExperiencesEducation() {
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/tech-reviews" onClick={() => setMobileMenuOpen(false)}>Home</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/featured-works" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
             <Link className="px-3 py-2 rounded-xl bg-blue-50 text-blue-600 font-semibold transition" to="/experiences-education" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
-            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/certificates" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
+            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-education" hash="awards" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
           </div>
         )}
       </header>
@@ -573,6 +606,184 @@ export function ExperiencesEducation() {
         </div>
       </section>
 
+      {/* Certifications & Awards Section (Unified /tech-reviews Concentric Style) */}
+      <section className="exp-sec-pad pb-20" id="awards">
+        <div className="exp-w">
+          <div className="section-head" style={{ width: "100%", marginBottom: "28px" }}>
+            <h2>Certifications &amp; Awards</h2>
+            <p>
+              Verified credentials spanning n8n automation, API engineering, Agile Scrum, and technical leadership.
+            </p>
+          </div>
+
+          {/* Filter Pills matching /tech-reviews */}
+          <div className="mb-10 flex items-center justify-center flex-wrap gap-2">
+            {CERTIFICATE_CATEGORIES.map((cat) => {
+              const count =
+                cat === "All"
+                  ? CERTIFICATES.length
+                  : CERTIFICATES.filter((c) => c.category === cat).length;
+              const isSelected = certCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setCertCategory(cat);
+                    setCertVisibleCount(6);
+                  }}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer transition-all ${
+                    isSelected
+                      ? "bg-[#09244b] text-white border-[#09244b] shadow-sm"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#09244b]"
+                  }`}
+                >
+                  <span>{cat}</span>
+                  <span className={`text-[11px] ${isSelected ? "text-slate-300" : "text-slate-400"}`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 3-Column Concentric Certificates Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {displayedCerts.map((cert, idx) => (
+              <article
+                key={`${cert.title}-${idx}`}
+                onClick={() => setCertLightboxIdx(idx)}
+                className="group flex flex-col p-3 rounded-[24px] bg-white border border-slate-200/90 shadow-[0_8px_24px_-12px_rgba(9,36,75,0.08)] hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_18px_36px_-14px_rgba(0,103,240,0.16)] transition-all duration-300 cursor-pointer"
+              >
+                <div className="relative aspect-[16/10] rounded-[15px] overflow-hidden border border-slate-100 bg-[#f8faff] p-2.5 flex items-center justify-center">
+                  <img
+                    src={cert.image}
+                    alt={cert.title}
+                    loading="lazy"
+                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="flex flex-col flex-1 px-2.5 pt-4 pb-2">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0067f0]">
+                      {cert.category}
+                    </span>
+                    <span className="text-[11.5px] font-medium text-slate-400">{cert.date}</span>
+                  </div>
+                  <h3 className="text-[16px] font-bold text-[#09244b] leading-snug line-clamp-2 group-hover:text-[#0067f0] transition-colors">
+                    {cert.title}
+                  </h3>
+                  <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
+                    <span className="truncate font-medium">{cert.issuer}</span>
+                    <span className="text-[#0067f0] font-semibold shrink-0">View ↗</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Incremental Show More / Show Less */}
+          {filteredCerts.length > 6 && (
+            <div className="mt-10 flex flex-col items-center gap-3">
+              <span className="text-xs text-slate-500">
+                Showing {displayedCerts.length} of {filteredCerts.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (certVisibleCount < filteredCerts.length) {
+                    setCertVisibleCount((prev) => Math.min(prev + 3, filteredCerts.length));
+                  } else {
+                    setCertVisibleCount(6);
+                    document.getElementById("awards")?.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+                className="px-7 py-2.5 rounded-full bg-white border border-[#cfe0f6] text-[#09244b] text-xs font-bold hover:bg-[#0067f0] hover:border-[#0067f0] hover:text-white transition-all cursor-pointer shadow-xs"
+              >
+                {certVisibleCount < filteredCerts.length ? "Show more" : "Show less"}
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Certificate Preview Lightbox */}
+      {certLightboxIdx !== null && filteredCerts[certLightboxIdx] && (() => {
+        const cert = filteredCerts[certLightboxIdx];
+        const total = filteredCerts.length;
+        return (
+          <div
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#09244b]/40 backdrop-blur-md animate-in fade-in duration-200"
+            role="dialog"
+            aria-modal="true"
+            aria-label={cert.title}
+            onClick={() => setCertLightboxIdx(null)}
+          >
+            <div
+              className="w-full max-w-4xl rounded-[26px] bg-white border border-slate-200/90 shadow-[0_32px_80px_-20px_rgba(9,36,75,0.3)] overflow-hidden flex flex-col max-h-[92vh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-3.5 border-b border-slate-100">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="px-2.5 py-1 rounded-full bg-[#EDF5FF] text-[#0067f0] text-xs font-bold tabular-nums shrink-0">
+                    {certLightboxIdx + 1} / {total}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-[#09244b] truncate">
+                      {cert.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 truncate">
+                      {cert.issuer} · {cert.date}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  {total > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Previous certificate"
+                        onClick={() => setCertLightboxIdx((certLightboxIdx - 1 + total) % total)}
+                        className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[#09244b] grid place-items-center transition cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">chevron_left</span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next certificate"
+                        onClick={() => setCertLightboxIdx((certLightboxIdx + 1) % total)}
+                        className="w-8 h-8 rounded-full bg-[#09244b] hover:bg-[#0067f0] text-white grid place-items-center transition cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    aria-label="Close certificate preview"
+                    onClick={() => setCertLightboxIdx(null)}
+                    className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[#09244b] grid place-items-center transition cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-4 sm:p-6 bg-[#f8faff] flex items-center justify-center">
+                <div className="w-full aspect-[16/10] max-h-[68vh] rounded-[18px] bg-white border border-slate-200/90 p-2 shadow-sm overflow-hidden flex items-center justify-center">
+                  <img
+                    src={cert.image}
+                    alt={cert.title}
+                    className="w-full h-full object-contain rounded-[12px]"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Footer matching /tech-reviews */}
       <footer className="site-footer" id="contact">
         <section className="footer-cta-card" aria-labelledby="exp-cta-title">
@@ -678,7 +889,7 @@ export function ExperiencesEducation() {
               <Link to="/tech-reviews" hash="stack">Technologies</Link>
               <Link to="/tech-reviews" hash="reviews">Testimonials</Link>
               <Link to="/experiences-education">Experiences</Link>
-              <Link to="/certificates">Awards</Link>
+              <Link to="/experiences-education" hash="awards">Awards</Link>
             </div>
 
             <div className="footer-column">
