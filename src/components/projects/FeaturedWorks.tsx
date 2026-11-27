@@ -246,30 +246,33 @@ async function measureGifDuration(src: string): Promise<number> {
   }
 }
 
-function useSlideDuration(src: string | undefined): number {
+function useSlideDuration(
+  src: string | undefined,
+  staticMs = STATIC_SLIDE_MS
+): number {
   const [ms, setMs] = useState<number>(() => {
-    if (!src || !isGifUrl(src)) return STATIC_SLIDE_MS;
+    if (!src || !isGifUrl(src)) return staticMs;
     return gifDurationCache.get(src) ?? GIF_FALLBACK_MS;
   });
 
   useEffect(() => {
     if (!src || !isGifUrl(src)) {
-      setMs(STATIC_SLIDE_MS);
+      setMs(staticMs);
       return;
     }
     const cached = gifDurationCache.get(src);
     if (cached !== undefined) {
-      setMs(cached);
+      setMs(Math.max(cached, staticMs));
       return;
     }
     let cancelled = false;
     measureGifDuration(src).then((dur) => {
-      if (!cancelled) setMs(dur);
+      if (!cancelled) setMs(Math.max(dur, staticMs));
     });
     return () => {
       cancelled = true;
     };
-  }, [src]);
+  }, [src, staticMs]);
 
   return ms;
 }
@@ -395,6 +398,18 @@ export function FeaturedWorks() {
     setDetailImgIdx(0);
     detailScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, [selectedProject]);
+
+  const selectedDetailImages = selectedProject ? getProjectImages(selectedProject) : [];
+  const detailCurrentSrc = selectedDetailImages[detailImgIdx];
+  const detailSlideMs = useSlideDuration(detailCurrentSrc, 5000);
+
+  useEffect(() => {
+    if (!selectedProject || lightbox !== null || selectedDetailImages.length <= 1) return;
+    const timer = window.setTimeout(() => {
+      setDetailImgIdx((prev) => (prev + 1) % selectedDetailImages.length);
+    }, detailSlideMs);
+    return () => window.clearTimeout(timer);
+  }, [selectedProject, lightbox, detailImgIdx, selectedDetailImages.length, detailSlideMs]);
 
   const lightboxCurrentSrc = lightbox ? lightbox.images[lightbox.index] : undefined;
   const lightboxSlideMs = useSlideDuration(lightboxCurrentSrc);
@@ -1132,7 +1147,6 @@ export function FeaturedWorks() {
       {selectedProject && (() => {
         const detailImages = getProjectImages(selectedProject);
         const safeImgIdx = detailImgIdx < detailImages.length ? detailImgIdx : 0;
-        const activeImg = detailImages[safeImgIdx];
         const shortTitle = selectedProject.name.split(" — ")[0];
         const liveHref = selectedProject.liveUrl || selectedProject.demoUrl;
         const curIdx = PROJECTS.findIndex((p) => p.slug === selectedProject.slug);
@@ -1215,21 +1229,65 @@ export function FeaturedWorks() {
                         <i />
                         <span>{selectedProject.slug}</span>
                       </div>
-                      <button
-                        type="button"
-                        className="fwp-pv-gv"
-                        aria-label="Open image gallery"
-                        onClick={() =>
-                          setLightbox({
-                            title: shortTitle,
-                            images: detailImages,
-                            index: safeImgIdx,
-                          })
-                        }
-                      >
-                        <img src={activeImg} alt={`${shortTitle} preview ${safeImgIdx + 1}`} />
-                        <span className="fwp-pv-exp">Expand ⤢</span>
-                      </button>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          className="fwp-pv-gv"
+                          aria-label="Open image gallery"
+                          onClick={() =>
+                            setLightbox({
+                              title: shortTitle,
+                              images: detailImages,
+                              index: safeImgIdx,
+                            })
+                          }
+                        >
+                          {detailImages.map((src, idx) => (
+                            <img
+                              key={src}
+                              src={src}
+                              alt={`${shortTitle} preview ${idx + 1}`}
+                              className={`transition-opacity duration-700 ease-in-out ${
+                                idx === safeImgIdx ? "opacity-100 z-[1]" : "opacity-0 z-0"
+                              }`}
+                            />
+                          ))}
+                          <span className="fwp-pv-exp z-[2]">Expand ⤢</span>
+                        </button>
+
+                        {detailImages.length > 1 && (
+                          <>
+                            <button
+                              type="button"
+                              aria-label="Previous image"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setDetailImgIdx(
+                                  (safeImgIdx - 1 + detailImages.length) % detailImages.length
+                                );
+                              }}
+                              className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-[3] w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#09244b] hover:text-[#0067f0] shadow-md border border-slate-200/80 grid place-items-center transition hover:scale-105 cursor-pointer"
+                            >
+                              <span className="material-symbols-outlined text-[20px]">
+                                chevron_left
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Next image"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setDetailImgIdx((safeImgIdx + 1) % detailImages.length);
+                              }}
+                              className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-[3] w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#09244b] hover:text-[#0067f0] shadow-md border border-slate-200/80 grid place-items-center transition hover:scale-105 cursor-pointer"
+                            >
+                              <span className="material-symbols-outlined text-[20px]">
+                                chevron_right
+                              </span>
+                            </button>
+                          </>
+                        )}
+                      </div>
                     </div>
 
                     <div className="fwp-pv-gb">
