@@ -889,17 +889,27 @@ export function FeaturedWorks() {
                     : PROJECTS.filter((p) => p.category === cat).length;
                 const label = cat === "all" ? "All" : CATEGORY_META[cat].label;
                 const isSelected = selectedCat === cat;
+                const catIcons: Record<string, string> = {
+                  all: "apps",
+                  web: "language",
+                  ai: "bolt",
+                  system: "view_quilt",
+                  iot: "memory",
+                };
                 return (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCat(cat)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-all ${
+                    className={`category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer shadow-xs transition-all ${
                       isSelected
                         ? "bg-[#09244b] text-white border-[#09244b] shadow-sm"
                         : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#09244b]"
                     }`}
                   >
+                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                      {catIcons[cat] || "label"}
+                    </span>
                     <span>{label}</span>
                     <span className={`text-[10px] ${isSelected ? "text-slate-300" : "text-slate-400"}`}>
                       {count}

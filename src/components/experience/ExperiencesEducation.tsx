@@ -16,7 +16,7 @@ interface RoleItem {
 const ROLES: RoleItem[] = [
   {
     num: "01",
-    role: "Freelance Full-Stack Developer",
+    role: "Freelance Full-Stack Developer & AI Automation Specialist",
     company: "Self-Employed",
     period: "Jun 2024 → Present",
     duration: "2+ years",
@@ -470,7 +470,7 @@ export function ExperiencesEducation() {
             </p>
           </div>
 
-          {/* Filter Pills */}
+          {/* Filter Pills with Material Icons matching /tech-reviews */}
           <div className="mb-10 flex items-center justify-center flex-wrap gap-2">
             {CERTIFICATE_CATEGORIES.map((cat) => {
               const count =
@@ -478,6 +478,16 @@ export function ExperiencesEducation() {
                   ? CERTIFICATES.length
                   : CERTIFICATES.filter((c) => c.category === cat).length;
               const isSelected = certCategory === cat;
+              const certIcons: Record<string, string> = {
+                All: "apps",
+                "Automation & AI": "bolt",
+                "Software Dev & API": "code",
+                "Project Management & Agile": "view_quilt",
+                "Testing & QA": "verified",
+                "Soft Skills & Leadership": "groups",
+                "Data Privacy & Governance": "shield",
+              };
+              const icon = certIcons[cat] || "label";
               return (
                 <button
                   key={cat}
@@ -486,12 +496,15 @@ export function ExperiencesEducation() {
                     setCertCategory(cat);
                     setCertVisibleCount(6);
                   }}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer transition-all ${
+                  className={`category-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer shadow-xs transition-all ${
                     isSelected
                       ? "bg-[#09244b] text-white border-[#09244b] shadow-sm"
                       : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#09244b]"
                   }`}
                 >
+                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                    {icon}
+                  </span>
                   <span>{cat}</span>
                   <span className={`text-[11px] ${isSelected ? "text-slate-300" : "text-slate-400"}`}>
                     {count}
