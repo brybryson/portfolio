@@ -548,10 +548,32 @@ export function FeaturedWorks() {
       const topMax = Math.max(0, topWidth - window.innerWidth + 64);
       const botMax = Math.max(0, botWidth - window.innerWidth + 64);
 
-      setRailOffset({
-        topX: -topMax * (1 - p),
-        botX: -botMax * p,
-      });
+      const topX = -topMax * (1 - p);
+      const botX = -botMax * p;
+
+      setRailOffset({ topX, botX });
+
+      const applyArc = (rail: HTMLDivElement | null, railX: number, isTop: boolean) => {
+        if (!rail) return;
+        const vw = window.innerWidth;
+        const centerScreen = vw / 2;
+        const arcHeight = Math.min(54, Math.max(24, vw * 0.038));
+        const maxRot = 6.5;
+
+        Array.from(rail.children).forEach((child) => {
+          const el = child as HTMLElement;
+          const elCenter = el.offsetLeft + el.offsetWidth / 2 + railX;
+          const u = (elCenter - centerScreen) / Math.max(vw * 0.48, 260);
+          const clampedU = Math.max(-1.35, Math.min(1.35, u));
+          const curve = Math.min(1.5, clampedU * clampedU);
+          const y = isTop ? arcHeight * curve : -arcHeight * curve;
+          const rot = isTop ? clampedU * maxRot : -clampedU * maxRot;
+          el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+        });
+      };
+
+      applyArc(topRailRef.current, topX, true);
+      applyArc(botRailRef.current, botX, false);
     };
 
     window.addEventListener("scroll", updateRails, { passive: true });
@@ -899,12 +921,12 @@ export function FeaturedWorks() {
         <div
           className={
             filteredProjects.length > 6
-              ? "sticky top-0 h-screen overflow-hidden flex flex-col justify-center gap-6 sm:gap-8 py-16"
-              : "overflow-hidden flex flex-col justify-center gap-6 sm:gap-8"
+              ? "sticky top-0 h-screen overflow-hidden flex flex-col justify-center gap-2 sm:gap-3 py-14"
+              : "overflow-hidden flex flex-col justify-center gap-4 sm:gap-6"
           }
         >
-          {/* Top Row: Glides Left -> Right on scroll */}
-          <div className="w-full overflow-hidden">
+          {/* Top Row: Curves along upper semi-circle (Left -> Right on scroll) */}
+          <div className="w-full overflow-visible py-8 sm:py-10">
             <div
               ref={topRailRef}
               style={{ transform: `translate3d(${railOffset.topX}px, 0, 0)` }}
@@ -919,7 +941,7 @@ export function FeaturedWorks() {
                   <article
                     key={project.slug}
                     onClick={() => setSelectedProject(project)}
-                    className="w-[270px] sm:w-[320px] shrink-0 flex flex-col p-2.5 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.1)] hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_18px_36px_-14px_rgba(0,103,240,0.18)] transition-all duration-300 cursor-pointer"
+                    className="w-[250px] sm:w-[295px] shrink-0 flex flex-col p-2.5 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_12px_30px_-14px_rgba(15,23,42,0.12)] hover:border-blue-300 hover:shadow-[0_20px_40px_-14px_rgba(0,103,240,0.22)] transition-[border-color,box-shadow] duration-300 cursor-pointer will-change-transform"
                   >
                     <div className="aspect-[16/10] rounded-[13px] overflow-hidden border border-slate-100 bg-slate-50">
                       {archiveImages.length > 0 ? (
@@ -988,9 +1010,9 @@ export function FeaturedWorks() {
             </div>
           </div>
 
-          {/* Bottom Row: Glides Right -> Left on scroll */}
+          {/* Bottom Row: Curves along lower semi-circle (Right -> Left on scroll) */}
           {bottomRowProjects.length > 0 && (
-            <div className="w-full overflow-hidden">
+            <div className="w-full overflow-visible py-8 sm:py-10">
               <div
                 ref={botRailRef}
                 style={{ transform: `translate3d(${railOffset.botX}px, 0, 0)` }}
@@ -1005,7 +1027,7 @@ export function FeaturedWorks() {
                     <article
                       key={project.slug}
                       onClick={() => setSelectedProject(project)}
-                      className="w-[270px] sm:w-[320px] shrink-0 flex flex-col p-2.5 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.1)] hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_18px_36px_-14px_rgba(0,103,240,0.18)] transition-all duration-300 cursor-pointer"
+                      className="w-[250px] sm:w-[295px] shrink-0 flex flex-col p-2.5 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_12px_30px_-14px_rgba(15,23,42,0.12)] hover:border-blue-300 hover:shadow-[0_20px_40px_-14px_rgba(0,103,240,0.22)] transition-[border-color,box-shadow] duration-300 cursor-pointer will-change-transform"
                     >
                       <div className="aspect-[16/10] rounded-[13px] overflow-hidden border border-slate-100 bg-slate-50">
                         {archiveImages.length > 0 ? (
