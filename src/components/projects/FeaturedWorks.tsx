@@ -684,35 +684,14 @@ export function FeaturedWorks() {
           <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#dbeafe]/60 blur-[120px] pointer-events-none" />
           <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-[#e0f2fe]/60 blur-[130px] pointer-events-none" />
 
-          {/* Sleek Scroll Animation Cue (No 5 lines) */}
-          <div className="relative w-full max-w-6xl mx-auto flex justify-center z-10">
-            <button
-              type="button"
-              onClick={() =>
-                jumpTo(Math.min(FEATURED_ITEMS.length, activeIndex + 2))
-              }
-              className="px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-[0_6px_20px_-8px_rgba(9,36,75,0.12)] inline-flex items-center gap-2.5 cursor-pointer hover:border-blue-300/80 transition"
-              aria-label="Scroll to next featured project"
-            >
-              <span className="fwp-scroll-mouse" aria-hidden="true">
-                <span className="fwp-scroll-wheel" />
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#09244b]/80">
-                Scroll to explore
-              </span>
-              <svg
-                className="w-3.5 h-3.5 text-[#0067f0] fwp-scroll-chev"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
+          {/* Clean /tech-reviews Section Header */}
+          <div className="relative w-full max-w-6xl mx-auto z-10 mb-2">
+            <div className="section-head" style={{ width: "100%", marginBottom: "6px" }}>
+              <h2>Featured Work</h2>
+              <p>
+                Scroll gently or click any folder tab below to jump straight to a featured build.
+              </p>
+            </div>
           </div>
 
           {/* Stacked Folder Cards Stage */}
@@ -1719,37 +1698,7 @@ const FEATURED_WORKS_CSS = `
 .fwp-cf-card[data-offset="2"] .fwp-cf-dimmer { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fwp-cf-card, .fwp-cf-dimmer, .fwp-scroll-wheel, .fwp-scroll-chev { transition: none !important; animation: none !important; }
-}
-
-.fwp-scroll-mouse {
-  width: 15px;
-  height: 23px;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(0, 103, 240, 0.55);
-  display: inline-flex;
-  justify-content: center;
-  padding-top: 4px;
-  background: rgba(0, 103, 240, 0.05);
-}
-.fwp-scroll-wheel {
-  width: 3px;
-  height: 5px;
-  border-radius: 9999px;
-  background: #0067f0;
-  animation: fwpWheelDrop 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-.fwp-scroll-chev {
-  animation: fwpChevFloat 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-@keyframes fwpWheelDrop {
-  0% { transform: translateY(0); opacity: 1; }
-  70% { transform: translateY(7px); opacity: 0.25; }
-  100% { transform: translateY(0); opacity: 0; }
-}
-@keyframes fwpChevFloat {
-  0%, 100% { transform: translateY(0); opacity: 0.7; }
-  50% { transform: translateY(3px); opacity: 1; }
+  .fwp-cf-card, .fwp-cf-dimmer { transition: none !important; }
 }
 
 .fwp-wrap { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
