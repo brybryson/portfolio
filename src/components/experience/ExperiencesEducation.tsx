@@ -3,166 +3,95 @@ import { Link } from "@tanstack/react-router";
 import { CERTIFICATE_CATEGORIES, CERTIFICATES } from "@/data/certificates";
 
 interface RoleItem {
-  n: string;
-  co: string;
-  d: string;
-  dur: string;
-  cur?: boolean;
-  ico: string;
-  p: string[];
-  g: string[];
+  num: string;
+  role: string;
+  company: string;
+  period: string;
+  duration: string;
+  current?: boolean;
+  highlights: string[];
+  stack: string[];
 }
 
 const ROLES: RoleItem[] = [
   {
-    n: "Freelance Full-Stack Developer",
-    co: "Self-Employed",
-    d: "Jun 2024 → Present",
-    dur: "2+ years",
-    cur: true,
-    ico: "i-ly-exp",
-    p: [
-      "Architected end-to-end custom web and mobile platforms for diverse client requirements.",
-      "Engineered scalable full-stack applications with React, Next.js 15, TypeScript, and Supabase/PostgreSQL.",
-      "Implemented high-converting UI/UX conversion funnels and integrated modern AI tooling to accelerate delivery cycles.",
+    num: "01",
+    role: "Freelance Full-Stack Developer",
+    company: "Self-Employed",
+    period: "Jun 2024 → Present",
+    duration: "2+ years",
+    current: true,
+    highlights: [
+      "Architected end-to-end custom web & mobile platforms for business clients.",
+      "Shipped scalable full-stack apps using Next.js 15, React 19, TypeScript, and Supabase.",
+      "Integrated AI workflows and high-converting UI/UX funnels for faster delivery.",
     ],
-    g: [
-      "Next.js 15",
-      "React 19",
-      "TypeScript",
-      "PostgreSQL",
-      "Supabase",
-      "REST APIs",
-      "Tailwind CSS",
-    ],
+    stack: ["Next.js 15", "React 19", "TypeScript", "Supabase", "Tailwind CSS"],
   },
   {
-    n: "Intern Developer",
-    co: "OneNetworx Marketing",
-    d: "May 2026 → Jun 2026",
-    dur: "2 months",
-    ico: "i-gl-exp",
-    p: [
-      "Engineered responsive insurance client portals using React, Vite, and Tailwind CSS.",
-      "Built dynamic multi-step insurance quote funnels with client-side state validation.",
-      "Migrated email delivery infrastructure to Gmail REST API via secure OAuth2 tokens.",
-      "Architected real-time data sync with Supabase (PostgreSQL) and serverless database triggers.",
+    num: "02",
+    role: "Intern Developer",
+    company: "OneNetworx Marketing",
+    period: "May 2026 → Jun 2026",
+    duration: "2 months",
+    highlights: [
+      "Engineered responsive insurance client portals with React, Vite, and Tailwind CSS.",
+      "Built multi-step quote funnels with real-time PostgreSQL & serverless triggers.",
+      "Migrated transactional email delivery to Gmail REST API via secure OAuth2.",
     ],
-    g: [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Gmail OAuth2 API",
-      "Supabase (PostgreSQL)",
-      "Git",
-    ],
+    stack: ["React", "Vite", "Tailwind CSS", "Gmail OAuth2", "PostgreSQL"],
   },
   {
-    n: "Intern Developer",
-    co: "JLabs Innovatech Inc.",
-    d: "Mar 2026 → Apr 2026",
-    dur: "2 months",
-    ico: "i-ph-exp",
-    p: [
-      "Contributed to cross-platform mobile solutions using React Native, Expo, and TypeScript.",
-      "Integrated intelligent AI assistants using the Anthropic Claude API with strict Zod schema validation.",
-      "Debugged and optimized real-time state synchronization flows across mobile devices.",
-      "Collaborated within fast-paced Agile sprint cycles utilizing ClickUp, Jira, and Git.",
+    num: "03",
+    role: "Intern Developer",
+    company: "JLabs Innovatech Inc.",
+    period: "Mar 2026 → Apr 2026",
+    duration: "2 months",
+    highlights: [
+      "Contributed to cross-platform mobile apps with React Native, Expo, and TypeScript.",
+      "Integrated AI assistants using Anthropic Claude API with strict Zod validation.",
+      "Collaborated in Agile sprints using ClickUp, Jira, and Git workflows.",
     ],
-    g: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Anthropic Claude API",
-      "Zod",
-      "ClickUp",
-      "Git",
-    ],
+    stack: ["React Native", "Expo", "TypeScript", "Claude API", "Zod"],
   },
   {
-    n: "Software Developer Intern",
-    co: "NLP Business Development Services",
-    d: "Nov 2025 → Feb 2026",
-    dur: "4 months",
-    ico: "i-db-exp",
-    p: [
-      "Engineered business management modules with React, Next.js, PostgreSQL, and Prisma ORM.",
-      "Maintained and modernized legacy PHP and CodeIgniter database workflows.",
-      "Modernized legacy UI/UX interfaces to responsive, accessible dark-mode standards.",
-      "Accelerated development velocity by integrating AI tooling into the Bitbucket CI/CD pipeline.",
+    num: "04",
+    role: "Software Developer Intern",
+    company: "NLP Business Development Services",
+    period: "Nov 2025 → Feb 2026",
+    duration: "4 months",
+    highlights: [
+      "Built business management modules with React, Next.js, PostgreSQL, and Prisma ORM.",
+      "Maintained legacy PHP & CodeIgniter workflows while modernizing UI accessibility.",
+      "Accelerated team velocity with AI-assisted Bitbucket CI/CD workflows.",
     ],
-    g: [
-      "React",
-      "Next.js",
-      "PostgreSQL",
-      "Prisma ORM",
-      "PHP",
-      "CodeIgniter",
-      "Bitbucket",
-    ],
+    stack: ["React", "Next.js", "PostgreSQL", "Prisma ORM", "PHP"],
   },
 ];
 
 interface HonorItem {
-  ico: string;
   title: string;
-  sub?: string;
-  top?: boolean;
+  sub: string;
+  featured?: boolean;
 }
 
 const UNI_HONORS: HonorItem[] = [
-  { ico: "i-tr-exp", title: "Summa Cum Laude", sub: "Highest Latin academic honor", top: true },
-  {
-    ico: "i-aw-exp",
-    title: "100% Full Merit Blue Scholar",
-    sub: "Full tuition merit scholarship (all academic terms)",
-    top: true,
-  },
-  {
-    ico: "i-aw-exp",
-    title: "Academic Excellence Award",
-    sub: "Top-ranked IT Department award (2025–2026)",
-  },
-  {
-    ico: "i-st-exp",
-    title: "Consistent First Honor Dean’s Lister",
-    sub: "Top GPA standing across all 4 academic years",
-  },
-  {
-    ico: "i-st-exp",
-    title: "Former Chief Creative Officer",
-    sub: "Google Developer Student Clubs (GDSC) NU Fairview",
-  },
-  {
-    ico: "i-tr-exp",
-    title: "Champion – UI/UX Design Competition",
-    sub: "1st place for interface design & user journey",
-  },
-  {
-    ico: "i-tr-exp",
-    title: "Champion – Networking Competition",
-    sub: "1st place in network topology & infrastructure",
-  },
-  {
-    ico: "i-aw-exp",
-    title: "Sole Awardee – Best Web Game Design",
-    sub: "XOXO interactive web game architecture",
-  },
+  { title: "Summa Cum Laude", sub: "Highest Latin academic honor", featured: true },
+  { title: "100% Merit Blue Scholar", sub: "Full tuition scholarship (all terms)", featured: true },
+  { title: "Academic Excellence Award", sub: "Top-ranked IT Department award (2025–2026)" },
+  { title: "Consistent Dean’s Lister", sub: "First Honor standing across all 4 years" },
+  { title: "Chief Creative Officer", sub: "Google Developer Student Clubs NU Fairview" },
+  { title: "Champion — UI/UX & Networking", sub: "1st place in regional & campus competitions" },
 ];
 
 const HS_HONORS: HonorItem[] = [
-  { ico: "i-aw-exp", title: "With High Honors" },
-  { ico: "i-aw-exp", title: "Silver Seal of Excellence" },
-  {
-    ico: "i-st-exp",
-    title: "Special Citation in Journalism",
-    sub: "Photojournalism, English category",
-  },
+  { title: "With High Honors", sub: "Graduated STEM Strand with distinction", featured: true },
+  { title: "Silver Seal of Excellence", sub: "Academic & leadership recognition" },
+  { title: "Special Citation in Journalism", sub: "Photojournalism, English category" },
 ];
 
 export function ExperiencesEducation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openRoleIdx, setOpenRoleIdx] = useState<number | null>(0);
   const [certCategory, setCertCategory] = useState<string>("All");
   const [certVisibleCount, setCertVisibleCount] = useState<number>(6);
   const [certLightboxIdx, setCertLightboxIdx] = useState<number | null>(null);
@@ -195,27 +124,6 @@ export function ExperiencesEducation() {
       window.removeEventListener("keydown", onKey);
     };
   }, [certLightboxIdx, filteredCerts.length]);
-
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll(".exp-rv"));
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
 
   return (
     <div className="min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
@@ -266,47 +174,6 @@ export function ExperiencesEducation() {
               stroke="#fff"
               strokeOpacity=".18"
             />
-          </symbol>
-          <symbol id="i-aw-exp" viewBox="0 0 24 24">
-            <circle cx="12" cy="9" r="6" />
-            <path d="m8.5 14-1.5 8 5-3 5 3-1.5-8" />
-          </symbol>
-          <symbol id="i-st-exp" viewBox="0 0 24 24">
-            <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />
-          </symbol>
-          <symbol id="i-tr-exp" viewBox="0 0 24 24">
-            <path d="M6 4h12v5a6 6 0 0 1-12 0zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3M12 15v4M8 21h8" />
-          </symbol>
-          <symbol id="i-ly-exp" viewBox="0 0 24 24">
-            <path d="M12 2 2 7l10 5 10-5z" />
-            <path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
-          </symbol>
-          <symbol id="i-gl-exp" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20" />
-          </symbol>
-          <symbol id="i-ph-exp" viewBox="0 0 24 24">
-            <rect x="5" y="2" width="14" height="20" rx="3" />
-            <path d="M12 18h.01" />
-          </symbol>
-          <symbol id="i-db-exp" viewBox="0 0 24 24">
-            <ellipse cx="12" cy="5" rx="8" ry="3" />
-            <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
-          </symbol>
-          <symbol id="i-br-exp" viewBox="0 0 24 24">
-            <rect x="3" y="7" width="18" height="13" rx="2" />
-            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
-          </symbol>
-          <symbol id="i-cl-exp" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" />
-          </symbol>
-          <symbol id="i-gc-exp" viewBox="0 0 24 24">
-            <path d="M2 9l10-5 10 5-10 5z" />
-            <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
-          </symbol>
-          <symbol id="i-cv-exp" viewBox="0 0 24 24">
-            <path d="m6 9 6 6 6-6" />
           </symbol>
         </defs>
       </svg>
@@ -387,236 +254,223 @@ export function ExperiencesEducation() {
           <h1 className="fade-in delay1">
             <span>Professional journey.</span>
             <br />
-            <span className="text-[#d6eaff]">Academic excellence.</span>
+            <span className="text-[#d6eaff]">Verified credentials.</span>
           </h1>
           <p className="sub fade-in delay2">
-            Four software developer roles, production client deliveries, and continuous university honors.
+            Four software developer roles, university honors, and verified industry certifications.
           </p>
           <div className="hero-actions fade-in delay3">
             <a className="hero-action-primary" href="#timeline">
-              Career Timeline <span aria-hidden="true">↓</span>
+              Work Experience <span aria-hidden="true">↓</span>
             </a>
-            <a className="hero-action-secondary" href="#education">
-              Academic Dossier <span aria-hidden="true">↗</span>
+            <a className="hero-action-secondary" href="#awards">
+              Certifications &amp; Awards <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Highlights Stats Bar */}
-      <div className="exp-stats" aria-label="Highlights">
-        <div className="exp-si">
-          <div className="exp-st">
-            <span className="exp-iw">
-              <svg className="exp-ic">
-                <use href="#i-cl-exp" />
-              </svg>
-            </span>
-            <b>2+ years</b>
-            <span>Freelance dev experience</span>
-          </div>
-          <div className="exp-st">
-            <span className="exp-iw">
-              <svg className="exp-ic">
-                <use href="#i-br-exp" />
-              </svg>
-            </span>
-            <b>4</b>
-            <span>Developer roles</span>
-          </div>
-          <div className="exp-st">
-            <span className="exp-iw">
-              <svg className="exp-ic">
-                <use href="#i-gc-exp" />
-              </svg>
-            </span>
-            <b>100%</b>
-            <span>Merit Blue Scholar</span>
-          </div>
-          <div className="exp-st">
-            <span className="exp-iw">
-              <svg className="exp-ic">
-                <use href="#i-tr-exp" />
-              </svg>
-            </span>
-            <b>8+</b>
-            <span>Honors &amp; competitions</span>
-          </div>
+      {/* Floating Glass Metrics Bar (Bridging Hero into Content) */}
+      <div className="relative z-10 -mt-12 sm:-mt-16 px-4 sm:px-6">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4 rounded-[26px] bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_24px_60px_-20px_rgba(9,36,75,0.2)]">
+          {[
+            { value: "2+ yrs", label: "Freelance Experience", icon: "schedule" },
+            { value: "4 Roles", label: "Developer Positions", icon: "work_outline" },
+            { value: "100%", label: "Merit Blue Scholar", icon: "school" },
+            { value: `${CERTIFICATES.length}+`, label: "Certifications & Honors", icon: "verified" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="flex items-center gap-3 p-3 sm:p-3.5 rounded-[18px] bg-[#f8faff] border border-slate-100"
+            >
+              <span className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 text-[#0067f0] grid place-items-center shrink-0 shadow-xs">
+                <span className="material-symbols-outlined text-[20px]">{stat.icon}</span>
+              </span>
+              <div className="min-w-0">
+                <div className="text-lg sm:text-xl font-extrabold text-[#09244b] leading-tight">
+                  {stat.value}
+                </div>
+                <div className="text-[11px] font-medium text-slate-500 truncate">{stat.label}</div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Career Timeline (Unified Navy + Electric Blue Styling) */}
-      <section className="exp-sec-pad" id="timeline">
+      {/* Career Timeline — Clean 2x2 Scannable Concentric Cards (White Band) */}
+      <section className="py-20 sm:py-24 bg-white" id="timeline">
         <div className="exp-w">
-          <div className="section-head exp-rv" style={{ width: "100%", marginBottom: "36px" }}>
+          <div className="section-head mb-12" style={{ width: "100%" }}>
             <h2>Career Timeline</h2>
-            <p>Four roles, each with the deliverables I owned and the stack I shipped with.</p>
-          </div>
-
-          <div className="exp-tl">
-            {ROLES.map((r, i) => {
-              const num = String(i + 1).padStart(2, "0");
-              const isOpen = openRoleIdx === i;
-              return (
-                <div
-                  key={`${r.co}-${num}`}
-                  className="exp-rv"
-                  style={{ "--i": i } as React.CSSProperties}
-                >
-                  <div className={`exp-row ${isOpen ? "open" : ""}`}>
-                    <button
-                      className="exp-rh"
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenRoleIdx((prev) => (prev === i ? null : i))}
-                    >
-                      <span className="exp-tile">
-                        <svg className="exp-ic">
-                          <use href={`#${r.ico}`} />
-                        </svg>
-                      </span>
-                      <div>
-                        <h3>{r.n}</h3>
-                        <small>
-                          {num} · {r.co}
-                          {r.cur ? (
-                            <>
-                              {" "}
-                              · <span className="exp-live">Current</span>
-                            </>
-                          ) : null}
-                        </small>
-                      </div>
-                      <span className="exp-dt">
-                        {r.d} · {r.dur}
-                      </span>
-                      <span className="exp-chev">
-                        <svg className="exp-ic">
-                          <use href="#i-cv-exp" />
-                        </svg>
-                      </span>
-                    </button>
-
-                    <div className="exp-rp">
-                      <div>
-                        <div className="exp-rpi">
-                          <ul>
-                            {r.p.map((bullet, j) => (
-                              <li key={bullet} style={{ "--i": j } as React.CSSProperties}>
-                                {bullet}
-                              </li>
-                            ))}
-                          </ul>
-                          <div className="exp-tags">
-                            {r.g.map((tech, j) => (
-                              <span key={tech} style={{ "--i": j } as React.CSSProperties}>
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Academic Dossier (Unified Navy + Electric Blue Bento) */}
-      <section className="exp-band" id="education">
-        <div className="exp-w">
-          <div className="section-head exp-rv" style={{ width: "100%", marginBottom: "36px" }}>
-            <h2>Academic Dossier</h2>
             <p>
-              Degrees, scholarships, and the competitions and leadership roles earned along the way.
+              Four developer roles across SaaS, insurtech, mobile AI, and client product delivery.
             </p>
           </div>
 
-          <div className="exp-edu">
-            <article className="exp-ec exp-rv">
-              <div className="exp-ev">
-                <span className="exp-lg">NU</span>
-                <div>
-                  <small>College · 2022 — 2026</small>
-                  <h3>National University — Fairview</h3>
-                  <p>
-                    Bachelor of Science in Information Technology
-                    <br />
-                    Specialization in Mobile and Internet Technologies
-                  </p>
-                  <div className="exp-chips">
-                    <span>Summa Cum Laude</span>
-                    <span>100% Blue Scholar</span>
-                  </div>
-                </div>
-              </div>
-              <div className="exp-eb">
-                <h4>Honors, competitions &amp; leadership</h4>
-                <div className="exp-hg">
-                  {UNI_HONORS.map((h) => (
-                    <div key={h.title} className={`exp-hn ${h.top ? "top" : ""}`}>
-                      <span className="exp-hi">
-                        <svg>
-                          <use href={`#${h.ico}`} />
-                        </svg>
-                      </span>
-                      <div>
-                        <b>{h.title}</b>
-                        {h.sub && <small>{h.sub}</small>}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {ROLES.map((r) => (
+              <article
+                key={`${r.company}-${r.num}`}
+                className="flex flex-col p-6 sm:p-7 rounded-[26px] bg-white border border-slate-200/90 shadow-[0_10px_30px_-14px_rgba(9,36,75,0.08)] hover:border-blue-300 hover:shadow-[0_20px_44px_-16px_rgba(0,103,240,0.16)] transition-all duration-300"
+              >
+                {/* Card Header */}
+                <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-100">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <span className="w-11 h-11 rounded-2xl bg-[#EDF5FF] border border-[#dce4f2] text-[#0067f0] font-extrabold text-sm grid place-items-center shrink-0">
+                      {r.num}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#09244b] leading-snug">
+                        {r.role}
+                      </h3>
+                      <div className="flex items-center gap-2 mt-1 text-sm text-slate-500 flex-wrap">
+                        <span className="font-medium text-slate-700">{r.company}</span>
+                        {r.current && (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            Current
+                          </span>
+                        )}
                       </div>
                     </div>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-[#f8faff] border border-slate-200/80 text-[#09244b] text-[11.5px] font-semibold whitespace-nowrap shrink-0">
+                    {r.period}
+                  </span>
+                </div>
+
+                {/* Key Deliverables */}
+                <ul className="mt-5 space-y-2.5 flex-1">
+                  {r.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed"
+                    >
+                      <span
+                        className="material-symbols-outlined text-[#0067f0] mt-0.5 shrink-0"
+                        style={{ fontSize: "17px" }}
+                      >
+                        check_circle
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Stack Pills */}
+                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                  {r.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0067f0] text-xs font-semibold"
+                    >
+                      {tech}
+                    </span>
                   ))}
                 </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Academic Dossier — Balanced Ice Blue Band */}
+      <section className="py-20 sm:py-24 bg-[#f8faff] border-y border-slate-200/80" id="education">
+        <div className="exp-w">
+          <div className="section-head mb-12" style={{ width: "100%" }}>
+            <h2>Academic Dossier</h2>
+            <p>
+              University honors, full merit scholarship standing, and STEM distinction.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* National University — Fairview */}
+            <article className="lg:col-span-7 flex flex-col p-3 sm:p-4 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_12px_32px_-14px_rgba(9,36,75,0.08)]">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-gradient-to-br from-[#EDF5FF] to-white border border-[#dce4f2]/70">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#09244b] to-[#0067f0] text-white font-extrabold text-xl grid place-items-center shrink-0 shadow-sm">
+                  NU
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-1">
+                    College · 2022 — 2026
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#09244b] leading-tight">
+                    National University — Fairview
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-1">
+                    BS Information Technology — Specialization in Mobile &amp; Internet Technologies
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 pt-4 flex-1">
+                {UNI_HONORS.map((h) => (
+                  <div
+                    key={h.title}
+                    className={`p-3.5 rounded-2xl border transition ${
+                      h.featured
+                        ? "bg-[#f8faff] border-blue-200/80"
+                        : "bg-white border-slate-200/80"
+                    }`}
+                  >
+                    <div className="text-sm font-bold text-[#09244b]">{h.title}</div>
+                    <div className="text-xs text-slate-500 mt-0.5 leading-snug">{h.sub}</div>
+                  </div>
+                ))}
               </div>
             </article>
 
-            <article className="exp-ec sec exp-rv">
-              <div className="exp-ev">
-                <span className="exp-lg">CN</span>
-                <div>
-                  <small>Senior high school · Graduated 2022</small>
-                  <h3>Caloocan National Science &amp; Technology High School</h3>
-                  <p>STEM Strand (Science, Technology, Engineering, and Mathematics)</p>
+            {/* Caloocan National Science & Technology HS */}
+            <article className="lg:col-span-5 flex flex-col p-3 sm:p-4 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_12px_32px_-14px_rgba(9,36,75,0.08)]">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-gradient-to-br from-[#EDF5FF] to-white border border-[#dce4f2]/70">
+                <div className="w-16 h-16 rounded-2xl bg-[#09244b] text-white font-extrabold text-xl grid place-items-center shrink-0 shadow-sm">
+                  CN
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-1">
+                    Senior High School · 2022
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#09244b] leading-tight">
+                    Caloocan Nat’l Science &amp; Tech HS
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-1">
+                    Science, Technology, Engineering &amp; Mathematics (STEM)
+                  </p>
                 </div>
               </div>
-              <div className="exp-eb">
-                <h4>High school citations</h4>
-                <div className="exp-hg">
-                  {HS_HONORS.map((h) => (
-                    <div key={h.title} className="exp-hn">
-                      <span className="exp-hi">
-                        <svg>
-                          <use href={`#${h.ico}`} />
-                        </svg>
-                      </span>
-                      <div>
-                        <b>{h.title}</b>
-                        {h.sub && <small>{h.sub}</small>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+
+              <div className="grid grid-cols-1 gap-3 p-3 pt-4 flex-1">
+                {HS_HONORS.map((h) => (
+                  <div
+                    key={h.title}
+                    className={`p-3.5 rounded-2xl border flex flex-col justify-center ${
+                      h.featured
+                        ? "bg-[#f8faff] border-blue-200/80"
+                        : "bg-white border-slate-200/80"
+                    }`}
+                  >
+                    <div className="text-sm font-bold text-[#09244b]">{h.title}</div>
+                    <div className="text-xs text-slate-500 mt-0.5 leading-snug">{h.sub}</div>
+                  </div>
+                ))}
               </div>
-              <p className="exp-ef">Graduated STEM with High Honors distinction.</p>
             </article>
           </div>
         </div>
       </section>
 
-      {/* Certifications & Awards Section (Unified /tech-reviews Concentric Style) */}
-      <section className="exp-sec-pad pb-20" id="awards">
+      {/* Certifications & Awards Section — White Band */}
+      <section className="py-20 sm:py-24 bg-white" id="awards">
         <div className="exp-w">
-          <div className="section-head" style={{ width: "100%", marginBottom: "28px" }}>
+          <div className="section-head mb-8" style={{ width: "100%" }}>
             <h2>Certifications &amp; Awards</h2>
             <p>
               Verified credentials spanning n8n automation, API engineering, Agile Scrum, and technical leadership.
             </p>
           </div>
 
-          {/* Filter Pills matching /tech-reviews */}
+          {/* Filter Pills */}
           <div className="mb-10 flex items-center justify-center flex-wrap gap-2">
             {CERTIFICATE_CATEGORIES.map((cat) => {
               const count =
@@ -683,7 +537,6 @@ export function ExperiencesEducation() {
             ))}
           </div>
 
-          {/* Incremental Show More / Show Less */}
           {filteredCerts.length > 6 && (
             <div className="mt-10 flex flex-col items-center gap-3">
               <span className="text-xs text-slate-500">
@@ -946,84 +799,5 @@ export function ExperiencesEducation() {
 }
 
 const EXPERIENCES_CSS = `
-.exp-w { width: min(1240px, 100% - 48px); margin: 0 auto; }
-.exp-ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.exp-rise { animation: expRise .8s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes expRise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes expPop { from { opacity: 0; transform: scale(.8); } }
-
-.exp-chips, .exp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.exp-chips { margin-top: 16px; }
-.exp-chips span, .exp-tags span { color: #0067f0; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
-
-.exp-stats { border-top: 1px solid #edf2f8; border-bottom: 1px solid #edf2f8; padding: 24px; background: #fff; }
-.exp-si { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto; }
-.exp-st { text-align: center; padding: 4px 16px; border-right: 1px solid #edf1f7; }
-.exp-st:last-child { border: 0; }
-.exp-iw { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 10px; border-radius: 13px; background: #eff6ff; color: #0067f0; transition: transform .35s, background .3s, color .3s; }
-.exp-st:hover .exp-iw { transform: translateY(-4px) rotate(-8deg); background: #0067f0; color: #fff; }
-.exp-st b { display: block; color: #0067f0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -.06em; line-height: 1; }
-.exp-st span:last-child { display: block; margin-top: 6px; color: #64748b; font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
-@media (max-width: 640px) { .exp-si { grid-template-columns: 1fr 1fr; row-gap: 18px; } .exp-st:nth-child(2) { border: 0; } }
-
-.exp-sec-pad { padding: 80px 0 0; }
-.exp-rv { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * .08s); }
-.exp-rv.in { opacity: 1; transform: none; }
-.exp-tl { display: grid; gap: 14px; }
-.exp-row { border: 1px solid #e2e8f0; border-radius: 24px; background: #fff; transition: transform .3s, box-shadow .3s, border-color .3s; }
-.exp-row:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(0,103,240,0.35); border-color: #bfdbfe; }
-.exp-row.open { border-color: #93c5fd; box-shadow: 0 22px 50px -28px rgba(0,103,240,0.28); }
-.exp-rh { width: 100%; display: grid; grid-template-columns: 56px 1fr auto 36px; align-items: center; gap: 18px; padding: 18px 20px; background: none; border: 0; text-align: left; border-radius: 24px; cursor: pointer; }
-.exp-tile { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: #edf5ff; color: #0067f0; transition: all .4s cubic-bezier(.2,.8,.2,1); }
-.exp-tile .exp-ic { width: 26px; height: 26px; }
-.exp-row:hover .exp-tile { transform: rotate(-8deg) scale(1.08); }
-.exp-row.open .exp-tile { transform: none; color: #fff; background: linear-gradient(135deg, #09244b, #0067f0); box-shadow: 0 12px 22px -10px rgba(0,103,240,0.45); }
-.exp-rh h3 { margin: 0; font-size: clamp(18px, 2vw, 22px); font-weight: 650; letter-spacing: -.02em; transition: color .25s; color: #09244b; }
-.exp-row.open .exp-rh h3 { color: #0067f0; }
-.exp-rh small { display: block; margin-top: 5px; color: #55607a; font-size: 13.5px; }
-.exp-dt { padding: 5px 12px; border-radius: 999px; background: #edf5ff; color: #0067f0; font-size: 12px; font-weight: 600; white-space: nowrap; }
-.exp-chev { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; color: #64748b; transition: all .35s; }
-.exp-chev .exp-ic { width: 18px; height: 18px; }
-.exp-row:hover .exp-chev { background: #edf5ff; color: #0067f0; }
-.exp-row.open .exp-chev { background: #0067f0; color: #fff; transform: rotate(180deg); }
-.exp-live { color: #1E8E5E; font-weight: 700; }
-.exp-rp { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1); }
-.exp-row.open .exp-rp { grid-template-rows: 1fr; }
-.exp-rp > div { overflow: hidden; }
-.exp-rpi { padding: 4px 24px 28px 94px; }
-.exp-rpi ul { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 11px; max-width: 760px; }
-.exp-rpi li { position: relative; padding-left: 32px; color: #3b4a66; font-size: 14.5px; line-height: 1.6; }
-.exp-rpi li::before { content: "\\2713"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #edf5ff; color: #0067f0; font-size: 11px; font-weight: 800; transition: transform .3s, background .3s, color .3s; }
-.exp-rpi li:hover::before { transform: scale(1.25) rotate(-10deg); background: #0067f0; color: #fff; }
-.exp-row.open .exp-rpi li { animation: expRise .5s both; animation-delay: calc(var(--i) * .07s + .1s); }
-.exp-row .exp-tags span { color: #0067f0; background: #edf5ff; border-color: #dbeafe; transition: transform .2s; }
-.exp-row .exp-tags span:hover { transform: translateY(-3px) scale(1.06); }
-.exp-row.open .exp-tags span { animation: expPop .4s both; animation-delay: calc(var(--i) * .05s + .35s); }
-@media (max-width: 640px) { .exp-rh { grid-template-columns: 48px 1fr 32px; gap: 6px 14px; padding: 16px; } .exp-tile { width: 48px; height: 48px; } .exp-dt { grid-column: 2; grid-row: 2; justify-self: start; } .exp-rpi { padding: 4px 16px 24px; } }
-
-.exp-band { margin-top: 80px; padding: 80px 0 88px; background: #f8faff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
-.exp-edu { display: grid; grid-template-columns: 1.85fr 1fr; gap: 20px; }
-.exp-ec { display: flex; flex-direction: column; padding: 12px; border-radius: 26px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 10px 28px -12px #0f172a14; }
-.exp-ev { display: flex; gap: 18px; align-items: center; padding: 24px; border-radius: 20px; background: linear-gradient(160deg, #edf5ff, #fff 130%); }
-.exp-ev .exp-lg { flex: none; width: 68px; height: 68px; font-size: 22px; display: grid; place-items: center; border-radius: 18px; color: #fff; font-weight: 800; background: linear-gradient(135deg, #09244b, #0067f0); }
-.exp-ev small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0067f0; margin-bottom: 5px; }
-.exp-ev h3 { margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; color: #09244b; }
-.exp-ev p { margin: 6px 0 0; color: #64748b; font-size: 13.5px; line-height: 1.5; }
-.exp-eb { padding: 20px 12px 10px; }
-.exp-eb h4 { margin: 0 0 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #0067f0; font-weight: 700; }
-.exp-ev .exp-chips span { background: #fff; }
-.exp-hg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.exp-hn { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; transition: transform .25s, border-color .25s; }
-.exp-hn:hover { transform: translateY(-3px); border-color: #93c5fd; }
-.exp-hn.top { background: linear-gradient(160deg, #edf5ff, #fff); border-color: #cfe0f6; }
-.exp-hi { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #edf5ff; color: #0067f0; transition: transform .4s, background .3s, color .3s; }
-.exp-hn:hover .exp-hi { background: #0067f0; color: #fff; transform: rotate(-10deg) scale(1.12); }
-.exp-hi svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.exp-hn b { display: block; font-size: 14px; line-height: 1.3; font-weight: 650; color: #09244b; }
-.exp-hn small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.45; color: #55607a; }
-.exp-ec.sec .exp-hg { grid-template-columns: 1fr; }
-.exp-ec.sec .exp-hn { align-items: center; }
-.exp-ef { margin: auto 12px 8px; padding: 12px 14px; border-radius: 14px; background: #f4f7fe; font-size: 12.5px; color: #55607a; }
-@media (max-width: 960px) { .exp-edu { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .exp-hg { grid-template-columns: 1fr; } .exp-ev { flex-direction: column; align-items: flex-start; } }
+.exp-w { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
 `;
