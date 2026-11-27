@@ -376,7 +376,6 @@ function formatDateLabel(dateStr: string): string {
 export function FeaturedWorks() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCat, setSelectedCat] = useState<"all" | Category>("all");
-  const [visibleCount, setVisibleCount] = useState(6);
 
   // Sticky stacked folder-deck choreography (01 / 05 pattern from /how-i-work)
   const [activeIndex, setActiveIndex] = useState(0);
@@ -393,6 +392,10 @@ export function FeaturedWorks() {
   >([]);
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const allSecRef = useRef<HTMLElement | null>(null);
+  const topRailRef = useRef<HTMLDivElement | null>(null);
+  const botRailRef = useRef<HTMLDivElement | null>(null);
+  const [railOffset, setRailOffset] = useState({ topX: 0, botX: 0 });
 
   useEffect(() => {
     setDetailImgIdx(0);
@@ -527,7 +530,41 @@ export function FeaturedWorks() {
   const filteredProjects = PROJECTS.filter(
     (p) => selectedCat === "all" || p.category === selectedCat
   );
-  const displayedProjects = filteredProjects.slice(0, visibleCount);
+  const topRowProjects = filteredProjects.filter((_, i) => i % 2 === 0);
+  const bottomRowProjects = filteredProjects.filter((_, i) => i % 2 === 1);
+
+  useEffect(() => {
+    const updateRails = () => {
+      const sec = allSecRef.current;
+      if (!sec) return;
+      const totalScrollable = sec.offsetHeight - window.innerHeight;
+      const p =
+        totalScrollable > 0
+          ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / totalScrollable))
+          : 0;
+
+      const topWidth = topRailRef.current?.scrollWidth || 0;
+      const botWidth = botRailRef.current?.scrollWidth || 0;
+      const topMax = Math.max(0, topWidth - window.innerWidth + 64);
+      const botMax = Math.max(0, botWidth - window.innerWidth + 64);
+
+      setRailOffset({
+        topX: -topMax * (1 - p),
+        botX: -botMax * p,
+      });
+    };
+
+    window.addEventListener("scroll", updateRails, { passive: true });
+    window.addEventListener("resize", updateRails);
+    updateRails();
+    const raf = window.requestAnimationFrame(updateRails);
+
+    return () => {
+      window.removeEventListener("scroll", updateRails);
+      window.removeEventListener("resize", updateRails);
+      window.cancelAnimationFrame(raf);
+    };
+  }, [selectedCat, filteredProjects.length]);
 
   return (
     <div className="min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
@@ -851,114 +888,152 @@ export function FeaturedWorks() {
         </div>
       </section>
 
-      {/* All Projects Archive (Matches /tech-reviews Pills & Clean Cards) */}
-      <section id="all" className="fwp-band">
-        <div className="fwp-wrap">
-          <div className="section-head mb-10 sm:mb-12" style={{ width: "100%" }}>
-            <h2>All Projects</h2>
-            <p>
-              Filter by category to explore every web app, AI workflow, system, and hardware build.
-            </p>
-          </div>
-
-          {/* Category Filter Pills matching Tools & Technologies */}
-          <div className="mb-10 flex items-center justify-center flex-wrap gap-2 sm:gap-2.5">
-            {CATEGORIES.map((cat) => {
-              const count =
-                cat === "all"
-                  ? PROJECTS.length
-                  : PROJECTS.filter((p) => p.category === cat).length;
-              const label = cat === "all" ? "All Projects" : CATEGORY_META[cat].label;
-              const isSelected = selectedCat === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => {
-                    setSelectedCat(cat);
-                    setVisibleCount(6);
-                  }}
-                  className={`category-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border cursor-pointer shadow-sm transition-all ${
-                    isSelected
-                      ? "bg-[#0f172a] text-white border-[#0f172a] shadow-md"
-                      : "border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc]"
-                  }`}
-                >
-                  <span>{label}</span>
-                  <span className={`text-[11px] ${isSelected ? "text-slate-300" : "text-slate-400"}`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="fwp-pgrid">
-            {displayedProjects.map((project: Project) => {
-              const archiveImages = getProjectImages(project);
-              const cardSummary = PLAIN_COPY[project.slug] || project.summary;
-              const shortCardTitle = project.name.split(" — ")[0];
-              return (
-                <article key={project.slug} className="fwp-pc">
-                  <div className="fwp-pv-img">
-                    {archiveImages.length > 0 ? (
-                      <ProjectSlideshow
-                        images={archiveImages}
-                        alt={shortCardTitle}
-                        compact
-                        onOpenLightbox={() => setSelectedProject(project)}
-                      />
-                    ) : (
-                      <div className="fwp-ph">{shortCardTitle}</div>
-                    )}
-                  </div>
-                  <div className="fwp-pb">
-                    <div className="fwp-meta">
-                      <span className="fwp-cat">{CATEGORY_META[project.category].label}</span>
-                      <span className="fwp-dt">{formatDateLabel(project.date)}</span>
+      {/* All Projects — Dual Opposite-Direction Scroll Showcase */}
+      <section
+        id="all"
+        ref={allSecRef}
+        className={`relative w-full bg-[#f8faff] border-t border-slate-200 ${
+          filteredProjects.length > 6 ? "h-[250vh]" : "py-20"
+        }`}
+      >
+        <div
+          className={
+            filteredProjects.length > 6
+              ? "sticky top-0 h-screen overflow-hidden flex flex-col justify-center gap-6 sm:gap-8 py-16"
+              : "overflow-hidden flex flex-col justify-center gap-6 sm:gap-8"
+          }
+        >
+          {/* Top Row: Glides Left -> Right on scroll */}
+          <div className="w-full overflow-hidden">
+            <div
+              ref={topRailRef}
+              style={{ transform: `translate3d(${railOffset.topX}px, 0, 0)` }}
+              className={`flex items-stretch gap-5 px-6 sm:px-10 will-change-transform ${
+                topRowProjects.length <= 3 ? "justify-center" : "w-max"
+              }`}
+            >
+              {topRowProjects.map((project: Project) => {
+                const archiveImages = getProjectImages(project);
+                const shortCardTitle = project.name.split(" — ")[0];
+                return (
+                  <article
+                    key={project.slug}
+                    onClick={() => setSelectedProject(project)}
+                    className="w-[270px] sm:w-[320px] shrink-0 flex flex-col p-2.5 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.1)] hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_18px_36px_-14px_rgba(0,103,240,0.18)] transition-all duration-300 cursor-pointer"
+                  >
+                    <div className="aspect-[16/10] rounded-[13px] overflow-hidden border border-slate-100 bg-slate-50">
+                      {archiveImages.length > 0 ? (
+                        <ProjectSlideshow
+                          images={archiveImages}
+                          alt={shortCardTitle}
+                          compact
+                          onOpenLightbox={() => setSelectedProject(project)}
+                        />
+                      ) : (
+                        <div className="fwp-ph">{shortCardTitle}</div>
+                      )}
                     </div>
-                    <h3 className="line-clamp-1">{shortCardTitle}</h3>
-                    <p className="line-clamp-2">{cardSummary}</p>
-                    <div className="fwp-card-foot">
-                      <div className="fwp-card-tags">
-                        {project.stack.slice(0, 2).map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
+                    <div className="flex items-center justify-between gap-2 px-1.5 pt-2.5 pb-1">
+                      <div className="min-w-0">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0067f0]">
+                          {CATEGORY_META[project.category].label}
+                        </span>
+                        <h3 className="text-sm font-bold text-[#09244b] truncate">
+                          {shortCardTitle}
+                        </h3>
                       </div>
-                      <button
-                        type="button"
-                        className="fwp-go"
-                        onClick={() => setSelectedProject(project)}
-                      >
-                        <span>View</span>
-                        <span aria-hidden="true">↗</span>
-                      </button>
+                      <span className="text-xs font-semibold text-[#0067f0] shrink-0">↗</span>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
+                  </article>
+                );
+              })}
+            </div>
           </div>
 
-          {filteredProjects.length > 6 && (
-            <div className="fwp-more">
-              <span>
-                Showing {displayedProjects.length} of {filteredProjects.length}
-              </span>
-              <button
-                type="button"
-                className="fwp-fm"
-                onClick={() => {
-                  if (visibleCount < filteredProjects.length) {
-                    setVisibleCount((prev) => Math.min(prev + 3, filteredProjects.length));
-                  } else {
-                    setVisibleCount(6);
-                    document.getElementById("all")?.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
+          {/* Center Typographic Anchor + Filter Pills */}
+          <div className="relative z-10 max-w-4xl mx-auto px-5 text-center">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#09244b]">
+              All Projects
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-500">
+              Scroll to browse every build or click any card to view the full case study.
+            </p>
+
+            <div className="mt-4 flex items-center justify-center flex-wrap gap-2">
+              {CATEGORIES.map((cat) => {
+                const count =
+                  cat === "all"
+                    ? PROJECTS.length
+                    : PROJECTS.filter((p) => p.category === cat).length;
+                const label = cat === "all" ? "All" : CATEGORY_META[cat].label;
+                const isSelected = selectedCat === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCat(cat)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-all ${
+                      isSelected
+                        ? "bg-[#09244b] text-white border-[#09244b] shadow-sm"
+                        : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#09244b]"
+                    }`}
+                  >
+                    <span>{label}</span>
+                    <span className={`text-[10px] ${isSelected ? "text-slate-300" : "text-slate-400"}`}>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom Row: Glides Right -> Left on scroll */}
+          {bottomRowProjects.length > 0 && (
+            <div className="w-full overflow-hidden">
+              <div
+                ref={botRailRef}
+                style={{ transform: `translate3d(${railOffset.botX}px, 0, 0)` }}
+                className={`flex items-stretch gap-5 px-6 sm:px-10 will-change-transform ${
+                  bottomRowProjects.length <= 3 ? "justify-center" : "w-max"
+                }`}
               >
-                {visibleCount < filteredProjects.length ? "Show more" : "Show less"}
-              </button>
+                {bottomRowProjects.map((project: Project) => {
+                  const archiveImages = getProjectImages(project);
+                  const shortCardTitle = project.name.split(" — ")[0];
+                  return (
+                    <article
+                      key={project.slug}
+                      onClick={() => setSelectedProject(project)}
+                      className="w-[270px] sm:w-[320px] shrink-0 flex flex-col p-2.5 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.1)] hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_18px_36px_-14px_rgba(0,103,240,0.18)] transition-all duration-300 cursor-pointer"
+                    >
+                      <div className="aspect-[16/10] rounded-[13px] overflow-hidden border border-slate-100 bg-slate-50">
+                        {archiveImages.length > 0 ? (
+                          <ProjectSlideshow
+                            images={archiveImages}
+                            alt={shortCardTitle}
+                            compact
+                            onOpenLightbox={() => setSelectedProject(project)}
+                          />
+                        ) : (
+                          <div className="fwp-ph">{shortCardTitle}</div>
+                        )}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 px-1.5 pt-2.5 pb-1">
+                        <div className="min-w-0">
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0067f0]">
+                            {CATEGORY_META[project.category].label}
+                          </span>
+                          <h3 className="text-sm font-bold text-[#09244b] truncate">
+                            {shortCardTitle}
+                          </h3>
+                        </div>
+                        <span className="text-xs font-semibold text-[#0067f0] shrink-0">↗</span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>
