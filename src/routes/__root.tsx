@@ -35,7 +35,7 @@ function NotFoundComponent() {
             404
           </div>
 
-          <h1 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-white">
+          <h1 className="mt-4 text-xl sm:text-2xl font-bold tracking-tight text-white">
             This route doesn&apos;t exist.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-blue-100/75 mx-auto leading-relaxed sm:whitespace-nowrap">
