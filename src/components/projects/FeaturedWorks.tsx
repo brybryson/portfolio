@@ -855,16 +855,21 @@ export function FeaturedWorks() {
                         <div className="fwp-ph">{shortCardTitle}</div>
                       )}
                     </div>
-                    <div className="flex items-center justify-between gap-2 px-1.5 pt-2.5 pb-1">
-                      <div className="min-w-0">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0067f0]">
+                    <div className="flex flex-col gap-1.5 px-1.5 pt-3 pb-1 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EDF5FF] border border-blue-200/70 text-[10px] font-bold uppercase tracking-wider text-[#0067f0]">
                           {CATEGORY_META[project.category].label}
                         </span>
-                        <h3 className="text-sm font-bold text-[#09244b] truncate">
-                          {shortCardTitle}
-                        </h3>
+                        <span className="w-6 h-6 rounded-full bg-slate-50 border border-slate-200/80 text-[#0067f0] text-xs font-bold grid place-items-center shrink-0">
+                          ↗
+                        </span>
                       </div>
-                      <span className="text-xs font-semibold text-[#0067f0] shrink-0">↗</span>
+                      <h3 className="text-[15px] font-extrabold text-[#09244b] leading-snug truncate">
+                        {shortCardTitle}
+                      </h3>
+                      <p className="text-[12px] text-slate-600 leading-relaxed line-clamp-2">
+                        {project.outcome || project.summary}
+                      </p>
                     </div>
                   </article>
                 );
@@ -951,16 +956,21 @@ export function FeaturedWorks() {
                           <div className="fwp-ph">{shortCardTitle}</div>
                         )}
                       </div>
-                      <div className="flex items-center justify-between gap-2 px-1.5 pt-2.5 pb-1">
-                        <div className="min-w-0">
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0067f0]">
+                      <div className="flex flex-col gap-1.5 px-1.5 pt-3 pb-1 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EDF5FF] border border-blue-200/70 text-[10px] font-bold uppercase tracking-wider text-[#0067f0]">
                             {CATEGORY_META[project.category].label}
                           </span>
-                          <h3 className="text-sm font-bold text-[#09244b] truncate">
-                            {shortCardTitle}
-                          </h3>
+                          <span className="w-6 h-6 rounded-full bg-slate-50 border border-slate-200/80 text-[#0067f0] text-xs font-bold grid place-items-center shrink-0">
+                            ↗
+                          </span>
                         </div>
-                        <span className="text-xs font-semibold text-[#0067f0] shrink-0">↗</span>
+                        <h3 className="text-[15px] font-extrabold text-[#09244b] leading-snug truncate">
+                          {shortCardTitle}
+                        </h3>
+                        <p className="text-[12px] text-slate-600 leading-relaxed line-clamp-2">
+                          {project.outcome || project.summary}
+                        </p>
                       </div>
                     </article>
                   );

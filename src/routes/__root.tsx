@@ -18,22 +18,85 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-mono">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-signal">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">PAGE NOT FOUND</h2>
-        <p className="mt-2 text-xs text-muted-foreground">
-          The requested system node or route does not exist.
-        </p>
-        <div className="mt-6">
+    <div className="min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
+      {/* Top Floating Navbar matching /tech-reviews */}
+      <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
+        <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/85 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
+          <Link to="/tech-reviews" className="flex items-center gap-2.5 shrink-0" aria-label="Bryant Melliza — home">
+            <img
+              src="/images/experience/portfolio logo.png"
+              alt="Bryant Melliza logo"
+              className="h-8 w-8 object-contain"
+            />
+            <span className="text-sm font-bold tracking-tight uppercase text-slate-900">Bryant Melliza</span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700" aria-label="Main">
+            <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
+            <Link className="hover:text-blue-600 transition" to="/featured-works">Projects</Link>
+            <Link className="hover:text-blue-600 transition" to="/experiences-education">Experiences</Link>
+            <Link className="hover:text-blue-600 transition" to="/experiences-education" hash="awards">Awards</Link>
+          </nav>
+
           <Link
-            to="/home"
-            className="inline-flex items-center justify-center rounded-sm bg-signal px-5 py-2.5 text-xs font-semibold text-background transition hover:bg-signal/90"
+            to="/tech-reviews"
+            className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium shrink-0"
           >
-            RETURN TO ROOT
+            Go Home <span className="material-symbols-outlined text-[14px]">north_east</span>
           </Link>
         </div>
-      </div>
+      </header>
+
+      {/* Midnight Atmospheric 404 Hero */}
+      <main className="hero flex-1 flex items-center justify-center min-h-screen px-4 py-28">
+        <div className="atmosphere" aria-hidden="true">
+          <div className="stars" />
+          <i className="beam b1" />
+          <i className="beam b2" />
+          <i className="beam b3" />
+          <i className="beam b4" />
+        </div>
+        <div className="glow" aria-hidden="true" />
+
+        <div className="relative z-10 max-w-2xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#d6eaff] mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5FBDFF] animate-pulse" />
+            Error 404 · Page Not Found
+          </div>
+
+          <div className="text-[84px] sm:text-[120px] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-[#d6eaff] to-[#5FBDFF]/60 bg-clip-text text-transparent select-none">
+            404
+          </div>
+
+          <h1 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            This route doesn&apos;t exist.
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-blue-100/75 max-w-md mx-auto leading-relaxed">
+            The link you followed may be misspelled or moved. Jump back to my portfolio below.
+          </p>
+
+          <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
+            <Link
+              to="/tech-reviews"
+              className="hero-action-primary"
+            >
+              Back to Home <span aria-hidden="true">↗</span>
+            </Link>
+            <Link
+              to="/featured-works"
+              className="hero-action-secondary"
+            >
+              View Projects
+            </Link>
+            <Link
+              to="/experiences-education"
+              className="hero-action-secondary"
+            >
+              Experiences &amp; Awards
+            </Link>
+          </div>
+        </div>
+      </main>
     </div>
   );
 }
