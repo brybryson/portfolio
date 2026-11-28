@@ -574,19 +574,19 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "personal-portfolio",
-    name: "Personal Portfolio (v2)",
-    date: "2026.06",
+    name: "Personal Portfolio (v3)",
+    date: "2026.11",
     category: "web",
     tier: "core",
-    summary: "Modern digital showcase with a system-styled interface.",
+    summary: "Editorial full-stack portfolio featuring scroll-driven Git timelines, 3D coverflow showcases, and celestial atmosphere.",
     problem:
       "I lacked a dedicated platform to thoroughly exhibit my complex engineering projects, automations, and systems in a way that standard templates couldn't handle.",
     solution:
-      "Designed a custom React application featuring a high-fidelity 'Glassmorphism' aesthetic, bento-grid layouts, and performant animations.",
+      "Engineered a custom React + TanStack Router application with a cohesive midnight-navy & electric-blue design system, interactive 3D project coverflow, scroll-drawn SVG career spine, and glassmorphic navigation.",
     outcome:
-      "Delivered a distinctive engineering-first showcase that perfectly highlights my technical capabilities and systems architecture to hiring managers.",
+      "Delivered a distinctive, cohesive portfolio experience showcasing production AI, web, and systems work to hiring managers and clients.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Lucide", "TanStack Router"],
-    image: "/images/portfolio/VERSION2-PORTFOLIO.png",
+    image: "/images/portfolio/VERSION3-PORTFOLIO.png",
     demoUrl: "https://bryant-melliza.vercel.app/",
   },
   {

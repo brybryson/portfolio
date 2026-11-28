@@ -120,7 +120,7 @@ As his personalized AI companion, I have full access to his verified portfolio, 
     content: `Bryant has shipped 20 projects across 3 key domains:
 
 • **AI & Automation**: Lumina 8-Workflow Clinical Engine, Inbound Email Triage Router, Café Operations Telegram Suite, ClickUp Bug Triage Assistant, and Live Traffic Telegram Notifier.
-• **Web Platforms**: Lumina Dental Studio Web Suite, Solace Point (Insurance Portal for OneNetworx), Safety Heroes (Caffeine AI Manila Hackathon), and Personal Portfolio v2.
+• **Web Platforms**: Lumina Dental Studio Web Suite, Solace Point (Insurance Portal for OneNetworx), Safety Heroes (Caffeine AI Manila Hackathon), and Personal Portfolio v3.
 • **Enterprise Systems & IoT**: AlertPoint (Best in IoT Award Winner), VetFlow (POS & Clinic Management), Property Custodian System, Prefect Disciplinary System, and PetSense RFID Grooming.`,
     quickReplies: [
       "Tell me about Solace Point",
