@@ -196,12 +196,12 @@ export function ExperiencesEducation() {
         const cy = Math.round(anchorRect.top - stageRect.top + anchorRect.height / 2);
 
         const isLeftRole = rowEl.dataset.side === "left";
-        const bx = isDesktop ? (isLeftRole ? cx - 26 : cx + 26) : cx + 16;
+        const bx = isDesktop ? (isLeftRole ? cx - 28 : cx + 28) : cx + 16;
 
-        const forkStartY = Math.max(8, cy - 58);
-        const branchStartY = Math.max(forkStartY + 16, cy - 24);
-        const branchEndY = Math.min(stageHeight - 24, cy + 24);
-        const mergeEndY = Math.min(stageHeight - 8, cy + 58);
+        const forkStartY = Math.max(8, cy - 64);
+        const branchStartY = Math.max(forkStartY + 18, cy - 26);
+        const branchEndY = Math.min(stageHeight - 26, cy + 26);
+        const mergeEndY = Math.min(stageHeight - 8, cy + 64);
 
         pathCommands.push(`L ${cx} ${forkStartY}`);
         pathCommands.push(
@@ -233,20 +233,20 @@ export function ExperiencesEducation() {
         const halo = document.createElementNS(svgNs, "circle");
         halo.setAttribute("cx", `${bx}`);
         halo.setAttribute("cy", `${cy}`);
-        halo.setAttribute("r", "14");
+        halo.setAttribute("r", "20");
         halo.setAttribute("fill", "#DBEAFE");
         halo.setAttribute("class", "node-halo");
 
         const ring = document.createElementNS(svgNs, "circle");
         ring.setAttribute("cx", `${bx}`);
         ring.setAttribute("cy", `${cy}`);
-        ring.setAttribute("r", "7");
+        ring.setAttribute("r", "10");
         ring.setAttribute("class", "node-ring");
 
         const core = document.createElementNS(svgNs, "circle");
         core.setAttribute("cx", `${bx}`);
         core.setAttribute("cy", `${cy}`);
-        core.setAttribute("r", "3");
+        core.setAttribute("r", "4.5");
         core.setAttribute("class", "node-core");
 
         nodeGroup.appendChild(halo);
@@ -492,18 +492,22 @@ export function ExperiencesEducation() {
           <i className="beam b4" />
         </div>
         <div className="glow" aria-hidden="true" />
-        <div className="hero-copy pt-14 sm:pt-20">
+        <div className="hero-copy pt-16 sm:pt-24 pb-24 sm:pb-28">
+          <div className="fade-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#d6eaff] mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5FBDFF] animate-pulse" />
+            Career &amp; Academic Track
+          </div>
           <h1 className="fade-in delay1">
-            <span>Professional journey.</span>
+            <span>Built in production.</span>
             <br />
-            <span className="text-[#d6eaff]">Verified credentials.</span>
+            <span className="text-[#d6eaff]">Verified by results.</span>
           </h1>
           <p className="sub fade-in delay2">
-            Four software developer roles, university honors, and verified industry certifications.
+            Four software developer roles, merit university honors, and industry-verified engineering credentials.
           </p>
           <div className="hero-actions fade-in delay3">
             <a className="hero-action-primary" href="#timeline">
-              Work Experience <span aria-hidden="true">↓</span>
+              Explore Timeline <span aria-hidden="true">↓</span>
             </a>
             <a className="hero-action-secondary" href="#awards">
               Certifications &amp; Awards <span aria-hidden="true">↗</span>
@@ -514,7 +518,7 @@ export function ExperiencesEducation() {
 
       {/* Floating Glass Metrics Bar (Bridging Hero into Content) */}
       <div className="relative z-10 -mt-12 sm:-mt-16 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4 rounded-[26px] bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_24px_60px_-20px_rgba(9,36,75,0.2)]">
+        <div className="max-w-[1160px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-[26px] bg-white border border-slate-200/90 shadow-[0_24px_60px_-20px_rgba(9,36,75,0.22)]">
           {[
             { value: "2+ yrs", label: "Freelance Experience", icon: "schedule" },
             { value: "4 Roles", label: "Developer Positions", icon: "work_outline" },
@@ -523,16 +527,16 @@ export function ExperiencesEducation() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="flex items-center gap-3 p-3 sm:p-3.5 rounded-[18px] bg-[#f8faff] border border-slate-100"
+              className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-[18px] bg-[#f8faff] border border-slate-200/60 hover:border-blue-200 transition-colors"
             >
-              <span className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 text-[#0067f0] grid place-items-center shrink-0 shadow-xs">
-                <span className="material-symbols-outlined text-[20px]">{stat.icon}</span>
+              <span className="w-11 h-11 rounded-xl bg-white border border-slate-200/90 text-[#0067f0] grid place-items-center shrink-0 shadow-xs">
+                <span className="material-symbols-outlined text-[21px]">{stat.icon}</span>
               </span>
               <div className="min-w-0">
                 <div className="text-lg sm:text-xl font-extrabold text-[#09244b] leading-tight">
                   {stat.value}
                 </div>
-                <div className="text-[11px] font-medium text-slate-500 truncate">{stat.label}</div>
+                <div className="text-[11.5px] font-medium text-slate-500 truncate">{stat.label}</div>
               </div>
             </div>
           ))}
@@ -544,8 +548,8 @@ export function ExperiencesEducation() {
         <div className="exp-w">
           <div className="section-head mb-16" style={{ width: "100%" }}>
             <div>
-              <span className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#0067f0] mb-3">
-                <span className="w-5 h-[2px] rounded-full bg-[#0067f0]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f4f7fe] border border-blue-100 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0067f0] mb-3.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0067f0]" aria-hidden="true" />
                 Experience &amp; History
               </span>
               <h2>
@@ -570,21 +574,22 @@ export function ExperiencesEducation() {
               >
                 <path
                   ref={trunkBgRef}
-                  stroke="#E2E8F0"
-                  strokeWidth="2"
+                  stroke="#e2e8f0"
+                  strokeWidth="3.5"
                   strokeLinecap="round"
                 />
                 <path
                   ref={railBgRef}
-                  stroke="#CBD5E1"
-                  strokeWidth="2.5"
+                  stroke="#cbd5e1"
+                  strokeWidth="5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <path
                   ref={railInkRef}
+                  className="timeline-ink-path"
                   stroke="#0067f0"
-                  strokeWidth="2.5"
+                  strokeWidth="5.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -598,37 +603,39 @@ export function ExperiencesEducation() {
                   return (
                     <article
                       key={`${r.company}-${r.num}`}
-                      className="timeline-row grid grid-cols-[48px_1fr] md:grid-cols-[1fr_104px_1fr] items-start"
+                      className="timeline-row grid grid-cols-[52px_1fr] md:grid-cols-[1fr_112px_1fr] items-start"
                       data-side={isLeft ? "left" : "right"}
                     >
                       <div className="col-start-1 row-start-1 md:col-start-2 h-full" aria-hidden="true" />
 
                       <div
-                        className={`col-start-2 ${
+                        className={`timeline-card col-start-2 ${
                           isLeft
                             ? "md:col-start-1 md:ml-auto md:mr-2"
                             : "md:col-start-3 md:mr-auto md:ml-2"
-                        } md:row-start-1 text-left max-w-[580px] w-full rounded-[24px] bg-[#f8faff]/85 hover:bg-white border border-slate-200/85 p-6 sm:p-8 shadow-[0_14px_40px_-24px_rgba(9,36,75,0.16)] hover:shadow-[0_22px_50px_-22px_rgba(0,103,240,0.2)] hover:border-blue-200 transition-all duration-300`}
+                        } md:row-start-1 text-left max-w-[590px] w-full rounded-[24px] bg-white border border-slate-200/90 p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(9,36,75,0.14)] transition-all duration-300`}
                       >
-                        <div className="role-header-anchor flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#64748B] flex-wrap">
-                          <span className="tabular-nums px-2.5 py-0.5 rounded-full bg-[#0067f0]/10 text-[#0067f0] font-bold">
-                            {r.num}
-                          </span>
-                          <span aria-hidden="true">&middot;</span>
-                          <span>{r.period}</span>
+                        <div className="role-header-anchor flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-2.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
+                            <span className="step-badge tabular-nums px-2.5 py-1 rounded-lg text-[12px] font-bold transition-colors duration-300">
+                              {r.num}
+                            </span>
+                            <span>{r.period}</span>
+                          </div>
                           {r.current && (
-                            <span className="ml-auto inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-bold normal-case tracking-normal">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[11px] font-bold">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                               Current
                             </span>
                           )}
                         </div>
 
-                        <h3 className="mt-3.5 font-extrabold text-[22px] sm:text-[26px] leading-[1.2] text-[#09244b] text-left tracking-tight">
+                        <h3 className="mt-4 font-bold text-[22px] sm:text-[26px] leading-[1.2] text-[#09244b] text-left tracking-[-0.02em]">
                           {r.role}
                         </h3>
 
-                        <p className="mt-1.5 font-semibold text-[15.5px] sm:text-[16px] text-[#0067f0] text-left">
+                        <p className="mt-1.5 inline-flex items-center gap-1.5 font-semibold text-[15px] sm:text-[15.5px] text-[#0067f0] text-left">
+                          <span className="material-symbols-outlined text-[17px]">apartment</span>
                           {r.company}
                         </p>
 
@@ -639,21 +646,21 @@ export function ExperiencesEducation() {
                               className="grid grid-cols-[14px_1fr] gap-x-2.5 items-start"
                             >
                               <span
-                                className="bullet-dot w-1.5 h-1.5 mt-[9px] rounded-full"
+                                className="bullet-dot w-2 h-2 mt-[8px] rounded-full"
                                 aria-hidden="true"
                               />
-                              <span className="text-[15px] sm:text-[15.5px] font-normal leading-[1.65] text-[#475569]">
+                              <span className="text-[15px] sm:text-[15.5px] font-normal leading-[1.65] text-slate-600">
                                 {item}
                               </span>
                             </li>
                           ))}
                         </ul>
 
-                        <div className="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2">
+                        <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
                           {r.stack.map((tech) => (
                             <span
                               key={tech}
-                              className="px-3 py-1 rounded-full bg-white border border-slate-200/90 text-[12.5px] font-medium text-[#09244b]/85 shadow-2xs"
+                              className="px-3 py-1 rounded-lg bg-[#f4f7fe] border border-blue-100/80 text-[12px] font-semibold text-[#09244b]"
                             >
                               {tech}
                             </span>
@@ -1122,23 +1129,63 @@ export function ExperiencesEducation() {
 const EXPERIENCES_CSS = `
 .exp-w { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
 
+.timeline-ink-path {
+  filter: drop-shadow(0 0 8px rgba(0, 103, 240, 0.35));
+}
+
 .timeline-row {
-  opacity: 0.55;
-  transform: translate3d(0, 8px, 0);
-  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  opacity: 0.14;
+  filter: blur(2px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.34, 1.32, 0.64, 1),
+    filter 520ms ease;
+  will-change: opacity, transform, filter;
+}
+.timeline-row[data-side="left"] {
+  transform: translate3d(-52px, 28px, 0) scale(0.92);
+}
+.timeline-row[data-side="right"] {
+  transform: translate3d(52px, 28px, 0) scale(0.92);
 }
 .timeline-row.is-reached {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.timeline-card {
+  transition:
+    border-color 360ms ease,
+    box-shadow 420ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.timeline-row.is-reached .timeline-card {
+  border-color: rgba(0, 103, 240, 0.3);
+  box-shadow: 0 24px 54px -22px rgba(0, 103, 240, 0.22);
+}
+.timeline-row.is-reached .timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 103, 240, 0.5);
+  box-shadow: 0 28px 60px -20px rgba(0, 103, 240, 0.28);
+}
+
+.step-badge {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+.timeline-row.is-reached .step-badge {
+  background-color: #0067f0;
+  color: #ffffff;
+  box-shadow: 0 6px 14px -4px rgba(0, 103, 240, 0.45);
 }
 
 .node-halo {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  transform: scale(0.5);
-  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.25);
+  transition: opacity 360ms ease, transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .node-group.is-reached .node-halo {
   opacity: 1;
@@ -1148,25 +1195,28 @@ const EXPERIENCES_CSS = `
 .node-ring {
   fill: #ffffff;
   stroke: #94a3b8;
-  stroke-width: 2.5;
-  transition: stroke 280ms ease;
+  stroke-width: 3.5;
+  transition: stroke 320ms ease;
 }
 .node-group.is-reached .node-ring { stroke: #0067f0; }
 
 .node-core {
   fill: #94a3b8;
-  transition: fill 280ms ease;
+  transition: fill 320ms ease;
 }
 .node-group.is-reached .node-core { fill: #0067f0; }
 
 .bullet-dot {
-  background-color: #94a3b8;
-  transition: background-color 280ms ease;
+  background-color: #cbd5e1;
+  transition: background-color 320ms ease, transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.timeline-row.is-reached .bullet-dot { background-color: #0067f0; }
+.timeline-row.is-reached .bullet-dot {
+  background-color: #0067f0;
+  transform: scale(1.1);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .timeline-row { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .timeline-row { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .node-halo { opacity: 1 !important; transform: scale(1) !important; transition: none !important; }
   .node-ring { stroke: #0067f0 !important; transition: none !important; }
   .node-core, .bullet-dot { fill: #0067f0 !important; background-color: #0067f0 !important; transition: none !important; }
