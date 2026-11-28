@@ -30,32 +30,21 @@ function NotFoundComponent() {
         </div>
         <div className="glow" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-2xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#d6eaff] mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#5FBDFF] animate-pulse" />
-            Error 404 · Page Not Found
-          </div>
-
-          <div className="text-[84px] sm:text-[120px] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-[#d6eaff] to-[#5FBDFF]/60 bg-clip-text text-transparent select-none">
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <div className="text-[120px] sm:text-[176px] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-[#d6eaff] to-[#5FBDFF]/60 bg-clip-text text-transparent select-none">
             404
           </div>
 
-          <h1 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-white">
+          <h1 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-white">
             This route doesn&apos;t exist.
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-blue-100/75 max-w-md mx-auto leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-blue-100/75 mx-auto leading-relaxed sm:whitespace-nowrap">
             The link you followed may be misspelled or moved. Jump back to my portfolio below.
           </p>
 
-          <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
+          <div className="mt-8 flex items-center justify-center">
             <Link to="/tech-reviews" className="hero-action-primary">
-              Back to Home <span aria-hidden="true">↗</span>
-            </Link>
-            <Link to="/featured-works" className="hero-action-secondary">
-              View Projects
-            </Link>
-            <Link to="/experiences-education" className="hero-action-secondary">
-              Experiences &amp; Awards
+              Back to Home
             </Link>
           </div>
         </div>
