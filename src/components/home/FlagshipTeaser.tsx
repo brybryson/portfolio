@@ -123,7 +123,7 @@ export function FlagshipTeaser() {
                 {/* Primary Action Buttons */}
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-mono text-xs">
                   <Link
-                    to="/projects/$slug"
+                    to="/old-v2/projects/$slug"
                     params={{ slug: "lumina-dental-studio" }}
                     className="inline-flex items-center gap-1.5 rounded-sm bg-signal px-4 py-2 font-bold text-background hover:bg-signal/90 transition shadow-sm"
                   >
@@ -184,7 +184,7 @@ export function FlagshipTeaser() {
 
               <div className="mt-6 pt-4 border-t border-border/80 text-mono text-xs">
                 <Link
-                  to="/projects/$slug"
+                  to="/old-v2/projects/$slug"
                   params={{ slug: "lumina-clinical-orchestration-rag" }}
                   className="font-bold text-signal hover:underline inline-flex items-center gap-1"
                 >
@@ -232,7 +232,7 @@ export function FlagshipTeaser() {
 
               <div className="mt-6 pt-4 border-t border-border/80 flex items-center justify-between text-mono text-xs">
                 <Link
-                  to="/projects/$slug"
+                  to="/old-v2/projects/$slug"
                   params={{ slug: "lumina-clinical-orchestration-rag" }}
                   className="font-bold text-pulse hover:underline inline-flex items-center gap-1"
                 >

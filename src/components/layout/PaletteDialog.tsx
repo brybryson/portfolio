@@ -37,19 +37,19 @@ const PAGES = [
   {
     label: "What I Build — Interactive Services",
     hint: "Services in Motion",
-    route: "/services",
+    route: "/old-v2/services",
     icon: Sparkles,
   },
   {
     label: "Technologies & Client Reviews",
     hint: "Tech Cloud & Reviews",
-    route: "/tech-reviews",
+    route: "/home",
     icon: Zap,
   },
   {
     label: "How I Work — Engineering Methodology",
     hint: "5-Phase Process Deck",
-    route: "/how-i-work",
+    route: "/old-v2/how-i-work",
     icon: Layers,
   },
   {
@@ -61,13 +61,13 @@ const PAGES = [
   {
     label: "Career Experience & Logs",
     hint: "Internships & Honors",
-    route: "/experience",
+    route: "/old-v2/experience",
     icon: Briefcase,
   },
   {
     label: "Certifications & Credentials",
     hint: "Badges & Degrees",
-    route: "/certificates",
+    route: "/old-v2/certificates",
     icon: Award,
   },
 ];
@@ -188,7 +188,7 @@ export function PaletteDialog({
                   value={p.name}
                   onSelect={() => {
                     onOpenChange(false);
-                    navigate({ to: "/projects/$slug", params: { slug: p.slug } });
+                    navigate({ to: "/old-v2/projects/$slug", params: { slug: p.slug } });
                   }}
                   className="flex items-center gap-2 rounded px-2.5 py-1.5 cursor-pointer hover:bg-surface-2"
                 >

@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { requireLocalhostOnly } from "@/lib/localhostOnly";
 import { Boxes } from "lucide-react";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { ArchiveTable } from "@/components/projects/ArchiveTable";
 import { PROJECTS } from "@/data/projects";
 
-export const Route = createFileRoute("/projects/")({
+export const Route = createFileRoute("/old-v2/projects/")({
   head: () => ({
     meta: [
       { title: "Systems & Projects Hub — Bryant Melliza" },
@@ -64,14 +65,14 @@ function ProjectsPage() {
 
           <div className="flex flex-wrap gap-2 shrink-0">
             <Link
-              to="/projects/$slug"
+              to="/old-v2/projects/$slug"
               params={{ slug: "lumina-dental-studio" }}
               className="rounded-sm border border-border-strong bg-card px-4 py-2 text-mono text-xs text-foreground hover:border-signal transition"
             >
               1. Web Platform Breakdown →
             </Link>
             <Link
-              to="/projects/$slug"
+              to="/old-v2/projects/$slug"
               params={{ slug: "lumina-clinical-orchestration-rag" }}
               className="rounded-sm bg-signal px-4 py-2 text-mono text-xs font-semibold text-background hover:bg-signal/90 transition"
             >

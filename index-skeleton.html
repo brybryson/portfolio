@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryant Melliza | Digital solutions developer</title>
+<style>
+:root{
+  --ink:#0b1630; --muted:#55607a; --line:#e3e9f6;
+  --blue:#1d4ed8; --blue-2:#2563eb; --navy:#0a1a3f;
+  --bg-white:#ffffff; --bg-soft:#f4f7fe;
+  --pad:clamp(20px,5vw,64px); --gap:clamp(72px,10vw,120px);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+
+/* section backgrounds */
+.section{padding:var(--gap) var(--pad)}
+.inner{max-width:1120px;margin:0 auto}
+.bg-white{background:var(--bg-white)}
+.bg-soft{background:var(--bg-soft)}
+.bg-navy{background:var(--navy);color:#fff}
+.bg-blue{background:var(--blue);color:#fff}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1000px,calc(100% - 32px));z-index:10;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 6px 24px rgba(10,26,63,.12)}
+.logo{font-weight:700;font-size:.72rem;letter-spacing:.04em}
+
+/* hero */
+.hero{padding:170px var(--pad) 120px;text-align:center;color:#fff;background:linear-gradient(180deg,#0a1f6b 0%,#1536b8 35%,#6f8fe8 68%,#ffffff 100%)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05;font-weight:600;letter-spacing:-.035em}
+.hero h1 em{display:block;font-weight:400}
+.hero p{max-width:520px;margin:24px auto 0;font-size:.95rem;line-height:1.6;color:rgba(255,255,255,.85)}
+
+/* section header: title left, description right */
+.section-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
+.section-head h2{font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.08;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+.section-head p{max-width:38ch;justify-self:end;line-height:1.6;color:var(--muted)}
+.bg-navy .section-head p{color:rgba(255,255,255,.7)}
+@media(max-width:760px){.section-head{grid-template-columns:1fr}.section-head p{justify-self:start}}
+
+/* centered sub-title */
+.cap{text-align:center;margin-top:clamp(56px,8vw,88px)}
+.cap h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;letter-spacing:-.025em;margin-bottom:10px}
+.cap p{color:var(--muted);font-size:.9rem}
+
+/* work project title */
+.proj-title{font-size:1.6rem;letter-spacing:-.02em;margin-top:28px}
+.proj-desc{max-width:44ch;margin-top:8px;font-size:.85rem;line-height:1.55;color:var(--muted)}
+
+/* CTA card */
+.cta{max-width:1120px;margin:0 auto;border-radius:24px;padding:clamp(48px,8vw,88px) 24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0%,#2b57d8,#0a1a3f 75%)}
+.cta h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.08;letter-spacing:-.03em;font-weight:600}
+.cta p{max-width:440px;margin:18px auto 0;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.6}
+footer{padding:64px var(--pad) 28px}
+footer p{max-width:30ch;margin-top:14px;font-size:.82rem;line-height:1.6;opacity:.75}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#top">BRYANT MELLIZA</a>
+</nav>
+
+<!-- Hero: gradient #0a1f6b > #1536b8 > #6f8fe8 > #ffffff -->
+<header class="hero" id="top">
+  <h1>Building digital solutions, <em>powered by innovation.</em></h1>
+  <p>I build web applications, mobile experiences, intelligent systems, and business automations that help businesses simplify operations and work smarter.</p>
+</header>
+
+<!-- Stats: #ffffff -->
+<section class="section bg-white" style="padding-top:0"></section>
+
+<!-- What I help businesses overcome: #f4f7fe -->
+<section class="section bg-soft" id="solutions">
+  <div class="inner">
+    <div class="section-head">
+      <h2>Every business challenge deserves a smarter solution.</h2>
+      <p>I help businesses eliminate operational bottlenecks through practical, custom-built digital solutions.</p>
+    </div>
+    <div class="cap">
+      <h2>From Challenges to Capabilities.</h2>
+      <p>Explore production systems and AI architectures built to solve real operational bottlenecks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Tools & Technologies: #ffffff -->
+<section class="section bg-white" id="technologies">
+  <div class="inner">
+    <div class="section-head">
+      <h2>Tools &amp; Technologies</h2>
+      <p>The modern languages, frameworks, cloud databases, and AI systems powering every digital product, workflow automation, and custom service I engineer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Client endorsements: #0a1a3f -->
+<section class="section bg-navy" id="reviews">
+  <div class="inner">
+    <div class="section-head">
+      <h2>Client endorsements</h2>
+      <p>Words from the people I’ve built with.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Selected work: #f4f7fe -->
+<section class="section bg-soft" id="work">
+  <div class="inner">
+    <div class="section-head">
+      <h2>Digital products, built with purpose.</h2>
+      <p>A selection of platforms and systems I’ve helped bring to life.</p>
+    </div>
+    <h4 class="proj-title">Lumina Dental Studio</h4>
+    <p class="proj-desc">A high-converting dental practice website with seamless patient appointment requests, clear service guidance, and a welcoming mobile experience.</p>
+  </div>
+</section>
+
+<!-- CTA + footer: #1d4ed8 -->
+<section class="section bg-blue" id="contact" style="padding-bottom:0">
+  <div class="cta">
+    <h2>Let’s build something meaningful together.</h2>
+    <p>Whether tackling a business challenge, exploring a fresh idea, or scaling a complex system — let’s turn it into software that works.</p>
+  </div>
+  <footer>
+    <div class="logo">BRYANT MELLIZA</div>
+    <p>Independent digital solutions developer building thoughtful web, mobile, and intelligent systems that help businesses move forward.</p>
+  </footer>
+</section>
+
+</body>
+</html>

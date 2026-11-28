@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireLocalhostOnly } from "@/lib/localhostOnly";
 import { Briefcase } from "lucide-react";
 import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
 import { AcademicHonors } from "@/components/experience/AcademicHonors";
 
-export const Route = createFileRoute("/experience")({
+export const Route = createFileRoute("/old-v2/experience")({
   head: () => ({
     meta: [
       { title: "Career Log & Academic Excellence — Bryant Melliza" },

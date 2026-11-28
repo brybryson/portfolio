@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bryant Melliza — Digital Solutions & Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#F4F7FB',
+                        navy: '#0A1628',
+                        electric: '#1D63ED',
+                        electricLight: '#EBF2FE',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F7FB;
+            color: #0A1628;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Coverflow Stage & Cards */
+        .coverflow-stage {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+        @media (min-width: 640px) {
+            .coverflow-stage {
+                height: 360px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .coverflow-stage {
+                height: 410px;
+            }
+        }
+
+        .cf-card {
+            position: absolute;
+            width: min(82vw, 560px);
+            aspect-ratio: 16 / 10;
+            border-radius: 22px;
+            background: #FFFFFF;
+            border: 1px solid rgba(10, 22, 40, 0.08);
+            overflow: hidden;
+            cursor: pointer;
+            will-change: transform, opacity, filter;
+            transition:
+                transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 550ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 400ms ease;
+        }
+
+        .cf-card[data-offset="0"] {
+            transform: translate3d(0, 0, 0) scale(1);
+            z-index: 30;
+            opacity: 1;
+            border-color: rgba(29, 99, 237, 0.22);
+            box-shadow:
+                0 28px 60px -15px rgba(10, 22, 40, 0.16),
+                0 10px 24px -8px rgba(29, 99, 237, 0.10);
+        }
+
+        .cf-card[data-offset="0"]:hover {
+            transform: translate3d(0, -4px, 0) scale(1.012);
+        }
+
+        .cf-card[data-offset="-1"] {
+            transform: translate3d(-56%, 0, 0) scale(0.84);
+            z-index: 20;
+            opacity: 0.94;
+            box-shadow: 0 18px 36px -14px rgba(10, 22, 40, 0.12);
+        }
+
+        .cf-card[data-offset="1"] {
+            transform: translate3d(56%, 0, 0) scale(0.84);
+            z-index: 20;
+            opacity: 0.94;
+            box-shadow: 0 18px 36px -14px rgba(10, 22, 40, 0.12);
+        }
+
+        .cf-card[data-offset="-2"] {
+            transform: translate3d(-98%, 0, 0) scale(0.70);
+            z-index: 10;
+            opacity: 0.72;
+            box-shadow: 0 12px 24px -12px rgba(10, 22, 40, 0.08);
+        }
+
+        .cf-card[data-offset="2"] {
+            transform: translate3d(98%, 0, 0) scale(0.70);
+            z-index: 10;
+            opacity: 0.72;
+            box-shadow: 0 12px 24px -12px rgba(10, 22, 40, 0.08);
+        }
+
+        .cf-card[data-offset="hidden-left"] {
+            transform: translate3d(-125%, 0, 0) scale(0.58);
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cf-card[data-offset="hidden-right"] {
+            transform: translate3d(125%, 0, 0) scale(0.58);
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Subtle side card dimming overlay */
+        .cf-dimmer {
+            position: absolute;
+            inset: 0;
+            background: rgba(244, 247, 251, 0.28);
+            backdrop-filter: blur(0.5px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 15;
+        }
+
+        .cf-card[data-offset="-1"] .cf-dimmer,
+        .cf-card[data-offset="1"] .cf-dimmer {
+            opacity: 0.65;
+        }
+
+        .cf-card[data-offset="-2"] .cf-dimmer,
+        .cf-card[data-offset="2"] .cf-dimmer {
+            opacity: 1;
+        }
+
+        /* Bottom Caption Overlay inside Card (inspired by reference image) */
+        .cf-card-footer {
+            position: absolute;
+            inset-x: 0;
+            bottom: 0;
+            padding: 28px 22px 18px;
+            background: linear-gradient(to top, rgba(10, 22, 40, 0.88) 0%, rgba(10, 22, 40, 0.52) 60%, rgba(10, 22, 40, 0) 100%);
+            z-index: 12;
+            transition: opacity 400ms ease;
+        }
+
+        @media (min-width: 640px) {
+            .cf-card-footer {
+                padding: 36px 26px 22px;
+            }
+        }
+
+        /* Dynamic Caption Crossfade */
+        .caption-fade {
+            transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Modal Transitions */
+        #inspect-modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 320ms;
+        }
+
+        #inspect-modal.open {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+        }
+
+        #inspect-dialog {
+            transform: translateY(20px) scale(0.97);
+            transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #inspect-modal.open #inspect-dialog {
+            transform: translateY(0) scale(1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cf-card, .cf-dimmer, .caption-fade, #inspect-modal, #inspect-dialog {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-electric selection:text-white">
+
+    <!-- Minimal Floating Top Header -->
+    <header class="w-full pt-5 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto h-13 px-4 py-2.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-[0_6px_24px_-10px_rgba(10,22,40,0.08)] flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-navy text-white grid place-items-center font-display font-bold text-xs tracking-tight">BM</span>
+                <span class="font-display font-bold text-sm tracking-tight text-navy">Bryant Melliza</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-500">
+                <a href="#" class="hover:text-navy transition-colors">Selected Work</a>
+                <a href="#services" class="text-navy font-semibold">Services & Solutions</a>
+                <a href="#" class="hover:text-navy transition-colors">Technologies</a>
+                <a href="#" class="hover:text-navy transition-colors">About</a>
+            </nav>
+
+            <button onclick="openModal(activeIndex)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-navy hover:bg-electric text-white text-xs font-semibold transition-colors shadow-sm">
+                <span>Inspect Active</span>
+                <i class="ph ph-arrow-up-right text-sm"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN SECTION: 3D LANDSCAPE COVERFLOW SHOWCASE -->
+    <main id="services" class="flex-1 flex flex-col justify-center py-10 sm:py-14">
+
+        <!-- 1. Centered Editorial Section Header -->
+        <div class="max-w-3xl mx-auto px-5 text-center mb-6 sm:mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-xs mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-electric"></span>
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500">Capabilities & Architecture</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-navy leading-[1.14]">
+                Digital <span class="text-electric">Solutions</span> &amp; Services Built for Growth
+            </h1>
+
+            <p class="mt-3 text-sm sm:text-base text-slate-500 max-w-xl mx-auto leading-relaxed">
+                Explore specialized engineering and product capabilities crafted for high-reliability modern businesses.
+            </p>
+        </div>
+
+        <!-- 2. Interactive 3D Coverflow Stage + Flanking Arrow Buttons -->
+        <div class="relative w-full max-w-[1380px] mx-auto px-2 sm:px-6 flex items-center justify-center">
+
+            <!-- Left Navigation Arrow -->
+            <button id="prev-btn" aria-label="Previous service" class="z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 text-navy hover:text-electric shadow-[0_8px_20px_-6px_rgba(10,22,40,0.14)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 ml-1 sm:ml-2">
+                <i class="ph ph-arrow-left text-base sm:text-lg font-bold"></i>
+            </button>
+
+            <!-- 5-Card Overlapping Stage -->
+            <div id="coverflow-stage" class="coverflow-stage flex-1 overflow-visible">
+                <!-- Cards injected dynamically by JS -->
+            </div>
+
+            <!-- Right Navigation Arrow -->
+            <button id="next-btn" aria-label="Next service" class="z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 text-navy hover:text-electric shadow-[0_8px_20px_-6px_rgba(10,22,40,0.14)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 mr-1 sm:mr-2">
+                <i class="ph ph-arrow-right text-base sm:text-lg font-bold"></i>
+            </button>
+        </div>
+
+        <!-- 3. Centered Dynamic Description Text + Morphing Dot Pagination -->
+        <div class="max-w-xl mx-auto px-6 text-center mt-5 sm:mt-8">
+            <p id="dynamic-caption" class="caption-fade text-xs sm:text-sm text-slate-500 leading-relaxed min-h-[44px] flex items-center justify-center">
+                Building complete digital platforms, from intuitive interfaces to robust backend systems and database integrations.
+            </p>
+
+            <!-- Pagination Dots (Active dot morphs into electric-blue pill) -->
+            <div id="pagination-dots" class="mt-5 flex items-center justify-center gap-2" role="tablist" aria-label="Service slides">
+                <!-- Dots injected by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="py-5 px-6 text-center text-[11px] text-slate-400">
+        <span>Use <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600">→</kbd> arrow keys, drag cards, or click the center card to inspect deliverables</span>
+    </footer>
+
+    <!-- 4. Clean Slide-Up Inspection Modal -->
+    <div id="inspect-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-navy/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div id="inspect-dialog" class="w-full max-w-2xl rounded-[28px] bg-white border border-slate-200 shadow-2xl overflow-hidden">
+
+            <!-- Modal Top Bar -->
+            <div class="px-6 py-4 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-num" class="px-2.5 py-0.5 rounded-full bg-electricLight text-electric font-mono text-xs font-bold">01</span>
+                    <span id="modal-cat" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Platform Engineering</span>
+                </div>
+                <button onclick="closeModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-navy flex items-center justify-center transition-colors">
+                    <i class="ph ph-x text-base"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h2 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">
+                        Full-Stack Web Platforms
+                    </h2>
+                    <p id="modal-desc" class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Building complete digital platforms, from intuitive interfaces to robust backend systems and database integrations.
+                    </p>
+                </div>
+
+                <!-- Capabilities Grid -->
+                <div>
+                    <h3 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-400 mb-3">
+                        Core Capabilities &amp; Deliverables
+                    </h3>
+                    <div id="modal-deliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- Deliverable items injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Highlight Outcome Box -->
+                <div class="p-4 rounded-2xl bg-electricLight/60 border border-blue-100 flex items-start gap-3">
+                    <i class="ph-fill ph-check-circle text-electric text-xl shrink-0 mt-0.5"></i>
+                    <div>
+                        <span class="text-xs font-bold text-navy block">Production-Grade Architecture</span>
+                        <span id="modal-outcome" class="text-xs text-slate-600 mt-0.5 block">Engineered with clean modular code, strict type safety, and responsive performance across desktop and mobile.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer Navigation -->
+            <div class="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="stepModal(-1)" class="px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy flex items-center gap-1 transition-colors">
+                        <i class="ph ph-caret-left"></i> Prev
+                    </button>
+                    <button onclick="stepModal(1)" class="px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy flex items-center gap-1 transition-colors">
+                        Next <i class="ph ph-caret-right"></i>
+                    </button>
+                </div>
+
+                <button onclick="closeModal()" class="px-5 py-2 rounded-full bg-electric hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-colors">
+                    Done Inspecting
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 6 Services Data with Rich Light-Mode UI Previews
+        const SERVICES = [
+            {
+                num: '01',
+                category: 'Platform Engineering',
+                title: 'Full-Stack Web Platforms',
+                description: 'Building complete digital platforms, from intuitive interfaces to robust backend systems and database integrations.',
+                deliverables: [
+                    'Custom web applications (React / Next.js)',
+                    'Business management & SaaS dashboards',
+                    'E-commerce & payment platforms',
+                    'REST / GraphQL API & PostgreSQL integration'
+                ],
+                outcome: 'End-to-end scalable web software built for high uptime, clean maintainability, and fast load speeds.',
+                renderUI: () => `
+                    <div class="w-full h-full bg-gradient-to-br from-[#F8FAFF] via-[#EFF5FF] to-[#E2ECFF] p-4 sm:p-5 flex flex-col">
+                        <!-- Mini Browser Header -->
+                        <div class="flex items-center justify-between px-3 py-2 rounded-t-xl bg-white border border-slate-200/80">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded bg-slate-100 font-mono text-[9px] text-slate-500">app.platform.io/analytics</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 font-mono text-[9px] font-semibold">● Live</span>
+                        </div>
+                        <!-- Dashboard Canvas -->
+                        <div class="flex-1 bg-white/95 border-x border-b border-slate-200/80 rounded-b-xl p-3.5 grid grid-cols-12 gap-3">
+                            <!-- Sidebar -->
+                            <div class="col-span-3 border-r border-slate-100 pr-2 space-y-1.5 hidden sm:block">
+                                <div class="px-2 py-1.5 rounded-lg bg-electricLight text-electric font-semibold text-[10px] flex items-center gap-1.5">
+                                    <i class="ph-fill ph-squares-four"></i> Overview
+                                </div>
+                                <div class="px-2 py-1 rounded-lg text-slate-400 text-[10px] flex items-center gap-1.5">
+                                    <i class="ph ph-database"></i> Records
+                                </div>
+                                <div class="px-2 py-1 rounded-lg text-slate-400 text-[10px] flex items-center gap-1.5">
+                                    <i class="ph ph-users"></i> Clients
+                                </div>
+                            </div>
+                            <!-- Main Metrics + Chart -->
+                            <div class="col-span-12 sm:col-span-9 flex flex-col gap-2.5">
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                        <span class="text-[9px] text-slate-400 block">Revenue</span>
+                                        <span class="font-display font-bold text-xs sm:text-sm text-navy">$48,920</span>
+                                    </div>
+                                    <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                        <span class="text-[9px] text-slate-400 block">Active Users</span>
+                                        <span class="font-display font-bold text-xs sm:text-sm text-electric">2,840</span>
+                                    </div>
+                                    <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                        <span class="text-[9px] text-slate-400 block">API Latency</span>
+                                        <span class="font-display font-bold text-xs sm:text-sm text-emerald-600">42ms</span>
+                                    </div>
+                                </div>
+                                <!-- SVG Area Chart -->
+                                <div class="flex-1 rounded-lg bg-slate-50/70 border border-slate-100 p-2 relative overflow-hidden flex items-end">
+                                    <svg viewBox="0 0 260 65" class="w-full h-14 overflow-visible">
+                                        <defs>
+                                            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#1D63ED" stop-opacity="0.25"/>
+                                                <stop offset="100%" stop-color="#1D63ED" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M0 52 Q 35 45, 65 36 T 130 24 T 195 14 T 260 6 L 260 65 L 0 65 Z" fill="url(#chartGrad)"/>
+                                        <path d="M0 52 Q 35 45, 65 36 T 130 24 T 195 14 T 260 6" fill="none" stroke="#1D63ED" stroke-width="2.5" stroke-linecap="round"/>
+                                        <circle cx="195" cy="14" r="3.5" fill="#FFFFFF" stroke="#1D63ED" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: '02',
+                category: 'Artificial Intelligence',
+                title: 'AI & RAG Systems',
+                description: 'Integrating practical AI capabilities into applications and workflows to make information accessible and everyday tasks intelligent.',
+                deliverables: [
+                    'Context-aware AI chat assistants',
+                    'RAG knowledge retrieval with pgvector',
+                    'Automated document & ticket triage',
+                    'Custom LLM tool-calling pipelines'
+                ],
+                outcome: 'Grounded, low-hallucination AI assistants connected securely to your proprietary business knowledge base.',
+                renderUI: () => `
+                    <div class="w-full h-full bg-gradient-to-br from-[#F5F8FF] via-[#EBF2FF] to-[#DCE8FF] p-4 sm:p-5 flex items-center justify-center">
+                        <div class="w-full max-w-md bg-white rounded-2xl border border-blue-100 shadow-sm p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-lg bg-electric text-white grid place-items-center text-xs"><i class="ph-fill ph-sparkle"></i></span>
+                                    <span class="font-display font-bold text-xs text-navy">Knowledge Assistant · RAG</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded bg-electricLight text-electric font-mono text-[9px] font-semibold">pgvector · 98% match</span>
+                            </div>
+                            <!-- User prompt -->
+                            <div class="flex justify-end">
+                                <div class="px-3 py-1.5 rounded-xl rounded-br-xs bg-navy text-white text-[11px] max-w-[78%]">
+                                    Summarize Q4 onboarding policy &amp; clinic hours.
+                                </div>
+                            </div>
+                            <!-- AI response -->
+                            <div class="flex items-start gap-2">
+                                <div class="p-2.5 rounded-xl rounded-tl-xs bg-slate-50 border border-slate-100 text-[11px] text-slate-700 space-y-1.5 flex-1">
+                                    <p class="leading-snug">Based on <span class="font-semibold text-electric">Operations_Manual_v4.pdf</span>, clinic hours run 8:00 AM – 6:00 PM with automated intake enabled.</p>
+                                    <div class="flex items-center gap-1.5 pt-0.5">
+                                        <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[9px] text-slate-500">Source #1 · p.12</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[9px] text-emerald-600">340ms</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: '03',
+                category: 'Operations & Sync',
+                title: 'Workflow Automation',
+                description: 'Streamlining business operations by connecting applications, automating repetitive tasks, and improving how information moves between systems.',
+                deliverables: [
+                    'Multi-step n8n & webhook automations',
+                    'Automated email & SMS notifications',
+                    'CRM, spreadsheet & database syncing',
+                    'Scheduled data enrichment pipelines'
+                ],
+                outcome: 'Eliminates manual data entry and reduces operational bottlenecks across your daily software stack.',
+                renderUI: () => `
+                    <div class="w-full h-full bg-gradient-to-br from-[#F4F9FF] via-[#E8F3FF] to-[#D9EBFF] p-4 sm:p-5 flex flex-col justify-center">
+                        <div class="bg-white/95 rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-mono text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Automated Pipeline · Active</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 font-mono text-[9px] font-bold">142 runs today</span>
+                            </div>
+                            <!-- Connected Nodes -->
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+                                    <div class="w-7 h-7 mx-auto rounded-lg bg-blue-100 text-electric grid place-items-center mb-1"><i class="ph-fill ph-webhook-logo text-sm"></i></div>
+                                    <span class="font-display font-bold text-[10px] text-navy block">Form Webhook</span>
+                                    <span class="font-mono text-[8px] text-slate-400">Trigger</span>
+                                </div>
+                                <div class="w-6 h-0.5 bg-electric relative shrink-0">
+                                    <span class="absolute -top-1 right-0 w-2 h-2 border-t-2 border-r-2 border-electric rotate-45"></span>
+                                </div>
+                                <div class="flex-1 p-2.5 rounded-xl bg-electric text-white text-center shadow-md shadow-blue-500/20">
+                                    <div class="w-7 h-7 mx-auto rounded-lg bg-white/20 grid place-items-center mb-1"><i class="ph-fill ph-cpu text-sm"></i></div>
+                                    <span class="font-display font-bold text-[10px] block">AI Enrichment</span>
+                                    <span class="font-mono text-[8px] text-blue-100">Transform</span>
+                                </div>
+                                <div class="w-6 h-0.5 bg-emerald-500 relative shrink-0">
+                                    <span class="absolute -top-1 right-0 w-2 h-2 border-t-2 border-r-2 border-emerald-500 rotate-45"></span>
+                                </div>
+                                <div class="flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+                                    <div class="w-7 h-7 mx-auto rounded-lg bg-emerald-100 text-emerald-600 grid place-items-center mb-1"><i class="ph-fill ph-paper-plane-tilt text-sm"></i></div>
+                                    <span class="font-display font-bold text-[10px] text-navy block">CRM &amp; Gmail</span>
+                                    <span class="font-mono text-[8px] text-emerald-600">200 OK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: '04',
+                category: 'Mobile Experiences',
+                title: 'Mobile Applications',
+                description: 'Creating convenient mobile experiences that make digital services and business processes accessible on the go.',
+                deliverables: [
+                    'Android-first & cross-platform mobile apps',
+                    'Touch-optimized customer booking flows',
+                    'Real-time push notifications & offline sync',
+                    'Secure backend API & auth integration'
+                ],
+                outcome: 'Fast, responsive mobile apps designed with intuitive thumb-friendly navigation and reliable cloud sync.',
+                renderUI: () => `
+                    <div class="w-full h-full bg-gradient-to-br from-[#F4F7FC] via-[#E9EFFB] to-[#DDE7FA] p-4 flex items-center justify-center gap-4">
+                        <!-- Mobile Frame -->
+                        <div class="w-40 h-full max-h-[210px] rounded-2xl bg-white border-2 border-slate-800 p-2.5 shadow-md flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[8px] font-bold text-slate-400">9:41</span>
+                                <span class="w-8 h-1 rounded-full bg-slate-200"></span>
+                                <i class="ph-fill ph-wifi-high text-[9px] text-slate-600"></i>
+                            </div>
+                            <div class="space-y-1.5 my-auto">
+                                <div class="p-2 rounded-xl bg-electric text-white">
+                                    <span class="text-[8px] uppercase tracking-wider text-blue-100 block">Next Booking</span>
+                                    <span class="font-display font-bold text-[11px]">Today · 2:30 PM</span>
+                                </div>
+                                <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
+                                    <span class="text-[9px] font-medium text-navy">Instant Check-In</span>
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                </div>
+                            </div>
+                            <div class="h-1 w-12 mx-auto rounded-full bg-slate-300"></div>
+                        </div>
+                        <!-- Side Feature Card -->
+                        <div class="hidden sm:flex flex-col gap-2 max-w-[180px]">
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                                <span class="text-[9px] font-mono text-electric font-bold">PUSH SYNC</span>
+                                <p class="text-[11px] font-semibold text-navy mt-0.5">Real-time status updates &amp; reminders</p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                                <span class="text-[9px] font-mono text-emerald-600 font-bold">60 FPS UI</span>
+                                <p class="text-[11px] font-semibold text-navy mt-0.5">Native-feel gestures &amp; offline caching</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: '05',
+                category: 'Experience & Interface',
+                title: 'UI/UX Product Design',
+                description: 'Designing intuitive, accessible, and visually engaging digital experiences that balance user needs with business goals.',
+                deliverables: [
+                    'Interactive Figma wireframes & prototypes',
+                    'Scalable component & design token systems',
+                    'User journey mapping & conversion audits',
+                    'Responsive desktop & mobile design specs'
+                ],
+                outcome: 'Cohesive, accessible interfaces that reduce user friction and elevate brand credibility from first click.',
+                renderUI: () => `
+                    <div class="w-full h-full bg-gradient-to-br from-[#F7F9FF] via-[#EDF2FE] to-[#E1EAFF] p-4 sm:p-5 flex items-center justify-center">
+                        <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200/80 p-3.5 grid grid-cols-2 gap-3 shadow-xs">
+                            <div class="space-y-2">
+                                <span class="font-mono text-[9px] font-semibold text-slate-400 uppercase">Design Tokens</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-6 h-6 rounded-lg bg-navy"></span>
+                                    <span class="w-6 h-6 rounded-lg bg-electric"></span>
+                                    <span class="w-6 h-6 rounded-lg bg-blue-300"></span>
+                                    <span class="w-6 h-6 rounded-lg bg-electricLight border border-blue-200"></span>
+                                </div>
+                                <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                    <span class="font-display font-bold text-xs text-navy block">Aa Bb Cc</span>
+                                    <span class="text-[9px] text-slate-400">Plus Jakarta Sans · Grid 8pt</span>
+                                </div>
+                            </div>
+                            <div class="space-y-2 flex flex-col justify-between">
+                                <span class="font-mono text-[9px] font-semibold text-slate-400 uppercase">Component States</span>
+                                <div class="px-3 py-1.5 rounded-full bg-electric text-white text-[10px] font-semibold text-center shadow-xs">Primary Action</div>
+                                <div class="px-3 py-1.5 rounded-full bg-electricLight text-electric text-[10px] font-semibold text-center">Hover / Focus</div>
+                                <div class="flex items-center justify-between text-[9px] text-slate-500 pt-1">
+                                    <span>WCAG AA</span>
+                                    <span class="font-mono font-bold text-emerald-600">4.9:1 Pass</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: '06',
+                category: 'Reliability Engineering',
+                title: 'QA & Software Testing',
+                description: 'Improving software reliability through structured testing, identifying issues, and validating application functionality before release.',
+                deliverables: [
+                    'End-to-end functional & regression testing',
+                    'API payload & edge-case validation',
+                    'Cross-browser & mobile responsiveness audits',
+                    'Structured bug reproduction & QA reports'
+                ],
+                outcome: 'Confident, bug-free production releases backed by repeatable test suites and clear documentation.',
+                renderUI: () => `
+                    <div class="w-full h-full bg-gradient-to-br from-[#F4F9F9] via-[#EBF5F8] to-[#E1EEFC] p-4 sm:p-5 flex items-center justify-center">
+                        <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200/80 p-3.5 space-y-2 shadow-xs">
+                            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                                <span class="font-display font-bold text-xs text-navy flex items-center gap-1.5">
+                                    <i class="ph-fill ph-shield-check text-emerald-600 text-sm"></i> Release Verification Suite
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[9px] font-bold">24 / 24 PASSED</span>
+                            </div>
+                            <div class="space-y-1.5 text-[10px]">
+                                <div class="px-2.5 py-1.5 rounded-lg bg-slate-50 flex items-center justify-between">
+                                    <span class="font-medium text-slate-700">Auth &amp; Role-Based Access Control</span>
+                                    <span class="font-mono text-emerald-600 font-semibold">PASS · 18ms</span>
+                                </div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-slate-50 flex items-center justify-between">
+                                    <span class="font-medium text-slate-700">Checkout &amp; Webhook Idempotency</span>
+                                    <span class="font-mono text-emerald-600 font-semibold">PASS · 41ms</span>
+                                </div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-slate-50 flex items-center justify-between">
+                                    <span class="font-medium text-slate-700">Mobile Viewport &amp; Form Validation</span>
+                                    <span class="font-mono text-emerald-600 font-semibold">PASS · 12ms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        const stageEl = document.getElementById('coverflow-stage');
+        const dotsEl = document.getElementById('pagination-dots');
+        const captionEl = document.getElementById('dynamic-caption');
+        const modalEl = document.getElementById('inspect-modal');
+
+        let activeIndex = 0;
+        const total = SERVICES.length;
+
+        // Build Card Elements once
+        SERVICES.forEach((service, idx) => {
+            const card = document.createElement('article');
+            card.className = 'cf-card';
+            card.dataset.index = idx;
+            card.setAttribute('aria-label', `${service.title} — ${service.category}`);
+            card.innerHTML = `
+                <div class="cf-dimmer"></div>
+                ${service.renderUI()}
+                <div class="cf-card-footer flex items-end justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 font-mono text-[10px] font-semibold text-blue-200">
+                                ${service.num} · ${service.category}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-xl text-white tracking-tight leading-tight">
+                            ${service.title}
+                        </h3>
+                        <span class="text-[11px] text-slate-300 block mt-0.5">Click to inspect capabilities</span>
+                    </div>
+                    <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white grid place-items-center shrink-0">
+                        <i class="ph ph-arrow-up-right text-sm"></i>
+                    </span>
+                </div>
+            `;
+
+            card.addEventListener('click', () => {
+                if (idx === activeIndex) {
+                    openModal(idx);
+                } else {
+                    goToSlide(idx);
+                }
+            });
+
+            stageEl.appendChild(card);
+
+            // Build Pagination Dot
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `Go to ${service.title}`);
+            dot.className = 'h-2 rounded-full transition-all duration-300 bg-slate-300 hover:bg-slate-400 w-2';
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsEl.appendChild(dot);
+        });
+
+        const cardNodes = [...stageEl.querySelectorAll('.cf-card')];
+        const dotNodes = [...dotsEl.querySelectorAll('button')];
+
+        // Compute shortest circular offset (-2, -1, 0, +1, +2)
+        function getCircularOffset(index, center, length) {
+            let diff = index - center;
+            const half = Math.floor(length / 2);
+            if (diff > half) diff -= length;
+            if (diff < -half) diff += length;
+            return diff;
+        }
+
+        function updateCoverflow(animateCaption = true) {
+            cardNodes.forEach((card, idx) => {
+                const offset = getCircularOffset(idx, activeIndex, total);
+                if (offset >= -2 && offset <= 2) {
+                    card.dataset.offset = String(offset);
+                } else if (offset < -2) {
+                    card.dataset.offset = 'hidden-left';
+                } else {
+                    card.dataset.offset = 'hidden-right';
+                }
+            });
+
+            // Update Pagination Dots (morph active dot into electric blue pill)
+            dotNodes.forEach((dot, idx) => {
+                if (idx === activeIndex) {
+                    dot.className = 'h-2 rounded-full transition-all duration-300 bg-electric w-7';
+                    dot.setAttribute('aria-selected', 'true');
+                } else {
+                    dot.className = 'h-2 rounded-full transition-all duration-300 bg-slate-300 hover:bg-slate-400 w-2';
+                    dot.setAttribute('aria-selected', 'false');
+                }
+            });
+
+            // Smooth crossfade for centered description below
+            const nextDesc = SERVICES[activeIndex].description;
+            if (!animateCaption) {
+                captionEl.textContent = nextDesc;
+                return;
+            }
+            captionEl.style.opacity = '0';
+            captionEl.style.transform = 'translateY(4px)';
+            setTimeout(() => {
+                captionEl.textContent = nextDesc;
+                captionEl.style.opacity = '1';
+                captionEl.style.transform = 'translateY(0)';
+            }, 150);
+        }
+
+        function goToSlide(newIndex) {
+            activeIndex = ((newIndex % total) + total) % total;
+            updateCoverflow(true);
+        }
+
+        // Arrow Controls
+        document.getElementById('prev-btn').addEventListener('click', () => goToSlide(activeIndex - 1));
+        document.getElementById('next-btn').addEventListener('click', () => goToSlide(activeIndex + 1));
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (modalEl.classList.contains('open')) {
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') stepModal(-1);
+                if (e.key === 'ArrowRight') stepModal(1);
+                return;
+            }
+            if (e.key === 'ArrowLeft') goToSlide(activeIndex - 1);
+            if (e.key === 'ArrowRight') goToSlide(activeIndex + 1);
+        });
+
+        // Smooth Touch & Mouse Drag-to-Swipe Support
+        let dragStartX = 0;
+        let isDragging = false;
+
+        stageEl.addEventListener('pointerdown', (e) => {
+            dragStartX = e.clientX;
+            isDragging = true;
+        });
+
+        stageEl.addEventListener('pointerup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const deltaX = e.clientX - dragStartX;
+            if (Math.abs(deltaX) > 42) {
+                if (deltaX < 0) goToSlide(activeIndex + 1);
+                else goToSlide(activeIndex - 1);
+            }
+        });
+
+        stageEl.addEventListener('pointercancel', () => {
+            isDragging = false;
+        });
+
+        // Inspection Modal Logic
+        function openModal(idx) {
+            activeIndex = idx;
+            updateCoverflow(false);
+            const s = SERVICES[idx];
+            document.getElementById('modal-num').textContent = s.num;
+            document.getElementById('modal-cat').textContent = s.category;
+            document.getElementById('modal-title').textContent = s.title;
+            document.getElementById('modal-desc').textContent = s.description;
+            document.getElementById('modal-outcome').textContent = s.outcome;
+
+            document.getElementById('modal-deliverables').innerHTML = s.deliverables.map(item => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center gap-2.5 text-xs font-medium text-navy">
+                    <i class="ph-bold ph-check text-electric shrink-0"></i>
+                    <span>${item}</span>
+                </div>
+            `).join('');
+
+            modalEl.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalEl.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function stepModal(dir) {
+            const next = ((activeIndex + dir) % total + total) % total;
+            openModal(next);
+        }
+
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeModal();
+        });
+
+        // Initial render
+        updateCoverflow(false);
+    </script>
+</body>
+</html>

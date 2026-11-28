@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Timeline — Bryant Melliza</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans (500, 600, 700) & Inter (400, 500, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#0A1628',
+                        electric: '#1D63ED',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0A1628;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Editorial Role Block Scroll Activation */
+        .timeline-row {
+            opacity: 0.55;
+            transform: translate3d(0, 8px, 0);
+            transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .timeline-row.is-reached {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* SVG Concentric Commit Node Transitions */
+        .node-halo {
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: center;
+            transform: scale(0.5);
+            transition: opacity 320ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .node-group.is-reached .node-halo {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .node-ring {
+            fill: #FFFFFF;
+            stroke: #94A3B8;
+            stroke-width: 2.5;
+            transition: stroke 280ms ease;
+        }
+
+        .node-group.is-reached .node-ring {
+            stroke: #1D63ED;
+        }
+
+        .node-core {
+            fill: #94A3B8;
+            transition: fill 280ms ease;
+        }
+
+        .node-group.is-reached .node-core {
+            fill: #1D63ED;
+        }
+
+        /* Bullet Dot Activation */
+        .bullet-dot {
+            background-color: #94A3B8;
+            transition: background-color 280ms ease;
+        }
+
+        .timeline-row.is-reached .bullet-dot {
+            background-color: #1D63ED;
+        }
+
+        /* Dark Celestial Navy CTA & Footer */
+        .celestial-cta {
+            background:
+                radial-gradient(ellipse 75% 70% at 50% 0%, rgba(56, 130, 246, 0.36) 0%, rgba(14, 50, 120, 0) 70%),
+                linear-gradient(180deg, #0E3278 0%, #06122B 100%);
+        }
+
+        .celestial-footer {
+            background-color: #06122B;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .timeline-row {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .node-halo {
+                opacity: 1 !important;
+                transform: scale(1) !important;
+                transition: none !important;
+            }
+            .node-ring {
+                stroke: #1D63ED !important;
+                transition: none !important;
+            }
+            .node-core {
+                fill: #1D63ED !important;
+                transition: none !important;
+            }
+            .bullet-dot {
+                background-color: #1D63ED !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-[#1D63ED] selection:text-white">
+
+    <!-- STICKY TOP NAVIGATION BAR (ZERO HORIZONTAL BORDERS) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
+        <div class="max-w-[1040px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Custom Folded-Corner Blue Lowercase 'b' SVG Logo Mark + Brand Name -->
+            <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                <svg class="w-7 h-7 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="bGradMain" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#2589FF"/>
+                            <stop offset="58%" stop-color="#1D63ED"/>
+                            <stop offset="100%" stop-color="#0D286B"/>
+                        </linearGradient>
+                        <linearGradient id="bGradFold" x1="12" y1="44" x2="26" y2="58" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#07173D"/>
+                            <stop offset="100%" stop-color="#10398A"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 8H24C28.4183 8 32 11.5817 32 16V24H37C46.3888 24 54 31.6112 54 41C54 50.3888 46.3888 58 37 58H24L12 46V8Z" fill="url(#bGradMain)"/>
+                    <path d="M12 46H20C22.2091 46 24 47.7909 24 50V58L12 46Z" fill="url(#bGradFold)"/>
+                </svg>
+                <span class="font-display font-bold text-[13.5px] tracking-tight text-[#0A1628] uppercase">BRYANT MELLIZA</span>
+            </a>
+
+            <!-- Centered Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-[13.5px] font-medium text-[#475569]">
+                <a href="#" class="hover:text-[#0A1628] transition-colors">Home</a>
+                <a href="#" class="hover:text-[#0A1628] transition-colors">Projects</a>
+                <a href="#timeline" class="text-[#1D63ED] font-semibold">Experiences</a>
+                <a href="#" class="hover:text-[#0A1628] transition-colors">Awards</a>
+            </nav>
+
+            <!-- Solid Dark Navy Pill CTA Button -->
+            <a href="#contact" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-[#0A1628] hover:bg-[#1D63ED] text-white text-xs font-semibold transition-colors shrink-0">
+                <span>Let's Talk</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- EDITORIAL SECTION HEADER -->
+    <section class="max-w-[1040px] mx-auto pt-16 pb-14 px-6">
+        <p class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#1D63ED]">
+            EXPERIENCE &amp; HISTORY
+        </p>
+        <h1 class="mt-3 font-display font-bold text-[40px] sm:text-[48px] tracking-[-0.03em] leading-[1.1] text-[#0A1628]">
+            Career Timeline
+        </h1>
+        <p class="mt-4 text-[16px] font-normal text-[#475569] leading-relaxed max-w-xl">
+            Four developer roles across SaaS, insurtech, mobile AI, and client product delivery.
+        </p>
+    </section>
+
+    <!-- ALTERNATING LEFT/RIGHT EDITORIAL TIMELINE -->
+    <main id="timeline" class="max-w-[1040px] mx-auto px-6 pb-32 relative">
+        <div id="timeline-stage" class="relative">
+
+            <!-- Scroll-Driven Git Branch & Merge SVG Spine Overlay -->
+            <svg id="timeline-svg" class="absolute inset-0 pointer-events-none z-10 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Background Reference Trunk (Subtle Straight Main Line) -->
+                <path id="spine-trunk-bg" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+                <!-- Continuous Slate-300 Background Rail -->
+                <path id="spine-rail-bg" stroke="#CBD5E1" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Continuous Electric-Blue Scroll-Drawn Foreground Path -->
+                <path id="spine-rail-ink" stroke="#1D63ED" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Mathematically Locked Concentric Commit Nodes -->
+                <g id="timeline-nodes-layer"></g>
+            </svg>
+
+            <!-- 4 Alternating Roles (All Content Strictly Left-Aligned) -->
+            <div class="relative z-20 flex flex-col space-y-24">
+
+                <!-- ========================================================= -->
+                <!-- ROLE 01 — LEFT COLUMN ON DESKTOP                          -->
+                <!-- ========================================================= -->
+                <article class="timeline-row grid grid-cols-[44px_1fr] md:grid-cols-[1fr_88px_1fr] items-start" data-side="left">
+                    <div class="col-start-1 row-start-1 md:col-start-2 h-full" aria-hidden="true"></div>
+
+                    <div class="col-start-2 md:col-start-1 md:row-start-1 text-left max-w-[410px] w-full md:ml-auto md:mr-4">
+                        <div class="role-header-anchor flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <span class="tabular-nums font-semibold text-[#1D63ED]">01</span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>JUN 2024 &rarr; PRESENT</span>
+                        </div>
+
+                        <h2 class="mt-2 font-display font-bold text-[21px] leading-snug text-[#0A1628] text-left">
+                            Freelance Full-Stack Developer &amp; AI Automation Specialist
+                        </h2>
+
+                        <p class="mt-1 font-medium text-[14.5px] text-[#1D63ED] text-left">
+                            Self-Employed
+                        </p>
+
+                        <ul class="mt-4 space-y-2.5 text-left">
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Architected end-to-end custom web &amp; mobile platforms for business clients.</span>
+                            </li>
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Shipped scalable full-stack apps using Next.js 15, React 19, TypeScript, and Supabase.</span>
+                            </li>
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Integrated AI workflows and high-converting UI/UX funnels for faster delivery.</span>
+                            </li>
+                        </ul>
+
+                        <p class="mt-4 font-medium text-[12.5px] text-[#64748B] text-left">
+                            Next.js 15 &nbsp;&middot;&nbsp; React 19 &nbsp;&middot;&nbsp; TypeScript &nbsp;&middot;&nbsp; Supabase &nbsp;&middot;&nbsp; Tailwind CSS
+                        </p>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- ROLE 02 — RIGHT COLUMN ON DESKTOP                         -->
+                <!-- ========================================================= -->
+                <article class="timeline-row grid grid-cols-[44px_1fr] md:grid-cols-[1fr_88px_1fr] items-start" data-side="right">
+                    <div class="col-start-1 row-start-1 md:col-start-2 h-full" aria-hidden="true"></div>
+
+                    <div class="col-start-2 md:col-start-3 md:row-start-1 text-left max-w-[410px] w-full md:mr-auto md:ml-4">
+                        <div class="role-header-anchor flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <span class="tabular-nums font-semibold text-[#1D63ED]">02</span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>MAY 2026 &rarr; JUN 2026</span>
+                        </div>
+
+                        <h2 class="mt-2 font-display font-bold text-[21px] leading-snug text-[#0A1628] text-left">
+                            Intern Developer
+                        </h2>
+
+                        <p class="mt-1 font-medium text-[14.5px] text-[#1D63ED] text-left">
+                            OneNetworx Marketing
+                        </p>
+
+                        <ul class="mt-4 space-y-2.5 text-left">
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Engineered responsive insurance client portals with React, Vite, and Tailwind CSS.</span>
+                            </li>
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Built multi-step quote funnels with real-time PostgreSQL &amp; serverless triggers.</span>
+                            </li>
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Migrated transactional email delivery to Gmail REST API via secure OAuth2.</span>
+                            </li>
+                        </ul>
+
+                        <p class="mt-4 font-medium text-[12.5px] text-[#64748B] text-left">
+                            React &nbsp;&middot;&nbsp; Vite &nbsp;&middot;&nbsp; Tailwind CSS &nbsp;&middot;&nbsp; Gmail OAuth2 &nbsp;&middot;&nbsp; PostgreSQL
+                        </p>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- ROLE 03 — LEFT COLUMN ON DESKTOP                          -->
+                <!-- ========================================================= -->
+                <article class="timeline-row grid grid-cols-[44px_1fr] md:grid-cols-[1fr_88px_1fr] items-start" data-side="left">
+                    <div class="col-start-1 row-start-1 md:col-start-2 h-full" aria-hidden="true"></div>
+
+                    <div class="col-start-2 md:col-start-1 md:row-start-1 text-left max-w-[410px] w-full md:ml-auto md:mr-4">
+                        <div class="role-header-anchor flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <span class="tabular-nums font-semibold text-[#1D63ED]">03</span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>MAR 2026 &rarr; APR 2026</span>
+                        </div>
+
+                        <h2 class="mt-2 font-display font-bold text-[21px] leading-snug text-[#0A1628] text-left">
+                            Intern Developer
+                        </h2>
+
+                        <p class="mt-1 font-medium text-[14.5px] text-[#1D63ED] text-left">
+                            JLabs Innovatech Inc.
+                        </p>
+
+                        <ul class="mt-4 space-y-2.5 text-left">
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Contributed to cross-platform mobile apps with React Native, Expo, and TypeScript.</span>
+                            </li>
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Integrated AI assistants using Anthropic Claude API with strict Zod validation.</span>
+                            </li>
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Collaborated in Agile sprints using ClickUp, Jira, and Git workflows.</span>
+                            </li>
+                        </ul>
+
+                        <p class="mt-4 font-medium text-[12.5px] text-[#64748B] text-left">
+                            React Native &nbsp;&middot;&nbsp; Expo &nbsp;&middot;&nbsp; TypeScript &nbsp;&middot;&nbsp; Claude API &nbsp;&middot;&nbsp; Zod
+                        </p>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- ROLE 04 — RIGHT COLUMN ON DESKTOP                         -->
+                <!-- ========================================================= -->
+                <article class="timeline-row grid grid-cols-[44px_1fr] md:grid-cols-[1fr_88px_1fr] items-start" data-side="right">
+                    <div class="col-start-1 row-start-1 md:col-start-2 h-full" aria-hidden="true"></div>
+
+                    <div class="col-start-2 md:col-start-3 md:row-start-1 text-left max-w-[410px] w-full md:mr-auto md:ml-4">
+                        <div class="role-header-anchor flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <span class="tabular-nums font-semibold text-[#1D63ED]">04</span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>NOV 2025 &rarr; FEB 2026</span>
+                        </div>
+
+                        <h2 class="mt-2 font-display font-bold text-[21px] leading-snug text-[#0A1628] text-left">
+                            Software Developer Intern
+                        </h2>
+
+                        <p class="mt-1 font-medium text-[14.5px] text-[#1D63ED] text-left">
+                            NLP Business Development Services
+                        </p>
+
+                        <ul class="mt-4 space-y-2.5 text-left">
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Built business management modules with React, Next.js, PostgreSQL, and Prisma ORM.</span>
+                            </li>
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Maintained legacy PHP &amp; CodeIgniter workflows while modernizing UI accessibility.</span>
+                            </li>
+                            <li class="grid grid-cols-[12px_1fr] gap-x-2.5 items-start">
+                                <span class="bullet-dot w-[4.5px] h-[4.5px] mt-[8px] rounded-full" aria-hidden="true"></span>
+                                <span class="text-[14.5px] font-normal leading-relaxed text-[#475569]">Accelerated team velocity with AI-assisted Bitbucket CI/CD workflows.</span>
+                            </li>
+                        </ul>
+
+                        <p class="mt-4 font-medium text-[12.5px] text-[#64748B] text-left">
+                            React &nbsp;&middot;&nbsp; Next.js &nbsp;&middot;&nbsp; PostgreSQL &nbsp;&middot;&nbsp; Prisma ORM &nbsp;&middot;&nbsp; PHP
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FLOATING BOTTOM-RIGHT PROGRESS PILL -->
+    <div id="progress-pill" class="fixed bottom-5 right-5 z-40 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur border border-slate-200/80 text-xs font-medium text-slate-600 tabular-nums shadow-sm transition-opacity duration-300 pointer-events-none" aria-live="polite">
+        <span id="progress-current" class="font-semibold text-[#1D63ED]">01</span>
+        <span class="mx-1 text-slate-400">/</span>
+        <span>04</span>
+    </div>
+
+    <!-- CLOSING CELESTIAL NAVY CTA & FOOTER (NO HORIZONTAL DIVIDER LINES) -->
+    <footer id="contact" class="relative pt-4">
+        <div class="max-w-[1040px] mx-auto px-6 relative z-10 -mb-20">
+            <div class="celestial-cta rounded-[28px] p-10 sm:p-16 text-center text-white shadow-[0_24px_56px_-20px_rgba(6,18,43,0.45)]">
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.12] max-w-xl mx-auto">
+                    Let’s build something meaningful together.
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-blue-100/75 max-w-md mx-auto leading-relaxed">
+                    Have a project in mind or looking for a full-stack developer to join your team? Let’s talk.
+                </p>
+                <div class="mt-8">
+                    <a href="mailto:hello@bryantmelliza.dev" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-blue-50 text-[#0A1628] text-xs sm:text-sm font-semibold transition-colors">
+                        <span>Start a Conversation</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="celestial-footer pt-32 pb-12 px-6 text-[#94A3B8]">
+            <div class="max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
+                <!-- Brand Column -->
+                <div class="md:col-span-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 8H24C28.4183 8 32 11.5817 32 16V24H37C46.3888 24 54 31.6112 54 41C54 50.3888 46.3888 58 37 58H24L12 46V8Z" fill="#1D63ED"/>
+                            <path d="M12 46H20C22.2091 46 24 47.7909 24 50V58L12 46Z" fill="#0B2357"/>
+                        </svg>
+                        <span class="font-display font-bold text-[13px] text-white tracking-tight uppercase">BRYANT MELLIZA</span>
+                    </div>
+                    <p class="text-xs leading-relaxed max-w-xs text-[#94A3B8]">
+                        Full-stack developer building modern web applications, mobile experiences, and AI-powered business workflows.
+                    </p>
+                </div>
+
+                <!-- Navigation Column -->
+                <div class="md:col-span-3 space-y-2.5">
+                    <div class="text-xs font-semibold text-white">Navigation</div>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Projects</a></li>
+                        <li><a href="#timeline" class="text-white font-medium">Experiences</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Awards</a></li>
+                    </ul>
+                </div>
+
+                <!-- Connect Column -->
+                <div class="md:col-span-3 space-y-2.5">
+                    <div class="text-xs font-semibold text-white">Connect</div>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="mailto:hello@bryantmelliza.dev" class="hover:text-white transition-colors">Email</a></li>
+                        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a></li>
+                        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="max-w-[1040px] mx-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <span>© 2026 Bryant Melliza. All rights reserved.</span>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-[#94A3B8] hover:text-white transition-colors inline-flex items-center gap-1">
+                    <span>Back to top</span>
+                    <span aria-hidden="true">↑</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const stage = document.getElementById('timeline-stage');
+        const svg = document.getElementById('timeline-svg');
+        const trunkBg = document.getElementById('spine-trunk-bg');
+        const railBg = document.getElementById('spine-rail-bg');
+        const railInk = document.getElementById('spine-rail-ink');
+        const nodesLayer = document.getElementById('timeline-nodes-layer');
+        const rows = [...document.querySelectorAll('.timeline-row')];
+        const progressPill = document.getElementById('progress-pill');
+        const progressCurrent = document.getElementById('progress-current');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        let stageHeight = 1000;
+        let totalPathLength = 1000;
+        let milestoneModels = [];
+        let minInitialLength = 0;
+        let currentLength = 0;
+        let targetLength = 0;
+        let isInitialized = false;
+
+        /**
+         * Binary searches the exact SVG path arc-length at a target Y coordinate.
+         */
+        function getPathLengthAtY(pathEl, maxLen, targetY) {
+            let low = 0;
+            let high = maxLen;
+            for (let i = 0; i < 20; i++) {
+                const mid = (low + high) * 0.5;
+                const pt = pathEl.getPointAtLength(mid);
+                if (pt.y < targetY) {
+                    low = mid;
+                } else {
+                    high = mid;
+                }
+            }
+            return (low + high) * 0.5;
+        }
+
+        /**
+         * Builds the continuous Git Branch & Merge SVG path and mathematically locks
+         * concentric commit nodes to exact (bx, cy) coordinates.
+         */
+        function buildTimelineGeometry() {
+            const stageRect = stage.getBoundingClientRect();
+            const stageWidth = Math.max(1, Math.round(stageRect.width));
+            stageHeight = Math.max(1, Math.round(stageRect.height));
+
+            svg.setAttribute('width', `${stageWidth}`);
+            svg.setAttribute('height', `${stageHeight}`);
+            svg.setAttribute('viewBox', `0 0 ${stageWidth} ${stageHeight}`);
+
+            const isDesktop = window.innerWidth >= 768;
+            // Center of 88px spine column on desktop (stageWidth / 2 == 44px offset inside center col)
+            // or x = 16 inside the 44px left-rail track on mobile
+            const cx = isDesktop ? Math.round(stageWidth / 2) : 16;
+
+            nodesLayer.innerHTML = '';
+            milestoneModels = [];
+
+            // Faint straight main trunk reference line behind branch detours
+            trunkBg.setAttribute('d', `M ${cx} 0 L ${cx} ${stageHeight}`);
+
+            // Construct continuous Git Branch & Merge path
+            const pathCommands = [`M ${cx} 0`];
+            const nodeSpecs = [];
+
+            rows.forEach((rowEl) => {
+                const anchorEl = rowEl.querySelector('.role-header-anchor');
+                const anchorRect = anchorEl.getBoundingClientRect();
+                const cy = Math.round((anchorRect.top - stageRect.top) + (anchorRect.height / 2));
+
+                const isLeftRole = rowEl.dataset.side === 'left';
+                const bx = isDesktop
+                    ? (isLeftRole ? cx - 22 : cx + 22)
+                    : cx + 14;
+
+                const forkStartY = Math.max(8, cy - 54);
+                const branchStartY = Math.max(forkStartY + 14, cy - 22);
+                const branchEndY = Math.min(stageHeight - 22, cy + 22);
+                const mergeEndY = Math.min(stageHeight - 8, cy + 54);
+
+                // Vertical run along main trunk to fork point
+                pathCommands.push(`L ${cx} ${forkStartY}`);
+
+                // Smooth C1 cubic Bézier S-curve branching off main trunk to bx
+                pathCommands.push(
+                    `C ${cx} ${forkStartY + 16}, ${bx} ${branchStartY - 16}, ${bx} ${branchStartY}`
+                );
+
+                // Vertical run through commit node (bx, cy)
+                pathCommands.push(`L ${bx} ${branchEndY}`);
+
+                // Smooth C1 cubic Bézier S-curve merging back into main trunk cx
+                pathCommands.push(
+                    `C ${bx} ${branchEndY + 16}, ${cx} ${mergeEndY - 16}, ${cx} ${mergeEndY}`
+                );
+
+                nodeSpecs.push({ rowEl, bx, cy });
+            });
+
+            // Continue straight down center trunk to bottom of timeline
+            pathCommands.push(`L ${cx} ${stageHeight}`);
+
+            const fullPathD = pathCommands.join(' ');
+            railBg.setAttribute('d', fullPathD);
+            railInk.setAttribute('d', fullPathD);
+
+            totalPathLength = railInk.getTotalLength();
+            railInk.style.strokeDasharray = `${totalPathLength}`;
+
+            // Create concentric SVG commit nodes locked at exact (bx, cy) coordinates
+            nodeSpecs.forEach(({ rowEl, bx, cy }) => {
+                const arcLen = getPathLengthAtY(railInk, totalPathLength, cy);
+
+                const nodeGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                nodeGroup.setAttribute('class', 'node-group');
+
+                // Outer soft ice-blue halo circle (r=11, #DBEAFE when active)
+                const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                halo.setAttribute('cx', `${bx}`);
+                halo.setAttribute('cy', `${cy}`);
+                halo.setAttribute('r', '11');
+                halo.setAttribute('fill', '#DBEAFE');
+                halo.setAttribute('class', 'node-halo');
+
+                // Inner circle (r=5.5, white fill, 2.5px stroke)
+                const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                ring.setAttribute('cx', `${bx}`);
+                ring.setAttribute('cy', `${cy}`);
+                ring.setAttribute('r', '5.5');
+                ring.setAttribute('class', 'node-ring');
+
+                // Center dot (r=2.5)
+                const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                core.setAttribute('cx', `${bx}`);
+                core.setAttribute('cy', `${cy}`);
+                core.setAttribute('r', '2.5');
+                core.setAttribute('class', 'node-core');
+
+                nodeGroup.appendChild(halo);
+                nodeGroup.appendChild(ring);
+                nodeGroup.appendChild(core);
+                nodesLayer.appendChild(nodeGroup);
+
+                milestoneModels.push({
+                    rowEl,
+                    nodeGroup,
+                    bx,
+                    cy,
+                    arcLen
+                });
+            });
+
+            // Ensure Milestone 01 is illuminated immediately upon initial render
+            if (milestoneModels.length > 0) {
+                minInitialLength = Math.min(totalPathLength, milestoneModels[0].arcLen + 6);
+            }
+
+            if (prefersReducedMotion.matches) {
+                currentLength = totalPathLength;
+                targetLength = totalPathLength;
+                renderAtArcLength(totalPathLength);
+            } else if (!isInitialized) {
+                currentLength = minInitialLength;
+                targetLength = minInitialLength;
+                renderAtArcLength(currentLength);
+                isInitialized = true;
+            }
+        }
+
+        /**
+         * Updates stroke-dashoffset and activates commit nodes + role blocks as ink passes them.
+         */
+        function renderAtArcLength(drawnLen) {
+            const offset = Math.max(0, totalPathLength - drawnLen);
+            railInk.style.strokeDashoffset = `${offset.toFixed(2)}`;
+
+            let activeIdx = 0;
+            milestoneModels.forEach((m, idx) => {
+                const reached = drawnLen >= m.arcLen - 2;
+                m.nodeGroup.classList.toggle('is-reached', reached);
+                m.rowEl.classList.toggle('is-reached', reached);
+                if (reached) {
+                    activeIdx = idx;
+                }
+            });
+
+            progressCurrent.textContent = `0${activeIdx + 1}`;
+        }
+
+        /**
+         * Computes target path arc-length corresponding to the current viewport scroll position.
+         */
+        function updateScrollTarget() {
+            const stageRect = stage.getBoundingClientRect();
+
+            // Show floating progress indicator while timeline is in view
+            const inView = stageRect.top < window.innerHeight * 0.85 && stageRect.bottom > 100;
+            progressPill.style.opacity = inView ? '1' : '0';
+
+            if (prefersReducedMotion.matches) {
+                targetLength = totalPathLength;
+                return;
+            }
+
+            const readingY = window.innerHeight * 0.56 - stageRect.top;
+            if (readingY <= 0) {
+                targetLength = minInitialLength;
+                return;
+            }
+            if (readingY >= stageHeight) {
+                targetLength = totalPathLength;
+                return;
+            }
+
+            const mappedLen = getPathLengthAtY(railInk, totalPathLength, readingY);
+            targetLength = Math.min(totalPathLength, Math.max(minInitialLength, mappedLen));
+        }
+
+        /**
+         * 60fps animation loop with 0.14 lerp interpolation on stroke-dashoffset.
+         */
+        function animateSpine() {
+            if (!prefersReducedMotion.matches) {
+                currentLength += (targetLength - currentLength) * 0.14;
+                if (Math.abs(targetLength - currentLength) < 0.1) {
+                    currentLength = targetLength;
+                }
+                renderAtArcLength(currentLength);
+            }
+            requestAnimationFrame(animateSpine);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            buildTimelineGeometry();
+            updateScrollTarget();
+        });
+
+        const resizeObserver = new ResizeObserver(() => {
+            buildTimelineGeometry();
+            updateScrollTarget();
+        });
+        resizeObserver.observe(stage);
+
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+        window.addEventListener('resize', () => {
+            buildTimelineGeometry();
+            updateScrollTarget();
+        }, { passive: true });
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                buildTimelineGeometry();
+                updateScrollTarget();
+            });
+        }
+
+        prefersReducedMotion.addEventListener('change', () => {
+            buildTimelineGeometry();
+            updateScrollTarget();
+        });
+
+        buildTimelineGeometry();
+        updateScrollTarget();
+        requestAnimationFrame(animateSpine);
+    </script>
+</body>
+</html>

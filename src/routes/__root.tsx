@@ -43,7 +43,7 @@ function NotFoundComponent() {
           </p>
 
           <div className="mt-8 flex items-center justify-center">
-            <Link to="/tech-reviews" className="hero-action-primary">
+            <Link to="/home" className="hero-action-primary">
               Back to Home
             </Link>
           </div>
@@ -149,11 +149,11 @@ function RootComponent() {
   );
   const isStandalonePage =
     isNotFound ||
-    currentPath === "/services" ||
-    currentPath === "/tech-reviews" ||
-    currentPath === "/how-i-work" ||
-    currentPath === "/featured-works" ||
-    currentPath === "/experiences-education";
+    currentPath === "/home" ||
+    currentPath === "/projects" ||
+    currentPath === "/experiences-awards" ||
+    currentPath === "/old-v2/services" ||
+    currentPath === "/old-v2/how-i-work";
 
   useEffect(() => {
     const currentPath = window.location.pathname;

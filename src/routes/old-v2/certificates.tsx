@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireLocalhostOnly } from "@/lib/localhostOnly";
 import { Award } from "lucide-react";
 import { CertificatesSection } from "@/components/home/CertificatesSection";
 
-export const Route = createFileRoute("/certificates")({
+export const Route = createFileRoute("/old-v2/certificates")({
   head: () => ({
     meta: [
       { title: "Certificates & Badges — Bryant Melliza" },

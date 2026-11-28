@@ -295,7 +295,7 @@ export function EngineeringTable() {
 
               <div className="flex items-center gap-2">
                 <Link
-                  to="/projects/$slug"
+                  to="/old-v2/projects/$slug"
                   params={{ slug: activeProject.slug }}
                   className="rounded px-2.5 py-1 text-signal hover:underline font-bold text-[11px]"
                 >
@@ -452,7 +452,7 @@ export function EngineeringTable() {
               {/* Bottom Action Footer */}
               <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-4 text-mono text-xs">
                 <Link
-                  to="/projects/$slug"
+                  to="/old-v2/projects/$slug"
                   params={{ slug: activeProject.slug }}
                   className="inline-flex items-center gap-1.5 rounded-sm bg-signal px-4 py-2 font-bold text-background hover:bg-signal/90 transition shadow-sm"
                 >

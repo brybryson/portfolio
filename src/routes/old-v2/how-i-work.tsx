@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireLocalhostOnly } from "@/lib/localhostOnly";
 import { HowIWork } from "@/components/how-i-work/HowIWork";
 
-export const Route = createFileRoute("/how-i-work")({
+export const Route = createFileRoute("/old-v2/how-i-work")({
   head: () => ({
     meta: [
       { title: "How I Work — Engineering Methodology | Bryant Melliza" },

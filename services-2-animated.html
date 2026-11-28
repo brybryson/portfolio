@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services & Solutions | Bryant Melliza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8faff;--card:#fff;--ink:#0b1630;--mut:#5a6682;--line:#e4eaf7;--tint:#eaf0ff;--blue:#2563eb;--ok:#12a37f;--pad:clamp(20px,5vw,64px);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.section{position:relative;padding:clamp(72px,10vw,120px) var(--pad);overflow:hidden}
+.section::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 300px at 12% 4%,rgba(37,99,235,.10),transparent 70%),radial-gradient(520px 300px at 92% 60%,rgba(99,102,241,.08),transparent 70%)}
+.inner{position:relative;max-width:1160px;margin:0 auto}
+.head{text-align:center;max-width:720px;margin:0 auto clamp(44px,6vw,72px)}
+.pill{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:#e8f0ff;border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.head h2{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.06;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.head h2 em{font-style:italic;font-weight:500;color:var(--blue)}
+.head p{margin:18px auto 0;line-height:1.65;color:var(--mut);max-width:50ch}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:104px}
+.card:nth-child(3n+2){--y:52px}.card:nth-child(3n){--y:104px}
+@media(max-width:1023px){.grid{grid-template-columns:repeat(2,1fr);padding-bottom:40px}.card:nth-child(3n),.card:nth-child(3n+2){--y:0px}.card:nth-child(2n){--y:40px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card:nth-child(n){--y:0px}}
+
+.card{--y:0px;--p:#eef0ff;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:12px 12px 22px;cursor:pointer;
+  box-shadow:0 1px 2px rgba(10,26,63,.04),0 18px 40px -28px rgba(29,78,216,.25);
+  opacity:0;transform:translateY(calc(var(--y) + 80px)) scale(.97);
+  transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .8s ease,box-shadow .4s,border-color .4s}
+.card.in{opacity:1;transform:translateY(var(--y))}
+.card.in:hover,.card.in:focus-visible{transform:translateY(calc(var(--y) - 6px));border-color:#b9ccff;box-shadow:0 30px 56px -24px rgba(29,78,216,.38)}
+.card:not(.in) *{animation-play-state:paused!important}
+.c1{--p:#eeeeff}.c2{--p:#e8f1ff}.c3{--p:#fff0e4}.c5{--p:#e7f4ff}.c6{--p:#e4f7ef}
+
+.vis{position:relative;height:236px;border-radius:18px;background:var(--p);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vis::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(10,26,63,.09) 1px,transparent 1.2px);background-size:16px 16px}
+.vis>*{position:relative}
+.num{position:absolute;top:12px;left:14px;z-index:2;font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--blue);background:#fff;border-radius:999px;padding:4px 11px;box-shadow:0 2px 6px rgba(10,26,63,.06)}
+.info{display:flex;flex-direction:column;flex:1;padding:22px 10px 0}
+.info small{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.info h3{font-size:1.4rem;line-height:1.18;letter-spacing:-.025em;font-weight:700;margin-bottom:10px}
+.info p{font-size:.9rem;line-height:1.6;color:var(--mut);flex:1}
+.more{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:700}
+.more i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--tint);color:var(--blue);transition:all .35s}
+.card:hover .more i{background:var(--blue);color:#fff;transform:translateX(3px)}
+
+/* featured card, same blue as the hero */
+.card.hl{background:linear-gradient(160deg,#0a3fd1 0%,#2563eb 55%,#4f86f5 100%);border-color:transparent;color:#fff;box-shadow:0 30px 60px -24px rgba(29,78,216,.6)}
+.hl .vis{background:rgba(255,255,255,.12)}.hl .vis::before{background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.2px)}
+.hl .num{background:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.hl .info small,.hl .info p{color:rgba(255,255,255,.84)}.hl .more{border-color:rgba(255,255,255,.25)}
+.hl .more i{background:rgba(255,255,255,.2);color:#fff}.hl:hover .more i{background:#fff;color:#1d4ed8}
+
+/* 1 request travels the layers */
+.stack{position:relative;width:76%;display:grid;gap:10px;margin-left:8px}
+.lyr{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:.74rem;color:var(--mut);animation:lit 3.2s infinite;box-shadow:0 6px 14px -8px rgba(10,26,63,.2)}
+.lyr b{color:var(--ink);font-weight:700}
+.lyr:nth-child(2){animation-delay:.8s}.lyr:nth-child(3){animation-delay:1.6s}
+.pkt{position:absolute;left:-14px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px rgba(37,99,235,.18);animation:travel 3.2s ease-in-out infinite}
+@keyframes travel{0%{transform:translateY(0);opacity:0}8%{opacity:1}62%{transform:translateY(104px);opacity:1}72%,100%{transform:translateY(104px);opacity:0}}
+@keyframes lit{0%,32%,100%{border-color:var(--line);background:var(--card)}8%,22%{border-color:var(--blue);background:var(--tint)}}
+
+/* 2 wireframe becomes the finished screen */
+.ui{width:68%;background:var(--card);border:1.5px dashed #b7c2dc;border-radius:14px;padding:13px;display:grid;gap:11px;animation:frame 5s infinite}
+.u-hd,.u-img,.u-tx i,.u-btn{animation:fill 5s infinite}
+.u-hd{--a:#dfe5f2;--b:var(--ink);height:10px;width:55%;border-radius:6px}
+.u-row{display:flex;gap:10px}
+.u-img{--a:#e6ebf6;--b:#3b82f6;width:58px;height:46px;border-radius:9px;animation-delay:.25s}
+.u-tx{flex:1;display:grid;gap:7px;align-content:center}
+.u-tx i{--a:#e6ebf6;--b:#c4cde2;height:7px;border-radius:4px;animation-delay:.4s}.u-tx i+i{width:68%}
+.u-btn{--a:#e6ebf6;--b:var(--blue);height:28px;border-radius:9px;animation-name:fill,lab;animation-delay:.6s;display:grid;place-items:center;font-size:.7rem;font-weight:700;color:transparent}
+.cur{position:absolute;right:15%;bottom:20%;width:16px;height:16px;animation:cur 5s infinite}
+.cur svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+@keyframes fill{0%,15%{background:var(--a)}38%,82%{background:var(--b)}100%{background:var(--a)}}
+@keyframes lab{0%,40%{color:transparent}50%,82%{color:#fff}92%,100%{color:transparent}}
+@keyframes frame{0%,15%,100%{border-style:dashed;box-shadow:none}38%,82%{border-style:solid;border-color:var(--line);box-shadow:0 14px 28px -12px rgba(29,78,216,.4)}}
+@keyframes cur{0%,30%{transform:translate(30px,26px);opacity:0}45%{opacity:1;transform:translate(-20px,0)}55%{transform:translate(-20px,0) scale(.85)}62%,85%{transform:translate(-20px,0);opacity:1}95%,100%{opacity:0;transform:translate(30px,26px)}}
+
+/* 3 phone confirms an action */
+.phone{width:98px;height:160px;border-radius:22px;background:#0a1a3f;padding:6px;animation:bob 4.8s ease-in-out infinite;position:relative;box-shadow:0 18px 30px -14px rgba(10,26,63,.5)}
+.scr{height:100%;background:#fff;border-radius:17px;padding:11px 8px;display:grid;gap:8px;align-content:start;overflow:hidden;position:relative}
+.scr .t{height:7px;width:50%;background:#0b1630;border-radius:4px}
+.scr .r{display:flex;gap:6px;align-items:center}.scr .r b{width:17px;height:17px;border-radius:5px;background:#eaf0ff}.scr .r i{flex:1;height:6px;border-radius:3px;background:#e6ebf6}
+.scr .r:nth-child(3) b{animation:tick 4.8s infinite}
+.toast{position:absolute;left:6px;right:6px;bottom:-36px;background:#2563eb;color:#fff;font-size:.62rem;font-weight:700;border-radius:9px;padding:8px;animation:toast 4.8s cubic-bezier(.16,1,.3,1) infinite}
+.chipf{position:absolute;right:12%;top:26%;background:#fff;border-radius:999px;font-size:.68rem;font-weight:700;padding:5px 11px;box-shadow:0 8px 18px -8px rgba(10,26,63,.3);animation:bob 4.8s ease-in-out -2s infinite}
+@keyframes bob{0%,100%{transform:rotate(-4deg) translateY(4px)}50%{transform:rotate(2deg) translateY(-6px)}}
+@keyframes toast{0%,28%{bottom:-36px}38%,78%{bottom:8px}90%,100%{bottom:-36px}}
+@keyframes tick{0%,30%{background:#eaf0ff}40%,80%{background:#2563eb}100%{background:#eaf0ff}}
+
+/* 4 question, thinking, sourced answer */
+.chat{width:84%;display:grid;gap:10px;font-size:.74rem}
+.bub{padding:10px 13px;border-radius:13px;line-height:1.4;max-width:92%}
+.bq{background:rgba(255,255,255,.24);justify-self:end;border-bottom-right-radius:4px}
+.ba{background:#fff;color:#0b1630;justify-self:start;border-bottom-left-radius:4px;min-height:64px;position:relative}
+.src{display:inline-block;margin-top:7px;font-size:.64rem;font-weight:600;padding:2px 9px;border-radius:999px;background:#eaf0ff;color:#1d4ed8}
+.dots{position:absolute;left:13px;top:14px;display:flex;gap:4px;animation:dots 6s infinite}
+.dots i{width:6px;height:6px;border-radius:50%;background:#9db4ee;animation:dot .9s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.ans{display:block;animation:ans 6s infinite}
+@keyframes dot{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes dots{0%,6%{opacity:0}10%,40%{opacity:1}46%,100%{opacity:0}}
+@keyframes ans{0%,46%{opacity:0;transform:translateY(5px)}56%,90%{opacity:1;transform:none}98%,100%{opacity:0}}
+
+/* 5 work flows trigger to result */
+.flow{display:flex;align-items:center;width:86%}
+.nd{width:62px;height:62px;border-radius:17px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:.68rem;font-weight:700;text-align:center;line-height:1.25;flex:none;animation:node 3.6s infinite;box-shadow:0 8px 16px -10px rgba(10,26,63,.3)}
+.flow .nd:nth-of-type(2){animation-delay:1.2s}.flow .nd:nth-of-type(3){animation-delay:2.4s}
+.ln{flex:1;height:3px;background:#cfdaf5;border-radius:2px;position:relative;overflow:hidden}
+.ln::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;animation:fill2 3.6s infinite}
+.flow .ln:nth-of-type(2)::after{animation-delay:.35s}.flow .ln:nth-of-type(4)::after{animation-delay:1.55s}
+@keyframes fill2{0%{transform:scaleX(0)}25%,88%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes node{0%,34%,100%{background:#fff;color:var(--ink);border-color:var(--line);transform:none}6%,26%{background:var(--blue);color:#fff;border-color:var(--blue);transform:translateY(-4px)}}
+
+/* 6 checks run and pass */
+.qa{width:76%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;gap:10px;font-size:.76rem;font-weight:500;box-shadow:0 10px 22px -12px rgba(10,26,63,.3)}
+.qr{display:flex;align-items:center;gap:10px}
+.ck{width:17px;height:17px;border-radius:50%;border:2px solid #cfdaf5;position:relative;flex:none;animation:run 5s infinite}
+.ck::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);animation:tickm 5s infinite}
+.qr:nth-child(2) .ck,.qr:nth-child(2) .ck::after{animation-delay:.6s}.qr:nth-child(3) .ck,.qr:nth-child(3) .ck::after{animation-delay:1.2s}
+.sum{margin-top:2px;padding-top:10px;border-top:1px solid var(--line);color:var(--ok);font-weight:700;animation:sum 5s infinite;animation-delay:1.2s}
+@keyframes run{0%{background:transparent;border-color:#cfdaf5;border-top-color:var(--blue);transform:rotate(0)}14%{background:transparent;border-color:#cfdaf5;border-top-color:var(--blue);transform:rotate(360deg)}15%,86%{background:var(--ok);border-color:var(--ok);transform:none}100%{background:transparent;border-color:#cfdaf5;border-top-color:var(--blue)}}
+@keyframes tickm{0%,14%{opacity:0}15%,86%{opacity:1}100%{opacity:0}}
+@keyframes sum{0%,22%{opacity:.2}30%,86%{opacity:1}100%{opacity:.2}}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:50;pointer-events:none}
+.bk{position:absolute;inset:0;background:rgba(10,26,63,.45);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.pn{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;padding:calc(32px + env(safe-area-inset-top,0px)) 32px calc(32px + env(safe-area-inset-bottom,0px));overflow-y:auto;transform:translateX(100%);transition:transform .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column}
+.drawer.open{pointer-events:auto}.drawer.open .bk{opacity:1}.drawer.open .pn{transform:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mut);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.2rem;color:var(--ink)}
+.pn h3{font-size:2.1rem;line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:28px 0 14px}
+.d{color:var(--mut);line-height:1.7}
+.pn h4{margin:32px 0 14px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.pn ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pn li{display:flex;gap:12px;align-items:center;padding:13px 15px;border:1px solid var(--line);border-radius:14px;font-size:.92rem;font-weight:500;opacity:0;transform:translateX(16px)}
+.drawer.open li{animation:li .5s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i) * 70ms + 200ms)}
+@keyframes li{to{opacity:1;transform:none}}
+.pn li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+.cta{margin-top:auto;padding-top:32px;display:flex;gap:10px}
+.btn{display:inline-flex;justify-content:center;padding:13px 22px;border-radius:999px;font:700 .85rem "Plus Jakarta Sans",system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff;flex:1}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:translateY(var(--y))}.pn li{opacity:1;transform:none}.toast{bottom:8px}.ck{background:var(--ok);border-color:var(--ok)}.ck::after{opacity:1}.dots{display:none}}
+</style>
+</head>
+<body>
+
+<section class="section" id="services">
+  <div class="inner">
+    <div class="head">
+      <span class="pill">What I offer</span>
+      <h2>Services &amp; <em>Solutions</em></h2>
+      <p>Clean, scalable, and intuitive engineering tailored for modern digital platforms. Select any card for the full details.</p>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card c1" data-id="1" tabindex="0" role="button" aria-label="Full-Stack Development details">
+        <div class="vis"><span class="num">01</span>
+          <div class="stack">
+            <div class="lyr"><b>Interface</b><span>React · Next.js</span></div>
+            <div class="lyr"><b>API</b><span>REST · Auth</span></div>
+            <div class="lyr"><b>Database</b><span>SQL · Cache</span></div>
+            <i class="pkt"></i></div></div>
+        <div class="info"><small>Platform engineering</small><h3>Full-Stack Development</h3>
+          <p>Building complete digital platforms, from intuitive interfaces to robust backend systems and database integrations.</p>
+          <div class="more">View capabilities <i>→</i></div></div>
+      </article>
+
+      <article class="card c2" data-id="2" tabindex="0" role="button" aria-label="UI/UX Design details">
+        <div class="vis"><span class="num">02</span>
+          <div class="ui"><div class="u-hd"></div>
+            <div class="u-row"><div class="u-img"></div><div class="u-tx"><i></i><i></i></div></div>
+            <div class="u-btn">Book now</div></div>
+          <span class="cur"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z" fill="#0b1630" stroke="#fff" stroke-width="1"/></svg></span></div>
+        <div class="info"><small>Experience &amp; interface</small><h3>UI/UX Design</h3>
+          <p>Designing intuitive, accessible, and visually engaging digital experiences that balance user needs with business goals.</p>
+          <div class="more">View capabilities <i>→</i></div></div>
+      </article>
+
+      <article class="card c3" data-id="3" tabindex="0" role="button" aria-label="Mobile Application Development details">
+        <div class="vis"><span class="num">03</span>
+          <div class="phone"><div class="scr"><div class="t"></div>
+            <div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div>
+            <div class="toast">Order confirmed ✓</div></div></div>
+          <span class="chipf">Android-first</span></div>
+        <div class="info"><small>Mobile</small><h3>Mobile Application Development</h3>
+          <p>Creating convenient mobile experiences that make digital services and business processes accessible on the go.</p>
+          <div class="more">View capabilities <i>→</i></div></div>
+      </article>
+
+      <article class="card hl" data-id="4" tabindex="0" role="button" aria-label="AI-Powered Solutions details">
+        <div class="vis"><span class="num">04</span>
+          <div class="chat">
+            <div class="bub bq">Where is the latest supplier contract?</div>
+            <div class="bub ba"><span class="dots"><i></i><i></i><i></i></span>
+              <span class="ans">Found it, updated this month.<br><span class="src">contract.pdf</span></span></div></div></div>
+        <div class="info"><small>Artificial intelligence</small><h3>AI-Powered Solutions</h3>
+          <p>Integrating practical AI capabilities into applications and workflows to make information more accessible and everyday tasks more intelligent.</p>
+          <div class="more">View capabilities <i>→</i></div></div>
+      </article>
+
+      <article class="card c5" data-id="5" tabindex="0" role="button" aria-label="Business Workflow Automation details">
+        <div class="vis"><span class="num">05</span>
+          <div class="flow">
+            <div class="nd">Form<br>sent</div><div class="ln"></div>
+            <div class="nd">Process</div><div class="ln"></div>
+            <div class="nd">Email<br>out</div></div></div>
+        <div class="info"><small>Systems integration</small><h3>Business Workflow Automation</h3>
+          <p>Streamlining business operations by connecting applications, automating repetitive tasks, and improving how information moves between systems.</p>
+          <div class="more">View capabilities <i>→</i></div></div>
+      </article>
+
+      <article class="card c6" data-id="6" tabindex="0" role="button" aria-label="Software Testing and Quality Assurance details">
+        <div class="vis"><span class="num">06</span>
+          <div class="qa">
+            <div class="qr"><span class="ck"></span>Unit tests</div>
+            <div class="qr"><span class="ck"></span>API contract</div>
+            <div class="qr"><span class="ck"></span>Access rules</div>
+            <div class="sum">All checks passed</div></div></div>
+        <div class="info"><small>Quality engineering</small><h3>Software Testing &amp; Quality Assurance</h3>
+          <p>Improving software reliability through structured testing, identifying issues, and validating application functionality before release.</p>
+          <div class="more">View capabilities <i>→</i></div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="bk" id="bk"></div>
+  <div class="pn" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <div class="top"><span id="d-cat"></span><button class="x" id="x" aria-label="Close">×</button></div>
+    <h3 id="d-title"></h3>
+    <p class="d" id="d-desc"></p>
+    <h4>What’s included</h4>
+    <ul id="d-tags"></ul>
+    <div class="cta"><a class="btn p" href="#contact" id="d-cta">Ask about this service</a><button class="btn" id="d-close">Close</button></div>
+  </div>
+</div>
+
+<script>
+var data={
+ 1:{cat:"Platform engineering",title:"Full-Stack Development",full:"Building complete digital platforms, from intuitive interfaces to robust backend systems and database integrations.",tags:["Custom web applications","Business management systems","E-commerce platforms","API and database integration"]},
+ 2:{cat:"Experience & interface",title:"UI/UX Design",full:"Designing intuitive, accessible, and visually engaging digital experiences that balance user needs with business goals.",tags:["User interface design","User experience planning","Wireframing and prototyping","Responsive design"]},
+ 3:{cat:"Mobile",title:"Mobile Application Development",full:"Creating convenient mobile experiences that make digital services and business processes accessible on the go.",tags:["Android-first applications","Cross-platform development","Mobile interfaces","Backend integration"]},
+ 4:{cat:"Artificial intelligence",title:"AI-Powered Solutions",full:"Integrating practical AI capabilities into applications and workflows to make information more accessible and everyday tasks more intelligent.",tags:["AI chatbots","RAG knowledge assistants","Intelligent information retrieval","AI-powered applications"]},
+ 5:{cat:"Systems integration",title:"Business Workflow Automation",full:"Streamlining business operations by connecting applications, automating repetitive tasks, and improving how information moves between systems.",tags:["Workflow automation","Email and notification automation","Application integrations","Data processing"]},
+ 6:{cat:"Quality engineering",title:"Software Testing & Quality Assurance",full:"Improving software reliability through structured testing, identifying issues, and validating application functionality before release.",tags:["Functional testing","Regression testing","API validation","End-to-end testing","Bug documentation"]}
+};
+var cards=[].slice.call(document.querySelectorAll(".card")),drawer=document.getElementById("drawer"),last=null;
+function reveal(c,i){setTimeout(function(){c.classList.add("in")},i*150)}
+if(!("IntersectionObserver" in window)){cards.forEach(function(c){c.classList.add("in")})}
+else{var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(e.isIntersecting){reveal(e.target,k++);io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.12});cards.forEach(function(c){io.observe(c)})}
+function openD(id){var d=data[id];last=document.activeElement;
+  document.getElementById("d-cat").textContent=d.cat;document.getElementById("d-title").textContent=d.title;document.getElementById("d-desc").textContent=d.full;
+  var ul=document.getElementById("d-tags");ul.innerHTML="";
+  d.tags.forEach(function(t,i){var li=document.createElement("li");li.textContent=t;li.style.setProperty("--i",i);ul.appendChild(li)});
+  drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("x").focus()}
+function closeD(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");document.body.style.overflow="";if(last)last.focus()}
+cards.forEach(function(c){c.addEventListener("click",function(){openD(c.dataset.id)});c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openD(c.dataset.id)}})});
+["bk","x","d-close","d-cta"].forEach(function(i){document.getElementById(i).addEventListener("click",closeD)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeD()});
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FeaturedWorks } from "@/components/projects/FeaturedWorks";
 
-export const Route = createFileRoute("/featured-works")({
+export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
       { title: "Projects — Featured Works | Bryant Melliza" },
@@ -12,9 +12,9 @@ export const Route = createFileRoute("/featured-works")({
       },
     ],
   }),
-  component: FeaturedWorksPage,
+  component: ProjectsPage,
 });
 
-function FeaturedWorksPage() {
+function ProjectsPage() {
   return <FeaturedWorks />;
 }

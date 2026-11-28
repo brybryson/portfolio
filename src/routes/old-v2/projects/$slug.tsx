@@ -1,9 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { requireLocalhostOnly } from "@/lib/localhostOnly";
 import { ArrowLeft, ArrowRight, Boxes, ChevronLeft, ChevronRight } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { CaseStudy } from "@/components/projects/CaseStudy";
 
-export const Route = createFileRoute("/projects/$slug")({
+export const Route = createFileRoute("/old-v2/projects/$slug")({
   head: ({ params }) => {
     const project = PROJECTS.find((p) => p.slug === params.slug);
     return {
@@ -42,7 +43,7 @@ function ProjectDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-strong pb-4 text-mono text-xs">
         <div className="flex items-center gap-2">
           <Link
-            to="/projects"
+            to="/old-v2/projects"
             className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -55,7 +56,7 @@ function ProjectDetailPage() {
         <div className="flex items-center gap-3">
           {prevProject && (
             <Link
-              to="/projects/$slug"
+              to="/old-v2/projects/$slug"
               params={{ slug: prevProject.slug }}
               className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition"
               title={`Previous: ${prevProject.name}`}
@@ -66,7 +67,7 @@ function ProjectDetailPage() {
           )}
           {nextProject && (
             <Link
-              to="/projects/$slug"
+              to="/old-v2/projects/$slug"
               params={{ slug: nextProject.slug }}
               className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition"
               title={`Next: ${nextProject.name}`}
@@ -86,7 +87,7 @@ function ProjectDetailPage() {
       {/* Bottom Footer Navigation */}
       <div className="mt-8 flex flex-col gap-4 border-t border-border-strong pt-6 sm:flex-row sm:items-center sm:justify-between text-mono text-xs">
         <Link
-          to="/projects"
+          to="/old-v2/projects"
           className="inline-flex items-center gap-2 rounded-sm border border-border bg-surface px-4 py-2 text-muted-foreground hover:text-foreground hover:border-border-strong transition"
         >
           <Boxes className="h-4 w-4 text-signal" />
@@ -95,7 +96,7 @@ function ProjectDetailPage() {
 
         {nextProject && (
           <Link
-            to="/projects/$slug"
+            to="/old-v2/projects/$slug"
             params={{ slug: nextProject.slug }}
             className="inline-flex items-center gap-2 rounded-sm bg-signal px-4 py-2 font-semibold text-background transition hover:bg-signal/90"
           >

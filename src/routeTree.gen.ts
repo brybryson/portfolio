@@ -10,42 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CertificatesRouteImport } from './routes/certificates'
-import { Route as ExperienceRouteImport } from './routes/experience'
-import { Route as ExperiencesEducationRouteImport } from './routes/experiences-education'
-import { Route as FeaturedWorksRouteImport } from './routes/featured-works'
+import { Route as ExperiencesAwardsRouteImport } from './routes/experiences-awards'
 import { Route as HomeRouteImport } from './routes/home'
-import { Route as HowIWorkRouteImport } from './routes/how-i-work'
-import { Route as ProblemsAnswersRouteImport } from './routes/problemsAnswers'
 import { Route as ProfileVisitorsRouteImport } from './routes/profile-visitors'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as TechReviewsRouteImport } from './routes/tech-reviews'
-import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
-import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as OldV2CertificatesRouteImport } from './routes/old-v2/certificates'
+import { Route as OldV2ExperienceRouteImport } from './routes/old-v2/experience'
+import { Route as OldV2HomeRouteImport } from './routes/old-v2/home'
+import { Route as OldV2HowIWorkRouteImport } from './routes/old-v2/how-i-work'
+import { Route as OldV2ProblemsAnswersRouteImport } from './routes/old-v2/problemsAnswers'
+import { Route as OldV2ServicesRouteImport } from './routes/old-v2/services'
+import { Route as OldV2ProjectsIndexRouteImport } from './routes/old-v2/projects/index'
+import { Route as OldV2ProjectsSlugRouteImport } from './routes/old-v2/projects/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CertificatesRoute = CertificatesRouteImport.update({
-  id: '/certificates',
-  path: '/certificates',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExperienceRoute = ExperienceRouteImport.update({
-  id: '/experience',
-  path: '/experience',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExperiencesEducationRoute = ExperiencesEducationRouteImport.update({
-  id: '/experiences-education',
-  path: '/experiences-education',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FeaturedWorksRoute = FeaturedWorksRouteImport.update({
-  id: '/featured-works',
-  path: '/featured-works',
+const ExperiencesAwardsRoute = ExperiencesAwardsRouteImport.update({
+  id: '/experiences-awards',
+  path: '/experiences-awards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeRoute = HomeRouteImport.update({
@@ -53,150 +38,165 @@ const HomeRoute = HomeRouteImport.update({
   path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HowIWorkRoute = HowIWorkRouteImport.update({
-  id: '/how-i-work',
-  path: '/how-i-work',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProblemsAnswersRoute = ProblemsAnswersRouteImport.update({
-  id: '/problemsAnswers',
-  path: '/problemsAnswers',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProfileVisitorsRoute = ProfileVisitorsRouteImport.update({
   id: '/profile-visitors',
   path: '/profile-visitors',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TechReviewsRoute = TechReviewsRouteImport.update({
-  id: '/tech-reviews',
-  path: '/tech-reviews',
+const OldV2CertificatesRoute = OldV2CertificatesRouteImport.update({
+  id: '/old-v2/certificates',
+  path: '/old-v2/certificates',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
+const OldV2ExperienceRoute = OldV2ExperienceRouteImport.update({
+  id: '/old-v2/experience',
+  path: '/old-v2/experience',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
+const OldV2HomeRoute = OldV2HomeRouteImport.update({
+  id: '/old-v2/home',
+  path: '/old-v2/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldV2HowIWorkRoute = OldV2HowIWorkRouteImport.update({
+  id: '/old-v2/how-i-work',
+  path: '/old-v2/how-i-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldV2ProblemsAnswersRoute = OldV2ProblemsAnswersRouteImport.update({
+  id: '/old-v2/problemsAnswers',
+  path: '/old-v2/problemsAnswers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldV2ServicesRoute = OldV2ServicesRouteImport.update({
+  id: '/old-v2/services',
+  path: '/old-v2/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldV2ProjectsIndexRoute = OldV2ProjectsIndexRouteImport.update({
+  id: '/old-v2/projects/',
+  path: '/old-v2/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldV2ProjectsSlugRoute = OldV2ProjectsSlugRouteImport.update({
+  id: '/old-v2/projects/$slug',
+  path: '/old-v2/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/certificates': typeof CertificatesRoute
-  '/experience': typeof ExperienceRoute
-  '/experiences-education': typeof ExperiencesEducationRoute
-  '/featured-works': typeof FeaturedWorksRoute
+  '/experiences-awards': typeof ExperiencesAwardsRoute
   '/home': typeof HomeRoute
-  '/how-i-work': typeof HowIWorkRoute
-  '/problemsAnswers': typeof ProblemsAnswersRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
-  '/services': typeof ServicesRoute
-  '/tech-reviews': typeof TechReviewsRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/projects': typeof ProjectsRoute
+  '/old-v2/certificates': typeof OldV2CertificatesRoute
+  '/old-v2/experience': typeof OldV2ExperienceRoute
+  '/old-v2/home': typeof OldV2HomeRoute
+  '/old-v2/how-i-work': typeof OldV2HowIWorkRoute
+  '/old-v2/problemsAnswers': typeof OldV2ProblemsAnswersRoute
+  '/old-v2/services': typeof OldV2ServicesRoute
+  '/old-v2/projects/$slug': typeof OldV2ProjectsSlugRoute
+  '/old-v2/projects/': typeof OldV2ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/certificates': typeof CertificatesRoute
-  '/experience': typeof ExperienceRoute
-  '/experiences-education': typeof ExperiencesEducationRoute
-  '/featured-works': typeof FeaturedWorksRoute
+  '/experiences-awards': typeof ExperiencesAwardsRoute
   '/home': typeof HomeRoute
-  '/how-i-work': typeof HowIWorkRoute
-  '/problemsAnswers': typeof ProblemsAnswersRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
-  '/services': typeof ServicesRoute
-  '/tech-reviews': typeof TechReviewsRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/projects': typeof ProjectsIndexRoute
+  '/projects': typeof ProjectsRoute
+  '/old-v2/certificates': typeof OldV2CertificatesRoute
+  '/old-v2/experience': typeof OldV2ExperienceRoute
+  '/old-v2/home': typeof OldV2HomeRoute
+  '/old-v2/how-i-work': typeof OldV2HowIWorkRoute
+  '/old-v2/problemsAnswers': typeof OldV2ProblemsAnswersRoute
+  '/old-v2/services': typeof OldV2ServicesRoute
+  '/old-v2/projects/$slug': typeof OldV2ProjectsSlugRoute
+  '/old-v2/projects': typeof OldV2ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/certificates': typeof CertificatesRoute
-  '/experience': typeof ExperienceRoute
-  '/experiences-education': typeof ExperiencesEducationRoute
-  '/featured-works': typeof FeaturedWorksRoute
+  '/experiences-awards': typeof ExperiencesAwardsRoute
   '/home': typeof HomeRoute
-  '/how-i-work': typeof HowIWorkRoute
-  '/problemsAnswers': typeof ProblemsAnswersRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
-  '/services': typeof ServicesRoute
-  '/tech-reviews': typeof TechReviewsRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/projects': typeof ProjectsRoute
+  '/old-v2/certificates': typeof OldV2CertificatesRoute
+  '/old-v2/experience': typeof OldV2ExperienceRoute
+  '/old-v2/home': typeof OldV2HomeRoute
+  '/old-v2/how-i-work': typeof OldV2HowIWorkRoute
+  '/old-v2/problemsAnswers': typeof OldV2ProblemsAnswersRoute
+  '/old-v2/services': typeof OldV2ServicesRoute
+  '/old-v2/projects/$slug': typeof OldV2ProjectsSlugRoute
+  '/old-v2/projects/': typeof OldV2ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/certificates'
-    | '/experience'
-    | '/experiences-education'
-    | '/featured-works'
+    | '/experiences-awards'
     | '/home'
-    | '/how-i-work'
-    | '/problemsAnswers'
     | '/profile-visitors'
-    | '/services'
-    | '/tech-reviews'
-    | '/projects/$slug'
-    | '/projects/'
+    | '/projects'
+    | '/old-v2/certificates'
+    | '/old-v2/experience'
+    | '/old-v2/home'
+    | '/old-v2/how-i-work'
+    | '/old-v2/problemsAnswers'
+    | '/old-v2/services'
+    | '/old-v2/projects/$slug'
+    | '/old-v2/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/certificates'
-    | '/experience'
-    | '/experiences-education'
-    | '/featured-works'
+    | '/experiences-awards'
     | '/home'
-    | '/how-i-work'
-    | '/problemsAnswers'
     | '/profile-visitors'
-    | '/services'
-    | '/tech-reviews'
-    | '/projects/$slug'
     | '/projects'
+    | '/old-v2/certificates'
+    | '/old-v2/experience'
+    | '/old-v2/home'
+    | '/old-v2/how-i-work'
+    | '/old-v2/problemsAnswers'
+    | '/old-v2/services'
+    | '/old-v2/projects/$slug'
+    | '/old-v2/projects'
   id:
     | '__root__'
     | '/'
-    | '/certificates'
-    | '/experience'
-    | '/experiences-education'
-    | '/featured-works'
+    | '/experiences-awards'
     | '/home'
-    | '/how-i-work'
-    | '/problemsAnswers'
     | '/profile-visitors'
-    | '/services'
-    | '/tech-reviews'
-    | '/projects/$slug'
-    | '/projects/'
+    | '/projects'
+    | '/old-v2/certificates'
+    | '/old-v2/experience'
+    | '/old-v2/home'
+    | '/old-v2/how-i-work'
+    | '/old-v2/problemsAnswers'
+    | '/old-v2/services'
+    | '/old-v2/projects/$slug'
+    | '/old-v2/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CertificatesRoute: typeof CertificatesRoute
-  ExperienceRoute: typeof ExperienceRoute
-  ExperiencesEducationRoute: typeof ExperiencesEducationRoute
-  FeaturedWorksRoute: typeof FeaturedWorksRoute
+  ExperiencesAwardsRoute: typeof ExperiencesAwardsRoute
   HomeRoute: typeof HomeRoute
-  HowIWorkRoute: typeof HowIWorkRoute
-  ProblemsAnswersRoute: typeof ProblemsAnswersRoute
   ProfileVisitorsRoute: typeof ProfileVisitorsRoute
-  ServicesRoute: typeof ServicesRoute
-  TechReviewsRoute: typeof TechReviewsRoute
-  ProjectsSlugRoute: typeof ProjectsSlugRoute
-  ProjectsIndexRoute: typeof ProjectsIndexRoute
+  ProjectsRoute: typeof ProjectsRoute
+  OldV2CertificatesRoute: typeof OldV2CertificatesRoute
+  OldV2ExperienceRoute: typeof OldV2ExperienceRoute
+  OldV2HomeRoute: typeof OldV2HomeRoute
+  OldV2HowIWorkRoute: typeof OldV2HowIWorkRoute
+  OldV2ProblemsAnswersRoute: typeof OldV2ProblemsAnswersRoute
+  OldV2ServicesRoute: typeof OldV2ServicesRoute
+  OldV2ProjectsSlugRoute: typeof OldV2ProjectsSlugRoute
+  OldV2ProjectsIndexRoute: typeof OldV2ProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -208,32 +208,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/certificates': {
-      id: '/certificates'
-      path: '/certificates'
-      fullPath: '/certificates'
-      preLoaderRoute: typeof CertificatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/experience': {
-      id: '/experience'
-      path: '/experience'
-      fullPath: '/experience'
-      preLoaderRoute: typeof ExperienceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/experiences-education': {
-      id: '/experiences-education'
-      path: '/experiences-education'
-      fullPath: '/experiences-education'
-      preLoaderRoute: typeof ExperiencesEducationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/featured-works': {
-      id: '/featured-works'
-      path: '/featured-works'
-      fullPath: '/featured-works'
-      preLoaderRoute: typeof FeaturedWorksRouteImport
+    '/experiences-awards': {
+      id: '/experiences-awards'
+      path: '/experiences-awards'
+      fullPath: '/experiences-awards'
+      preLoaderRoute: typeof ExperiencesAwardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home': {
@@ -243,20 +222,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/how-i-work': {
-      id: '/how-i-work'
-      path: '/how-i-work'
-      fullPath: '/how-i-work'
-      preLoaderRoute: typeof HowIWorkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/problemsAnswers': {
-      id: '/problemsAnswers'
-      path: '/problemsAnswers'
-      fullPath: '/problemsAnswers'
-      preLoaderRoute: typeof ProblemsAnswersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/profile-visitors': {
       id: '/profile-visitors'
       path: '/profile-visitors'
@@ -264,32 +229,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileVisitorsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tech-reviews': {
-      id: '/tech-reviews'
-      path: '/tech-reviews'
-      fullPath: '/tech-reviews'
-      preLoaderRoute: typeof TechReviewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/': {
-      id: '/projects/'
+    '/projects': {
+      id: '/projects'
       path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$slug': {
-      id: '/projects/$slug'
-      path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
+    '/old-v2/certificates': {
+      id: '/old-v2/certificates'
+      path: '/old-v2/certificates'
+      fullPath: '/old-v2/certificates'
+      preLoaderRoute: typeof OldV2CertificatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-v2/experience': {
+      id: '/old-v2/experience'
+      path: '/old-v2/experience'
+      fullPath: '/old-v2/experience'
+      preLoaderRoute: typeof OldV2ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-v2/home': {
+      id: '/old-v2/home'
+      path: '/old-v2/home'
+      fullPath: '/old-v2/home'
+      preLoaderRoute: typeof OldV2HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-v2/how-i-work': {
+      id: '/old-v2/how-i-work'
+      path: '/old-v2/how-i-work'
+      fullPath: '/old-v2/how-i-work'
+      preLoaderRoute: typeof OldV2HowIWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-v2/problemsAnswers': {
+      id: '/old-v2/problemsAnswers'
+      path: '/old-v2/problemsAnswers'
+      fullPath: '/old-v2/problemsAnswers'
+      preLoaderRoute: typeof OldV2ProblemsAnswersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-v2/services': {
+      id: '/old-v2/services'
+      path: '/old-v2/services'
+      fullPath: '/old-v2/services'
+      preLoaderRoute: typeof OldV2ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-v2/projects/': {
+      id: '/old-v2/projects/'
+      path: '/old-v2/projects'
+      fullPath: '/old-v2/projects/'
+      preLoaderRoute: typeof OldV2ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-v2/projects/$slug': {
+      id: '/old-v2/projects/$slug'
+      path: '/old-v2/projects/$slug'
+      fullPath: '/old-v2/projects/$slug'
+      preLoaderRoute: typeof OldV2ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -297,18 +297,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CertificatesRoute: CertificatesRoute,
-  ExperienceRoute: ExperienceRoute,
-  ExperiencesEducationRoute: ExperiencesEducationRoute,
-  FeaturedWorksRoute: FeaturedWorksRoute,
+  ExperiencesAwardsRoute: ExperiencesAwardsRoute,
   HomeRoute: HomeRoute,
-  HowIWorkRoute: HowIWorkRoute,
-  ProblemsAnswersRoute: ProblemsAnswersRoute,
   ProfileVisitorsRoute: ProfileVisitorsRoute,
-  ServicesRoute: ServicesRoute,
-  TechReviewsRoute: TechReviewsRoute,
-  ProjectsSlugRoute: ProjectsSlugRoute,
-  ProjectsIndexRoute: ProjectsIndexRoute,
+  ProjectsRoute: ProjectsRoute,
+  OldV2CertificatesRoute: OldV2CertificatesRoute,
+  OldV2ExperienceRoute: OldV2ExperienceRoute,
+  OldV2HomeRoute: OldV2HomeRoute,
+  OldV2HowIWorkRoute: OldV2HowIWorkRoute,
+  OldV2ProblemsAnswersRoute: OldV2ProblemsAnswersRoute,
+  OldV2ServicesRoute: OldV2ServicesRoute,
+  OldV2ProjectsSlugRoute: OldV2ProjectsSlugRoute,
+  OldV2ProjectsIndexRoute: OldV2ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

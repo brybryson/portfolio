@@ -344,16 +344,16 @@ export function HowIWork({
               <Link className="nl" to="/home">
                 Work
               </Link>
-              <Link className="nl" to="/services">
+              <Link className="nl" to="/old-v2/services">
                 Solutions
               </Link>
-              <Link className="nl" to="/tech-reviews">
+              <Link className="nl" to="/home">
                 Technologies
               </Link>
               <a className="nl font-semibold text-slate-900" href="#process-section">
                 Methodology
               </a>
-              <Link className="nl" to="/experience">
+              <Link className="nl" to="/old-v2/experience">
                 About
               </Link>
             </nav>

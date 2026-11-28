@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Showcase — Engineering Methodology</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Geist','sans-serif']}}}}</script>
+<style>
+body{margin:0;font-family:Geist,sans-serif;color:#0f172a;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.material-symbols-outlined{font-size:16px}
+section[id]{scroll-margin-top:4rem}
+.nl{color:#64748b;transition:color .2s}.nl:hover,.nl.on{color:#0f172a}.nl.on{font-weight:600}
+.jp{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #e2e8f0;font-size:12px;font-weight:600;color:#475569;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:.2s;cursor:pointer}
+.jp:hover{background:#f8fafc;transform:translateY(-1px)}.jp i{width:8px;height:8px;border-radius:50%}
+/* stacked cards */
+.card{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e5e9f0;border-radius:32px 32px 0 0;overflow:hidden;cursor:pointer;transform-origin:50% 0;box-shadow:0 -16px 40px -16px rgba(15,23,42,.16);transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s}
+.card.fly{transform:translateY(-115vh) rotate(-4deg)!important;opacity:0!important;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s .1s!important}
+.lip{flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #eef1f6}
+.lip b{font-size:13px;font-weight:700;letter-spacing:-.01em}
+.sb{color:var(--a);font-size:12px;font-weight:800;letter-spacing:.06em}
+.cb{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:28px 28px calc(28px + var(--pb,0px))}
+@media(min-width:768px){.cb{padding:36px 48px calc(36px + var(--pb,0px))}}
+.ph{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--a)}
+.ch{padding:5px 12px;border-radius:999px;background:#f8fafc;border:1px solid #e5e9f0;font-size:12px;font-weight:500;color:#475569}
+.oc{display:flex;gap:10px;align-items:flex-start;padding-top:18px;border-top:1px solid #eef1f6;font-size:14px;line-height:1.55;color:#475569}
+.oc .material-symbols-outlined{color:var(--a);font-size:20px;flex:none}
+.vb{position:relative;height:100%;min-height:300px;border-radius:28px;display:grid;place-items:center;padding:76px 28px 28px;background:radial-gradient(rgba(15,23,42,.08) 1px,transparent 1.2px) 0 0/14px 14px,linear-gradient(160deg,var(--t),#fff 130%)}
+.tl{position:absolute;top:20px;left:20px;width:48px;height:48px;border-radius:16px;background:#fff;color:var(--a);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(15,23,42,.25)}
+.tl .material-symbols-outlined{font-size:24px}
+.pn{width:100%;max-width:430px;background:#fff;border:1px solid #e5e9f0;border-radius:20px;padding:16px;box-shadow:0 24px 44px -24px rgba(15,23,42,.32)}
+.rw{background:#f8fafc;border:1px solid #eef1f6;border-radius:12px;padding:10px 12px}
+.rw small{color:#64748b;font-size:11px}.rw b{font-weight:600;font-size:12px}
+.hl{background:linear-gradient(90deg,#2563EB,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent}
+#modal{display:flex;transform:translateY(100%);visibility:hidden;transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+#modal.open{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}.up{animation:up .4s cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
+  <div class="max-w-6xl mx-auto h-14 pl-3 pr-2 rounded-full bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-2.5 shrink-0">
+      <span class="w-8 h-8 rounded-xl bg-black text-white grid place-items-center text-xs font-bold">NX</span>
+      <span class="text-sm font-extrabold tracking-tight">NXTDT<span class="text-[#E85D2A]">.</span></span>
+      <span class="hidden lg:inline text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200">Engineering Process</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm">
+      <a class="nl" href="#about">About</a>
+      <a class="nl" data-nav="process-section" href="#process-section">Methodology</a>
+      <a class="nl" href="#pricing">Capabilities</a>
+      <a class="nl" href="#contact">Contact</a>
+    </nav>
+    <button onclick="jump(1)" class="inline-flex items-center gap-1.5 bg-black text-white text-sm px-5 py-2 rounded-full hover:bg-neutral-800 transition shrink-0">Explore Deck <span class="material-symbols-outlined" style="font-size:14px">arrow_downward</span></button>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="relative bg-white pt-28 sm:pt-32 pb-14 overflow-hidden">
+  <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#bfdbfe]/30 blur-[100px] pointer-events-none"></div>
+  <div class="absolute top-1/4 -right-32 w-[28rem] h-[28rem] rounded-full bg-[#fed7aa]/25 blur-[120px] pointer-events-none"></div>
+  <div class="relative max-w-6xl mx-auto px-5 sm:px-10">
+    <div class="flex items-center gap-4 mb-12">
+      <span class="text-xs font-semibold text-slate-400 tabular-nums">01</span>
+      <span class="text-[11px] font-medium uppercase tracking-[.14em] text-slate-500">Process</span>
+      <span class="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent"></span>
+      <span class="hidden sm:block text-xs text-slate-400">Scroll down to reveal folder stack • Click any card for full inspect</span>
+    </div>
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-white/80 border border-slate-200 text-xs font-semibold text-slate-600 mb-6 shadow-sm">End-to-End Product Architecture</span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-5">From Vision to Production Software with <span class="hl">Precision Engineering</span>.</h1>
+      <p class="text-slate-500 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8">A structured 5-phase methodology designed to clarify requirements, architect resilient systems, and deliver high-performance applications.</p>
+      <div id="jumps" class="flex flex-wrap justify-center gap-2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY STACKED DECK -->
+<section id="process-section" class="relative w-full h-[480vh] bg-[#f8fafc] border-y border-slate-200/70">
+  <div class="sticky top-0 h-screen overflow-hidden flex flex-col px-4 sm:px-8 pt-20 pb-3">
+    <div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#e0f2fe]/60 blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-[#f3e8ff]/50 blur-[130px] pointer-events-none"></div>
+
+    <div class="relative w-full max-w-6xl mx-auto flex justify-center">
+      <div class="px-4 py-2 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center gap-4">
+        <div id="dots" class="flex items-center gap-1.5"></div>
+        <span class="text-xs font-semibold flex items-center gap-1.5"><span class="material-symbols-outlined text-[#2563EB]" style="font-size:15px">layers</span><span id="lab">STEP 01 / 05</span></span>
+      </div>
+    </div>
+
+    <div id="stage" class="relative w-full max-w-6xl mx-auto flex-1 min-h-0 mt-4"></div>
+
+    <div class="relative w-full max-w-6xl mx-auto flex items-center justify-between pt-3 text-xs text-slate-400">
+      <span class="hidden sm:inline">Click any card top lip to navigate directly</span>
+      <span class="flex items-center gap-1.5 text-[#E85D2A]"><span class="material-symbols-outlined" style="font-size:14px">touch_app</span>Interactive Mode Active</span>
+      <button onclick="scrollTo({top:0,behavior:'smooth'})" class="hover:text-slate-900 transition flex items-center gap-1">Back to Top <span class="material-symbols-outlined" style="font-size:13px">arrow_upward</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section id="contact" class="relative bg-white py-20 px-5 sm:px-10 overflow-hidden">
+  <div class="absolute bottom-0 left-1/3 w-[30rem] h-[30rem] rounded-full bg-[#fbcfe8]/25 blur-[120px] pointer-events-none"></div>
+  <div class="relative max-w-4xl mx-auto text-center p-8 sm:p-14 rounded-[32px] bg-white border border-slate-200 shadow-[0_22px_45px_-20px_rgba(15,23,42,.18)]">
+    <span class="inline-block px-3.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-500 mb-5">Ready to build?</span>
+    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Let’s Execute Your Next Software Milestone.</h2>
+    <p class="text-slate-500 text-sm sm:text-base max-w-xl mx-auto mb-8">Whether starting from step 1 requirement discovery or scaling an existing system, I bring structured engineering clarity.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <button onclick="openM(1)" class="px-6 py-3 rounded-full bg-black text-white text-sm font-semibold hover:bg-neutral-800 transition shadow-md">Start Step 01 Discovery</button>
+      <a href="#contact" class="px-6 py-3 rounded-full bg-white border border-slate-300 text-sm font-semibold hover:bg-slate-50 transition">Schedule Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="fixed inset-0 z-[60] flex-col overflow-y-auto bg-[#f8fafc]">
+  <div class="sticky top-0 z-10 px-5 sm:px-8 py-3 bg-white/90 backdrop-blur border-b border-slate-200 flex items-center justify-between gap-3">
+    <button onclick="closeM()" class="px-4 py-2 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold flex items-center gap-2 transition"><span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Back to Process Deck</button>
+    <div class="flex items-center gap-2"><span id="mb" class="sb px-3 py-1 rounded-full" style="background:var(--t)"></span><span id="mt" class="hidden sm:inline font-bold text-sm"></span></div>
+    <div class="flex items-center gap-2">
+      <button aria-label="Previous step" onclick="navM(-1)" class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-50 grid place-items-center transition"><span class="material-symbols-outlined">chevron_left</span></button>
+      <button aria-label="Next step" onclick="navM(1)" class="w-9 h-9 rounded-full bg-black text-white hover:bg-neutral-800 grid place-items-center transition"><span class="material-symbols-outlined">chevron_right</span></button>
+      <button aria-label="Close" onclick="closeM()" class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-50 grid place-items-center transition"><span class="material-symbols-outlined">close</span></button>
+    </div>
+  </div>
+  <div class="max-w-6xl w-full mx-auto p-6 sm:p-10 my-auto grid lg:grid-cols-12 gap-10 items-start">
+    <div class="lg:col-span-6 space-y-6">
+      <div>
+        <div id="mp" class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--a)"></div>
+        <h2 id="mh" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4"></h2>
+        <p id="md" class="text-slate-500 text-base sm:text-lg leading-relaxed"></p>
+      </div>
+      <div class="space-y-3">
+        <h3 class="text-xs font-medium tracking-[.14em] text-slate-500 uppercase">Core Activities &amp; Deliverables</h3>
+        <div id="ma" class="grid gap-2"></div>
+      </div>
+      <div class="p-5 rounded-2xl" style="background:var(--t);border:1px solid var(--b)">
+        <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--a)">Guaranteed Outcome</div>
+        <div id="mo" class="text-sm font-semibold text-slate-800"></div>
+      </div>
+    </div>
+    <div id="mv" class="lg:col-span-6"></div>
+  </div>
+</div>
+
+<script>
+/* a = accent, bg = tint, bd = border. v / mv = [header, status, rows[[label, value, bar%?]]] */
+const S=[
+{n:'01',k:'Discover',t:'Discover &amp; Understand',ic:'explore',a:'#EA6A2E',bg:'#FFEFE5',bd:'#FFD9C2',
+ ph:'Requirement Analysis',h:'Uncovering Core Challenges',
+ d:'I start by learning about your business, understanding your challenges, and identifying what you actually need to achieve measurable growth.',
+ ch:['Client Discussions','Requirement Gathering','Workflow Analysis','Problem ID'],
+ o:'A clear understanding of the core problem and defined project goals.',
+ v:['Discovery Dashboard','Syncing Live',[['Stakeholder Alignment · 10:42 AM','“Our legacy checkout bottleneck drops 28% of mobile users during payment step.”'],['Core Requirement #01 · High Priority','Sub-300ms page render &amp; 1-click Apple Pay checkout flow.'],['Flow','User Bottleneck → API Gateway → Conversion']]],
+ md:'I start by learning about your business, understanding your challenges, and identifying what you actually need to build a high-ROI solution.',
+ ac:['Client discussions &amp; stakeholder interviews','Requirement gathering &amp; user stories','Workflow &amp; bottleneck analysis','Problem statement definition','Defining success metrics &amp; project goals'],
+ mo:'A clear understanding of the core problem and defined, prioritized project goals.',
+ mv:[['Requirements Matrix · Verified','“Map out core user checkout journey and eliminate 3 unnecessary authentication redirects.”'],['Primary Persona','Enterprise Admin'],['Target Latency','&lt; 200ms Render']]},
+{n:'02',k:'Plan',t:'Plan &amp; Design',ic:'grid_view',a:'#1F9D6B',bg:'#E3F6EC',bd:'#BDE8D3',
+ ph:'System Blueprint',h:'Architecting the Solution',
+ d:'I translate business requirements into a practical solution by defining system structure, intuitive user experience, and technical approach.',
+ ch:['System Architecture','UI/UX Wireframing','Database Schema','API Contracts'],
+ o:'A defined roadmap, component specification, and technical execution direction.',
+ v:['Topology Schematic','PostgreSQL + GraphQL',[['Next.js App Client','Edge SSR'],['API Gateway &amp; Auth','JWT / OAuth2'],['Primary Store','PostgreSQL'],['Cache Layer','Redis Cluster']]],
+ md:'I translate requirements into a practical solution by defining the system structure, features, user experience, and technical architecture.',
+ ac:['System architecture schematic','UI/UX wireframing &amp; component specs','Database schema design (PostgreSQL)','REST / GraphQL API contract planning','Project scope breakdown &amp; sprint roadmap'],
+ mo:'A defined roadmap, interactive wireframe spec, and technical development direction.',
+ mv:[['Client UI Node (React/Next)','Port 3000'],['API Gateway &amp; Auth Service','Port 8080'],['PostgreSQL Primary Cluster','Port 5432']]},
+{n:'03',k:'Build',t:'Build &amp; Integrate',ic:'code',a:'#2F6FE4',bg:'#E4EEFF',bd:'#C5D9FB',
+ ph:'Full-Stack Development',h:'Full-Stack Implementation',
+ d:'I develop the solution by unifying interface, backend logic, databases, webhooks, and AI automations into a resilient system.',
+ ch:['Frontend &amp; Backend','API Integrations','AI LLM Pipeline','Automated Workflows'],
+ o:'A functional, integrated solution engineered directly around business workflows.',
+ v:['Application Integration Monitor','99.98% Operational',[['API Throughput','4,820 req/s'],['AI Latency','142ms avg'],['Stripe Payment Webhook','HTTP 200 OK',88],['Sync · Protocols','Active · OAuth2 · REST API · gRPC']]],
+ md:'I develop the solution by bringing together the interface, backend systems, databases, APIs, and automations needed to make everything work seamlessly.',
+ ac:['Frontend &amp; backend engineering','Web &amp; mobile responsive development','Third-party API &amp; webhook integrations','AI implementation &amp; LLM pipelines','Workflow automation &amp; state handling'],
+ mo:'A functional, production-ready solution built strictly around your business requirements.',
+ mv:[['Integration Webhook Status','100% Synced',100],['Stripe Webhooks','OK'],['OpenAI API','140ms'],['Build Command','pnpm build --filter web']]},
+{n:'04',k:'Test',t:'Test &amp; Refine',ic:'verified_user',a:'#7457E6',bg:'#EEE8FF',bd:'#D8CCFB',
+ ph:'Quality Assurance',h:'Rigorously Verifying Reliability',
+ d:'I verify functionality, eliminate edge-case bugs, and refine UX performance so the system behaves with uncompromising stability.',
+ ch:['Functional Testing','API Validation','Bug Fixing','Usability Checks'],
+ o:'A thoroughly tested, high-speed solution ready for production deployment.',
+ v:['QA Test Suite Console','24 / 24 PASSED',[['E2E Playwright Suite','100% Verified',100],['Auth Token Refresh &amp; Edge Session','18ms'],['Stripe Webhook Idempotency','42ms'],['Latency Threshold','&lt; 100ms · Zero Critical Defects']]],
+ md:'I verify functionality, identify edge-case issues, and refine the experience to ensure the system behaves reliably and meets agreed performance standards.',
+ ac:['End-to-end functional testing','API payload &amp; security validation','Comprehensive bug fixing &amp; edge-case patching','Usability &amp; responsiveness audits','Performance tuning &amp; Core Web Vitals optimization'],
+ mo:'A thoroughly tested, bug-free solution ready for production release.',
+ mv:[['Playwright E2E Runner','24 / 24 Tests Passed',100],['Lighthouse Score','99 / 100',99]]},
+{n:'05',k:'Deploy',t:'Deploy &amp; Improve',ic:'rocket_launch',a:'#139C86',bg:'#DFF5F1',bd:'#B5E6DD',
+ ph:'Release &amp; Iteration',h:'Production Launch &amp; Evolution',
+ d:'I deploy the software into cloud infrastructure, provide team handover, and continuously optimize performance based on real usage data.',
+ ch:['Cloud Deployment','Environment Config','Documentation &amp; Handover','Telemetry Cycle'],
+ o:'A live, scalable production system engineered to adapt and scale with growth.',
+ v:['Vercel / AWS Cluster','v1.0.0 PRODUCTION LIVE',[['Global Edge Deployment','32 Edge Nodes · 100% Healthy'],['Feedback Loop Optimization','+18% Efficiency'],['Analytics → Insights → Continuous Patching','Auto-scaling Enabled'],['Deployment Speed','42s build']]],
+ md:'I prepare the solution for deployment, assist with live implementation, and make continuous improvements based on analytics and evolving business needs.',
+ ac:['Production cloud deployment &amp; CI/CD','Environment configuration &amp; SSL security','Technical documentation &amp; team handover','Post-launch monitoring &amp; alert triggers','Feedback-driven feature improvements'],
+ mo:'A deployed, live solution that continues evolving smoothly with business scale.',
+ mv:[['Release v1.0.0 Live · Automated GitHub Action Deploy','32 Region CDN'],['Uptime SLA','99.99%']]}
+];
+const $=s=>document.querySelector(s), sec=$('#process-section'), stage=$('#stage');
+const tone=s=>`--a:${s.a};--t:${s.bg};--b:${s.bd}`;
+
+/* panel renderer (cards + modal) */
+const rows=r=>r.map(([k,v,p])=>`<div class="rw"><div class="flex ${v.length>40?'flex-col gap-1':'justify-between items-center gap-3'}"><small>${k}</small><b>${v}</b></div>${p?`<div class="h-1.5 rounded-full bg-slate-200 overflow-hidden mt-2"><i class="block h-full rounded-full" style="width:${p}%;background:var(--a)"></i></div>`:''}</div>`).join('');
+const panel=([h,st,r])=>`<div class="pn"><div class="flex justify-between items-center gap-3 pb-3 mb-3 border-b border-slate-200 text-xs text-slate-500"><span class="flex items-center gap-2"><i class="w-2 h-2 rounded-full" style="background:var(--a)"></i>${h}</span><span class="font-semibold text-right" style="color:var(--a)">${st}</span></div><div class="grid gap-2">${rows(r)}</div></div>`;
+
+/* build cards, jump pills, dots */
+const tile=s=>`<span class="tl"><span class="material-symbols-outlined">${s.ic}</span></span>`;
+stage.innerHTML=S.map((s,i)=>`<article class="card" data-i="${i}" style="${tone(s)};z-index:${i+1}">
+<div class="lip"><div class="flex items-center gap-3"><span class="sb">${s.n}</span><b>${s.t}</b></div><span class="hidden sm:inline text-xs font-medium text-slate-400">Click to Inspect →</span></div>
+<div class="cb"><div class="grid md:grid-cols-12 gap-8 md:gap-12 items-stretch min-h-full">
+<div class="md:col-span-5 ${i%2?'md:order-2':''} flex flex-col justify-center gap-5"><span class="ph">Phase ${s.n} // ${s.ph}</span>
+<h4 class="text-3xl lg:text-[40px] font-extrabold tracking-tight leading-[1.1]">${s.h}</h4>
+<p class="text-slate-500 text-base lg:text-lg leading-relaxed">${s.d}</p>
+<div class="flex flex-wrap gap-2">${s.ch.map(c=>`<span class="ch">${c}</span>`).join('')}</div>
+<div class="oc"><span class="material-symbols-outlined">check_circle</span><div><b class="text-slate-900">Key Outcome:</b> ${s.o}</div></div></div>
+<div class="md:col-span-7 ${i%2?'md:order-1':''} hidden md:block"><div class="vb">${tile(s)}${panel(s.v)}</div></div></div></div></article>`).join('');
+const cards=[...document.querySelectorAll('.card')];
+$('#jumps').innerHTML=S.map(s=>`<button class="jp" onclick="jump(${+s.n})"><i style="background:${s.a}"></i>${s.n} ${s.k}</button>`).join('');
+$('#dots').innerHTML=S.map(s=>`<button class="dt" onclick="jump(${+s.n})" title="${s.t.replace(/&amp;/g,'&')}"></button>`).join('');
+const dts=[...document.querySelectorAll('.dt')];
+
+/* scroll choreography */
+let A=0;const L=44;
+function upd(){
+  const tot=sec.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-sec.getBoundingClientRect().top/tot));
+  A=Math.min(4,Math.floor(p*5));$('#lab').textContent='STEP 0'+(A+1)+' / 05';
+  dts.forEach((d,i)=>d.className='dt h-2 rounded-full transition-all '+(i===A?'w-10 bg-slate-900':i<A?'w-6 bg-slate-400':'w-6 bg-slate-200'));
+  const H=stage.offsetHeight, rem=4-A;
+  cards.forEach((c,i)=>{
+    let y=0,s=1,o=1;
+    if(i<A){const k=A-i;y=-k*10;s=1-k*.03;o=.75}
+    else if(i>A)y=H-(rem-(i-A)+1)*L;
+    c.style.transform=`translateY(${y}px) scale(${s})`;c.style.opacity=o;
+    c.style.setProperty('--pb',i===A?rem*L+'px':'0px');
+  });
+}
+function jump(n){const tot=sec.offsetHeight-innerHeight;scrollTo({top:sec.offsetTop+((n-.5)/5)*tot,behavior:'smooth'})}
+cards.forEach((c,i)=>c.onclick=()=>i===A?openM(i+1):jump(i+1));
+addEventListener('scroll',()=>requestAnimationFrame(upd));addEventListener('resize',upd);upd();
+
+/* modal */
+let cur=1;const M=$('#modal');
+function openM(n){
+  cur=n;const s=S[n-1];M.setAttribute('style',tone(s));
+  $('#mb').textContent='STEP '+s.n;$('#mt').innerHTML=s.t;$('#mh').innerHTML=s.t;$('#md').innerHTML=s.md;$('#mo').innerHTML=s.mo;
+  $('#mp').textContent='Phase '+s.n+' // In-Depth Inspection';
+  $('#ma').innerHTML=s.ac.map(a=>`<div class="flex items-center gap-2 text-sm text-slate-700 p-2.5 rounded-xl bg-white border border-slate-200"><span class="material-symbols-outlined" style="color:var(--a)">check</span><span>${a}</span></div>`).join('');
+  $('#mv').innerHTML=`<div class="vb" style="min-height:440px">${tile(s)}${panel(['Expanded Interactive Visualizer','Live State',s.mv])}</div>`;
+  cards.forEach(c=>c.classList.remove('fly'));cards[n-1].classList.add('fly');M.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeM(){M.classList.remove('open');document.body.style.overflow='';setTimeout(()=>cards.forEach(c=>c.classList.remove('fly')),200)}
+function navM(d){openM((cur-1+d+5)%5+1)}
+addEventListener('keydown',e=>{if(!M.classList.contains('open'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowRight')navM(1);if(e.key==='ArrowLeft')navM(-1)});
+
+/* nav scroll-spy */
+const links=[...document.querySelectorAll('[data-nav]')];
+const io=new IntersectionObserver(es=>es.forEach(e=>links.forEach(l=>l.classList.toggle('on',e.isIntersecting&&l.dataset.nav===e.target.id))),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

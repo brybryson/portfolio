@@ -110,7 +110,7 @@ export function PinnedBento({ projects }: { projects: Project[] }) {
             {/* Bottom Actions */}
             <div className="mt-6 flex items-center justify-between border-t border-border/80 pt-4 text-mono text-xs">
               <Link
-                to="/projects/$slug"
+                to="/old-v2/projects/$slug"
                 params={{ slug: project.slug }}
                 className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-signal transition"
               >

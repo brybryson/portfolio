@@ -204,7 +204,7 @@ export function EditorialBentoGrid() {
                     {/* Main Title */}
                     <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground group-hover:text-signal transition leading-snug">
                       <Link
-                        to="/projects/$slug"
+                        to="/old-v2/projects/$slug"
                         params={{ slug: project.slug }}
                         className="hover:underline"
                       >
@@ -253,7 +253,7 @@ export function EditorialBentoGrid() {
                 {/* Editorial Action Footer */}
                 <div className="flex items-center justify-between border-t border-border/80 bg-surface/50 p-4 sm:p-5 text-mono text-xs">
                   <Link
-                    to="/projects/$slug"
+                    to="/old-v2/projects/$slug"
                     params={{ slug: project.slug }}
                     className="inline-flex items-center gap-1.5 font-bold text-signal hover:underline text-sm"
                   >

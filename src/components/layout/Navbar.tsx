@@ -6,11 +6,11 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const currentPath = routerState.location.pathname;
 
   const navLinks = [
-    { label: "Home", to: "/home", icon: Home },
-    { label: "Services", to: "/services", icon: Sparkles },
-    { label: "Projects & Pipelines", to: "/projects", icon: Boxes },
-    { label: "Experience", to: "/experience", icon: Briefcase },
-    { label: "Certificates", to: "/certificates", icon: Award },
+    { label: "Home", to: "/old-v2/home", icon: Home },
+    { label: "Services", to: "/old-v2/services", icon: Sparkles },
+    { label: "Projects & Pipelines", to: "/old-v2/projects", icon: Boxes },
+    { label: "Experience", to: "/old-v2/experience", icon: Briefcase },
+    { label: "Certificates", to: "/old-v2/certificates", icon: Award },
   ];
 
   return (
@@ -19,7 +19,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
         {/* Brand / Logo */}
         <div className="flex items-center gap-3">
           <Link
-            to="/home"
+            to="/old-v2/home"
             className="flex items-center gap-2 font-medium text-foreground hover:text-signal transition"
           >
             <img
@@ -44,8 +44,8 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive =
-              link.to === "/home"
-                ? currentPath === "/" || currentPath === "/home"
+              link.to === "/old-v2/home"
+                ? currentPath === "/" || currentPath === "/old-v2/home"
                 : currentPath.startsWith(link.to);
 
             return (

@@ -328,7 +328,7 @@ export function ProjectShowcase({
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
-                  to="/projects/$slug"
+                  to="/old-v2/projects/$slug"
                   params={{ slug: activeProject.slug }}
                   className="inline-flex shrink-0 items-center gap-2 rounded-sm border border-signal bg-signal/15 px-5 py-3.5 text-mono text-xs uppercase tracking-wider text-signal shadow-md transition hover:bg-signal hover:text-background font-bold"
                 >

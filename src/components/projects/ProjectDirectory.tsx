@@ -163,7 +163,7 @@ export function ProjectDirectory() {
                     {/* Title */}
                     <h3 className="text-lg font-bold tracking-tight text-foreground group-hover:text-signal transition leading-snug">
                       <Link
-                        to="/projects/$slug"
+                        to="/old-v2/projects/$slug"
                         params={{ slug: project.slug }}
                         className="hover:underline"
                       >
@@ -212,7 +212,7 @@ export function ProjectDirectory() {
                 {/* Card Action Buttons (Direct 1-Click Access) */}
                 <div className="flex items-center justify-between border-t border-border/80 bg-surface/40 p-4 text-mono text-xs">
                   <Link
-                    to="/projects/$slug"
+                    to="/old-v2/projects/$slug"
                     params={{ slug: project.slug }}
                     className="inline-flex items-center gap-1 font-bold text-signal hover:underline"
                   >
