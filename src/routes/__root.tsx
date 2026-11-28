@@ -18,37 +18,9 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="min-h-screen bg-white text-[#09244b] font-sans antialiased flex flex-col">
-      {/* Top Floating Navbar matching /tech-reviews */}
-      <header className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6">
-        <div className="max-w-6xl mx-auto h-14 pl-4 pr-2 rounded-full bg-white/85 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,.15)] flex items-center justify-between gap-4">
-          <Link to="/tech-reviews" className="flex items-center gap-2.5 shrink-0" aria-label="Bryant Melliza — home">
-            <img
-              src="/images/experience/portfolio logo.png"
-              alt="Bryant Melliza logo"
-              className="h-8 w-8 object-contain"
-            />
-            <span className="text-sm font-bold tracking-tight uppercase text-slate-900">Bryant Melliza</span>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700" aria-label="Main">
-            <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
-            <Link className="hover:text-blue-600 transition" to="/featured-works">Projects</Link>
-            <Link className="hover:text-blue-600 transition" to="/experiences-education">Experiences</Link>
-            <Link className="hover:text-blue-600 transition" to="/experiences-education" hash="awards">Awards</Link>
-          </nav>
-
-          <Link
-            to="/tech-reviews"
-            className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium shrink-0"
-          >
-            Go Home <span className="material-symbols-outlined text-[14px]">north_east</span>
-          </Link>
-        </div>
-      </header>
-
+    <div className="min-h-screen bg-[#06122b] text-white font-sans antialiased flex flex-col">
       {/* Midnight Atmospheric 404 Hero */}
-      <main className="hero flex-1 flex items-center justify-center min-h-screen px-4 py-28">
+      <main className="hero flex-1 flex items-center justify-center min-h-screen px-4 py-20">
         <div className="atmosphere" aria-hidden="true">
           <div className="stars" />
           <i className="beam b1" />
@@ -76,22 +48,13 @@ function NotFoundComponent() {
           </p>
 
           <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
-            <Link
-              to="/tech-reviews"
-              className="hero-action-primary"
-            >
+            <Link to="/tech-reviews" className="hero-action-primary">
               Back to Home <span aria-hidden="true">↗</span>
             </Link>
-            <Link
-              to="/featured-works"
-              className="hero-action-secondary"
-            >
+            <Link to="/featured-works" className="hero-action-secondary">
               View Projects
             </Link>
-            <Link
-              to="/experiences-education"
-              className="hero-action-secondary"
-            >
+            <Link to="/experiences-education" className="hero-action-secondary">
               Experiences &amp; Awards
             </Link>
           </div>
@@ -192,7 +155,11 @@ function RootComponent() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
+  const isNotFound = routerState.matches.some(
+    (m) => Boolean((m as { globalNotFound?: boolean }).globalNotFound) || m.status === "notFound",
+  );
   const isStandalonePage =
+    isNotFound ||
     currentPath === "/services" ||
     currentPath === "/tech-reviews" ||
     currentPath === "/how-i-work" ||
