@@ -77,22 +77,23 @@ const ROLES: RoleItem[] = [
 interface HonorItem {
   title: string;
   sub: string;
+  icon: string;
   featured?: boolean;
 }
 
 const UNI_HONORS: HonorItem[] = [
-  { title: "Summa Cum Laude", sub: "Highest Latin academic honor", featured: true },
-  { title: "100% Merit Blue Scholar", sub: "Full tuition scholarship (all terms)", featured: true },
-  { title: "Academic Excellence Award", sub: "Top-ranked IT Department award (2025–2026)" },
-  { title: "Consistent Dean’s Lister", sub: "First Honor standing across all 4 years" },
-  { title: "Chief Creative Officer", sub: "Google Developer Student Clubs NU Fairview" },
-  { title: "Champion — UI/UX & Networking", sub: "1st place in regional & campus competitions" },
+  { title: "Summa Cum Laude", sub: "Highest Latin academic honor", icon: "workspace_premium", featured: true },
+  { title: "100% Merit Blue Scholar", sub: "Full tuition scholarship (all terms)", icon: "school", featured: true },
+  { title: "Academic Excellence Award", sub: "Top-ranked IT Department award (2025–2026)", icon: "emoji_events" },
+  { title: "Consistent Dean’s Lister", sub: "First Honor standing across all 4 years", icon: "star" },
+  { title: "Chief Creative Officer", sub: "Google Developer Student Clubs NU Fairview", icon: "palette" },
+  { title: "Champion — UI/UX & Networking", sub: "1st place in regional & campus competitions", icon: "military_tech" },
 ];
 
 const HS_HONORS: HonorItem[] = [
-  { title: "With High Honors", sub: "Graduated STEM Strand with distinction", featured: true },
-  { title: "Silver Seal of Excellence", sub: "Academic & leadership recognition" },
-  { title: "Special Citation in Journalism", sub: "Photojournalism, English category" },
+  { title: "With High Honors", sub: "Graduated STEM Strand with distinction", icon: "workspace_premium", featured: true },
+  { title: "Silver Seal of Excellence", sub: "Academic & leadership recognition", icon: "verified" },
+  { title: "Special Citation in Journalism", sub: "Photojournalism, English category", icon: "photo_camera" },
 ];
 
 export function ExperiencesEducation() {
@@ -557,9 +558,7 @@ export function ExperiencesEducation() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0067f0]" aria-hidden="true" />
                 Experience &amp; History
               </span>
-              <h2>
-                Career <em>Timeline</em>
-              </h2>
+              <h2>Career Timeline</h2>
             </div>
             <p>
               Four developer roles across SaaS, insurtech, mobile AI, and client product delivery.
@@ -704,22 +703,26 @@ export function ExperiencesEducation() {
       </section>
 
       {/* Education & Honors — Balanced Ice Blue Band */}
-      <section className="py-20 sm:py-24 bg-[#f8faff] border-y border-slate-200/80" id="education">
+      <section className="py-20 sm:py-28 bg-[#f8faff] border-y border-slate-200/80" id="education">
         <div className="exp-w">
           <div className="section-head mb-12" style={{ width: "100%" }}>
-            <h2>
-              Education &amp; <em>Honors</em>
-            </h2>
+            <div>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-blue-100 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0067f0] mb-3.5 shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0067f0]" aria-hidden="true" />
+                Academic Background
+              </span>
+              <h2>Education &amp; Honors</h2>
+            </div>
             <p>
               University honors, full merit scholarship standing, and STEM distinction.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             {/* National University — Fairview */}
-            <article className="lg:col-span-7 flex flex-col p-3 sm:p-4 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_12px_32px_-14px_rgba(9,36,75,0.08)]">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-gradient-to-br from-[#EDF5FF] to-white border border-[#dce4f2]/70">
-                <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200/90 p-2 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+            <article className="lg:col-span-7 flex flex-col p-6 sm:p-8 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_20px_50px_-24px_rgba(9,36,75,0.14)] hover:shadow-[0_26px_60px_-22px_rgba(0,103,240,0.18)] hover:border-blue-200 transition-all duration-300">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-2.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
                   <img
                     src="/images/education/NU LOGO.png"
                     alt="National University Fairview logo"
@@ -727,39 +730,54 @@ export function ExperiencesEducation() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-1">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#0067f0]/10 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-2">
                     College · 2022 — 2026
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#09244b] leading-tight">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#09244b] leading-tight tracking-tight">
                     National University — Fairview
                   </h3>
-                  <p className="text-sm text-slate-600 mt-1">
+                  <p className="text-sm sm:text-[15px] text-slate-600 mt-1.5 leading-relaxed">
                     BS Information Technology — Specialization in Mobile &amp; Internet Technologies
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 pt-4 flex-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-6 flex-1">
                 {UNI_HONORS.map((h) => (
                   <div
                     key={h.title}
-                    className={`p-3.5 rounded-2xl border transition ${
+                    className={`flex items-start gap-3.5 p-4 rounded-2xl border transition-all duration-200 ${
                       h.featured
-                        ? "bg-[#f8faff] border-blue-200/80"
-                        : "bg-white border-slate-200/80"
+                        ? "bg-gradient-to-br from-[#EDF5FF] to-[#f8faff] border-[#0067f0]/25 shadow-2xs"
+                        : "bg-[#f8faff]/65 hover:bg-white border-slate-200/80 hover:border-blue-200/80"
                     }`}
                   >
-                    <div className="text-sm font-bold text-[#09244b]">{h.title}</div>
-                    <div className="text-xs text-slate-500 mt-0.5 leading-snug">{h.sub}</div>
+                    <span
+                      className={`w-9 h-9 rounded-xl grid place-items-center shrink-0 ${
+                        h.featured
+                          ? "bg-[#0067f0] text-white shadow-xs"
+                          : "bg-white border border-slate-200/90 text-[#0067f0]"
+                      }`}
+                    >
+                      <span className="material-symbols-outlined text-[18px]">{h.icon}</span>
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[14.5px] font-bold text-[#09244b] leading-snug">
+                        {h.title}
+                      </div>
+                      <div className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">
+                        {h.sub}
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
             </article>
 
             {/* Caloocan National Science & Technology HS */}
-            <article className="lg:col-span-5 flex flex-col p-3 sm:p-4 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_12px_32px_-14px_rgba(9,36,75,0.08)]">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-gradient-to-br from-[#EDF5FF] to-white border border-[#dce4f2]/70">
-                <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200/90 p-2 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+            <article className="lg:col-span-5 flex flex-col p-6 sm:p-8 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_20px_50px_-24px_rgba(9,36,75,0.14)] hover:shadow-[0_26px_60px_-22px_rgba(0,103,240,0.18)] hover:border-blue-200 transition-all duration-300">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-2.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
                   <img
                     src="/images/education/CNSTHS.png"
                     alt="Caloocan National Science & Technology High School logo"
@@ -767,30 +785,45 @@ export function ExperiencesEducation() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-1">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#0067f0]/10 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-2">
                     Senior High School · 2022
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-[#09244b] leading-tight">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#09244b] leading-tight tracking-tight">
                     Caloocan Nat’l Science &amp; Tech HS
                   </h3>
-                  <p className="text-sm text-slate-600 mt-1">
+                  <p className="text-sm sm:text-[15px] text-slate-600 mt-1.5 leading-relaxed">
                     Science, Technology, Engineering &amp; Mathematics (STEM)
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 p-3 pt-4 flex-1">
+              <div className="flex flex-col gap-3.5 pt-6 flex-1 justify-between">
                 {HS_HONORS.map((h) => (
                   <div
                     key={h.title}
-                    className={`p-3.5 rounded-2xl border flex flex-col justify-center ${
+                    className={`flex items-start gap-3.5 p-4 rounded-2xl border transition-all duration-200 flex-1 ${
                       h.featured
-                        ? "bg-[#f8faff] border-blue-200/80"
-                        : "bg-white border-slate-200/80"
+                        ? "bg-gradient-to-br from-[#EDF5FF] to-[#f8faff] border-[#0067f0]/25 shadow-2xs"
+                        : "bg-[#f8faff]/65 hover:bg-white border-slate-200/80 hover:border-blue-200/80"
                     }`}
                   >
-                    <div className="text-sm font-bold text-[#09244b]">{h.title}</div>
-                    <div className="text-xs text-slate-500 mt-0.5 leading-snug">{h.sub}</div>
+                    <span
+                      className={`w-9 h-9 rounded-xl grid place-items-center shrink-0 ${
+                        h.featured
+                          ? "bg-[#0067f0] text-white shadow-xs"
+                          : "bg-white border border-slate-200/90 text-[#0067f0]"
+                      }`}
+                    >
+                      <span className="material-symbols-outlined text-[18px]">{h.icon}</span>
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[14.5px] font-bold text-[#09244b] leading-snug">
+                        {h.title}
+                      </div>
+                      <div className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">
+                        {h.sub}
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
