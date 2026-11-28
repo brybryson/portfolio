@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { CERTIFICATE_CATEGORIES, CERTIFICATES } from "@/data/certificates";
 
@@ -102,6 +102,248 @@ export function ExperiencesEducation() {
   }, [certCategory]);
 
   const displayedCerts = filteredCerts.slice(0, certVisibleCount);
+
+  const timelineStageRef = useRef<HTMLDivElement | null>(null);
+  const timelineSvgRef = useRef<SVGSVGElement | null>(null);
+  const trunkBgRef = useRef<SVGPathElement | null>(null);
+  const railBgRef = useRef<SVGPathElement | null>(null);
+  const railInkRef = useRef<SVGPathElement | null>(null);
+  const nodesLayerRef = useRef<SVGGElement | null>(null);
+  const progressPillRef = useRef<HTMLDivElement | null>(null);
+  const progressCurrentRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    const stage = timelineStageRef.current;
+    const svg = timelineSvgRef.current;
+    const trunkBg = trunkBgRef.current;
+    const railBg = railBgRef.current;
+    const railInk = railInkRef.current;
+    const nodesLayer = nodesLayerRef.current;
+    const progressPill = progressPillRef.current;
+    const progressCurrent = progressCurrentRef.current;
+    if (!stage || !svg || !trunkBg || !railBg || !railInk || !nodesLayer) return;
+
+    const rows = Array.from(stage.querySelectorAll<HTMLElement>(".timeline-row"));
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let stageHeight = 1000;
+    let totalPathLength = 1000;
+    let milestoneModels: {
+      rowEl: HTMLElement;
+      nodeGroup: SVGGElement;
+      arcLen: number;
+    }[] = [];
+    let minInitialLength = 0;
+    let currentLength = 0;
+    let targetLength = 0;
+    let isInitialized = false;
+    let rafId = 0;
+
+    function getPathLengthAtY(pathEl: SVGPathElement, maxLen: number, targetY: number) {
+      let low = 0;
+      let high = maxLen;
+      for (let i = 0; i < 20; i++) {
+        const mid = (low + high) * 0.5;
+        const pt = pathEl.getPointAtLength(mid);
+        if (pt.y < targetY) low = mid;
+        else high = mid;
+      }
+      return (low + high) * 0.5;
+    }
+
+    function renderAtArcLength(drawnLen: number) {
+      if (!railInk) return;
+      const offset = Math.max(0, totalPathLength - drawnLen);
+      railInk.style.strokeDashoffset = `${offset.toFixed(2)}`;
+
+      let activeIdx = 0;
+      milestoneModels.forEach((m, idx) => {
+        const reached = drawnLen >= m.arcLen - 2;
+        m.nodeGroup.classList.toggle("is-reached", reached);
+        m.rowEl.classList.toggle("is-reached", reached);
+        if (reached) activeIdx = idx;
+      });
+
+      if (progressCurrent) {
+        progressCurrent.textContent = `0${activeIdx + 1}`;
+      }
+    }
+
+    function buildTimelineGeometry() {
+      if (!stage || !svg || !trunkBg || !railBg || !railInk || !nodesLayer) return;
+      const stageRect = stage.getBoundingClientRect();
+      const stageWidth = Math.max(1, Math.round(stageRect.width));
+      stageHeight = Math.max(1, Math.round(stageRect.height));
+
+      svg.setAttribute("width", `${stageWidth}`);
+      svg.setAttribute("height", `${stageHeight}`);
+      svg.setAttribute("viewBox", `0 0 ${stageWidth} ${stageHeight}`);
+
+      const isDesktop = window.innerWidth >= 768;
+      const cx = isDesktop ? Math.round(stageWidth / 2) : 16;
+
+      nodesLayer.innerHTML = "";
+      milestoneModels = [];
+      trunkBg.setAttribute("d", `M ${cx} 0 L ${cx} ${stageHeight}`);
+
+      const pathCommands = [`M ${cx} 0`];
+      const nodeSpecs: { rowEl: HTMLElement; bx: number; cy: number }[] = [];
+
+      rows.forEach((rowEl) => {
+        const anchorEl = rowEl.querySelector<HTMLElement>(".role-header-anchor");
+        if (!anchorEl) return;
+        const anchorRect = anchorEl.getBoundingClientRect();
+        const cy = Math.round(anchorRect.top - stageRect.top + anchorRect.height / 2);
+
+        const isLeftRole = rowEl.dataset.side === "left";
+        const bx = isDesktop ? (isLeftRole ? cx - 22 : cx + 22) : cx + 14;
+
+        const forkStartY = Math.max(8, cy - 54);
+        const branchStartY = Math.max(forkStartY + 14, cy - 22);
+        const branchEndY = Math.min(stageHeight - 22, cy + 22);
+        const mergeEndY = Math.min(stageHeight - 8, cy + 54);
+
+        pathCommands.push(`L ${cx} ${forkStartY}`);
+        pathCommands.push(
+          `C ${cx} ${forkStartY + 16}, ${bx} ${branchStartY - 16}, ${bx} ${branchStartY}`
+        );
+        pathCommands.push(`L ${bx} ${branchEndY}`);
+        pathCommands.push(
+          `C ${bx} ${branchEndY + 16}, ${cx} ${mergeEndY - 16}, ${cx} ${mergeEndY}`
+        );
+
+        nodeSpecs.push({ rowEl, bx, cy });
+      });
+
+      pathCommands.push(`L ${cx} ${stageHeight}`);
+
+      const fullPathD = pathCommands.join(" ");
+      railBg.setAttribute("d", fullPathD);
+      railInk.setAttribute("d", fullPathD);
+
+      totalPathLength = railInk.getTotalLength();
+      railInk.style.strokeDasharray = `${totalPathLength}`;
+
+      const svgNs = "http://www.w3.org/2000/svg";
+      nodeSpecs.forEach(({ rowEl, bx, cy }) => {
+        const arcLen = getPathLengthAtY(railInk, totalPathLength, cy);
+        const nodeGroup = document.createElementNS(svgNs, "g");
+        nodeGroup.setAttribute("class", "node-group");
+
+        const halo = document.createElementNS(svgNs, "circle");
+        halo.setAttribute("cx", `${bx}`);
+        halo.setAttribute("cy", `${cy}`);
+        halo.setAttribute("r", "11");
+        halo.setAttribute("fill", "#DBEAFE");
+        halo.setAttribute("class", "node-halo");
+
+        const ring = document.createElementNS(svgNs, "circle");
+        ring.setAttribute("cx", `${bx}`);
+        ring.setAttribute("cy", `${cy}`);
+        ring.setAttribute("r", "5.5");
+        ring.setAttribute("class", "node-ring");
+
+        const core = document.createElementNS(svgNs, "circle");
+        core.setAttribute("cx", `${bx}`);
+        core.setAttribute("cy", `${cy}`);
+        core.setAttribute("r", "2.5");
+        core.setAttribute("class", "node-core");
+
+        nodeGroup.appendChild(halo);
+        nodeGroup.appendChild(ring);
+        nodeGroup.appendChild(core);
+        nodesLayer.appendChild(nodeGroup);
+
+        milestoneModels.push({ rowEl, nodeGroup, arcLen });
+      });
+
+      if (milestoneModels.length > 0) {
+        minInitialLength = Math.min(totalPathLength, milestoneModels[0].arcLen + 6);
+      }
+
+      if (prefersReducedMotion.matches) {
+        currentLength = totalPathLength;
+        targetLength = totalPathLength;
+        renderAtArcLength(totalPathLength);
+      } else if (!isInitialized) {
+        currentLength = minInitialLength;
+        targetLength = minInitialLength;
+        renderAtArcLength(currentLength);
+        isInitialized = true;
+      }
+    }
+
+    function updateScrollTarget() {
+      if (!stage || !railInk) return;
+      const stageRect = stage.getBoundingClientRect();
+
+      if (progressPill) {
+        const inView = stageRect.top < window.innerHeight * 0.85 && stageRect.bottom > 100;
+        progressPill.style.opacity = inView ? "1" : "0";
+      }
+
+      if (prefersReducedMotion.matches) {
+        targetLength = totalPathLength;
+        return;
+      }
+
+      const readingY = window.innerHeight * 0.56 - stageRect.top;
+      if (readingY <= 0) {
+        targetLength = minInitialLength;
+        return;
+      }
+      if (readingY >= stageHeight) {
+        targetLength = totalPathLength;
+        return;
+      }
+
+      const mappedLen = getPathLengthAtY(railInk, totalPathLength, readingY);
+      targetLength = Math.min(totalPathLength, Math.max(minInitialLength, mappedLen));
+    }
+
+    function animateSpine() {
+      if (!prefersReducedMotion.matches) {
+        currentLength += (targetLength - currentLength) * 0.14;
+        if (Math.abs(targetLength - currentLength) < 0.1) {
+          currentLength = targetLength;
+        }
+        renderAtArcLength(currentLength);
+      }
+      rafId = window.requestAnimationFrame(animateSpine);
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      buildTimelineGeometry();
+      updateScrollTarget();
+    });
+    resizeObserver.observe(stage);
+
+    const handleResize = () => {
+      buildTimelineGeometry();
+      updateScrollTarget();
+    };
+
+    window.addEventListener("scroll", updateScrollTarget, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        buildTimelineGeometry();
+        updateScrollTarget();
+      });
+    }
+
+    buildTimelineGeometry();
+    updateScrollTarget();
+    rafId = window.requestAnimationFrame(animateSpine);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", updateScrollTarget);
+      window.removeEventListener("resize", handleResize);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   useEffect(() => {
     if (certLightboxIdx === null) {
@@ -297,80 +539,129 @@ export function ExperiencesEducation() {
         </div>
       </div>
 
-      {/* Career Timeline — Clean 2x2 Scannable Concentric Cards (White Band) */}
+      {/* Career Timeline — Alternating Git Branch & Merge Spine (revamped-experiences.html) */}
       <section className="py-20 sm:py-24 bg-white" id="timeline">
         <div className="exp-w">
-          <div className="section-head mb-12" style={{ width: "100%" }}>
+          <div className="section-head mb-14" style={{ width: "100%" }}>
             <h2>Career Timeline</h2>
             <p>
               Four developer roles across SaaS, insurtech, mobile AI, and client product delivery.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {ROLES.map((r) => (
-              <article
-                key={`${r.company}-${r.num}`}
-                className="flex flex-col p-6 sm:p-7 rounded-[26px] bg-white border border-slate-200/90 shadow-[0_10px_30px_-14px_rgba(9,36,75,0.08)] hover:border-blue-300 hover:shadow-[0_20px_44px_-16px_rgba(0,103,240,0.16)] transition-all duration-300"
+          <div className="max-w-[1040px] mx-auto relative">
+            <div ref={timelineStageRef} id="timeline-stage" className="relative">
+              {/* Scroll-Driven Git Branch & Merge SVG Spine Overlay */}
+              <svg
+                ref={timelineSvgRef}
+                id="timeline-svg"
+                className="absolute inset-0 pointer-events-none z-10 overflow-visible"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
-                {/* Card Header */}
-                <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-100">
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <span className="w-11 h-11 rounded-2xl bg-[#EDF5FF] border border-[#dce4f2] text-[#0067f0] font-extrabold text-sm grid place-items-center shrink-0">
-                      {r.num}
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="text-lg sm:text-xl font-bold text-[#09244b] leading-snug">
-                        {r.role}
-                      </h3>
-                      <div className="flex items-center gap-2 mt-1 text-sm text-slate-500 flex-wrap">
-                        <span className="font-medium text-slate-700">{r.company}</span>
-                        {r.current && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            Current
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-[#f8faff] border border-slate-200/80 text-[#09244b] text-[11.5px] font-semibold whitespace-nowrap shrink-0">
-                    {r.period}
-                  </span>
-                </div>
+                <path
+                  ref={trunkBgRef}
+                  stroke="#E2E8F0"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <path
+                  ref={railBgRef}
+                  stroke="#CBD5E1"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  ref={railInkRef}
+                  stroke="#0067f0"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <g ref={nodesLayerRef} />
+              </svg>
 
-                {/* Key Deliverables */}
-                <ul className="mt-5 space-y-2.5 flex-1">
-                  {r.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed"
+              {/* 4 Alternating Roles */}
+              <div className="relative z-20 flex flex-col space-y-20 sm:space-y-24">
+                {ROLES.map((r, i) => {
+                  const isLeft = i % 2 === 0;
+                  return (
+                    <article
+                      key={`${r.company}-${r.num}`}
+                      className="timeline-row grid grid-cols-[44px_1fr] md:grid-cols-[1fr_88px_1fr] items-start"
+                      data-side={isLeft ? "left" : "right"}
                     >
-                      <span
-                        className="material-symbols-outlined text-[#0067f0] mt-0.5 shrink-0"
-                        style={{ fontSize: "17px" }}
+                      <div className="col-start-1 row-start-1 md:col-start-2 h-full" aria-hidden="true" />
+
+                      <div
+                        className={`col-start-2 ${
+                          isLeft
+                            ? "md:col-start-1 md:ml-auto md:mr-4"
+                            : "md:col-start-3 md:mr-auto md:ml-4"
+                        } md:row-start-1 text-left max-w-[420px] w-full`}
                       >
-                        check_circle
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                        <div className="role-header-anchor flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#64748B] flex-wrap">
+                          <span className="tabular-nums font-semibold text-[#0067f0]">{r.num}</span>
+                          <span aria-hidden="true">&middot;</span>
+                          <span>{r.period}</span>
+                          {r.current && (
+                            <span className="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10.5px] font-bold normal-case tracking-normal">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              Current
+                            </span>
+                          )}
+                        </div>
 
-                {/* Stack Pills */}
-                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
-                  {r.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 rounded-full bg-[#EDF5FF] text-[#0067f0] text-xs font-semibold"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
+                        <h3 className="mt-2 font-bold text-[21px] leading-snug text-[#09244b] text-left tracking-tight">
+                          {r.role}
+                        </h3>
+
+                        <p className="mt-1 font-semibold text-[14.5px] text-[#0067f0] text-left">
+                          {r.company}
+                        </p>
+
+                        <ul className="mt-4 space-y-2.5 text-left">
+                          {r.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className="grid grid-cols-[12px_1fr] gap-x-2.5 items-start"
+                            >
+                              <span
+                                className="bullet-dot w-[5px] h-[5px] mt-[8px] rounded-full"
+                                aria-hidden="true"
+                              />
+                              <span className="text-[14.5px] font-normal leading-relaxed text-[#475569]">
+                                {item}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <p className="mt-4 font-medium text-[12.5px] text-[#64748B] text-left">
+                          {r.stack.join(" · ")}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
           </div>
+        </div>
+
+        {/* Floating Bottom-Right Progress Pill */}
+        <div
+          ref={progressPillRef}
+          className="fixed bottom-5 right-5 z-40 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur border border-slate-200/80 text-xs font-medium text-slate-600 tabular-nums shadow-sm transition-opacity duration-300 pointer-events-none opacity-0"
+          aria-live="polite"
+        >
+          <span ref={progressCurrentRef} className="font-semibold text-[#0067f0]">
+            01
+          </span>
+          <span className="mx-1 text-slate-400">/</span>
+          <span>0{ROLES.length}</span>
         </div>
       </section>
 
@@ -813,4 +1104,54 @@ export function ExperiencesEducation() {
 
 const EXPERIENCES_CSS = `
 .exp-w { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
+
+.timeline-row {
+  opacity: 0.55;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.timeline-row.is-reached {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.node-halo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.5);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.node-group.is-reached .node-halo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.node-ring {
+  fill: #ffffff;
+  stroke: #94a3b8;
+  stroke-width: 2.5;
+  transition: stroke 280ms ease;
+}
+.node-group.is-reached .node-ring { stroke: #0067f0; }
+
+.node-core {
+  fill: #94a3b8;
+  transition: fill 280ms ease;
+}
+.node-group.is-reached .node-core { fill: #0067f0; }
+
+.bullet-dot {
+  background-color: #94a3b8;
+  transition: background-color 280ms ease;
+}
+.timeline-row.is-reached .bullet-dot { background-color: #0067f0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-row { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .node-halo { opacity: 1 !important; transform: scale(1) !important; transition: none !important; }
+  .node-ring { stroke: #0067f0 !important; transition: none !important; }
+  .node-core, .bullet-dot { fill: #0067f0 !important; background-color: #0067f0 !important; transition: none !important; }
+}
 `;
