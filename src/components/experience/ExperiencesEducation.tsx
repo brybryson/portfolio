@@ -6,6 +6,7 @@ interface RoleItem {
   num: string;
   role: string;
   company: string;
+  logo: string;
   period: string;
   duration: string;
   current?: boolean;
@@ -18,6 +19,7 @@ const ROLES: RoleItem[] = [
     num: "01",
     role: "Freelance Full-Stack Developer & AI Automation Specialist",
     company: "Self-Employed",
+    logo: "/images/experience/portfolio logo.png",
     period: "Jun 2024 → Present",
     duration: "2+ years",
     current: true,
@@ -32,6 +34,7 @@ const ROLES: RoleItem[] = [
     num: "02",
     role: "Intern Developer",
     company: "OneNetworx Marketing",
+    logo: "/images/experience/OneNetworx Logo.jpg",
     period: "May 2026 → Jun 2026",
     duration: "2 months",
     highlights: [
@@ -45,6 +48,7 @@ const ROLES: RoleItem[] = [
     num: "03",
     role: "Intern Developer",
     company: "JLabs Innovatech Inc.",
+    logo: "/images/experience/JLABS-LOGO.png",
     period: "Mar 2026 → Apr 2026",
     duration: "2 months",
     highlights: [
@@ -58,6 +62,7 @@ const ROLES: RoleItem[] = [
     num: "04",
     role: "Software Developer Intern",
     company: "NLP Business Development Services",
+    logo: "/images/experience/NLP LOGO.png",
     period: "Nov 2025 → Feb 2026",
     duration: "4 months",
     highlights: [
@@ -630,14 +635,23 @@ export function ExperiencesEducation() {
                           )}
                         </div>
 
-                        <h3 className="mt-4 font-bold text-[22px] sm:text-[26px] leading-[1.2] text-[#09244b] text-left tracking-[-0.02em]">
-                          {r.role}
-                        </h3>
-
-                        <p className="mt-1.5 inline-flex items-center gap-1.5 font-semibold text-[15px] sm:text-[15.5px] text-[#0067f0] text-left">
-                          <span className="material-symbols-outlined text-[17px]">apartment</span>
-                          {r.company}
-                        </p>
+                        <div className="mt-4 flex items-start gap-3.5">
+                          <div className="w-12 h-12 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-1.5 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden">
+                            <img
+                              src={r.logo}
+                              alt={`${r.company} logo`}
+                              className="w-full h-full object-contain rounded-lg"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <h3 className="font-bold text-[22px] sm:text-[25px] leading-[1.2] text-[#09244b] text-left tracking-[-0.02em]">
+                              {r.role}
+                            </h3>
+                            <p className="mt-1 font-semibold text-[15px] sm:text-[15.5px] text-[#0067f0] text-left">
+                              {r.company}
+                            </p>
+                          </div>
+                        </div>
 
                         <ul className="mt-5 space-y-3 text-left">
                           {r.highlights.map((item) => (
@@ -689,11 +703,13 @@ export function ExperiencesEducation() {
         </div>
       </section>
 
-      {/* Academic Dossier — Balanced Ice Blue Band */}
+      {/* Education & Honors — Balanced Ice Blue Band */}
       <section className="py-20 sm:py-24 bg-[#f8faff] border-y border-slate-200/80" id="education">
         <div className="exp-w">
           <div className="section-head mb-12" style={{ width: "100%" }}>
-            <h2>Academic Dossier</h2>
+            <h2>
+              Education &amp; <em>Honors</em>
+            </h2>
             <p>
               University honors, full merit scholarship standing, and STEM distinction.
             </p>
@@ -703,8 +719,12 @@ export function ExperiencesEducation() {
             {/* National University — Fairview */}
             <article className="lg:col-span-7 flex flex-col p-3 sm:p-4 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_12px_32px_-14px_rgba(9,36,75,0.08)]">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-gradient-to-br from-[#EDF5FF] to-white border border-[#dce4f2]/70">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#09244b] to-[#0067f0] text-white font-extrabold text-xl grid place-items-center shrink-0 shadow-sm">
-                  NU
+                <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200/90 p-2 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                  <img
+                    src="/images/education/NU LOGO.png"
+                    alt="National University Fairview logo"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-1">
@@ -739,8 +759,12 @@ export function ExperiencesEducation() {
             {/* Caloocan National Science & Technology HS */}
             <article className="lg:col-span-5 flex flex-col p-3 sm:p-4 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_12px_32px_-14px_rgba(9,36,75,0.08)]">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-gradient-to-br from-[#EDF5FF] to-white border border-[#dce4f2]/70">
-                <div className="w-16 h-16 rounded-2xl bg-[#09244b] text-white font-extrabold text-xl grid place-items-center shrink-0 shadow-sm">
-                  CN
+                <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200/90 p-2 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                  <img
+                    src="/images/education/CNSTHS.png"
+                    alt="Caloocan National Science & Technology High School logo"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-1">

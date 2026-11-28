@@ -73,7 +73,7 @@ export function AcademicHonors() {
       <div className="flex items-center justify-between border-b border-border/80 pb-4">
         <div className="flex items-center gap-2 text-mono text-xs text-signal font-semibold uppercase tracking-wider">
           <GraduationCap className="h-4 w-4" />
-          <span>ACADEMIC DOSSIER // DEGREES &amp; HONORS</span>
+          <span>EDUCATION // DEGREES &amp; HONORS</span>
         </div>
         <span className="text-mono text-[11px] text-muted-foreground">
           National University Fairview · Class of 2026
