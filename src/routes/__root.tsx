@@ -53,16 +53,17 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const message = error instanceof Error ? error.message : "An unexpected error occurred during execution.";
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-mono">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-bold text-destructive">RUNTIME ERROR DETECTED</h1>
         <p className="mt-2 text-xs text-muted-foreground">
-          {error?.message || "An unexpected error occurred during execution."}
+          {message}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
