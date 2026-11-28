@@ -287,7 +287,7 @@ export function TechReviews() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
-            <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
+            <Link className="text-blue-600 font-semibold transition" to="/tech-reviews" aria-current="page">Home</Link>
             <Link className="hover:text-blue-600 transition" to="/featured-works">Projects</Link>
             <Link className="hover:text-blue-600 transition" to="/experiences-education">Experiences</Link>
             <Link className="hover:text-blue-600 transition" to="/experiences-education" hash="awards">Awards</Link>
@@ -314,7 +314,7 @@ export function TechReviews() {
         {/* Mobile Nav Dropdown */}
         {mobileMenuOpen && (
           <div className="md:hidden max-w-6xl mx-auto mt-2 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-lg flex flex-col gap-1 text-sm font-medium text-slate-700">
-            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/tech-reviews" onClick={() => setMobileMenuOpen(false)}>Home</Link>
+            <Link className="px-3 py-2 rounded-xl bg-blue-50 text-blue-600 font-semibold transition" to="/tech-reviews" onClick={() => setMobileMenuOpen(false)}>Home</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/featured-works" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-education" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-education" hash="awards" onClick={() => setMobileMenuOpen(false)}>Awards</Link>

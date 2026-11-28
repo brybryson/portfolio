@@ -98,9 +98,27 @@ const HS_HONORS: HonorItem[] = [
 
 export function ExperiencesEducation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeNavSection, setActiveNavSection] = useState<"experiences" | "awards">("experiences");
   const [certCategory, setCertCategory] = useState<string>("All");
   const [certVisibleCount, setCertVisibleCount] = useState<number>(6);
   const [certLightboxIdx, setCertLightboxIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    const updateActiveNav = () => {
+      const awardsEl = document.getElementById("awards");
+      if (!awardsEl) return;
+      const rect = awardsEl.getBoundingClientRect();
+      setActiveNavSection(rect.top <= window.innerHeight * 0.42 ? "awards" : "experiences");
+    };
+
+    updateActiveNav();
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("hashchange", updateActiveNav);
+    return () => {
+      window.removeEventListener("scroll", updateActiveNav);
+      window.removeEventListener("hashchange", updateActiveNav);
+    };
+  }, []);
 
   const filteredCerts = useMemo(() => {
     if (certCategory === "All") return CERTIFICATES;
@@ -439,8 +457,29 @@ export function ExperiencesEducation() {
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700" aria-label="Main">
             <Link className="hover:text-blue-600 transition" to="/tech-reviews">Home</Link>
             <Link className="hover:text-blue-600 transition" to="/featured-works">Projects</Link>
-            <Link className="text-blue-600 font-semibold transition" to="/experiences-education" aria-current="page">Experiences</Link>
-            <Link className="hover:text-blue-600 transition" to="/experiences-education" hash="awards">Awards</Link>
+            <Link
+              className={
+                activeNavSection === "experiences"
+                  ? "text-blue-600 font-semibold transition"
+                  : "hover:text-blue-600 transition"
+              }
+              to="/experiences-education"
+              aria-current={activeNavSection === "experiences" ? "page" : undefined}
+            >
+              Experiences
+            </Link>
+            <Link
+              className={
+                activeNavSection === "awards"
+                  ? "text-blue-600 font-semibold transition"
+                  : "hover:text-blue-600 transition"
+              }
+              to="/experiences-education"
+              hash="awards"
+              aria-current={activeNavSection === "awards" ? "page" : undefined}
+            >
+              Awards
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -468,8 +507,29 @@ export function ExperiencesEducation() {
           <div className="md:hidden max-w-6xl mx-auto mt-2 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-lg flex flex-col gap-1 text-sm font-medium text-slate-700">
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/tech-reviews" onClick={() => setMobileMenuOpen(false)}>Home</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/featured-works" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
-            <Link className="px-3 py-2 rounded-xl bg-blue-50 text-blue-600 font-semibold transition" to="/experiences-education" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
-            <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-education" hash="awards" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
+            <Link
+              className={`px-3 py-2 rounded-xl transition ${
+                activeNavSection === "experiences"
+                  ? "bg-blue-50 text-blue-600 font-semibold"
+                  : "hover:bg-slate-100"
+              }`}
+              to="/experiences-education"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Experiences
+            </Link>
+            <Link
+              className={`px-3 py-2 rounded-xl transition ${
+                activeNavSection === "awards"
+                  ? "bg-blue-50 text-blue-600 font-semibold"
+                  : "hover:bg-slate-100"
+              }`}
+              to="/experiences-education"
+              hash="awards"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Awards
+            </Link>
           </div>
         )}
       </header>
