@@ -533,10 +533,10 @@ export function ExperiencesEducation() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-[18px] bg-[#f8faff] border border-slate-200/60 hover:border-blue-200 transition-colors"
+              className="group/stat flex items-center gap-3 p-3 rounded-[18px] bg-[#f8faff] border border-slate-200/60 hover:border-blue-200 hover:bg-white hover:-translate-y-0.5 transition-all duration-250"
             >
-              <span className="w-11 h-11 rounded-xl bg-white border border-slate-200/90 text-[#0067f0] grid place-items-center shrink-0 shadow-xs">
-                <span className="material-symbols-outlined text-[21px]">{stat.icon}</span>
+              <span className="w-10 h-10 rounded-xl bg-white border border-slate-200/90 text-[#0067f0] grid place-items-center shrink-0 shadow-xs transition-transform duration-300 group-hover/stat:rotate-12 group-hover/stat:scale-110">
+                <span className="material-symbols-outlined text-[20px]">{stat.icon}</span>
               </span>
               <div className="min-w-0">
                 <div className="text-lg sm:text-xl font-extrabold text-[#09244b] leading-tight">
@@ -613,7 +613,7 @@ export function ExperiencesEducation() {
                       <div className="col-start-1 row-start-1 md:col-start-2 h-full" aria-hidden="true" />
 
                       <div
-                        className={`timeline-card col-start-2 ${
+                        className={`timeline-card group/role col-start-2 ${
                           isLeft
                             ? "md:col-start-1 md:ml-auto md:mr-2"
                             : "md:col-start-3 md:mr-auto md:ml-2"
@@ -635,7 +635,7 @@ export function ExperiencesEducation() {
                         </div>
 
                         <div className="mt-4 flex items-start gap-3.5">
-                          <div className="w-12 h-12 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-1.5 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden">
+                          <div className="w-12 h-12 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-1.5 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden transition-transform duration-300 group-hover/role:-rotate-6 group-hover/role:scale-110">
                             <img
                               src={r.logo}
                               alt={`${r.company} logo`}
@@ -702,12 +702,12 @@ export function ExperiencesEducation() {
         </div>
       </section>
 
-      {/* Education & Honors — Balanced Ice Blue Band */}
-      <section className="py-20 sm:py-28 bg-[#f8faff] border-y border-slate-200/80" id="education">
+      {/* Education & Honors — Compact Balanced Ice Blue Band */}
+      <section className="py-16 sm:py-20 bg-[#f8faff] border-y border-slate-200/80" id="education">
         <div className="exp-w">
-          <div className="section-head mb-12" style={{ width: "100%" }}>
+          <div className="section-head mb-10" style={{ width: "100%" }}>
             <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-blue-100 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0067f0] mb-3.5 shadow-2xs">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-blue-100 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0067f0] mb-3 shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0067f0]" aria-hidden="true" />
                 Academic Background
               </span>
@@ -718,11 +718,11 @@ export function ExperiencesEducation() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             {/* National University — Fairview */}
-            <article className="lg:col-span-7 flex flex-col p-6 sm:p-8 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_20px_50px_-24px_rgba(9,36,75,0.14)] hover:shadow-[0_26px_60px_-22px_rgba(0,103,240,0.18)] hover:border-blue-200 transition-all duration-300">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-2.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+            <article className="group/school lg:col-span-7 flex flex-col p-4 sm:p-5 rounded-[24px] bg-white border border-slate-200/90 shadow-[0_14px_36px_-20px_rgba(9,36,75,0.12)] hover:shadow-[0_20px_48px_-20px_rgba(0,103,240,0.16)] hover:border-blue-200 transition-all duration-300">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-slate-100">
+                <div className="w-14 h-14 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-2 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden transition-transform duration-300 group-hover/school:-rotate-6 group-hover/school:scale-105">
                   <img
                     src="/images/education/NU LOGO.png"
                     alt="National University Fairview logo"
@@ -730,42 +730,42 @@ export function ExperiencesEducation() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#0067f0]/10 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-2">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#0067f0]/10 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-1.5">
                     College · 2022 — 2026
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#09244b] leading-tight tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#09244b] leading-tight tracking-tight">
                     National University — Fairview
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-slate-600 mt-1.5 leading-relaxed">
+                  <p className="text-[13.5px] text-slate-600 mt-0.5 leading-snug">
                     BS Information Technology — Specialization in Mobile &amp; Internet Technologies
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-6 flex-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 flex-1">
                 {UNI_HONORS.map((h) => (
                   <div
                     key={h.title}
-                    className={`flex items-start gap-3.5 p-4 rounded-2xl border transition-all duration-200 ${
+                    className={`group/honor flex items-start gap-3 p-3 rounded-xl border transition-all duration-250 hover:-translate-y-0.5 hover:shadow-xs ${
                       h.featured
-                        ? "bg-gradient-to-br from-[#EDF5FF] to-[#f8faff] border-[#0067f0]/25 shadow-2xs"
-                        : "bg-[#f8faff]/65 hover:bg-white border-slate-200/80 hover:border-blue-200/80"
+                        ? "bg-gradient-to-br from-[#EDF5FF] to-[#f8faff] border-[#0067f0]/25 hover:border-[#0067f0]/45"
+                        : "bg-[#f8faff]/65 hover:bg-white border-slate-200/80 hover:border-blue-200"
                     }`}
                   >
                     <span
-                      className={`w-9 h-9 rounded-xl grid place-items-center shrink-0 ${
+                      className={`w-8 h-8 rounded-lg grid place-items-center shrink-0 transition-transform duration-300 group-hover/honor:rotate-12 group-hover/honor:scale-110 ${
                         h.featured
                           ? "bg-[#0067f0] text-white shadow-xs"
                           : "bg-white border border-slate-200/90 text-[#0067f0]"
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[18px]">{h.icon}</span>
+                      <span className="material-symbols-outlined text-[16px]">{h.icon}</span>
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[14.5px] font-bold text-[#09244b] leading-snug">
+                      <div className="text-[13.5px] font-bold text-[#09244b] leading-snug">
                         {h.title}
                       </div>
-                      <div className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">
+                      <div className="text-[11.5px] text-slate-500 mt-0.5 leading-snug">
                         {h.sub}
                       </div>
                     </div>
@@ -775,9 +775,9 @@ export function ExperiencesEducation() {
             </article>
 
             {/* Caloocan National Science & Technology HS */}
-            <article className="lg:col-span-5 flex flex-col p-6 sm:p-8 rounded-[28px] bg-white border border-slate-200/90 shadow-[0_20px_50px_-24px_rgba(9,36,75,0.14)] hover:shadow-[0_26px_60px_-22px_rgba(0,103,240,0.18)] hover:border-blue-200 transition-all duration-300">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-2.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+            <article className="group/school lg:col-span-5 flex flex-col p-4 sm:p-5 rounded-[24px] bg-white border border-slate-200/90 shadow-[0_14px_36px_-20px_rgba(9,36,75,0.12)] hover:shadow-[0_20px_48px_-20px_rgba(0,103,240,0.16)] hover:border-blue-200 transition-all duration-300">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-slate-100">
+                <div className="w-14 h-14 rounded-2xl bg-[#f8faff] border border-slate-200/90 p-2 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden transition-transform duration-300 group-hover/school:-rotate-6 group-hover/school:scale-105">
                   <img
                     src="/images/education/CNSTHS.png"
                     alt="Caloocan National Science & Technology High School logo"
@@ -785,42 +785,42 @@ export function ExperiencesEducation() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#0067f0]/10 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-2">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#0067f0]/10 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#0067f0] mb-1.5">
                     Senior High School · 2022
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#09244b] leading-tight tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#09244b] leading-tight tracking-tight">
                     Caloocan Nat’l Science &amp; Tech HS
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-slate-600 mt-1.5 leading-relaxed">
+                  <p className="text-[13.5px] text-slate-600 mt-0.5 leading-snug">
                     Science, Technology, Engineering &amp; Mathematics (STEM)
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3.5 pt-6 flex-1 justify-between">
+              <div className="flex flex-col gap-2.5 pt-4 flex-1 justify-between">
                 {HS_HONORS.map((h) => (
                   <div
                     key={h.title}
-                    className={`flex items-start gap-3.5 p-4 rounded-2xl border transition-all duration-200 flex-1 ${
+                    className={`group/honor flex items-center gap-3 p-3 rounded-xl border transition-all duration-250 flex-1 hover:-translate-y-0.5 hover:shadow-xs ${
                       h.featured
-                        ? "bg-gradient-to-br from-[#EDF5FF] to-[#f8faff] border-[#0067f0]/25 shadow-2xs"
-                        : "bg-[#f8faff]/65 hover:bg-white border-slate-200/80 hover:border-blue-200/80"
+                        ? "bg-gradient-to-br from-[#EDF5FF] to-[#f8faff] border-[#0067f0]/25 hover:border-[#0067f0]/45"
+                        : "bg-[#f8faff]/65 hover:bg-white border-slate-200/80 hover:border-blue-200"
                     }`}
                   >
                     <span
-                      className={`w-9 h-9 rounded-xl grid place-items-center shrink-0 ${
+                      className={`w-8 h-8 rounded-lg grid place-items-center shrink-0 transition-transform duration-300 group-hover/honor:rotate-12 group-hover/honor:scale-110 ${
                         h.featured
                           ? "bg-[#0067f0] text-white shadow-xs"
                           : "bg-white border border-slate-200/90 text-[#0067f0]"
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[18px]">{h.icon}</span>
+                      <span className="material-symbols-outlined text-[16px]">{h.icon}</span>
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[14.5px] font-bold text-[#09244b] leading-snug">
+                      <div className="text-[13.5px] font-bold text-[#09244b] leading-snug">
                         {h.title}
                       </div>
-                      <div className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">
+                      <div className="text-[11.5px] text-slate-500 mt-0.5 leading-snug">
                         {h.sub}
                       </div>
                     </div>
