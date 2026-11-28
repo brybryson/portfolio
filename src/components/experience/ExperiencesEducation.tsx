@@ -196,12 +196,12 @@ export function ExperiencesEducation() {
         const cy = Math.round(anchorRect.top - stageRect.top + anchorRect.height / 2);
 
         const isLeftRole = rowEl.dataset.side === "left";
-        const bx = isDesktop ? (isLeftRole ? cx - 22 : cx + 22) : cx + 14;
+        const bx = isDesktop ? (isLeftRole ? cx - 26 : cx + 26) : cx + 16;
 
-        const forkStartY = Math.max(8, cy - 54);
-        const branchStartY = Math.max(forkStartY + 14, cy - 22);
-        const branchEndY = Math.min(stageHeight - 22, cy + 22);
-        const mergeEndY = Math.min(stageHeight - 8, cy + 54);
+        const forkStartY = Math.max(8, cy - 58);
+        const branchStartY = Math.max(forkStartY + 16, cy - 24);
+        const branchEndY = Math.min(stageHeight - 24, cy + 24);
+        const mergeEndY = Math.min(stageHeight - 8, cy + 58);
 
         pathCommands.push(`L ${cx} ${forkStartY}`);
         pathCommands.push(
@@ -233,20 +233,20 @@ export function ExperiencesEducation() {
         const halo = document.createElementNS(svgNs, "circle");
         halo.setAttribute("cx", `${bx}`);
         halo.setAttribute("cy", `${cy}`);
-        halo.setAttribute("r", "11");
+        halo.setAttribute("r", "14");
         halo.setAttribute("fill", "#DBEAFE");
         halo.setAttribute("class", "node-halo");
 
         const ring = document.createElementNS(svgNs, "circle");
         ring.setAttribute("cx", `${bx}`);
         ring.setAttribute("cy", `${cy}`);
-        ring.setAttribute("r", "5.5");
+        ring.setAttribute("r", "7");
         ring.setAttribute("class", "node-ring");
 
         const core = document.createElementNS(svgNs, "circle");
         core.setAttribute("cx", `${bx}`);
         core.setAttribute("cy", `${cy}`);
-        core.setAttribute("r", "2.5");
+        core.setAttribute("r", "3");
         core.setAttribute("class", "node-core");
 
         nodeGroup.appendChild(halo);
@@ -539,17 +539,25 @@ export function ExperiencesEducation() {
         </div>
       </div>
 
-      {/* Career Timeline — Alternating Git Branch & Merge Spine (revamped-experiences.html) */}
-      <section className="py-20 sm:py-24 bg-white" id="timeline">
+      {/* Career Timeline — Alternating Git Branch & Merge Spine */}
+      <section className="py-20 sm:py-28 bg-white" id="timeline">
         <div className="exp-w">
-          <div className="section-head mb-14" style={{ width: "100%" }}>
-            <h2>Career Timeline</h2>
+          <div className="section-head mb-16" style={{ width: "100%" }}>
+            <div>
+              <span className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#0067f0] mb-3">
+                <span className="w-5 h-[2px] rounded-full bg-[#0067f0]" aria-hidden="true" />
+                Experience &amp; History
+              </span>
+              <h2>
+                Career <em>Timeline</em>
+              </h2>
+            </div>
             <p>
               Four developer roles across SaaS, insurtech, mobile AI, and client product delivery.
             </p>
           </div>
 
-          <div className="max-w-[1040px] mx-auto relative">
+          <div className="relative">
             <div ref={timelineStageRef} id="timeline-stage" className="relative">
               {/* Scroll-Driven Git Branch & Merge SVG Spine Overlay */}
               <svg
@@ -569,14 +577,14 @@ export function ExperiencesEducation() {
                 <path
                   ref={railBgRef}
                   stroke="#CBD5E1"
-                  strokeWidth="2.25"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <path
                   ref={railInkRef}
                   stroke="#0067f0"
-                  strokeWidth="2.25"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -584,13 +592,13 @@ export function ExperiencesEducation() {
               </svg>
 
               {/* 4 Alternating Roles */}
-              <div className="relative z-20 flex flex-col space-y-20 sm:space-y-24">
+              <div className="relative z-20 flex flex-col space-y-14 sm:space-y-20">
                 {ROLES.map((r, i) => {
                   const isLeft = i % 2 === 0;
                   return (
                     <article
                       key={`${r.company}-${r.num}`}
-                      className="timeline-row grid grid-cols-[44px_1fr] md:grid-cols-[1fr_88px_1fr] items-start"
+                      className="timeline-row grid grid-cols-[48px_1fr] md:grid-cols-[1fr_104px_1fr] items-start"
                       data-side={isLeft ? "left" : "right"}
                     >
                       <div className="col-start-1 row-start-1 md:col-start-2 h-full" aria-hidden="true" />
@@ -598,50 +606,59 @@ export function ExperiencesEducation() {
                       <div
                         className={`col-start-2 ${
                           isLeft
-                            ? "md:col-start-1 md:ml-auto md:mr-4"
-                            : "md:col-start-3 md:mr-auto md:ml-4"
-                        } md:row-start-1 text-left max-w-[420px] w-full`}
+                            ? "md:col-start-1 md:ml-auto md:mr-2"
+                            : "md:col-start-3 md:mr-auto md:ml-2"
+                        } md:row-start-1 text-left max-w-[580px] w-full rounded-[24px] bg-[#f8faff]/85 hover:bg-white border border-slate-200/85 p-6 sm:p-8 shadow-[0_14px_40px_-24px_rgba(9,36,75,0.16)] hover:shadow-[0_22px_50px_-22px_rgba(0,103,240,0.2)] hover:border-blue-200 transition-all duration-300`}
                       >
-                        <div className="role-header-anchor flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#64748B] flex-wrap">
-                          <span className="tabular-nums font-semibold text-[#0067f0]">{r.num}</span>
+                        <div className="role-header-anchor flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#64748B] flex-wrap">
+                          <span className="tabular-nums px-2.5 py-0.5 rounded-full bg-[#0067f0]/10 text-[#0067f0] font-bold">
+                            {r.num}
+                          </span>
                           <span aria-hidden="true">&middot;</span>
                           <span>{r.period}</span>
                           {r.current && (
-                            <span className="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10.5px] font-bold normal-case tracking-normal">
+                            <span className="ml-auto inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-bold normal-case tracking-normal">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                               Current
                             </span>
                           )}
                         </div>
 
-                        <h3 className="mt-2 font-bold text-[21px] leading-snug text-[#09244b] text-left tracking-tight">
+                        <h3 className="mt-3.5 font-extrabold text-[22px] sm:text-[26px] leading-[1.2] text-[#09244b] text-left tracking-tight">
                           {r.role}
                         </h3>
 
-                        <p className="mt-1 font-semibold text-[14.5px] text-[#0067f0] text-left">
+                        <p className="mt-1.5 font-semibold text-[15.5px] sm:text-[16px] text-[#0067f0] text-left">
                           {r.company}
                         </p>
 
-                        <ul className="mt-4 space-y-2.5 text-left">
+                        <ul className="mt-5 space-y-3 text-left">
                           {r.highlights.map((item) => (
                             <li
                               key={item}
-                              className="grid grid-cols-[12px_1fr] gap-x-2.5 items-start"
+                              className="grid grid-cols-[14px_1fr] gap-x-2.5 items-start"
                             >
                               <span
-                                className="bullet-dot w-[5px] h-[5px] mt-[8px] rounded-full"
+                                className="bullet-dot w-1.5 h-1.5 mt-[9px] rounded-full"
                                 aria-hidden="true"
                               />
-                              <span className="text-[14.5px] font-normal leading-relaxed text-[#475569]">
+                              <span className="text-[15px] sm:text-[15.5px] font-normal leading-[1.65] text-[#475569]">
                                 {item}
                               </span>
                             </li>
                           ))}
                         </ul>
 
-                        <p className="mt-4 font-medium text-[12.5px] text-[#64748B] text-left">
-                          {r.stack.join(" · ")}
-                        </p>
+                        <div className="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2">
+                          {r.stack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-3 py-1 rounded-full bg-white border border-slate-200/90 text-[12.5px] font-medium text-[#09244b]/85 shadow-2xs"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </article>
                   );
