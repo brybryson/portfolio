@@ -175,6 +175,10 @@ function GraphicQA() {
           <span className="ck" />
           Access rules
         </div>
+        <div className="qr">
+          <span className="ck" />
+          Technical SEO
+        </div>
         <div className="sum">All checks passed</div>
       </div>
     </div>
@@ -289,13 +293,14 @@ const SERVICES: ServiceItem[] = [
     id: "qa-launch-handover",
     num: "06",
     category: "Phase 06 · Launch & Handover",
-    title: "QA Validation & Production Launch",
+    title: "QA, SEO & Production Launch",
     description:
-      "Run end-to-end functional, regression, and security validation before deploying to production with full documentation and team walkthrough.",
+      "Run end-to-end functional, security, and technical SEO audits (metadata, semantic markup, Core Web Vitals) before launching with full handover docs.",
     tags: [
       "Deliverable: Live Production App",
+      "Technical SEO & Metadata",
+      "Core Web Vitals",
       "End-to-End Test Suite",
-      "Access Controls Audit",
       "Docs & Handover",
     ],
     icon: (
