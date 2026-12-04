@@ -1829,4 +1829,10 @@ const FEATURED_WORKS_CSS = `
 @media (max-width: 980px) { .fwp-pv-two { grid-template-columns: 1fr; } .fwp-pv-aside { position: static; } }
 @media (max-width: 760px) { .fwp-pv-pn { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .fwp-pv-blk { padding: 20px; } .fwp-pv-thb { width: 80px; } }
+
+/* Mobile-only: trim the hero height so Featured Work sits closer below the hero actions (desktop untouched) */
+@media (max-width: 760px) {
+  .hero { min-height: 560px; padding-bottom: 16px; }
+  .hero .atmosphere { height: 100%; }
+}
 `;
