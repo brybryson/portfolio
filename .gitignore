@@ -21,6 +21,11 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Environment variables (keep secrets out of the repo)
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

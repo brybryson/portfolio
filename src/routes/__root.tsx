@@ -170,6 +170,16 @@ function RootComponent() {
       }),
     }).catch(() => {});
 
+    // Telegram visitor alert (server-side geolocation + bot send; token stays on the server)
+    fetch("/api/notify-visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        page: pagePath,
+        referrer: document.referrer,
+      }),
+    }).catch(() => {});
+
     // Keyboard shortcut for Cmd+K and /
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;

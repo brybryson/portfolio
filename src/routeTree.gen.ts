@@ -14,6 +14,7 @@ import { Route as ExperiencesAwardsRouteImport } from './routes/experiences-awar
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as ProfileVisitorsRouteImport } from './routes/profile-visitors'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ApiNotifyVisitRouteImport } from './routes/api/notify-visit'
 import { Route as OldV2CertificatesRouteImport } from './routes/old-v2/certificates'
 import { Route as OldV2ExperienceRouteImport } from './routes/old-v2/experience'
 import { Route as OldV2HomeRouteImport } from './routes/old-v2/home'
@@ -46,6 +47,11 @@ const ProfileVisitorsRoute = ProfileVisitorsRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNotifyVisitRoute = ApiNotifyVisitRouteImport.update({
+  id: '/api/notify-visit',
+  path: '/api/notify-visit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OldV2CertificatesRoute = OldV2CertificatesRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/home': typeof HomeRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
   '/projects': typeof ProjectsRoute
+  '/api/notify-visit': typeof ApiNotifyVisitRoute
   '/old-v2/certificates': typeof OldV2CertificatesRoute
   '/old-v2/experience': typeof OldV2ExperienceRoute
   '/old-v2/home': typeof OldV2HomeRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/home': typeof HomeRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
   '/projects': typeof ProjectsRoute
+  '/api/notify-visit': typeof ApiNotifyVisitRoute
   '/old-v2/certificates': typeof OldV2CertificatesRoute
   '/old-v2/experience': typeof OldV2ExperienceRoute
   '/old-v2/home': typeof OldV2HomeRoute
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/home': typeof HomeRoute
   '/profile-visitors': typeof ProfileVisitorsRoute
   '/projects': typeof ProjectsRoute
+  '/api/notify-visit': typeof ApiNotifyVisitRoute
   '/old-v2/certificates': typeof OldV2CertificatesRoute
   '/old-v2/experience': typeof OldV2ExperienceRoute
   '/old-v2/home': typeof OldV2HomeRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/profile-visitors'
     | '/projects'
+    | '/api/notify-visit'
     | '/old-v2/certificates'
     | '/old-v2/experience'
     | '/old-v2/home'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/profile-visitors'
     | '/projects'
+    | '/api/notify-visit'
     | '/old-v2/certificates'
     | '/old-v2/experience'
     | '/old-v2/home'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/profile-visitors'
     | '/projects'
+    | '/api/notify-visit'
     | '/old-v2/certificates'
     | '/old-v2/experience'
     | '/old-v2/home'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   HomeRoute: typeof HomeRoute
   ProfileVisitorsRoute: typeof ProfileVisitorsRoute
   ProjectsRoute: typeof ProjectsRoute
+  ApiNotifyVisitRoute: typeof ApiNotifyVisitRoute
   OldV2CertificatesRoute: typeof OldV2CertificatesRoute
   OldV2ExperienceRoute: typeof OldV2ExperienceRoute
   OldV2HomeRoute: typeof OldV2HomeRoute
@@ -234,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/notify-visit': {
+      id: '/api/notify-visit'
+      path: '/api/notify-visit'
+      fullPath: '/api/notify-visit'
+      preLoaderRoute: typeof ApiNotifyVisitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/old-v2/certificates': {
@@ -301,6 +321,7 @@ const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRoute,
   ProfileVisitorsRoute: ProfileVisitorsRoute,
   ProjectsRoute: ProjectsRoute,
+  ApiNotifyVisitRoute: ApiNotifyVisitRoute,
   OldV2CertificatesRoute: OldV2CertificatesRoute,
   OldV2ExperienceRoute: OldV2ExperienceRoute,
   OldV2HomeRoute: OldV2HomeRoute,
