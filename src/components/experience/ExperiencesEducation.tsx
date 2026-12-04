@@ -496,7 +496,7 @@ export function ExperiencesEducation() {
             </button>
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium"
+              className="hidden md:inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium"
             >
               Let&apos;s Talk <span className="material-symbols-outlined text-[14px]">north_east</span>
             </a>
@@ -530,6 +530,7 @@ export function ExperiencesEducation() {
             >
               Awards
             </Link>
+            <a className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" href="#contact" onClick={() => setMobileMenuOpen(false)}>Let&apos;s Talk</a>
           </div>
         )}
       </header>
@@ -1245,6 +1246,7 @@ export function ExperiencesEducation() {
 
 const EXPERIENCES_CSS = `
 .exp-w { width: min(1360px, calc(100% - 48px)); margin: 0 auto; }
+@media (max-width: 640px) { .exp-w { width: calc(100% - 32px); } }
 
 .timeline-ink-path {
   filter: drop-shadow(0 0 8px rgba(0, 103, 240, 0.35));

@@ -601,7 +601,7 @@ export function FeaturedWorks() {
             </button>
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium"
+              className="hidden md:inline-flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full hover:bg-neutral-800 transition shadow-sm font-medium"
             >
               Let&apos;s Talk <span className="material-symbols-outlined text-[14px]">north_east</span>
             </a>
@@ -614,6 +614,7 @@ export function FeaturedWorks() {
             <Link className="px-3 py-2 rounded-xl bg-blue-50 text-blue-600 font-semibold transition" to="/projects" onClick={() => setMobileMenuOpen(false)}>Projects</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-awards" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
             <Link className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" to="/experiences-awards" hash="awards" onClick={() => setMobileMenuOpen(false)}>Awards</Link>
+            <a className="px-3 py-2 rounded-xl hover:bg-slate-100 transition" href="#contact" onClick={() => setMobileMenuOpen(false)}>Let&apos;s Talk</a>
           </div>
         )}
       </header>

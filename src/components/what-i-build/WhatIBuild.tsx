@@ -327,6 +327,7 @@ export default function WhatIBuild() {
   };
 
   const handleRowEnter = (idx: number, e: MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) return;
     setHoveredIdx(idx);
     setActiveIdx(-1);
     if (containerRef.current) {
@@ -339,10 +340,11 @@ export default function WhatIBuild() {
   };
 
   const handleMouseLeave = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) return;
     setHoveredIdx(null);
   };
 
-  // Scroll Choreography: As user scrolls down, step through each card one-by-one (01 -> 06)
+  // Scroll Choreography: Desktop only (>=768px); mobile uses click-only accordion to prevent scroll lag
   useEffect(() => {
     let ticking = false;
 
@@ -352,6 +354,10 @@ export default function WhatIBuild() {
 
       requestAnimationFrame(() => {
         ticking = false;
+        if (window.innerWidth < 768) {
+          setScrollActiveIdx(null);
+          return;
+        }
         // If user is actively hovering over a row with mouse, hover takes priority
         if (hoveredIdx !== null) return;
 

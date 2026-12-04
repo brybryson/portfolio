@@ -512,6 +512,30 @@
   opacity: 0.65;
 }
 
+@media (max-width: 767px) {
+  .ghost-tile {
+    display: none !important;
+  }
+  #tiles-container {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding-inline: 16px !important;
+  }
+  #tiles-container > div {
+    display: contents !important;
+  }
+  #tiles-container .tile-wrapper {
+    width: 100%;
+  }
+  #tiles-container .squircle-tile {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 11px;
+  }
+}
+
 .tile-tooltip {
   position: absolute;
   top: -36px;
