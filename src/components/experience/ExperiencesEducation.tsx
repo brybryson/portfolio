@@ -559,7 +559,7 @@ export function ExperiencesEducation() {
           <i className="beam b4" />
         </div>
         <div className="glow" aria-hidden="true" />
-        <div className="hero-copy pt-16 sm:pt-24 pb-24 sm:pb-28">
+        <div className="hero-copy pt-14 sm:pt-24 pb-20 sm:pb-28">
           <div className="fade-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#d6eaff] mb-5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#5FBDFF] animate-pulse" />
             Career &amp; Academic Track
@@ -584,7 +584,7 @@ export function ExperiencesEducation() {
       </section>
 
       {/* Floating Glass Metrics Bar (Bridging Hero into Content) */}
-      <div className="relative z-10 -mt-12 sm:-mt-16 px-4 sm:px-6">
+      <div className="relative z-10 -mt-18 sm:-mt-16 px-4 sm:px-6">
         <div className="max-w-[1160px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-[26px] bg-white border border-slate-200/90 shadow-[0_24px_60px_-20px_rgba(9,36,75,0.22)]">
           {[
             { value: "2+ yrs", label: "Freelance Experience", icon: "schedule" },
@@ -615,8 +615,7 @@ export function ExperiencesEducation() {
         <div className="exp-w">
           <div className="section-head mb-16" style={{ width: "100%" }}>
             <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f4f7fe] border border-blue-100 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0067f0] mb-3.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0067f0]" aria-hidden="true" />
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#f4f7fe] border border-blue-100 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0067f0] mb-3.5">
                 Experience &amp; History
               </span>
               <h2>Career Timeline</h2>
@@ -768,8 +767,7 @@ export function ExperiencesEducation() {
         <div className="exp-w">
           <div className="section-head mb-10" style={{ width: "100%" }}>
             <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-blue-100 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0067f0] mb-3 shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0067f0]" aria-hidden="true" />
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-blue-100 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0067f0] mb-3 shadow-2xs">
                 Academic Background
               </span>
               <h2>Education &amp; Honors</h2>
@@ -904,7 +902,7 @@ export function ExperiencesEducation() {
           </div>
 
           {/* Filter Pills with Material Icons matching /tech-reviews */}
-          <div className="mb-10 flex items-center justify-center flex-wrap gap-2">
+          <div className="mb-8 sm:mb-10 flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
             {CERTIFICATE_CATEGORIES.map((cat) => {
               const count =
                 cat === "All"
@@ -929,17 +927,17 @@ export function ExperiencesEducation() {
                     setCertCategory(cat);
                     setCertVisibleCount(6);
                   }}
-                  className={`category-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer shadow-xs transition-all ${
+                  className={`category-pill inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold border cursor-pointer shadow-xs transition-all ${
                     isSelected
                       ? "bg-[#09244b] text-white border-[#09244b] shadow-sm"
                       : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#09244b]"
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[13px] sm:text-[15px]" aria-hidden="true">
                     {icon}
                   </span>
                   <span>{cat}</span>
-                  <span className={`text-[11px] ${isSelected ? "text-slate-300" : "text-slate-400"}`}>
+                  <span className={`text-[10px] sm:text-[11px] ${isSelected ? "text-slate-300" : "text-slate-400"}`}>
                     {count}
                   </span>
                 </button>

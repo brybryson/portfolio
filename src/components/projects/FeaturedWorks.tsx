@@ -666,7 +666,7 @@ export function FeaturedWorks() {
       {/* Featured Work — 3D Coverflow Stage (Aligned with /tech-reviews & photos-slideshow.html) */}
       <section
         id="featured"
-        className="relative w-full bg-white py-20 sm:py-24 overflow-hidden"
+        className="relative w-full bg-white pt-8 pb-16 sm:py-24 overflow-hidden"
         aria-labelledby="fw-featured-title"
       >
         <div className="section-head mb-10 sm:mb-12">
