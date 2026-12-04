@@ -560,8 +560,7 @@ export function ExperiencesEducation() {
         </div>
         <div className="glow" aria-hidden="true" />
         <div className="hero-copy pt-14 sm:pt-24 pb-20 sm:pb-28">
-          <div className="fade-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#d6eaff] mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#5FBDFF] animate-pulse" />
+          <div className="fade-in inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#d6eaff] mb-5">
             Career &amp; Academic Track
           </div>
           <h1 className="fade-in delay1">
