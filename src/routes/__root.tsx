@@ -146,7 +146,10 @@ function RootComponent() {
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
   const isNotFound = routerState.matches.some(
-    (m) => Boolean((m as { globalNotFound?: boolean }).globalNotFound) || m.status === "notFound",
+    (m) =>
+      Boolean((m as { globalNotFound?: boolean }).globalNotFound) ||
+      (m as { _notFound?: boolean })._notFound === true ||
+      m.status === "notFound",
   );
   const isStandalonePage =
     isNotFound ||
